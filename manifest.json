@@ -1,6 +1,6 @@
 {
  "id": "./",
- "name": "منصة مستر طارق داود",
+ "name": "مستر طارق - Mr. Tarek",
  "short_name": "مستر طارق",
  "lang": "ar",
  "dir": "rtl",
@@ -28,5 +28,10 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ]
+ ],
+ "description": "منصة مستر طارق داود لتعلم اللغة الإنجليزية - Mr. Tarek Dawoud English Platform",
+ "categories": [
+  "education"
+ ],
+ "prefer_related_applications": false
 }
