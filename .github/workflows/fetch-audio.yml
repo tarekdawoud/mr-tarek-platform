@@ -1,0 +1,60 @@
+name: fetch-glimpse-audio
+on:
+  workflow_dispatch:
+    inputs:
+      book:
+        description: 'Roman numeral: I, II or III'
+        default: 'I'
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install extractor
+        run: pip install libarchive-c
+      - name: Download official archive
+        run: |
+          curl -sSL --retry 3 --max-time 600 -o /tmp/book.rar "https://mtrl.azhar.gov.eg/education/sounds/sounds/A%20Glimpse%20of%20Revelation/A%20Glimpse%20of%20Revelation%20${{ github.event.inputs.book }}.rar"
+          ls -l /tmp/book.rar
+      - name: Extract mp3 files
+        env:
+          BOOK: ${{ github.event.inputs.book }}
+        run: |
+          python3 - <<'PY'
+          import libarchive, os, re, json
+          roman = os.environ.get('BOOK','I')
+          slug = {'I':'glimpse1','II':'glimpse2','III':'glimpse3'}[roman]
+          outdir = os.path.join('books','audio',slug)
+          os.makedirs(outdir, exist_ok=True)
+          items = []
+          with libarchive.file_reader('/tmp/book.rar') as a:
+              for e in a:
+                  if e.isdir:
+                      continue
+                  base = os.path.basename(e.pathname)
+                  if not base.lower().endswith('.mp3'):
+                      continue
+                  m = re.match(r'Glimpse\d+_([A-Za-z0-9]+)_([A-Za-z0-9]+)_([A-Za-z0-9]+)_([A-Za-z0-9]+)\s*(.*)\.mp3$', base)
+                  if not m:
+                      print('skip', base)
+                      continue
+                  unit, lesson, page, part, rest = m.groups()
+                  fn = '%s-%s-%s.mp3' % (unit.lower(), lesson.lower(), part.lower())
+                  with open(os.path.join(outdir, fn), 'wb') as f:
+                      for b in e.get_blocks():
+                          f.write(b)
+                  items.append({'file': fn, 'unit': unit, 'lesson': lesson, 'page': page, 'part': part, 'title': rest.strip(' ()')})
+          items.sort(key=lambda x: (x['unit'], x['lesson']))
+          with open(os.path.join(outdir, 'index.json'), 'w', encoding='utf-8') as f:
+              json.dump(items, f, ensure_ascii=False, indent=1)
+          print('wrote', len(items), 'files to', outdir)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add books/audio
+          git commit -m "audio: glimpse of revelation ${{ github.event.inputs.book }}" || echo "nothing to commit"
+          git push
