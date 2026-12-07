@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسجيل بالـQR</title><link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#1d4e89">
+<style>
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:20px;background:#f4f7fb;color:#1b2a41}
+header{background:#1d4e89;color:#fff;padding:18px 16px;text-align:center}header h1{margin:0;font-size:28px}
+main{max-width:560px;margin:0 auto;padding:16px}
+.btn{display:block;width:100%;box-sizing:border-box;padding:14px;margin:10px 0;font:inherit;font-size:21px;font-weight:900;background:#1d4e89;color:#fff;border:0;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer}
+.btn.alt{background:#fff;color:#1d4e89;border:2px solid #1d4e89}
+#vw{display:none;position:relative;margin:10px 0;border-radius:12px;overflow:hidden;background:#000}
+#v{display:block;width:100%;max-height:70vh;object-fit:cover}
+#fr{position:absolute;inset:18% 18%;border:4px solid #fff9;border-radius:14px;pointer-events:none}
+#msg{min-height:30px;text-align:center;font-size:18px;color:#667;margin:8px 0}
+#msg.err{color:#b3261e}#msg.ok{color:#1a7f37}
+</style></head><body>
+<header><h1>تسجيل بالـQR</h1></header>
+<main>
+<button class="btn" id="go" type="button">افتح الكاميرا وامسح كارت الطالب</button>
+<div id="vw"><video id="v" playsinline muted></video><div id="fr"></div></div>
+<button class="btn alt" id="stop" type="button" style="display:none">إيقاف الكاميرا</button>
+<div id="msg">وجّه الكاميرا ناحية الـQR على كارت الطالب.</div>
+<label class="btn alt" for="pic">لو الكاميرا مش بتفتح: صوّر الكارت أو اختر صورة</label>
+<input id="pic" type="file" accept="image/*" capture="environment" style="display:none">
+<a class="btn alt" href="../">رجوع للمنصة</a>
+</main>
+<canvas id="cv" style="display:none"></canvas>
+<script src="jsQR.min.js"></script>
+<script>
+(function(){
+var v=document.getElementById('v'),vw=document.getElementById('vw'),msg=document.getElementById('msg'),
+go=document.getElementById('go'),stop=document.getElementById('stop'),pic=document.getElementById('pic'),
+cv=document.getElementById('cv'),cx=cv.getContext('2d',{willReadFrequently:true}),
+stream=null,running=false,done=false,det=null;
+try{if('BarcodeDetector' in window)det=new BarcodeDetector({formats:['qr_code']})}catch(e){det=null}
+function say(t,c){msg.textContent=t;msg.className=c||''}
+function okUrl(t){
+  try{var u=new URL(String(t).trim());
+    if(u.protocol==='https:'&&u.hostname==='script.google.com'&&u.pathname.indexOf('/macros/')===0)return u.href}catch(e){}
+  return null}
+function accept(t){
+  var u=okUrl(t);
+  if(!u){say('الكود ده مش كارت طالب من حصتي. جرّب كارت تاني.','err');return false}
+  done=true;halt();say('تم المسح، بفتح صفحة الطالب...','ok');
+  location.href=u;return true}
+function halt(){running=false;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+  vw.style.display='none';stop.style.display='none';go.style.display='block'}
+function scanData(img,w,h){var r=jsQR(img.data,w,h,{inversionAttempts:'dontInvert'});return r&&r.data}
+function tick(){
+  if(!running||done)return;
+  if(v.readyState>=2&&v.videoWidth){
+    if(det){det.detect(v).then(function(r){if(r&&r.length&&accept(r[0].rawValue))return;next()}).catch(function(){det=null;next()})}
+    else{var w=v.videoWidth,h=v.videoHeight,s=Math.min(1,640/Math.max(w,h));
+      cv.width=Math.round(w*s);cv.height=Math.round(h*s);cx.drawImage(v,0,0,cv.width,cv.height);
+      var d=scanData(cx.getImageData(0,0,cv.width,cv.height),cv.width,cv.height);
+      if(d&&accept(d))return;next()}
+  }else next()}
+function next(){if(running&&!done)setTimeout(function(){requestAnimationFrame(tick)},det?120:60)}
+go.onclick=function(){
+  done=false;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('الكاميرا مش متاحة هنا. استخدم زر تصوير الكارت تحت.','err');return}
+  say('بطلب إذن الكاميرا...');
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(function(s){
+    stream=s;v.srcObject=s;return v.play()}).then(function(){
+    vw.style.display='block';stop.style.display='block';go.style.display='none';
+    say('وجّه الكاميرا ناحية الـQR.');running=true;tick()}).catch(function(e){
+    halt();
+    say((e&&(e.name==='NotAllowedError'||e.name==='SecurityError'))?'إذن الكاميرا مرفوض. فعّله من إعدادات الموقع أو التطبيق، أو صوّر الكارت بالزر تحت.':'تعذر فتح الكاميرا. صوّر الكارت بالزر تحت.','err')})};
+stop.onclick=function(){halt();say('اتقفلت الكاميرا.')};
+pic.onchange=function(){
+  var f=pic.files&&pic.files[0];if(!f)return;say('بقرأ الصورة...');
+  var im=new Image(),url=URL.createObjectURL(f);
+  im.onload=function(){
+    var tries=[1600,1000,600],found=null,i=0;
+    function fin(){URL.revokeObjectURL(url);if(found)accept(found);else say('مفيش QR واضح في الصورة. قرّب وصوّر تاني.','err');pic.value=''}
+    function step(){
+      if(i>=tries.length)return fin();
+      var s=Math.min(1,tries[i++]/Math.max(im.width,im.height));
+      cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cx.drawImage(im,0,0,cv.width,cv.height);
+      var d=scanData(cx.getImageData(0,0,cv.width,cv.height),cv.width,cv.height);
+      if(d){found=d;return fin()}
+      if(det){det.detect(cv).then(function(r){if(r&&r.length){found=r[0].rawValue;fin()}else step()}).catch(step)}else step()}
+    step()};
+  im.onerror=function(){say('الصورة مش بتتفتح.','err')};
+  im.src=url};
+window.addEventListener('pagehide',halt);
+document.addEventListener('visibilitychange',function(){if(document.hidden)halt()});
+})();
+</script></body></html>
