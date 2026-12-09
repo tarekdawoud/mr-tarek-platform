@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ومضة من الوحي - الصف الثاني الثانوي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../fonts.css">
 <style>
 body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:19px;background:#f4f7fb;color:#1b2a41}
-header{background:#1d4e89;color:#fff;text-align:center;padding:26px 16px}
+header{background:#1d4e89;color:#fff;text-align:center;padding:26px 16px;padding-top:26px;padding-top:calc(26px + constant(safe-area-inset-top, 0px));padding-top:calc(26px + env(safe-area-inset-top, 0px))}
 header h1{margin:0 0 6px;font-size:30px;font-weight:900}header p{margin:0;font-size:17px;opacity:.9}
 main{max-width:760px;margin:0 auto;padding:16px}
 h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:24px;font-weight:900;color:#1d4e89;margin:24px 0 10px;padding:8px 12px;background:#e3ecf7;border-radius:10px;text-align:center}
@@ -15,7 +15,13 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:24px;font-weight:90
 .les{background:#fff;border-radius:10px;margin:8px 0;padding:12px;box-shadow:0 1px 4px #0002}
 .les .t{font-size:17px;font-weight:900;color:#1d4e89;line-height:1.45}
 .les .a{font-size:15px;color:#667;margin-top:3px}
-.les a.p{display:block;text-align:center;text-decoration:none;margin-top:9px;background:#0f7b57;color:#fff;border-radius:7px;padding:9px;font-size:16px;font-weight:900}
+.les button.p{display:block;width:100%;border:0;font-family:inherit;cursor:pointer;text-align:center;margin-top:9px;background:#0f7b57;color:#fff;border-radius:7px;padding:11px;font-size:16px;font-weight:900}
+.pl{position:fixed;inset:0;background:#0b1220ee;display:none;z-index:50;padding:calc(12px + env(safe-area-inset-top, 0px)) 10px calc(12px + env(safe-area-inset-bottom, 0px))}
+.pl.on{display:flex;align-items:center;justify-content:center}
+.plbox{width:100%;max-width:760px;position:relative}
+.plwrap{position:relative;width:100%;aspect-ratio:9/16;background:#000;border-radius:12px;overflow:hidden}
+.plwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.plx{position:absolute;top:-44px;left:0;background:#fff;color:#1b2a41;border:0;border-radius:999px;width:38px;height:38px;font-size:20px;font-weight:900;cursor:pointer}
 .les span.s{display:block;text-align:center;margin-top:9px;background:#eef1f5;color:#8a94a3;border-radius:7px;padding:9px;font-size:15px;font-weight:900}
 .note{font-size:15px;color:#667;margin:14px 0}
 .bk{display:block;text-align:center;text-decoration:none;padding:12px;margin-top:18px;font-size:18px;font-weight:900;background:#1d4e89;color:#fff;border-radius:8px}
@@ -41,4 +47,14 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:24px;font-weight:90
 </details>
 <a class="bk" href="../">كل الصفوف</a>
 <a class="bk" href="../../">رجوع للمنصة</a>
+<div class="pl" id="pl"><div class="plbox">
+<button class="plx" type="button" onclick="closePlayer()" aria-label="إغلاق">✕</button>
+<div class="plwrap"><iframe id="plf" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="فيديو الدرس"></iframe></div>
+</div></div>
+<script>
+function openPlayer(id){var f=document.getElementById('plf');f.src='https://drive.google.com/file/d/'+id+'/preview';document.getElementById('pl').classList.add('on');document.body.style.overflow='hidden';}
+function closePlayer(){var f=document.getElementById('plf');f.src='';document.getElementById('pl').classList.remove('on');document.body.style.overflow='';}
+document.addEventListener('click',function(e){var b=e.target.closest('button.p');if(b&&b.dataset.f){openPlayer(b.dataset.f);}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePlayer();}});
+</script>
 </main></body></html>
