@@ -121,6 +121,16 @@ body{
 .sheet li{font-size:13.5px;line-height:1.9;color:var(--ink2);font-weight:600}
 a{color:var(--gold)}
 .grades{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.gbtn{font-family:inherit;font-weight:800;font-size:14px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;min-height:44px}.gbtn.on{background:var(--gold);color:#0b1030;border-color:var(--gold)}
+.teams2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:4px}
+.teams2 .team .sc{font-size:34px}
+.rv{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.rv .rq2{font-size:15px;font-weight:700;line-height:1.5;direction:ltr;text-align:left}
+.rv .ra{font-size:13.5px;font-weight:800;direction:ltr;text-align:left}
+.rv .ra.bad{color:var(--red)}
+.rv .ra.good{color:var(--green)}
+.hd{font-weight:900;font-size:17px;margin-bottom:12px}
+.banner{background:linear-gradient(135deg,#0f766e,#14b8a6);border-radius:16px;padding:12px 14px;font-weight:900;font-size:14px;margin-bottom:12px;color:#fff}
+.linkbox{width:100%;box-sizing:border-box;font-family:inherit;font-size:13px;font-weight:700;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -157,6 +167,18 @@ a{color:var(--gold)}
         <div class="em" style="color:var(--violet)">📱</div>
         <div><b>تحدي الأونلاين</b><span>كل طالب يلعب من موبايله لوحده ويبعت نتيجته لك على واتساب</span></div>
       </button>
+      <button class="mode" data-go="tt">
+        <div class="em" style="color:var(--gold)">⚔️</div>
+        <div><b>تحدي الفريقين</b><span>فريق أ ضد فريق ب على البروجيكتور، الأسئلة بالتبادل والدرجات قدام الفصل</span></div>
+      </button>
+      <button class="mode" data-go="board">
+        <div class="em" style="color:var(--teal)">🏆</div>
+        <div><b>لوحة الصدارة</b><span>أحسن الطلبة في كل صف، بتتجمع كل أسبوع</span></div>
+      </button>
+      <button class="mode" data-go="hw">
+        <div class="em" style="color:var(--violet)">🏠</div>
+        <div><b>تحدي للبيت</b><span>لينك للمجموعة يلعبوه في أي وقت، ونتايجهم توصلك</span></div>
+      </button>
     </div>
     <div class="grow"></div>
     <div class="small center" style="margin-top:16px">منصة مستر طارق داود · الأسئلة من ملفات المراجعة بتاعتك</div>
@@ -182,9 +204,16 @@ a{color:var(--gold)}
       <div class="card">
         <div style="font-weight:900;font-size:16px;margin-bottom:12px">إعداد التحدي</div>
         <div class="row2">
+          <div class="field"><label>الصف</label><select id="scGrade"></select></div>
+          <div class="field"><label>القسم</label><select id="scCat"></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>الصعوبة</label><select id="scDiff"></select></div>
           <div class="field"><label>عدد الفرق</label>
             <select id="nTeams"><option value="2">٢ فرق</option><option value="3">٣ فرق</option><option value="4">٤ فرق</option></select>
           </div>
+        </div>
+        <div class="row2">
           <div class="field"><label>عدد الأسئلة</label>
             <select id="nQ"><option value="10">١٠ أسئلة</option><option value="15" selected>١٥ سؤال</option><option value="20">٢٠ سؤال</option></select>
           </div>
@@ -226,12 +255,71 @@ a{color:var(--gold)}
     </div>
   </section>
 
+  <!-- TWO TEAMS -->
+  <section class="view" id="v-tt">
+    <div id="tt-setup">
+      <div class="card">
+        <div class="hd">تحدي الفريقين</div>
+        <div class="row2">
+          <div class="field"><label>الصف</label><select id="ttGrade"></select></div>
+          <div class="field"><label>القسم</label><select id="ttCat"></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>الصعوبة</label><select id="ttDiff"></select></div>
+          <div class="field"><label>أسئلة لكل فريق</label>
+            <select id="ttN"><option value="5">٥ أسئلة</option><option value="8" selected>٨ أسئلة</option><option value="10">١٠ أسئلة</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>الفريق الأول</label><input id="ttA" value="فريق أ" maxlength="18"></div>
+          <div class="field"><label>الفريق التاني</label><input id="ttB" value="فريق ب" maxlength="18"></div>
+        </div>
+      </div>
+      <div style="margin-top:14px"><button class="btn teal" id="ttStart">ابدأ تحدي الفريقين</button></div>
+      <div class="small center" style="margin-top:10px">افتح الصفحة على البروجيكتور. السؤال بيتبادل بين الفريقين، والدرجات بتظهر قدام الفصل أول بأول.</div>
+    </div>
+    <div id="tt-play" style="display:none" class="qwrap">
+      <div class="teams2" id="ttBoard"></div>
+      <div class="qmeta">
+        <span class="chip" id="ttQn"></span>
+        <span class="chip" id="ttCat2"></span>
+        <span class="chip" id="ttTurn"></span>
+      </div>
+      <div class="qtext big" id="ttQ"></div>
+      <div class="opts" id="ttOpts"></div>
+      <div id="ttNextWrap" style="display:none"><button class="btn" id="ttNext">السؤال اللي بعده</button></div>
+    </div>
+    <div id="tt-end" style="display:none">
+      <div class="card center">
+        <div style="font-size:44px">🏆</div>
+        <div id="ttWinner" style="font-size:24px;font-weight:900;margin:6px 0"></div>
+        <div class="small" id="ttWinnerSub"></div>
+        <div class="list" id="ttFinal"></div>
+      </div>
+      <div style="margin-top:14px;display:grid;gap:10px">
+        <button class="btn" id="ttAgain">تحدي جديد</button>
+        <button class="btn ghost" data-go="home">الرئيسية</button>
+      </div>
+    </div>
+  </section>
+
   <!-- ONLINE -->
   <section class="view" id="v-online">
     <div id="on-start">
       <div class="card">
         <div style="font-weight:900;font-size:16px">تحدي الأونلاين</div>
-        <div class="small" style="margin:6px 0 14px">حتى ١٠ أسئلة · ٢٠ ثانية للسؤال · كل إجابة صح ١٠ درجات + نقاط سرعة</div>
+        <div class="small" style="margin:6px 0 14px">٢٠ ثانية للسؤال · كل إجابة صح ١٠ درجات + نقاط سرعة</div>
+        <div class="banner" id="hwBanner" style="display:none"></div>
+        <div class="row2">
+          <div class="field"><label>الصف</label><select id="onGrade"></select></div>
+          <div class="field"><label>القسم</label><select id="onCat"></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>الصعوبة</label><select id="onDiff"></select></div>
+          <div class="field"><label>عدد الأسئلة</label>
+            <select id="onN"><option value="5">٥ أسئلة</option><option value="10" selected>١٠ أسئلة</option><option value="15">١٥ سؤال</option></select>
+          </div>
+        </div>
         <div class="field"><label>اسمك</label><input id="onName" placeholder="اكتب اسمك" maxlength="30" autocomplete="off"></div>
         <button class="btn" id="onStart">يلا نبدأ</button>
       </div>
@@ -255,6 +343,13 @@ a{color:var(--gold)}
         <div class="scorebig" id="onFinal">٠</div>
         <div class="small" id="onSub"></div>
       </div>
+      <div class="card" id="onReviewCard" style="display:none;margin-top:12px">
+        <div class="hd">مراجعة الأخطاء</div>
+        <div class="small" id="onRevSub" style="margin-bottom:10px"></div>
+        <div class="list" id="onReview"></div>
+        <button class="btn teal" id="onRedo" style="margin-top:12px">أعد الأسئلة اللي غلطت فيها</button>
+      </div>
+      <div class="small center" id="onSentNote" style="margin-top:10px"></div>
       <div style="margin-top:14px;display:grid;gap:10px">
         <button class="btn teal" id="onSend">ابعت نتيجتك للمستر على واتساب</button>
         <button class="btn ghost" id="onCopy">انسخ النتيجة</button>
@@ -262,6 +357,48 @@ a{color:var(--gold)}
         <button class="btn ghost" data-go="home">الرئيسية</button>
       </div>
     </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="view" id="v-board">
+    <div class="card">
+      <div class="hd">لوحة الصدارة</div>
+      <div class="field"><label>الصف</label><select id="bdGrade"></select></div>
+      <div class="small" id="bdWeek" style="margin-bottom:8px"></div>
+      <div class="list" id="bdList"></div>
+      <div class="small" id="bdNote" style="margin-top:10px"></div>
+    </div>
+    <div style="margin-top:14px"><button class="btn ghost" data-go="home">الرئيسية</button></div>
+  </section>
+
+  <!-- HOMEWORK -->
+  <section class="view" id="v-hw">
+    <div class="card">
+      <div class="hd">تحدي للبيت</div>
+      <div class="small" style="margin-bottom:12px">اختار الصف والوحدة، وابعت اللينك للمجموعة. الطلبة يلعبوا في أي وقت، ونتايجهم تجيلك هنا.</div>
+      <div class="row2">
+        <div class="field"><label>الصف</label><select id="hwGrade"></select></div>
+        <div class="field"><label>القسم</label><select id="hwCat"></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>الصعوبة</label><select id="hwDiff"></select></div>
+        <div class="field"><label>عدد الأسئلة</label>
+          <select id="hwN"><option value="5">٥ أسئلة</option><option value="10" selected>١٠ أسئلة</option><option value="15">١٥ سؤال</option></select>
+        </div>
+      </div>
+      <button class="btn teal" id="hwMake">اعمل لينك الواجب</button>
+      <div id="hwOut" style="display:none;margin-top:14px">
+        <div class="small" style="margin-bottom:6px">اللينك ده ابعتُه للمجموعة:</div>
+        <input class="linkbox" id="hwLink" readonly>
+        <div style="display:grid;gap:8px;margin-top:10px">
+          <button class="btn" id="hwWa">ابعته على واتساب</button>
+          <button class="btn ghost" id="hwCopy">انسخ اللينك</button>
+          <button class="btn dark" id="hwRes">شوف نتايج الواجب</button>
+        </div>
+        <div class="list" id="hwResBox" style="margin-top:12px"></div>
+      </div>
+    </div>
+    <div style="margin-top:14px"><button class="btn ghost" data-go="home">الرئيسية</button></div>
   </section>
 </div>
 
@@ -273,7 +410,11 @@ a{color:var(--gold)}
       <li><b>عجلة الحظ:</b> دوس لُف. العجلة تقف على قسم، وتطلعلك سؤال منه. مناسب للأسئلة السريعة في أول الحصة.</li>
       <li><b>تحدي الشاشة:</b> افتح الصفحة على لابتوب موصول بالبروجيكتور. الفرق تجاوب بصوت عالي، وإنت تدوس الإجابة الصح. الدرجة ١٠ + لحد ٥ نقاط سرعة.</li>
       <li><b>تحدي الأونلاين:</b> ابعت اللينك للطلاب. كل طالب يكتب اسمه ويلعب ١٠ أسئلة على موبايله، وفي الآخر يبعتلك نتيجته على واتساب.</li>
+      <li><b>تحدي الفريقين:</b> فريق أ ضد فريق ب، الأسئلة بالتبادل والدرجات قدام الفصل. اختار الصف والوحدة قبل ما تبدأ.</li>
+      <li><b>لوحة الصدارة:</b> أحسن نتيجة لكل طالب في الأسبوع، لكل صف لوحده. الأسبوع بيبدأ السبت.</li>
+      <li><b>تحدي للبيت:</b> اعمل لينك وابعته للمجموعة، والطلبة يلعبوا في أي وقت، ونتايجهم تجيلك.</li>
       <li>اختار صفك من الصفحة الرئيسية. الأسئلة من بنك أسئلة المستر لكل صف، وبعضها صح أم غلط.</li>
+      <li>الصعوبة (سهل / متوسط / صعب) تصنيف تقريبي من طول السؤال ونوعه، مش من بنك الأسئلة نفسه.</li>
     </ul>
     <button class="btn ghost" id="sheetClose" style="margin-top:14px">تمام</button>
   </div>
@@ -359,12 +500,14 @@ let view='home';
 function go(v){
   if(view==='screen' && v!=='screen') resetScreen();
   if(view==='online' && v!=='online') resetOnline();
+  if(view==='tt' && v!=='tt') resetTT();
   view=v; $$('.view').forEach(s=>s.classList.remove('on'));
   const el=$('#v-'+v); if(el) el.classList.add('on');
   $('#back').style.display = v==='home'?'none':'grid';
   window.scrollTo(0,0);
   if(v==='screen') $('#back').style.display='none';
   if(v!=='screen'&&v!=='wheel'&&v!=='online') stopScreenTimer();
+  if(v==='board'){ $('#bdGrade').value=GRADE; loadBoard(); }
 }
 $('#back').onclick=()=>{ stopScreenTimer(); go('home'); };
 function resetScreen(){ stopScreenTimer(); $('#sc-play').style.display='none'; $('#sc-end').style.display='none'; $('#sc-setup').style.display='block'; sc=null; }
@@ -493,7 +636,9 @@ $('#startScreen').onclick=()=>{
   ac();
   const n=+$('#nTeams').value, count=+$('#nQ').value, secs=+$('#nT').value;
   const names=$$('#teamNames input').map((inp,i)=>inp.value.trim()||TEAM_NAMES[i]);
-  const qs=shuffle(QUESTIONS).slice(0,count);
+  const pool=shuffle(poolFor($('#scGrade').value,$('#scCat').value,$('#scDiff').value));
+  if(!pool.length){ alert('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  const qs=pool.slice(0,Math.min(count,pool.length));
   sc={teams:names.map((nm,i)=>({name:nm,score:0,color:TEAM_COLORS[i]})),qs,i:0,turn:0,secs,phase:'ask',answered:false};
   $('#sc-setup').style.display='none'; $('#sc-end').style.display='none'; $('#sc-play').style.display='flex';
   $('#back').style.display='grid';
@@ -584,12 +729,19 @@ $('#onStart').onclick=()=>{
   const nm=$('#onName').value.trim();
   if(nm.length<2){ $('#onName').focus(); $('#onName').style.borderColor='var(--red)'; return; }
   ac();
-  const qs=shuffle(QUESTIONS).slice(0,Math.min(10,QUESTIONS.length));
-  on={name:nm,qs,i:0,score:0,right:0,times:[]};
+  const g=$('#onGrade').value||GRADE;
+  const pool=shuffle(poolFor(g,$('#onCat').value,$('#onDiff').value));
+  if(!pool.length){ alert('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  const n=Math.min(+$('#onN').value||10,pool.length);
+  startOnline(nm,pool.slice(0,n),g);
+};
+function startOnline(name,qs,g){
+  on={name:name,qs:qs,i:0,score:0,right:0,ans:[],grade:g||GRADE,hw:HW?HW.id:''};
   $('#on-start').style.display='none'; $('#on-end').style.display='none'; $('#on-play').style.display='flex';
+  $('#onReviewCard').style.display='none'; $('#onSentNote').textContent='';
   $('#back').style.display='grid';
   onLoad();
-};
+}
 function onLoad(){
   const q=on.qs[on.i]; on.q=q; on.locked=false;
   $('#onQn').textContent=`سؤال ${AR(on.i+1)} / ${AR(on.qs.length)}`;
@@ -618,6 +770,7 @@ function startOnTimer(){
 function onAnswer(i){
   if(on.locked) return; on.locked=true; clearInterval(onTimer);
   const q=on.q, box=$('#onOpts');
+  on.ans.push({q:q,c:i});
   $$('.opt',box).forEach((o,j)=>{ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
   const secsLeft=+$('#onNum').textContent.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
   if(i===q.a){
@@ -636,9 +789,43 @@ function onEnd(){
   $('#on-play').style.display='none'; $('#on-end').style.display='block';
   $('#onFinal').textContent=on.score;
   $('#onEmoji').textContent = on.right/on.qs.length>=.9?'🏆':on.right/on.qs.length>=.7?'🎉':on.right/on.qs.length>=.5?'👏':'💪';
-  $('#onSub').textContent=`${on.right} من ${on.qs.length} صح · ${on.name}`;
+  $('#onSub').textContent=`${AR(on.right)} من ${AR(on.qs.length)} صح · ${on.name}`;
   if(on.right/on.qs.length>=.7){ sfx.win(); confetti(120); }
   saveHistory(on);
+  renderReview();
+  submitResult(on);
+}
+function renderReview(){
+  const wrong=on.ans.filter(a=>a.c!==a.q.a);
+  on.mistakes=wrong.map(a=>a.q);
+  const card=$('#onReviewCard'), box=$('#onReview');
+  if(!wrong.length){ card.style.display='none'; return; }
+  card.style.display='block';
+  $('#onRevSub').textContent='غلطت في '+AR(wrong.length)+' من '+AR(on.qs.length)+'. دي الأسئلة اللي غلطت فيها وإجابتها الصح:';
+  box.innerHTML='';
+  wrong.forEach(a=>{
+    const d=document.createElement('div'); d.className='rv';
+    const chosen=a.c<0?'مجاش وقت':a.q.o[a.c];
+    d.innerHTML='<div class="rq2">'+esc(a.q.q)+'</div>'+
+      '<div class="ra bad">إجابتك: '+esc(chosen)+'</div>'+
+      '<div class="ra good">الصح: '+esc(a.q.o[a.q.a])+'</div>';
+    box.appendChild(d);
+  });
+}
+$('#onRedo').onclick=()=>{
+  if(!on||!on.mistakes||!on.mistakes.length) return;
+  sfx.click();
+  startOnline(on.name, shuffle(on.mistakes).slice(0,10), on.grade);
+};
+function submitResult(o){
+  if(!SYNC_URL) return;
+  const note=$('#onSentNote');
+  try{
+    fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({action:'submit',grade:o.grade,name:o.name,score:o.score,right:o.right,total:o.qs.length,mode:o.hw?'hw':'online',hw:o.hw||''})})
+      .then(r=>r.json()).then(d=>{ if(d&&d.ok) note.textContent=o.hw?'النتيجة وصلت للمستر ✓':'النتيجة اتسجلت في لوحة الصدارة ✓'; })
+      .catch(()=>{});
+  }catch(e){}
 }
 function histKey(){ return 'hasti_challenges_v1'; }
 function getHist(){ try{ return JSON.parse(localStorage.getItem(histKey())||'[]'); }catch(e){ return []; } }
@@ -661,7 +848,7 @@ function renderHist(){
 }
 renderHist();
 function waText(o){
-  return `نتيجة تحدي ${BANK[GRADE].name}\nالاسم: ${o.name}\nالدرجة: ${o.score}\nصح: ${o.right} من ${o.qs.length}`;
+  return `نتيجة تحدي ${BANK[GRADE].name}\nالاسم: ${o.name}\nالدرجة: ${o.score}\nصح: ${AR(o.right)} من ${AR(o.qs.length)}`;
 }
 $('#onSend').onclick=()=>{
   const txt=encodeURIComponent(waText(on));
@@ -682,11 +869,250 @@ addEventListener('keydown',e=>{
   if(e.code==='Space'&&view==='wheel'&&document.activeElement.tagName!=='INPUT'){ e.preventDefault(); spinWheel(); }
 });
 
+/* ================= helpers: difficulty, pools, selectors ================= */
+const SYNC_URL='https://script.google.com/macros/s/AKfycbxbxjtQL_hpCFV6PD_3eG2SZQZICTJe16GM1jMj7obaPLw9ElJvqVWoO3KI3-fcKjs/exec';
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function difficulty(q){
+  if(q.o.length===2) return 'easy';
+  const L=q.q.length, m=Math.max.apply(null,q.o.map(function(o){return o.length;}));
+  if(L>=85||m>=35) return 'hard';
+  if(L<=60&&m<=25) return 'easy';
+  return 'mid';
+}
+function tagAll(){ Object.keys(BANK).forEach(function(g){ BANK[g].qs.forEach(function(q){ if(!q.d) q.d=difficulty(q); }); }); }
+function poolFor(g,cat,diff){
+  let qs=BANK[g]?BANK[g].qs:[];
+  if(cat&&cat!=='all') qs=qs.filter(function(q){return q.k===cat;});
+  if(diff&&diff!=='all') qs=qs.filter(function(q){return q.d===diff;});
+  return qs;
+}
+function fillGrades(sel,cur){
+  const el=$(sel); if(!el) return; el.innerHTML='';
+  Object.keys(BANK).forEach(function(g){ const o=document.createElement('option'); o.value=g; o.textContent=BANK[g].name; el.appendChild(o); });
+  el.value=(cur&&BANK[cur])?cur:GRADE;
+}
+function fillCats(gradeSel,catSel){
+  const g=$(gradeSel).value, el=$(catSel); if(!el) return;
+  const prev=el.value||'all'; el.innerHTML='';
+  const all=document.createElement('option'); all.value='all'; all.textContent='كل الأقسام ('+AR(BANK[g].qs.length)+')'; el.appendChild(all);
+  BANK[g].cats.forEach(function(c){
+    const n=BANK[g].qs.filter(function(q){return q.k===c.key;}).length;
+    const o=document.createElement('option'); o.value=c.key; o.textContent=c.name+' ('+AR(n)+')'; el.appendChild(o);
+  });
+  el.value=[].some.call(el.options,function(o){return o.value===prev;})?prev:'all';
+}
+function fillDiff(gradeSel,catSel,diffSel){
+  const g=$(gradeSel).value, cat=$(catSel).value, el=$(diffSel); if(!el) return;
+  const prev=el.value||'all'; const pool=poolFor(g,cat,'all');
+  el.innerHTML='';
+  [['all','كل المستويات'],['easy','سهل'],['mid','متوسط'],['hard','صعب']].forEach(function(p){
+    const n=p[0]==='all'?pool.length:pool.filter(function(q){return q.d===p[0];}).length;
+    const o=document.createElement('option'); o.value=p[0]; o.textContent=p[1]+' ('+AR(n)+')'; if(!n) o.disabled=true; el.appendChild(o);
+  });
+  el.value=[].some.call(el.options,function(o){return o.value===prev&&!o.disabled;})?prev:'all';
+}
+function setupSelectors(pfx,grade){
+  fillGrades('#'+pfx+'Grade',grade);
+  fillCats('#'+pfx+'Grade','#'+pfx+'Cat');
+  fillDiff('#'+pfx+'Grade','#'+pfx+'Cat','#'+pfx+'Diff');
+  $('#'+pfx+'Grade').onchange=function(){ fillCats('#'+pfx+'Grade','#'+pfx+'Cat'); fillDiff('#'+pfx+'Grade','#'+pfx+'Cat','#'+pfx+'Diff'); };
+  $('#'+pfx+'Cat').onchange=function(){ fillDiff('#'+pfx+'Grade','#'+pfx+'Cat','#'+pfx+'Diff'); };
+}
+
+/* ================= two teams ================= */
+let tt=null;
+function resetTT(){
+  $('#tt-play').style.display='none'; $('#tt-end').style.display='none'; $('#tt-setup').style.display='block'; tt=null;
+}
+function ttStart(){
+  const g=$('#ttGrade').value, cat=$('#ttCat').value, diff=$('#ttDiff').value, n=+$('#ttN').value;
+  const pool=shuffle(poolFor(g,cat,diff));
+  if(pool.length<4){ alert('مفيش أسئلة كفاية في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  const total=Math.min(n*2,pool.length);
+  tt={a:$('#ttA').value.trim()||'فريق أ', b:$('#ttB').value.trim()||'فريق ب', sa:0, sb:0, qs:pool.slice(0,total), i:0, answered:false};
+  $('#tt-setup').style.display='none'; $('#tt-end').style.display='none'; $('#tt-play').style.display='flex';
+  $('#back').style.display='grid';
+  ttLoad();
+}
+function ttLoad(){
+  tt.answered=false;
+  const q=tt.qs[tt.i], turn=tt.i%2;
+  const board=$('#ttBoard'); board.innerHTML='';
+  [[tt.a,tt.sa,0],[tt.b,tt.sb,1]].forEach(function(x){
+    const d=document.createElement('div'); d.className='team'+(x[2]===turn?' act':'');
+    d.innerHTML='<div class="nm">'+esc(x[0])+'</div><div class="sc">'+AR(x[1])+'</div>';
+    board.appendChild(d);
+  });
+  $('#ttQn').textContent='سؤال '+AR(tt.i+1)+' / '+AR(tt.qs.length);
+  const c=CATS.find(function(c){return c.key===q.k;});
+  $('#ttCat2').textContent=c?c.name:'—';
+  $('#ttTurn').textContent='دور '+(turn===0?tt.a:tt.b);
+  $('#ttQ').textContent=q.q;
+  const box=$('#ttOpts'); box.innerHTML='';
+  q.o.forEach(function(txt,i){
+    const b=document.createElement('button'); b.className='opt';
+    b.innerHTML='<span class="k">'+LETTERS[i]+'</span><span>'+esc(txt)+'</span>';
+    b.onclick=function(){ ttAnswer(i); };
+    box.appendChild(b);
+  });
+  $('#ttNextWrap').style.display='none';
+}
+function ttAnswer(i){
+  if(!tt||tt.answered) return; tt.answered=true;
+  const q=tt.qs[tt.i], turn=tt.i%2;
+  $$('#ttOpts .opt').forEach(function(o,j){ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
+  if(i===q.a){ if(turn===0) tt.sa+=10; else tt.sb+=10; sfx.correct(); floatText('+١٠','var(--green)'); }
+  else { sfx.wrong(); floatText('غلط','var(--red)'); }
+  const cards=$$('#ttBoard .team');
+  if(cards[0]) cards[0].querySelector('.sc').textContent=AR(tt.sa);
+  if(cards[1]) cards[1].querySelector('.sc').textContent=AR(tt.sb);
+  $('#ttNext').textContent=(tt.i+1>=tt.qs.length)?'شوف النتيجة':'السؤال اللي بعده';
+  $('#ttNextWrap').style.display='block';
+}
+$('#ttNext').onclick=function(){
+  if(!tt) return;
+  tt.i++;
+  if(tt.i>=tt.qs.length){ ttEnd(); return; }
+  ttLoad();
+};
+function ttEnd(){
+  $('#tt-play').style.display='none'; $('#tt-end').style.display='block';
+  const win=tt.sa===tt.sb?null:(tt.sa>tt.sb?tt.a:tt.b);
+  $('#ttWinner').textContent=win?(win+' كسب'):'تعادل';
+  $('#ttWinnerSub').textContent=tt.a+' '+AR(tt.sa)+' · '+tt.b+' '+AR(tt.sb);
+  const box=$('#ttFinal'); box.innerHTML='';
+  [[tt.a,tt.sa],[tt.b,tt.sb]].forEach(function(x){
+    const d=document.createElement('div'); d.className='li';
+    d.innerHTML='<span>'+esc(x[0])+'</span><span class="v">'+AR(x[1])+'</span>';
+    box.appendChild(d);
+  });
+  if(win) sfx.win();
+}
+$('#ttStart').onclick=function(){ sfx.click(); ttStart(); };
+$('#ttAgain').onclick=function(){ sfx.click(); resetTT(); };
+
+/* ================= leaderboard ================= */
+function jsonp(url){
+  return new Promise(function(res,rej){
+    const cb='hasti_cb_'+Math.floor(Math.random()*1e9);
+    const s=document.createElement('script');
+    const to=setTimeout(function(){ done(); rej(new Error('timeout')); },9000);
+    function done(){ clearTimeout(to); try{ delete window[cb]; }catch(e){ window[cb]=undefined; } if(s.parentNode) s.parentNode.removeChild(s); }
+    window[cb]=function(d){ done(); res(d); };
+    s.onerror=function(){ done(); rej(new Error('net')); };
+    s.src=url+(url.indexOf('?')>=0?'&':'?')+'callback='+cb;
+    document.body.appendChild(s);
+  });
+}
+const MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function fmtWeek(w){
+  const s=String(w); if(s.length!==8) return '';
+  return AR(+s.slice(6,8))+' '+MO[+s.slice(4,6)-1];
+}
+function loadBoard(){
+  const g=$('#bdGrade').value||GRADE, list=$('#bdList');
+  list.innerHTML='<div class="small">بيتحمّل…</div>';
+  $('#bdWeek').textContent=''; $('#bdNote').textContent='';
+  if(!SYNC_URL){ list.innerHTML='<div class="small">لوحة الصدارة محتاجة تفعيل.</div>'; return; }
+  jsonp(SYNC_URL+'?action=board&grade='+encodeURIComponent(g)).then(function(d){
+    if(!d||!d.ok||!d.board) throw new Error('bad');
+    const b=d.board;
+    $('#bdWeek').textContent='أسبوع السبت '+fmtWeek(b.week);
+    if(!b.top.length){ list.innerHTML='<div class="small">لسه محدش لعب في الأسبوع ده. خلي الطلبة يلعبوا تحدي الأونلاين.</div>'; return; }
+    list.innerHTML='';
+    b.top.forEach(function(r,i){
+      const d2=document.createElement('div'); d2.className='li';
+      d2.innerHTML='<span class="n">'+AR(i+1)+'</span><span>'+esc(r.name)+'</span>'+
+        '<span class="small" style="margin-inline-start:6px">'+AR(r.right)+'/'+AR(r.total)+'</span>'+
+        '<span class="v">'+AR(r.score)+'</span>';
+      list.appendChild(d2);
+    });
+    $('#bdNote').textContent='أحسن نتيجة لكل طالب في الأسبوع ده · '+AR(b.total)+' طالب';
+  }).catch(function(){
+    list.innerHTML='<div class="small">لوحة الصدارة مش متاحة دلوقتي. جرّب تاني بعد شوية.</div>';
+  });
+}
+
+/* ================= homework ================= */
+let HW=null;
+function hwMakeLink(){
+  const g=$('#hwGrade').value, cat=$('#hwCat').value, diff=$('#hwDiff').value, n=$('#hwN').value;
+  const id=(Math.random().toString(36).slice(2,6)+Math.random().toString(36).slice(2,6)).toUpperCase();
+  const base=location.origin+location.pathname.replace(/[^\/]*$/,'');
+  const link=base+'?hw='+id+'&g='+g+'&c='+encodeURIComponent(cat)+'&d='+diff+'&n='+n;
+  HW={id:id, link:link, g:g};
+  $('#hwLink').value=link;
+  $('#hwOut').style.display='block';
+  $('#hwResBox').innerHTML='';
+  return link;
+}
+$('#hwMake').onclick=function(){ sfx.click(); hwMakeLink(); };
+$('#hwCopy').onclick=async function(){
+  try{ await navigator.clipboard.writeText($('#hwLink').value); $('#hwCopy').textContent='اتنسخ ✓'; }
+  catch(e){ $('#hwLink').select(); }
+};
+$('#hwWa').onclick=function(){
+  const msg='تحدي البيت من مستر طارق داود\nافتح اللينك والعب:\n'+$('#hwLink').value;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+};
+$('#hwRes').onclick=function(){
+  if(!HW){ return; }
+  const box=$('#hwResBox');
+  box.innerHTML='<div class="small">بيتحمّل…</div>';
+  jsonp(SYNC_URL+'?action=hw&id='+encodeURIComponent(HW.id)).then(function(d){
+    if(!d||!d.ok||!d.hw) throw new Error('bad');
+    const rows=d.hw.rows||[];
+    if(!rows.length){ box.innerHTML='<div class="small">لسه محدش حل الواجب ده.</div>'; return; }
+    const best={}, plays={};
+    rows.forEach(function(r){
+      const k=r.name||'—';
+      plays[k]=(plays[k]||0)+1;
+      if(!best[k]||r.score>best[k].score) best[k]=r;
+    });
+    const list=Object.keys(best).map(function(k){ return {name:k, score:best[k].score, right:best[k].right, total:best[k].total, plays:plays[k]}; });
+    list.sort(function(a,b){ return b.score-a.score; });
+    box.innerHTML='';
+    list.forEach(function(r,i){
+      const d2=document.createElement('div'); d2.className='li';
+      d2.innerHTML='<span class="n">'+AR(i+1)+'</span><span>'+esc(r.name)+'</span>'+
+        (r.plays>1?'<span class="small" style="margin-inline-start:6px">'+AR(r.plays)+' محاولات</span>':'')+
+        '<span class="small" style="margin-inline-start:6px">'+AR(r.right)+'/'+AR(r.total)+'</span>'+
+        '<span class="v">'+AR(r.score)+'</span>';
+      box.appendChild(d2);
+    });
+  }).catch(function(){ box.innerHTML='<div class="small">مش قادر أجيب النتايج دلوقتي.</div>'; });
+};
+function initHw(){
+  const p=new URLSearchParams(location.search);
+  const id=p.get('hw');
+  if(!id) return;
+  HW={id:id};
+  const g=p.get('g'), c=p.get('c'), d=p.get('d'), n=p.get('n');
+  if(g&&BANK[g]){ $('#onGrade').value=g; fillCats('#onGrade','#onCat'); }
+  if(c&&[].some.call($('#onCat').options,function(o){return o.value===c;})) $('#onCat').value=c;
+  fillDiff('#onGrade','#onCat','#onDiff');
+  if(d&&[].some.call($('#onDiff').options,function(o){return o.value===d;})) $('#onDiff').value=d;
+  if(n&&[].some.call($('#onN').options,function(o){return o.value===n;})) $('#onN').value=n;
+  const gg=g&&BANK[g]?g:$('#onGrade').value;
+  const catName=$('#onCat').selectedOptions[0]?$('#onCat').selectedOptions[0].textContent:'';
+  $('#hwBanner').style.display='block';
+  $('#hwBanner').textContent='تحدي البيت من مستر طارق داود · '+BANK[gg].name+' · '+catName;
+  go('online');
+}
+
 (function(){
   const box=$('#grades'); Object.keys(BANK).forEach(g=>{ const b=document.createElement('button'); b.className='gbtn'; b.dataset.g=g; b.textContent=BANK[g].name; b.onclick=()=>{sfx.click();selectGrade(g);}; box.appendChild(b); });
   let g=null; try{g=localStorage.getItem('hasti_ch_grade');}catch(e){}
   const q=new URLSearchParams(location.search).get('g'); if(q&&BANK[q]) g=q;
   selectGrade(BANK[g]?g:'G8');
+  tagAll();
+  setupSelectors('sc',GRADE);
+  setupSelectors('tt',GRADE);
+  setupSelectors('on',GRADE);
+  setupSelectors('hw',GRADE);
+  fillGrades('#bdGrade',GRADE);
+  $('#bdGrade').onchange=loadBoard;
+  initHw();
 })();
 </script>
 </body>
