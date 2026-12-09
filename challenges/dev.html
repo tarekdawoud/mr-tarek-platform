@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1030">
+<title>تحديات حصتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1030; --bg2:#131a44; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.13);
+  --ink:#f3f5ff; --ink2:#a9b0d6; --gold:#ffc94a; --teal:#35d0ba; --pink:#ff5c8a; --violet:#8b6cff;
+  --green:#2ee08a; --red:#ff5a5a;
+  --t1:#35d0ba; --t2:#ffc94a; --t3:#8b6cff; --t4:#ff5c8a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:
+    radial-gradient(900px 600px at 80% -10%, #1d2a6b 0%, transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, #2a1450 0%, transparent 55%),
+    var(--bg);
+  color:var(--ink); font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  min-height:100dvh; overscroll-behavior:none;
+}
+.wrap{max-width:820px;margin:0 auto;padding:14px 14px 28px;min-height:100dvh;display:flex;flex-direction:column}
+@media(min-width:1100px){.wrap{max-width:1080px;padding:22px 22px 36px}}
+.top{display:flex;align-items:center;gap:10px;padding:4px 2px 12px}
+.top h1{font-size:19px;margin:0;font-weight:900;letter-spacing:-.2px}
+.top .sub{font-size:12px;color:var(--ink2);font-weight:600;margin-top:2px}
+.spacer{flex:1}
+.iconbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font-size:18px;display:grid;place-items:center;cursor:pointer;font-family:inherit}
+.iconbtn:active{transform:scale(.96)}
+.view{display:none;flex:1;flex-direction:column;animation:fade .25s ease}
+.view.on{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.04)}
+.btn{border:none;border-radius:16px;padding:16px 18px;font-family:inherit;font-size:17px;font-weight:800;
+  color:#0b1030;background:var(--gold);cursor:pointer;min-height:56px;width:100%;transition:transform .08s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.teal{background:var(--teal)}
+.btn.dark{background:#222a5c;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+.modes{display:grid;gap:12px;margin-top:14px}
+.mode{display:flex;align-items:center;gap:14px;text-align:right;border-radius:20px;padding:18px 16px;cursor:pointer;
+  border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));font-family:inherit;color:var(--ink)}
+.mode:active{transform:scale(.99)}
+.mode .em{font-size:30px;width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:rgba(255,255,255,.08);flex:0 0 auto}
+.mode b{display:block;font-size:17px;font-weight:900;margin-bottom:3px}
+.mode span{font-size:12.5px;color:var(--ink2);font-weight:600;line-height:1.5}
+.note{font-size:12px;color:var(--ink2);line-height:1.7;font-weight:600}
+
+/* wheel */
+.wheelbox{position:relative;display:grid;place-items:center;margin:6px auto 0;width:100%;max-width:380px}
+#wheel{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;
+  border-left:15px solid transparent;border-right:15px solid transparent;border-top:26px solid var(--gold);
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));z-index:3}
+.hub{position:absolute;width:64px;height:64px;border-radius:50%;background:#0b1030;border:3px solid rgba(255,255,255,.25);
+  display:grid;place-items:center;font-size:24px;cursor:pointer;z-index:2}
+.hub:active{transform:scale(.95)}
+
+/* question */
+.qwrap{display:flex;flex-direction:column;gap:14px;flex:1}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qtext{font-size:clamp(19px,4.4vw,26px);font-weight:700;line-height:1.55;direction:ltr;text-align:left;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:18px}
+.qtext.big{font-size:clamp(24px,3.4vw,44px);line-height:1.4;padding:26px}
+.opts{display:grid;gap:10px;direction:ltr}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:center;gap:12px;direction:ltr;text-align:left;font-family:inherit;color:var(--ink);
+  background:rgba(255,255,255,.06);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;font-size:17px;
+  font-weight:700;cursor:pointer;min-height:58px;width:100%}
+.opt .k{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.12);display:grid;place-items:center;
+  font-size:14px;font-weight:900;flex:0 0 auto}
+.opt.right{border-color:var(--green);background:rgba(46,224,138,.18)}
+.opt.right .k{background:var(--green);color:#04240f}
+.opt.wrong{border-color:var(--red);background:rgba(255,90,90,.15)}
+.opt.dim{opacity:.45}
+
+/* teams */
+.teams{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.teams{grid-template-columns:repeat(4,1fr)}}
+.team{border-radius:14px;padding:10px 8px;text-align:center;border:1.5px solid var(--line);background:rgba(255,255,255,.05)}
+.team.act{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,201,74,.18)}
+.team .nm{font-size:12px;font-weight:800;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team .sc{font-size:26px;font-weight:900;line-height:1.1}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
+.timerow{display:flex;align-items:center;gap:10px}
+.tnum{font-size:15px;font-weight:900;min-width:34px;text-align:center;color:var(--ink2)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:800;color:var(--ink2)}
+.field input,.field select{font-family:inherit;font-size:16px;font-weight:700;padding:13px 14px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.float{position:fixed;left:50%;top:30%;transform:translateX(-50%);font-size:44px;font-weight:900;color:var(--gold);
+  pointer-events:none;z-index:60;animation:pop .9s ease forwards;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}30%{opacity:1;transform:translate(-50%,-6px) scale(1.1)}
+100%{opacity:0;transform:translate(-50%,-50px) scale(1)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:55;display:none}
+.scorebig{font-size:64px;font-weight:900;line-height:1;color:var(--gold);text-align:center;margin:6px 0}
+.center{text-align:center}
+.small{font-size:12.5px;color:var(--ink2);font-weight:600;line-height:1.7}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700}
+.li .n{color:var(--ink2);font-size:12px;min-width:18px}
+.li .v{margin-inline-start:auto;color:var(--gold);font-weight:900}
+.grow{flex:1}
+.sheet{position:fixed;inset:0;background:rgba(6,8,24,.82);z-index:70;display:none;padding:18px;overflow:auto}
+.sheet.on{display:block}
+.sheet .box{max-width:560px;margin:24px auto;background:#151c47;border:1px solid var(--line);border-radius:20px;padding:20px}
+.sheet h3{margin:0 0 10px;font-size:18px}
+.sheet li{font-size:13.5px;line-height:1.9;color:var(--ink2);font-weight:600}
+a{color:var(--gold)}
+.grades{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.gbtn{font-family:inherit;font-weight:800;font-size:14px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;min-height:44px}.gbtn.on{background:var(--gold);color:#0b1030;border-color:var(--gold)}
+.teams2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:4px}
+.teams2 .team .sc{font-size:34px}
+.rv{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.rv .rq2{font-size:15px;font-weight:700;line-height:1.5;direction:ltr;text-align:left}
+.rv .ra{font-size:13.5px;font-weight:800;direction:ltr;text-align:left}
+.rv .ra.bad{color:var(--red)}
+.rv .ra.good{color:var(--green)}
+.hd{font-weight:900;font-size:17px;margin-bottom:12px}
+.banner{background:linear-gradient(135deg,#0f766e,#14b8a6);border-radius:16px;padding:12px 14px;font-weight:900;font-size:14px;margin-bottom:12px;color:#fff}
+.linkbox{width:100%;box-sizing:border-box;font-family:inherit;font-size:13px;font-weight:700;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <button class="iconbtn" id="back" style="display:none" aria-label="رجوع">→</button>
+    <div>
+      <h1>تحديات حصتي</h1>
+      <div class="sub" id="gradeSub">اختار الصف</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="snd" aria-label="الصوت">🔊</button>
+    <button class="iconbtn" id="help" aria-label="مساعدة">؟</button>
+  </div>
+
+  <!-- HOME -->
+  <section class="view on" id="v-home">
+    <div class="card" style="text-align:center;padding:22px 18px">
+      <div style="font-size:40px;line-height:1">🎯</div>
+      <div style="font-size:20px;font-weight:900;margin-top:8px">جاهز نتحدى النهاردة؟</div>
+      <div class="small" style="margin-top:6px" id="homeInfo"></div>
+      <div class="grades" id="grades"></div>
+    </div>
+    <div class="modes">
+      <button class="mode" data-go="wheel">
+        <div class="em" style="color:var(--gold)">🎡</div>
+        <div><b>عجلة الحظ</b><span>العجلة تختار القسم والسؤال — تختار عشوائيًا من غير ما تفكر</span></div>
+      </button>
+      <button class="mode" data-go="screen">
+        <div class="em" style="color:var(--teal)">🖥️</div>
+        <div><b>تحدي الشاشة</b><span>فرق بتتنافس على البروجيكتور جوّه الحصة، بدرجات ومؤقت</span></div>
+      </button>
+      <button class="mode" data-go="online">
+        <div class="em" style="color:var(--violet)">📱</div>
+        <div><b>تحدي الأونلاين</b><span>كل طالب يلعب من موبايله لوحده ويبعت نتيجته لك على واتساب</span></div>
+      </button>
+      <button class="mode" data-go="tt">
+        <div class="em" style="color:var(--gold)">⚔️</div>
+        <div><b>تحدي الفريقين</b><span>فريق أ ضد فريق ب على البروجيكتور، الأسئلة بالتبادل والدرجات قدام الفصل</span></div>
+      </button>
+      <button class="mode" data-go="board">
+        <div class="em" style="color:var(--teal)">🏆</div>
+        <div><b>لوحة الصدارة</b><span>أحسن الطلبة في كل صف، بتتجمع كل أسبوع</span></div>
+      </button>
+      <button class="mode" data-go="hw">
+        <div class="em" style="color:var(--violet)">🏠</div>
+        <div><b>تحدي للبيت</b><span>لينك للمجموعة يلعبوه في أي وقت، ونتايجهم توصلك</span></div>
+      </button>
+    </div>
+    <div class="grow"></div>
+    <div class="small center" style="margin-top:16px">منصة مستر طارق داود · الأسئلة من ملفات المراجعة بتاعتك</div>
+  </section>
+
+  <!-- WHEEL -->
+  <section class="view" id="v-wheel">
+    <div class="wheelbox">
+      <div class="pointer"></div>
+      <canvas id="wheel" width="720" height="720"></canvas>
+      <button class="hub" id="spin" aria-label="لُف العجلة">🎡</button>
+    </div>
+    <div class="center" style="margin-top:10px">
+      <button class="btn" id="spinbtn">لُف العجلة</button>
+    </div>
+    <div class="grow"></div>
+    <div class="small center" id="wheelInfo"></div>
+  </section>
+
+  <!-- SCREEN CHALLENGE -->
+  <section class="view" id="v-screen">
+    <div id="sc-setup">
+      <div class="card">
+        <div style="font-weight:900;font-size:16px;margin-bottom:12px">إعداد التحدي</div>
+        <div class="row2">
+          <div class="field"><label>الصف</label><select id="scGrade"></select></div>
+          <div class="field"><label>القسم</label><select id="scCat"></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>الصعوبة</label><select id="scDiff"></select></div>
+          <div class="field"><label>عدد الفرق</label>
+            <select id="nTeams"><option value="2">٢ فرق</option><option value="3">٣ فرق</option><option value="4">٤ فرق</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>عدد الأسئلة</label>
+            <select id="nQ"><option value="10">١٠ أسئلة</option><option value="15" selected>١٥ سؤال</option><option value="20">٢٠ سؤال</option></select>
+          </div>
+        </div>
+        <div class="field"><label>وقت السؤال</label>
+          <select id="nT"><option value="20">٢٠ ثانية</option><option value="30" selected>٣٠ ثانية</option><option value="45">٤٥ ثانية</option></select>
+        </div>
+        <div id="teamNames" class="row2"></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn teal" id="startScreen">ابدأ التحدي</button></div>
+      <div class="small center" style="margin-top:10px">افتح الصفحة على لابتوب موصول بالبروجيكتور، والفرق تجاوب بصوت عالي وإنت تدوس الإجابة.</div>
+    </div>
+    <div id="sc-play" style="display:none" class="qwrap">
+      <div class="teams" id="scTeams"></div>
+      <div class="timerow">
+        <div class="bar grow"><i id="scBar" style="width:100%"></i></div>
+        <div class="tnum" id="scNum">30</div>
+      </div>
+      <div class="qmeta">
+        <span class="chip" id="scQn">سؤال ١ / ١٥</span>
+        <span class="chip" id="scCat">—</span>
+        <span class="chip" id="scTurn">—</span>
+      </div>
+      <div class="qtext big" id="scQ"></div>
+      <div class="opts" id="scOpts"></div>
+      <div id="scNextWrap" style="display:none"><button class="btn" id="scNext">السؤال اللي بعده</button></div>
+    </div>
+    <div id="sc-end" style="display:none">
+      <div class="card center">
+        <div style="font-size:44px">🏆</div>
+        <div id="scWinner" style="font-size:24px;font-weight:900;margin:6px 0"></div>
+        <div class="small" id="scWinnerSub"></div>
+        <div class="list" id="scFinal"></div>
+      </div>
+      <div style="margin-top:14px;display:grid;gap:10px">
+        <button class="btn" id="scAgain">تحدي جديد</button>
+        <button class="btn ghost" data-go="home">الرئيسية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TWO TEAMS -->
+  <section class="view" id="v-tt">
+    <div id="tt-setup">
+      <div class="card">
+        <div class="hd">تحدي الفريقين</div>
+        <div class="row2">
+          <div class="field"><label>الصف</label><select id="ttGrade"></select></div>
+          <div class="field"><label>القسم</label><select id="ttCat"></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>الصعوبة</label><select id="ttDiff"></select></div>
+          <div class="field"><label>أسئلة لكل فريق</label>
+            <select id="ttN"><option value="5">٥ أسئلة</option><option value="8" selected>٨ أسئلة</option><option value="10">١٠ أسئلة</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>الفريق الأول</label><input id="ttA" value="فريق أ" maxlength="18"></div>
+          <div class="field"><label>الفريق التاني</label><input id="ttB" value="فريق ب" maxlength="18"></div>
+        </div>
+      </div>
+      <div style="margin-top:14px"><button class="btn teal" id="ttStart">ابدأ تحدي الفريقين</button></div>
+      <div class="small center" style="margin-top:10px">افتح الصفحة على البروجيكتور. السؤال بيتبادل بين الفريقين، والدرجات بتظهر قدام الفصل أول بأول.</div>
+    </div>
+    <div id="tt-play" style="display:none" class="qwrap">
+      <div class="teams2" id="ttBoard"></div>
+      <div class="qmeta">
+        <span class="chip" id="ttQn"></span>
+        <span class="chip" id="ttCat2"></span>
+        <span class="chip" id="ttTurn"></span>
+      </div>
+      <div class="qtext big" id="ttQ"></div>
+      <div class="opts" id="ttOpts"></div>
+      <div id="ttNextWrap" style="display:none"><button class="btn" id="ttNext">السؤال اللي بعده</button></div>
+    </div>
+    <div id="tt-end" style="display:none">
+      <div class="card center">
+        <div style="font-size:44px">🏆</div>
+        <div id="ttWinner" style="font-size:24px;font-weight:900;margin:6px 0"></div>
+        <div class="small" id="ttWinnerSub"></div>
+        <div class="list" id="ttFinal"></div>
+      </div>
+      <div style="margin-top:14px;display:grid;gap:10px">
+        <button class="btn" id="ttAgain">تحدي جديد</button>
+        <button class="btn ghost" data-go="home">الرئيسية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONLINE -->
+  <section class="view" id="v-online">
+    <div id="on-start">
+      <div class="card">
+        <div style="font-weight:900;font-size:16px">تحدي الأونلاين</div>
+        <div class="small" style="margin:6px 0 14px">٢٠ ثانية للسؤال · كل إجابة صح ١٠ درجات + نقاط سرعة</div>
+        <div class="banner" id="hwBanner" style="display:none"></div>
+        <div class="row2">
+          <div class="field"><label>الصف</label><select id="onGrade"></select></div>
+          <div class="field"><label>القسم</label><select id="onCat"></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>الصعوبة</label><select id="onDiff"></select></div>
+          <div class="field"><label>عدد الأسئلة</label>
+            <select id="onN"><option value="5">٥ أسئلة</option><option value="10" selected>١٠ أسئلة</option><option value="15">١٥ سؤال</option></select>
+          </div>
+        </div>
+        <div class="field"><label>اسمك</label><input id="onName" placeholder="اكتب اسمك" maxlength="30" autocomplete="off"></div>
+        <button class="btn" id="onStart">يلا نبدأ</button>
+      </div>
+      <div class="card" style="margin-top:12px" id="onBestCard">
+        <div style="font-weight:900;font-size:14px">نتايجك على الجهاز ده</div>
+        <div class="list" id="onHist"><div class="small">لسه مفيش نتايج.</div></div>
+      </div>
+    </div>
+    <div id="on-play" style="display:none" class="qwrap">
+      <div class="timerow">
+        <div class="bar grow"><i id="onBar" style="width:100%"></i></div>
+        <div class="tnum" id="onNum">20</div>
+      </div>
+      <div class="qmeta"><span class="chip" id="onQn">سؤال ١ / ١٠</span><span class="chip" id="onScore">٠</span></div>
+      <div class="qtext" id="onQ"></div>
+      <div class="opts" id="onOpts"></div>
+    </div>
+    <div id="on-end" style="display:none">
+      <div class="card center">
+        <div style="font-size:40px" id="onEmoji">🎉</div>
+        <div class="scorebig" id="onFinal">٠</div>
+        <div class="small" id="onSub"></div>
+      </div>
+      <div class="card" id="onReviewCard" style="display:none;margin-top:12px">
+        <div class="hd">مراجعة الأخطاء</div>
+        <div class="small" id="onRevSub" style="margin-bottom:10px"></div>
+        <div class="list" id="onReview"></div>
+        <button class="btn teal" id="onRedo" style="margin-top:12px">أعد الأسئلة اللي غلطت فيها</button>
+      </div>
+      <div class="small center" id="onSentNote" style="margin-top:10px"></div>
+      <div style="margin-top:14px;display:grid;gap:10px">
+        <button class="btn teal" id="onSend">ابعت نتيجتك للمستر على واتساب</button>
+        <button class="btn ghost" id="onCopy">انسخ النتيجة</button>
+        <button class="btn dark" id="onAgain">العب تاني</button>
+        <button class="btn ghost" data-go="home">الرئيسية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="view" id="v-board">
+    <div class="card">
+      <div class="hd">لوحة الصدارة</div>
+      <div class="field"><label>الصف</label><select id="bdGrade"></select></div>
+      <div class="small" id="bdWeek" style="margin-bottom:8px"></div>
+      <div class="list" id="bdList"></div>
+      <div class="small" id="bdNote" style="margin-top:10px"></div>
+    </div>
+    <div style="margin-top:14px"><button class="btn ghost" data-go="home">الرئيسية</button></div>
+  </section>
+
+  <!-- HOMEWORK -->
+  <section class="view" id="v-hw">
+    <div class="card">
+      <div class="hd">تحدي للبيت</div>
+      <div class="small" style="margin-bottom:12px">اختار الصف والوحدة، وابعت اللينك للمجموعة. الطلبة يلعبوا في أي وقت، ونتايجهم تجيلك هنا.</div>
+      <div class="row2">
+        <div class="field"><label>الصف</label><select id="hwGrade"></select></div>
+        <div class="field"><label>القسم</label><select id="hwCat"></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>الصعوبة</label><select id="hwDiff"></select></div>
+        <div class="field"><label>عدد الأسئلة</label>
+          <select id="hwN"><option value="5">٥ أسئلة</option><option value="10" selected>١٠ أسئلة</option><option value="15">١٥ سؤال</option></select>
+        </div>
+      </div>
+      <button class="btn teal" id="hwMake">اعمل لينك الواجب</button>
+      <div id="hwOut" style="display:none;margin-top:14px">
+        <div class="small" style="margin-bottom:6px">اللينك ده ابعتُه للمجموعة:</div>
+        <input class="linkbox" id="hwLink" readonly>
+        <div style="display:grid;gap:8px;margin-top:10px">
+          <button class="btn" id="hwWa">ابعته على واتساب</button>
+          <button class="btn ghost" id="hwCopy">انسخ اللينك</button>
+          <button class="btn dark" id="hwRes">شوف نتايج الواجب</button>
+        </div>
+        <div class="list" id="hwResBox" style="margin-top:12px"></div>
+      </div>
+    </div>
+    <div style="margin-top:14px"><button class="btn ghost" data-go="home">الرئيسية</button></div>
+  </section>
+</div>
+
+<canvas id="confetti"></canvas>
+<div class="sheet" id="sheet">
+  <div class="box">
+    <h3>إزاي تستخدم التحديات؟</h3>
+    <ul>
+      <li><b>عجلة الحظ:</b> دوس لُف. العجلة تقف على قسم، وتطلعلك سؤال منه. مناسب للأسئلة السريعة في أول الحصة.</li>
+      <li><b>تحدي الشاشة:</b> افتح الصفحة على لابتوب موصول بالبروجيكتور. الفرق تجاوب بصوت عالي، وإنت تدوس الإجابة الصح. الدرجة ١٠ + لحد ٥ نقاط سرعة.</li>
+      <li><b>تحدي الأونلاين:</b> ابعت اللينك للطلاب. كل طالب يكتب اسمه ويلعب ١٠ أسئلة على موبايله، وفي الآخر يبعتلك نتيجته على واتساب.</li>
+      <li><b>تحدي الفريقين:</b> فريق أ ضد فريق ب، الأسئلة بالتبادل والدرجات قدام الفصل. اختار الصف والوحدة قبل ما تبدأ.</li>
+      <li><b>لوحة الصدارة:</b> أحسن نتيجة لكل طالب في الأسبوع، لكل صف لوحده. الأسبوع بيبدأ السبت.</li>
+      <li><b>تحدي للبيت:</b> اعمل لينك وابعته للمجموعة، والطلبة يلعبوا في أي وقت، ونتايجهم تجيلك.</li>
+      <li>اختار صفك من الصفحة الرئيسية. الأسئلة من بنك أسئلة المستر لكل صف، وبعضها صح أم غلط.</li>
+      <li>الصعوبة (سهل / متوسط / صعب) تصنيف تقريبي من طول السؤال ونوعه، مش من بنك الأسئلة نفسه.</li>
+    </ul>
+    <button class="btn ghost" id="sheetClose" style="margin-top:14px">تمام</button>
+  </div>
+</div>
+
+<script>
+const BANK = {"G7":{"name":"أولى إعدادي","cats":[{"key":"c0","name":"وحدات ٤-٦","color":"#35d0ba"},{"key":"c1","name":"صح أم غلط","color":"#ffc94a"},{"key":"c2","name":"AL وحدة ٢","color":"#8b6cff"}],"qs":[{"q":"____ means not caring about your actions.","o":["Responsible","Positive","Polite","Careless"],"a":3,"k":"c0"},{"q":"You should think well before taking a ____","o":["decision","success","party","birthday"],"a":0,"k":"c0"},{"q":"Climbing a mountain without preparation is a big ____","o":["win","run","risk","benefit"],"a":2,"k":"c0"},{"q":"Every decision has a / an ____, so you should think carefully.","o":["impact","consequence","injury","side"],"a":1,"k":"c0"},{"q":"This workshop is a great ____ to learn about different careers.","o":["opportunity","mistake","holiday","accident"],"a":0,"k":"c0"},{"q":"My brother has a ____ to study abroad one day.","o":["patience","passion","passionate","pretend"],"a":1,"k":"c0"},{"q":"My teacher said I have a real talent, and that gave me more ____","o":["patience","kindness","bravery","confidence"],"a":3,"k":"c0"},{"q":"My sister chose painting as it ____ her talent.","o":["goes","matches","has","builds"],"a":1,"k":"c0"},{"q":"Working hard helps students ____ their goals.","o":["do","go","achieve","read"],"a":2,"k":"c0"},{"q":"Being a global citizen means being ____ to people from different countries and cultures.","o":["fair","unfair","unkind","unlike"],"a":0,"k":"c0"},{"q":"It’s our ____ to do voluntary work to help the environment.","o":["responsibility","ability","capability","capacity"],"a":0,"k":"c0"},{"q":"Global ____ means helping others and taking care of the environment.","o":["friendship","hardship","citizenship","championship"],"a":2,"k":"c0"},{"q":"The underlined word “it” refers to ____","o":["the car","electricity","fuel","carbon dioxide"],"a":0,"k":"c0"},{"q":"Clean transportation produces less carbon ____","o":["oxygen","natural gas","metals","emissions"],"a":3,"k":"c0"},{"q":"All our choices have ____","o":["benefits","problems","mistakes","consequences"],"a":3,"k":"c0"},{"q":"To stop doing something is to ____ up.","o":["lose","give","win","waste"],"a":1,"k":"c0"},{"q":"Dr. El - Baz helped the Apollo ____ select safe landing sites on the moon.","o":["astronauts","astronomers","pilots","drivers"],"a":0,"k":"c0"},{"q":"We can ____ in beach clean-ups to save the oceans.","o":["take","run","participate","benefits"],"a":2,"k":"c0"},{"q":"His main ____ is playing the guitar.","o":["loss","run","talent","benefits"],"a":2,"k":"c0"},{"q":"____ bad choices means we don’t think carefully.","o":["Doing","Making","Behaving","Finishing"],"a":1,"k":"c0"},{"q":"To achieve our goals, we need time, ____ and support from others.","o":["effect","laziness","engines","effort"],"a":3,"k":"c0"},{"q":"To ____ our planet, we must keep our school clean and save water and electricity.","o":["lose","waste","protect","give"],"a":2,"k":"c0"},{"q":"Working in a team teaches students ____ and responsibility.","o":["wasting time","cooperation","laziness","carelessness"],"a":1,"k":"c0"},{"q":"My brother ____ a good decision when he accepted the job he was offered.","o":["left","threw","made","went"],"a":2,"k":"c0"},{"q":"____ means to act with care and think of others.","o":["Achievement","Difficult","Responsible","Slow"],"a":2,"k":"c0"},{"q":"I should work very hard to make my dreams ____ true.","o":["come","find","go","feel"],"a":0,"k":"c0"},{"q":"The antonym of the word “waste” is ____","o":["follow","find","destroy","save"],"a":3,"k":"c0"},{"q":"A global citizen must ____ responsibility.","o":["lose","take","cause","answer"],"a":1,"k":"c0"},{"q":"Rules are sets of ____ that people must follow.","o":["instructions","information","corruptions","invitations"],"a":0,"k":"c0"},{"q":"The synonym of the word “decision” is ____","o":["risk","cause","choice","question"],"a":2,"k":"c0"},{"q":"My friend has the ____ to travel abroad one day.","o":["passion","difficulty","happiness","fast"],"a":0,"k":"c0"},{"q":"Showing respect to everyone and working together in ____ is a quality of a global citizen.","o":["pace","peace","piece","path"],"a":1,"k":"c0"},{"q":"____ means to do your duty and take care of something.","o":["Responsibility","Difficulty","Simplicity","Ability"],"a":0,"k":"c0"},{"q":"A ____ gives his time and effort to help others for free.","o":["gardener","doctor","plumber","volunteer"],"a":3,"k":"c0"},{"q":"Clean transportation produces fewer carbon emissions than normal cars.","o":["True","False"],"a":0,"k":"c1"},{"q":"Electric vehicles use petrol to move.","o":["True","False"],"a":1,"k":"c1"},{"q":"By 2030 there will be many electric vehicles that use much less oil than today.","o":["True","False"],"a":0,"k":"c1"},{"q":"Ayman chose four friends who were hardworking and always completed their tasks.","o":["True","False"],"a":0,"k":"c1"},{"q":"Ayman accepted the new student immediately without thinking.","o":["True","False"],"a":1,"k":"c1"},{"q":"\"We must wear seat belts in the car\" expresses something necessary.","o":["True","False"],"a":0,"k":"c1"},{"q":"\"Students mustn't run in the classroom\" means running is allowed.","o":["True","False"],"a":1,"k":"c1"},{"q":"The first conditional is formed with If + simple present, will + base verb.","o":["True","False"],"a":0,"k":"c1"},{"q":"\"be going to\" can be used for predictions with clear evidence.","o":["True","False"],"a":0,"k":"c1"},{"q":"\"should\" is used to give advice.","o":["True","False"],"a":0,"k":"c1"},{"q":"The prefix \"un-\" gives a word the opposite meaning (fair -> unfair).","o":["True","False"],"a":0,"k":"c1"},{"q":"\"Reusable\" means thrown away after one use.","o":["True","False"],"a":1,"k":"c1"},{"q":"What does the idiom \"get on like a house on fire\" mean?","o":["to make an audience laugh or clap a lot","to manage the home","to become friends quickly","to suddenly make sense and affect you"],"a":2,"k":"c2"},{"q":"What does the idiom \"bring the house down\" mean?","o":["to make an audience laugh or clap a lot","to manage the home","to become friends quickly","to suddenly make sense and affect you"],"a":0,"k":"c2"},{"q":"What does the idiom \"hit home\" mean?","o":["to make an audience laugh or clap a lot","to manage the home","to become friends quickly","to suddenly make sense and affect you"],"a":3,"k":"c2"},{"q":"What does the idiom \"keep house\" mean?","o":["to make an audience laugh or clap a lot","to manage the home","to become friends quickly","to suddenly make sense and affect you"],"a":1,"k":"c2"}]},"G8":{"name":"تانية إعدادي","cats":[{"key":"c0","name":"وحدات ٤-٦","color":"#35d0ba"},{"key":"c1","name":"وحدات ١-٣","color":"#ffc94a"},{"key":"c2","name":"صح أم غلط","color":"#8b6cff"}],"qs":[{"q":"After he died, he gained ____ for his work.","o":["meaningful","message","recognition","special"],"a":2,"k":"c0"},{"q":"Everyone liked the sculpture he made. It’s a/an ____ statue.","o":["paintings","amazing","imagination","creativity"],"a":1,"k":"c0"},{"q":"Next time, I will exhibit more ____ artworks.","o":["elements","interactive","engage","paintings"],"a":1,"k":"c0"},{"q":"Each country has its own ____ and culture.","o":["souvenirs","wonders","treasures","traditions"],"a":3,"k":"c0"},{"q":"The trip to Ras Mohamed was a/an ____ experience.","o":["forgettable","geothermal","peaceful","unforgettable"],"a":3,"k":"c0"},{"q":"My trip to the mountains gave me great ____ that I will never forget.","o":["locations","destinations","memories","objects"],"a":2,"k":"c0"},{"q":"We have different ____ of smartphones in our company","o":["materials","steps","thoughts","versions"],"a":3,"k":"c0"},{"q":"Inventions don’t have to be ____ What matters is the impact.","o":["easy","simple","complex","patient"],"a":2,"k":"c0"},{"q":"Working hard helps you ____ great success.","o":["fail","miss","lose","achieve"],"a":3,"k":"c0"},{"q":"Dr Zewail inspired a lot of scientists and ____","o":["inventors","invitations","inventions","innovations"],"a":0,"k":"c0"},{"q":"Last year, a student created a ____ device which made a big impact on her town.","o":["water-saved","water-saving","water-saves","water saver"],"a":1,"k":"c0"},{"q":"This gallery is filled with ____ artworks.","o":["create","imagination","valuable","feelings"],"a":2,"k":"c0"},{"q":"The underlined word “mine” refers to ____","o":["Ali’s family","the writer’s family","both families","no families"],"a":1,"k":"c0"},{"q":"The two bikes were ____","o":["modern","up-to-date","out-of-date","new"],"a":2,"k":"c0"},{"q":"Our school encourages students to participate in the annual art exhibition to promote ____ and imagination.","o":["amazing","creativity","art","hidden"],"a":1,"k":"c0"},{"q":"We need to ____ the model before making the final product.","o":["present","think","impact","test"],"a":3,"k":"c0"},{"q":"Mount Fujii is a special ____ in Japan.","o":["land","landmark","landfill","landslide"],"a":1,"k":"c0"},{"q":"To ____ success, we should all exert great efforts.","o":["do","deal","achieve","recommend"],"a":2,"k":"c0"},{"q":"Learning a new language is a slow ____ that takes time and practice.","o":["process","mistake","object","tool"],"a":0,"k":"c0"},{"q":"The synonym of the word “original” is ____","o":["fake","copy","real","unreal"],"a":2,"k":"c0"},{"q":"We will go on a tour to many amazing ____","o":["rocks","memories","charms","destinations"],"a":3,"k":"c0"},{"q":"A/An ____ is someone who creates new ideas, products, or ways of doing things.","o":["innovator","scientist","teacher","doctor"],"a":0,"k":"c0"},{"q":"The gallery held a/an ____ competition among artists every year.","o":["recognition","national","sculpture","artworks"],"a":1,"k":"c0"},{"q":"The ____ of Yasmine’s invention was that it cleaned water and produced biofuel at the same time.","o":["challenge","solution","impact","risk"],"a":2,"k":"c0"},{"q":"The synonym of the word “valuable” is ____","o":["visible","worthless","cheap","precious"],"a":3,"k":"c0"},{"q":"The Pyramids in Giza were one of the ancient seven ____","o":["cities","wonders","mountains","countries"],"a":1,"k":"c0"},{"q":"To ____ something means to make it better or more effective.","o":["improve","explain","decide","break"],"a":0,"k":"c0"},{"q":"Amir used to ____ when he was young. He made an amazing sculpture.","o":["teach","sing","sculpt","cook"],"a":2,"k":"c0"},{"q":"____ means the number of people living in a place.","o":["Tourists","Population","Pollution","Tours"],"a":1,"k":"c0"},{"q":"I always include ____ in my big installations.","o":["interactive","sculpt","elements","awards"],"a":2,"k":"c0"},{"q":"He told me about his amazing ____ after climbing the mountains.","o":["paintings","adventures","statues","mummies"],"a":1,"k":"c0"},{"q":"The synonym of the word “impressive” is ____","o":["attractive","dull","risky","ordinary"],"a":0,"k":"c0"},{"q":"Mahmoud Mokhtar is well known as a very creative ____.","o":["painting","clay","teacher","sculptor"],"a":3,"k":"c0"},{"q":"Dead bodies that have been preserved for a long time, especially in Ancient Egypt are called ____","o":["kings","queens","mummies","tombs"],"a":2,"k":"c0"},{"q":"The time people spend using a screen is called ____","o":["spare time","free time","screen time","waste time"],"a":2,"k":"c1"},{"q":"The prefix ____ gives the opposite of the word “afraid”.","o":["in","un","il","dis"],"a":1,"k":"c1"},{"q":"She was ____ a big challenge.","o":["listening","reading","looking","facing"],"a":3,"k":"c1"},{"q":"The antonym of the word “encourage” is ____","o":["uncourage","discourage","support","motivate"],"a":1,"k":"c1"},{"q":"The antonym of the word “courage” is “____”.","o":["strength","power","fear","bravery"],"a":2,"k":"c1"},{"q":"If I don’t set my privacy settings ____, all my photos online will be seen by others.","o":["proper","properly","probable","wrongly"],"a":1,"k":"c1"},{"q":"If you have the same ideas and interests with someone, it means you have something in ____","o":["special","common","particular","different"],"a":1,"k":"c1"},{"q":"To stay safe online, we shouldn’t ____ our personal data.","o":["delete","save","remove","share"],"a":3,"k":"c1"},{"q":"Many people experience a feeling of ____ when they stand on a very high place.","o":["fear","hunger","thirst","boredom"],"a":0,"k":"c1"},{"q":"The antonym of the word “careful” is ____","o":["careless","cautious","weak","strong"],"a":0,"k":"c1"},{"q":"Gen Alpha is a generation that is hoped to ____ the future.","o":["ship","shape","tape","tip"],"a":1,"k":"c1"},{"q":"A ____ is a difficult situation or task.","o":["quiz","result","step","challenge"],"a":3,"k":"c1"},{"q":"Amina felt stressed when she saw ____","o":["building","numbers","animals","cars"],"a":1,"k":"c1"},{"q":"Amina learned that graphic design is about colors and ____","o":["objects","tools","ideas","photos"],"a":2,"k":"c1"},{"q":"The words “blocked” and “open” are ____","o":["antonyms","synonyms","meanings","the same"],"a":0,"k":"c1"},{"q":"Your ____ is shaped by your culture and experiences.","o":["journey","memory","identity","hobby"],"a":2,"k":"c1"},{"q":"In big cities, it’s easier to ____ using buses, bikes, or trains.","o":["stay","move around","fly","play"],"a":1,"k":"c1"},{"q":"The clues you leave behind when using social media make up your digital ____","o":["footprints","fingerprints","printers","notes"],"a":0,"k":"c1"},{"q":"A traffic jam happens when long lines of cars can’t move or are moving very ____","o":["fast","quickly","slow","slowly"],"a":3,"k":"c1"},{"q":"Last year, my father’s Facebook account was ____ as his password was very simple.","o":["hacked","healed","hooked","hoped"],"a":0,"k":"c1"},{"q":"Last week, I went to school late as I got ____ in a traffic jam.","o":["stick","sticking","sticker","stuck"],"a":3,"k":"c1"},{"q":"He felt ____ when he got low marks in his exams.","o":["pleased","disappointed","brave","happy"],"a":1,"k":"c1"},{"q":"We should all treat old people ____ kindness.","o":["to","for","with","in"],"a":2,"k":"c1"},{"q":"The word “hard” is a synonym for “____”.","o":["easy","simple","difficult","brave"],"a":2,"k":"c1"},{"q":"The company ____ that they would open a new office next year.","o":["guessed","whispered","announced","hid"],"a":2,"k":"c1"},{"q":"Leila felt ____ when she lost the race.","o":["disappoint","disappointed","disappoints","disappointing"],"a":1,"k":"c1"},{"q":"She is trying to ____ the challenges in her new job.","o":["make","fail","give up","overcome"],"a":3,"k":"c1"},{"q":"You should ____ sure that you don’t post your personal details online.","o":["do","have","try","make"],"a":3,"k":"c1"},{"q":"A group of people born around the same time are called ____","o":["generation","preparation","connection","presentation"],"a":0,"k":"c1"},{"q":"You should have ____ to overcome your challenges.","o":["fear","anger","determination","laziness"],"a":2,"k":"c1"},{"q":"After practicing a lot, she felt ____ about giving her presentation.","o":["nervous","confused","shy","confident"],"a":3,"k":"c1"},{"q":"“____” means being in distant places.","o":["Near","Open","Far apart","A part"],"a":2,"k":"c1"},{"q":"To protect your online accounts, you need a strong ____","o":["effect","password","information","data"],"a":1,"k":"c1"},{"q":"____ are small digital images used to express emotions or ideas inelectronic messages.","o":["Sites","Websites","Emojis","Photos"],"a":2,"k":"c1"},{"q":"Ali lives in a village twenty kilometers from the writer.","o":["True","False"],"a":0,"k":"c2"},{"q":"Ali and the writer attend the same local school.","o":["True","False"],"a":1,"k":"c2"},{"q":"The writer's family is large and Ali's family is small.","o":["True","False"],"a":1,"k":"c2"},{"q":"Ali and the writer met at a summer day camp about three years ago.","o":["True","False"],"a":0,"k":"c2"},{"q":"The first conditional uses If + past simple, would + base verb.","o":["True","False"],"a":1,"k":"c2"},{"q":"The second conditional can be used for imaginary situations (If I had wings, I would fly).","o":["True","False"],"a":0,"k":"c2"},{"q":"\"Although\" and \"but\" show contrast between two ideas.","o":["True","False"],"a":0,"k":"c2"},{"q":"\"because\" gives the result and \"so\" gives the reason.","o":["True","False"],"a":1,"k":"c2"},{"q":"Amina felt stressed every time she saw numbers.","o":["True","False"],"a":0,"k":"c2"},{"q":"Amina works mainly for money.","o":["True","False"],"a":1,"k":"c2"},{"q":"Amina wants to design games for kids.","o":["True","False"],"a":0,"k":"c2"},{"q":"\"As\" can be used with the past continuous: \"As I was studying, my father came home\".","o":["True","False"],"a":0,"k":"c2"},{"q":"In the passive voice, the object of the active sentence becomes the subject (English is spoken in many countries).","o":["True","False"],"a":0,"k":"c2"}]},"G9":{"name":"تالتة إعدادي","cats":[{"key":"c0","name":"كلمات","color":"#35d0ba"},{"key":"c1","name":"اختبارات","color":"#ffc94a"},{"key":"c2","name":"صح أم غلط","color":"#8b6cff"}],"qs":[{"q":"Spending too much time on screens can also make it harder to ____.","o":["eat","drink","focus","play"],"a":2,"k":"c0"},{"q":"Scientists will ____ space in the future to discover new planets and stars.","o":["explore","close","ignore","forget"],"a":0,"k":"c0"},{"q":"____ means the ability to understand and share someone else's feeling.","o":["Creation","Empathy","Hesitation","Evil"],"a":1,"k":"c0"},{"q":"The story of the kind king teaches children an important ____ about life.","o":["plan","mistake","question","moral"],"a":3,"k":"c0"},{"q":"To solve a problem, we should think of better ____.","o":["screens","solutions","cars","food"],"a":1,"k":"c0"},{"q":"A truly ____ student always thinks carefully before answering and uses knowledge to solve problems.","o":["clever","noisy","tired","careless"],"a":0,"k":"c0"},{"q":"The suffix \"-ity\" turns the word \"creative\" into the ____.","o":["adjective","verb","noun","adverb"],"a":2,"k":"c0"},{"q":"Students were excit- ____ to hear about the Grand Egyptian Museum.","o":["-ing","-er","-ment","-ed"],"a":3,"k":"c0"},{"q":"The teacher gave clear ____ on how to prepare for the science project.","o":["communications","recommendations","dangers","excuses"],"a":1,"k":"c0"},{"q":"The hotel looks very ____ with its modern design, large garden, and bright colors.","o":["ugly","dirty","boring","attractive"],"a":3,"k":"c0"},{"q":"You should not ____ your time playing games and watching T.V.","o":["spend","get","use","save"],"a":0,"k":"c0"},{"q":"During the class ____, Youssef tried to prove that he is right.","o":["match","race","debate","team"],"a":2,"k":"c0"},{"q":"The underlined word \"cutting-edge\" means ____. (Text: Concorde, the first passenger plane faster than sound; engineers now dream of a faster, quieter plane that needs cutting-edge technology.)","o":["fast","advanced","slow","old"],"a":1,"k":"c0"},{"q":"Concorde planes can fly faster than the speed of ____.","o":["rain","air","sound","wind"],"a":2,"k":"c0"},{"q":"She spoke ____ about her mistakes, and everyone respected her.","o":["honestly","noisy","quietly","rude"],"a":0,"k":"c1"},{"q":"Students should keep a good ____ between studying and relaxing.","o":["problem","balance","mistake","fear"],"a":1,"k":"c1"},{"q":"The students had a long ____ about whether exams should be easier.","o":["party","holiday","discussion","problem"],"a":2,"k":"c1"},{"q":"He is very ____. He can't lift the heavy weight.","o":["smart","lazy","weak","slow"],"a":2,"k":"c1"},{"q":"The mechanic gave me a very ____ solution to fix my car using simple tools.","o":["weak","lazy","careless","practical"],"a":3,"k":"c1"},{"q":"The children have ____ types of toys. They have many types of them.","o":["awful","new","various","empty"],"a":2,"k":"c1"},{"q":"Technology helps us. ____ the other hand, it causes distractions.","o":["On","In","At","Of"],"a":0,"k":"c1"},{"q":"There are attractive buildings and lots of gardens. The word \"attractive\" means ____.","o":["ugly","beautiful","dirty","noisy"],"a":1,"k":"c1"},{"q":"Farmers work in the field of ____ to grow food.","o":["design","industry","trade","agriculture"],"a":3,"k":"c1"},{"q":"I always carry my books, laptop, and water bottle inside a big ____.","o":["backpack","basket","pocket","shelf"],"a":0,"k":"c1"},{"q":"We add the suffix \"____\" to make the adjective from \"understand\".","o":["-ful","-ed","-able","-ness"],"a":2,"k":"c1"},{"q":"After a long day's work, he decided to ____ the job and find another one.","o":["join","quit","enjoy","build"],"a":1,"k":"c1"},{"q":"Concorde was built by British and French engineers.","o":["True","False"],"a":0,"k":"c2"},{"q":"Concorde was famous for being the first passenger plane that could fly faster than the speed of sound.","o":["True","False"],"a":0,"k":"c2"},{"q":"Concorde was very quiet and used little fuel.","o":["True","False"],"a":1,"k":"c2"},{"q":"Concorde flew from 1976 to 2003.","o":["True","False"],"a":0,"k":"c2"},{"q":"The new superfast plane is already ready to fly.","o":["True","False"],"a":1,"k":"c2"},{"q":"Engineers dream of a plane that can carry 200 or more passengers.","o":["True","False"],"a":0,"k":"c2"},{"q":"The sentence \"You mustn't park here\" means parking is forbidden.","o":["True","False"],"a":0,"k":"c2"},{"q":"The sequence adverbs \"Finally\" and \"Lastly\" introduce the first step.","o":["True","False"],"a":1,"k":"c2"},{"q":"In reported speech, \"tomorrow\" usually changes to \"the next day\".","o":["True","False"],"a":0,"k":"c2"},{"q":"In reported speech, \"will call\" usually changes to \"would call\".","o":["True","False"],"a":0,"k":"c2"},{"q":"The suffix \"-ment\" changes a verb into a noun (entertain -> entertainment).","o":["True","False"],"a":0,"k":"c2"},{"q":"The suffix \"-ous\" changes an adjective into a noun.","o":["True","False"],"a":1,"k":"c2"}]},"G10":{"name":"أولى ثانوي","cats":[{"key":"c0","name":"صح أم غلط","color":"#35d0ba"},{"key":"c1","name":"وحدة ٤","color":"#ffc94a"},{"key":"c2","name":"وحدة ٥","color":"#8b6cff"},{"key":"c3","name":"وحدة ٦","color":"#ff5c8a"}],"qs":[{"q":"A secondary school in Cairo launched a green campaign after noticing plastic waste in the playground and taps left running.","o":["True","False"],"a":0,"k":"c0"},{"q":"The survey showed the school could cut its water use by half by fixing leaking taps.","o":["True","False"],"a":1,"k":"c0"},{"q":"The students asked teachers to unplug computers and turn off the lights at the end of the day.","o":["True","False"],"a":0,"k":"c0"},{"q":"The campaign had no effect on other schools.","o":["True","False"],"a":1,"k":"c0"},{"q":"Ramy was too shy to speak in class when he started secondary school.","o":["True","False"],"a":0,"k":"c0"},{"q":"Ramy decided that memorizing words alone was enough to gain fluency.","o":["True","False"],"a":1,"k":"c0"},{"q":"Ramy joined an online exchange program where he communicated with students from different countries.","o":["True","False"],"a":0,"k":"c0"},{"q":"Today most employers post vacancies online, and each position attracts hundreds of applications.","o":["True","False"],"a":0,"k":"c0"},{"q":"Experts advise job seekers to avoid keywords from the job description.","o":["True","False"],"a":1,"k":"c0"},{"q":"Volunteering and internships help candidates build confidence and expand their professional network.","o":["True","False"],"a":0,"k":"c0"},{"q":"Santiago had gone 84 days without catching a fish.","o":["True","False"],"a":0,"k":"c0"},{"q":"Manolin was allowed by his parents to fish with Santiago.","o":["True","False"],"a":1,"k":"c0"},{"q":"In his dreams Santiago sees lions on the beach, a symbol of youth and strength.","o":["True","False"],"a":0,"k":"c0"},{"q":"Santiago asks Manolin to come with him on the 85th day.","o":["True","False"],"a":1,"k":"c0"},{"q":"Santiago calls the sea \"la mar\" and sees it as a friend.","o":["True","False"],"a":0,"k":"c0"},{"q":"The marlin gives up quickly and Santiago pulls it into the boat at once.","o":["True","False"],"a":1,"k":"c0"},{"q":"Santiago eats raw tuna to keep his strength.","o":["True","False"],"a":0,"k":"c0"},{"q":"The new building uses solar panels making it one of the most ____ structures in the entire city.","o":["sustainable","reliable","flexible","visible"],"a":0,"k":"c1"},{"q":"The environmental group painted their new ____ on a large wall to inspire people to plant more trees.","o":["fossil","budget","manual","slogan"],"a":3,"k":"c1"},{"q":"If you do not like the color of your new phone, you can easily ____ it for a different one.","o":["trace","swap","crush","fold"],"a":1,"k":"c1"},{"q":"Scientists are worried that the continuous ____ of underground water will cause serious damage to local farms.","o":["storage","shortage","depletion","passage"],"a":2,"k":"c1"},{"q":"My brother always avoids ____ fast food because he is trying to maintain a healthy diet.","o":["to eat","eat","to eating","eating"],"a":3,"k":"c1"},{"q":"The company has offered ____ all employees a free training course on digital marketing skills.","o":["to give","give","to giving","giving"],"a":0,"k":"c1"},{"q":"Would you mind ____ the volume of your music down so that the neighbors can sleep peacefully?","o":["to turn","turn","to turning","turning"],"a":3,"k":"c1"},{"q":"The children were eager ____ their grandparents during the summer vacation.","o":["to visit","visit","to visiting","visiting"],"a":0,"k":"c1"},{"q":"Parents always ____ their time to their children as they want them to have a good life.","o":["dedicate","whisper","polish","gather"],"a":0,"k":"c2"},{"q":"Reading novels from different cultures helps you gain a new ____ on life.","o":["poem","heading","perspective","game"],"a":2,"k":"c2"},{"q":"If you ever need my help with your project, please do not ____ to call me even if it is very late.","o":["adjust","hesitate","rescue","remind"],"a":1,"k":"c2"},{"q":"Teaching children about ____ and respect for others is essential for creating a peaceful community.","o":["tolerance","inflation","global warming","structure"],"a":0,"k":"c2"},{"q":"Would you like ____ more hot tea with a slice of lemon to warm yourself on this cold evening?","o":["some","any","much","many"],"a":0,"k":"c2"},{"q":"Unfortunately, there isn’t ____ fresh water left in the reservoir after three months of severe drought.","o":["some","any","a few","many"],"a":1,"k":"c2"},{"q":"How ____ countries have actually signed the new climate agreement to reduce global warming?","o":["much","many","a little","any"],"a":1,"k":"c2"},{"q":"The philosopher spent ____ years of his life studying the meaning of happiness and human existence.","o":["a little","a few","much","any"],"a":1,"k":"c2"},{"q":"One major ____ of this new smartphone is its short battery life, which barely lasts for five hours.","o":["weakness","surface","shelter","cable"],"a":0,"k":"c3"},{"q":"Before applying for the job, you must attach your updated ____ along with a short cover letter to the HR manager.","o":["rescue","resume","reward","reason"],"a":1,"k":"c3"},{"q":"The marketing ____ is responsible for creating all the new advertisements and social media campaigns for the company.","o":["passage","temple","mirror","department"],"a":3,"k":"c3"},{"q":"Your positive ____ toward learning new skills will definitely help you succeed in your future career.","o":["budget","attitude","ribbon","forest"],"a":1,"k":"c3"},{"q":"The university professor spent ____ hour explaining the complex theory to his confused students.","o":["a","an","the","no article"],"a":1,"k":"c3"},{"q":"____ computer has completely transformed the way we communicate with each other.","o":["A","An","The","no article"],"a":2,"k":"c3"},{"q":"____ cats are known for their incredible ability to land on their feet after falling.","o":["A","An","The","no article"],"a":3,"k":"c3"},{"q":"The astronauts looked down at ____ Earth from their spacecraft and felt incredibly small.","o":["a","an","the","no article"],"a":2,"k":"c3"}]},"G11":{"name":"تانية ثانوي","cats":[{"key":"c0","name":"صح أم غلط","color":"#35d0ba"},{"key":"c1","name":"وحدة ٢","color":"#ffc94a"},{"key":"c2","name":"وحدة ١","color":"#8b6cff"},{"key":"c3","name":"وحدة ٣","color":"#ff5c8a"}],"qs":[{"q":"Muslims must believe in angels and divine decrees.","o":["True","False"],"a":0,"k":"c0"},{"q":"The cornerstone of the Islamic faith is belief in the prophets.","o":["True","False"],"a":1,"k":"c0"},{"q":"Belief in Allah (SWT) involves believing in His Oneness, His Names, and His Attributes.","o":["True","False"],"a":0,"k":"c0"},{"q":"Humans created the heavens and the earth.","o":["True","False"],"a":1,"k":"c0"},{"q":"The complexity of the human body is cited as a testament to the Creator.","o":["True","False"],"a":0,"k":"c0"},{"q":"The universe is described as being in a state of chaos and imbalance.","o":["True","False"],"a":1,"k":"c0"},{"q":"It is rational to expect the universe to be chaotic without a powerful and knowledgeable Creator.","o":["True","False"],"a":0,"k":"c0"},{"q":"The unity of the universe suggests the possibility of multiple creators.","o":["True","False"],"a":1,"k":"c0"},{"q":"If there were more than one creator, the universe’s balance would be spoiled.","o":["True","False"],"a":0,"k":"c0"},{"q":"Knowing Allah (SWT) is presented as being unimportant for finding the truth.","o":["True","False"],"a":1,"k":"c0"},{"q":"An incorrect understanding of Allah (SWT) can prevent people from believing in Him.","o":["True","False"],"a":0,"k":"c0"},{"q":"Allah (SWT) is the Sole Creator and Sustainer.","o":["True","False"],"a":0,"k":"c0"},{"q":"The name Allah (SWT) denotes the only God who deserves worship.","o":["True","False"],"a":0,"k":"c0"},{"q":"Muslims must believe in Allah’s (SWT) Names and Attributes.","o":["True","False"],"a":0,"k":"c0"},{"q":"The name Allah (SWT) is mentioned less than 2,700 times in the Qur’an.","o":["True","False"],"a":1,"k":"c0"},{"q":"We are instructed to call upon Allah (SWT) using His Fairest Names.","o":["True","False"],"a":0,"k":"c0"},{"q":"We can count all the Names of Allah (SWT).","o":["True","False"],"a":1,"k":"c0"},{"q":"All of Allah’s (SWT) names are found only in the Qur’an.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Fairest Names of Allah (SWT) remind believers of His mercy and uniqueness.","o":["True","False"],"a":0,"k":"c0"},{"q":"Knowing the Names of Allah (SWT) has no effect on a believer’s relationship with Him.","o":["True","False"],"a":1,"k":"c0"},{"q":"The name \"Allah (SWT)\" is a proper noun that belongs solely to the Almighty God.","o":["True","False"],"a":0,"k":"c0"},{"q":"The name \"Allah (SWT)\" can also be used for other respected beings.","o":["True","False"],"a":1,"k":"c0"},{"q":"The first and greatest name of God is \"Allah (SWT)\". Enriching section: The Most Beautiful Names of Allah (SWT) ‫أسماء الله الحسنى‬ No. Name Transliteration Translation Meaning - The Arabic Name of God, the only One","o":["True","False"],"a":0,"k":"c0"},{"q":"Prophet Muhammad was born in the city of Makkah.","o":["True","False"],"a":0,"k":"c0"},{"q":"The year of his birth is known as the Year of the Elephant.","o":["True","False"],"a":0,"k":"c0"},{"q":"His father died after he was born.","o":["True","False"],"a":1,"k":"c0"},{"q":"He was raised by his mother until he became an adult.","o":["True","False"],"a":1,"k":"c0"},{"q":"His mother died when he was six years old.","o":["True","False"],"a":0,"k":"c0"},{"q":"After his mother’s death, he was raised by his grandfather.","o":["True","False"],"a":0,"k":"c0"},{"q":"His grandfather, Abdul-Muttalib, died when the Prophet was ten years old.","o":["True","False"],"a":1,"k":"c0"},{"q":"After his grandfather’s death, he was cared for by his uncle, Abu Talib.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet’s family belonged to the Quraysh tribe.","o":["True","False"],"a":0,"k":"c0"},{"q":"In his early teens, he worked as a merchant.","o":["True","False"],"a":1,"k":"c0"},{"q":"He was known for being dishonest in his dealings.","o":["True","False"],"a":1,"k":"c0"},{"q":"Most tribes in the Arabian Peninsula at that time were Muslims.","o":["True","False"],"a":0,"k":"c0"},{"q":"The city of Makkah was an important trading center.","o":["True","False"],"a":0,"k":"c0"},{"q":"He began working for Khadija when he was in his early 20s.","o":["True","False"],"a":0,"k":"c0"},{"q":"Khadija was younger than Prophet Muhammad when they married.","o":["True","False"],"a":1,"k":"c0"},{"q":"Prophet Muhammad received the first revelation while meditating in a cave.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Archangel Michael delivered the first revelation to the Prophet.","o":["True","False"],"a":1,"k":"c0"},{"q":"The first revelation consisted of verses from the Qur’an.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet was calm and unafraid after receiving the first revelation.","o":["True","False"],"a":1,"k":"c0"},{"q":"Khadija immediately thought the experience was a disgrace.","o":["True","False"],"a":1,"k":"c0"},{"q":"Waraqa ibn Nawfal was Khadija’s cousin.","o":["True","False"],"a":0,"k":"c0"},{"q":"Waraqa told the Prophet that he would be the first of many prophets.","o":["True","False"],"a":1,"k":"c0"},{"q":"The first people to believe in the Prophet were Khadija, Abu Bakr, and Ali.","o":["True","False"],"a":0,"k":"c0"},{"q":"Abu Bakr had a role in inviting important figures to Islam.","o":["True","False"],"a":0,"k":"c0"},{"q":"From the very beginning, the Prophet publicly called people to Islam.","o":["True","False"],"a":0,"k":"c0"},{"q":"The early Muslims had a large, central mosque where they could meet safely.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Quraysh tribe was supportive of the Prophet’s message from the start.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Prophet called people to Islam secretly for the first 10 years.","o":["True","False"],"a":1,"k":"c0"},{"q":"Allah (SWT) ordered the Prophet to warn his nearest kinsmen.","o":["True","False"],"a":0,"k":"c0"},{"q":"The people of Quraysh immediately accepted the Prophet’s message when he went public.","o":["True","False"],"a":1,"k":"c0"},{"q":"The house of al-Arqam ibn Abi al-Arqam was used as a safe meeting place for early Muslims.","o":["True","False"],"a":0,"k":"c0"},{"q":"Poor and weak Muslims were often persecuted by the Quraysh.","o":["True","False"],"a":0,"k":"c0"},{"q":"Bilal’s master would reward him for his belief in Islam.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Prophet allowed the Muslims to migrate to Abyssinia (Ethiopia) to escape persecution.","o":["True","False"],"a":0,"k":"c0"},{"q":"The King of Abyssinia was known to be an unjust man.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Quraysh imposed a complete boycott on the Muslims.","o":["True","False"],"a":0,"k":"c0"},{"q":"The boycott was intended to force the Muslims to abandon their religion.","o":["True","False"],"a":0,"k":"c0"},{"q":"Shortly after the boycott ended, the Prophet’s wife, Khadija, and his uncle, Abu Talib, died.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet started looking for a new home for Muslims due to increasing aggression from Quraysh.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet met a group from Yathrib during the pilgrimage season.","o":["True","False"],"a":0,"k":"c0"},{"q":"The people of Yathrib initially rejected the Prophet’s call to Islam.","o":["True","False"],"a":1,"k":"c0"},{"q":"The people of Yathrib were convinced the Prophet was the one foretold in their scriptures.","o":["True","False"],"a":0,"k":"c0"},{"q":"The first meeting with the group from Yathrib took place at Aqaba.","o":["True","False"],"a":0,"k":"c0"},{"q":"The first group promised to meet the Prophet again the following year.","o":["True","False"],"a":0,"k":"c0"},{"q":"The \"First Aqaba Pledge\" was made by twenty influential men from Yathrib.","o":["True","False"],"a":1,"k":"c0"},{"q":"In the First Pledge, they promised to worship only Allah (SWT) and obey the Prophet.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet sent Abu Bakr to Yathrib to teach people about Islam.","o":["True","False"],"a":1,"k":"c0"},{"q":"Islam spread very slowly in the city of Yathrib.","o":["True","False"],"a":1,"k":"c0"},{"q":"For the Second Pledge, 75 people from Yathrib came to meet the Prophet.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet’s uncle, al-’Abbas, was already a Muslim when he attended the Second Pledge.","o":["True","False"],"a":1,"k":"c0"},{"q":"In the Second Pledge, the people promised to protect the Prophet if he came to Yathrib.","o":["True","False"],"a":0,"k":"c0"},{"q":"Mus’ab ibn ’Umair was the first ambassador sent to teach Islam in Yathrib.","o":["True","False"],"a":0,"k":"c0"},{"q":"After the pledges, most Muslims immediately immigrated to Yathrib.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet Muhammad immigrated to Medina alone.","o":["True","False"],"a":1,"k":"c0"},{"q":"Abu Bakr accompanied the Prophet on his migration.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet left his cousin behind to return belongings he held in trust.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet’s immigration is seen as a key step for the spread of Islam.","o":["True","False"],"a":0,"k":"c0"},{"q":"Upon arriving in Medina, the Prophet immediately built a mosque.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet stayed in a place called Quba’ for three days.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet encouraged rivalry and competition among the Muslims.","o":["True","False"],"a":1,"k":"c0"},{"q":"He established a bond of brotherhood among the Muslims.","o":["True","False"],"a":0,"k":"c0"},{"q":"The spirit of unity helped the community withstand challenges.","o":["True","False"],"a":0,"k":"c0"},{"q":"The contract of brotherhood was only between the Emigrants (Muhajireen).","o":["True","False"],"a":1,"k":"c0"},{"q":"The Islamic state was based on a system of injustice and inequality.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Prophet’s system of justice is only acknowledged by Muslims.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Charter of Madinah (Medina) granted religious minorities freedom of worship.","o":["True","False"],"a":0,"k":"c0"},{"q":"Non-Muslim citizens had the right to the same protection as Muslims.","o":["True","False"],"a":0,"k":"c0"},{"q":"Muslims who stayed in Makkah continued to be oppressed.","o":["True","False"],"a":0,"k":"c0"},{"q":"Allah (SWT) gave the Muslims permission to fight back against those who harmed them.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Muslims who immigrated to Medina were able to take all their belongings with them.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Muslims decided to attack a Quraysh trade caravan to regain some of their financial losses.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Muslim army successfully captured the Quraysh caravan.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Quraysh army rushed to fight the Muslims even though the caravan had escaped.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Muslim army at the Battle of Badr was larger than the Quraysh army.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Muslims were outnumbered by about three to one at the Battle of Badr.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Battle of Badr was a great victory for the Muslims.","o":["True","False"],"a":0,"k":"c0"},{"q":"When Makkah was conquered, the Prophet executed all the people who had opposed him.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Prophet offered amnesty and pardoned the people of Makkah after its conquest.","o":["True","False"],"a":0,"k":"c0"},{"q":"Most people in Makkah converted to Islam soon after the conquest.","o":["True","False"],"a":0,"k":"c0"},{"q":"The revelation of Surat Al-Nasr signaled that the Prophet’s life was nearing its end.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet delivered his Last Sermon in the city of Makkah.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Prophet passed away in the city of Medina.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet was 63 years old when he died.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet was buried in a separate cemetery, not in a home.","o":["True","False"],"a":1,"k":"c0"},{"q":"One part of the Prophet’s legacy is the political system he pioneered.","o":["True","False"],"a":0,"k":"c0"},{"q":"The text states that the Islamic civilization never became a center of learning.","o":["True","False"],"a":1,"k":"c0"},{"q":"The system the Prophet left behind unified people of different races and languages.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet did not leave behind any capable leaders.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Prophet’s teachings worsened the status of women in Arabian society.","o":["True","False"],"a":1,"k":"c0"},{"q":"Before Islam, women in Arabia had extensive rights and freedoms.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Prophet taught that women are the “twin halves” of men.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet’s treatment of his wives and daughters was loving and kind.","o":["True","False"],"a":0,"k":"c0"},{"q":"The Prophet encouraged the practice of female infanticide. Prophet Muhammad (BPUH) 99 Worship in Islam Unit (3) ‫العبادة فى اإلسالم‬","o":["True","False"],"a":1,"k":"c0"},{"q":"The Arabic word for worship, “Ibādah” means submission to Allah (SWT).","o":["True","False"],"a":0,"k":"c0"},{"q":"In Islam, worship only refers to ritual prayers and fasting.","o":["True","False"],"a":1,"k":"c0"},{"q":"The Islamic concept of worship is very narrow and limited.","o":["True","False"],"a":1,"k":"c0"},{"q":"Righteousness includes believing in Allah (SWT), the Last Day, and the angels.","o":["True","False"],"a":0,"k":"c0"},{"q":"Giving money to the poor and orphans is considered an act of righteousness.","o":["True","False"],"a":0,"k":"c0"},{"q":"The English word ’worship’ means to honor a deity.","o":["True","False"],"a":0,"k":"c0"},{"q":"Feelings of trust, fear, and love for Allah (SWT) are part of worship.","o":["True","False"],"a":0,"k":"c0"},{"q":"The two key aspects of worship are love and submission to Allah (SWT).","o":["True","False"],"a":0,"k":"c0"},{"q":"An act can be considered true worship even if it lacks love for Allah (SWT).","o":["True","False"],"a":1,"k":"c0"},{"q":"Complete love and full submission to Allah (SWT) is the reality of worship.","o":["True","False"],"a":0,"k":"c0"},{"q":"The essence of worship is realized in genuine submission to Allah (SWT).","o":["True","False"],"a":0,"k":"c0"},{"q":"Such submission requires a complete and full love for Allah (SWT).","o":["True","False"],"a":0,"k":"c0"},{"q":"According to the text, Allah (SWT) is the Creator and the Sustainer.","o":["True","False"],"a":0,"k":"c0"},{"q":"In Islam, only ritual prayers and fasting are considered acts of worship.","o":["True","False"],"a":1,"k":"c0"},{"q":"Living a life according to Islamic teachings is the essence of worship.","o":["True","False"],"a":0,"k":"c0"},{"q":"Earning a livelihood honestly can be considered an act of worship.","o":["True","False"],"a":0,"k":"c0"},{"q":"Avoiding foul language for the sake of Allah (SWT) is a form of worship.","o":["True","False"],"a":0,"k":"c0"},{"q":"Telling the truth only to impress others is a valid form of worship.","o":["True","False"],"a":1,"k":"c0"},{"q":"Being honest and fair in business dealings is an act of worship.","o":["True","False"],"a":0,"k":"c0"},{"q":"Treating others with kindness and respect is considered worship.","o":["True","False"],"a":0,"k":"c0"},{"q":"True worship in Islam is limited to specific times and places, like a mosque.","o":["True","False"],"a":1,"k":"c0"},{"q":"Helping the poor and feeding the hungry are acts of worship.","o":["True","False"],"a":0,"k":"c0"},{"q":"Serving the sick and afflicted is a way to worship Allah (SWT).","o":["True","False"],"a":0,"k":"c0"},{"q":"The primary condition for an act to be worship is to seek personal fame.","o":["True","False"],"a":1,"k":"c0"},{"q":"The main goal of an act of worship should be to seek the pleasure of Allah (SWT).","o":["True","False"],"a":0,"k":"c0"},{"q":"Keeping Allah (SWT) in mind can turn simple tasks into acts of worship.","o":["True","False"],"a":0,"k":"c0"},{"q":"Total submission to the will of Allah (SWT) is the true significance of worship.","o":["True","False"],"a":0,"k":"c0"},{"q":"Muslims are free to worship Allah (SWT) in any manner they personally desire.","o":["True","False"],"a":1,"k":"c0"},{"q":"Makkah was ________ saved from the assault of Abraha.","o":["miraculously","hardly","scarcely","rarely"],"a":0,"k":"c1"},{"q":"People in Makkah used to ________ their babies to wet nurses.","o":["trust","forbid","disallow","entrust"],"a":3,"k":"c1"},{"q":"The ________ is someone who takes care of the sheep.","o":["shepherd","shepherdess","cowherd","goatherd"],"a":0,"k":"c1"},{"q":"The Prophet (PBUH) was ________ by his grandfather (Abd Al-Muttalib), then his uncle Abu Talib.","o":["brought","raised","educated","grown"],"a":1,"k":"c1"},{"q":"The Prophet (PBUH) ________ experience in commercial trade.","o":["won","earned","gained","clinched"],"a":2,"k":"c1"},{"q":"The Prophet’s ________ died when he was eight years old.","o":["father","mother","uncle","grandfather"],"a":3,"k":"c1"},{"q":"The tribes of the Arabian Peninsula were ________ and worshiped their own set of gods.","o":["educated","polytheistic","monotheistic","Muslims"],"a":1,"k":"c1"},{"q":"Prophet Muhammad (PBUH) first got married when he was ________ years old.","o":["25","40","30","18"],"a":0,"k":"c1"},{"q":"Lady Khadijah proposed to marry Prophet Muhammad (PBUH) for his ________ .","o":["wealth","strength","integrity","property"],"a":2,"k":"c1"},{"q":"Makkah was ________ as a center of trade in the Arabian Peninsula.","o":["ordinary","unessential","minor","important"],"a":3,"k":"c1"},{"q":"Prophet Muhammad (PBUH) ________ a visit from the angel Gabriel.","o":["received","sent","refused","delivered"],"a":0,"k":"c1"},{"q":"This ________ changed Prophet Muhammad’s (PBUH) life.","o":["accident","coincidence","clash","incident"],"a":3,"k":"c1"},{"q":"Lady Khadijah ________ him to her cousin Waraqa ibn Nawfal.","o":["gave","accompanied","sent","asked"],"a":1,"k":"c1"},{"q":"The number of Muslims started to ________ slowly but steadily.","o":["decrease","increase","amplify","absorb"],"a":1,"k":"c1"},{"q":"Prophet Muhammad (PBUH) kept good relationships with his ________ .","o":["relatives","kith and kin","uncles","friends"],"a":1,"k":"c1"},{"q":"The Prophet (PBUH) sometimes received the early Muslims at his home or they met ________ at any place.","o":["secretly","openly","helplessly","faintly"],"a":0,"k":"c1"},{"q":"Waraqa ibn Nawfal told Prophet Muhammad that he wished to be ________ when his people drove him out.","o":["messenger","immigrant","dead","alive"],"a":3,"k":"c1"},{"q":"Prophet Muhammad helps the poor and the ________ .","o":["immigrant","rich","destitute","believable"],"a":2,"k":"c1"},{"q":"________ was the first man to believe in Prophet Muhammad.","o":["Abu Bakr","Abu Zar","Ali","Abu Talib"],"a":0,"k":"c1"},{"q":"The Prophet (PBUH) ________ to the order of Allah (SWT).","o":["requested","applied","refused","complied"],"a":3,"k":"c1"},{"q":"The Prophet (PBUH) did not ________ his call to Allah (SWT).","o":["surrender","give out","give in","leave"],"a":3,"k":"c1"},{"q":"The Prophet (PBUH) had to find a safe place to ________ the teachings of Islam.","o":["tell","say","learn","teach"],"a":3,"k":"c1"},{"q":"Muslims were ________ harshly and severely.","o":["solved","treated","worked","given"],"a":1,"k":"c1"},{"q":"Quraysh leaders agreed on a ________ boycott on the Prophet (PBUH) and all Muslims.","o":["small","short","complete","little"],"a":2,"k":"c1"},{"q":"Quraysh people ________ what the Prophet said.","o":["rejected","refrained","edited","accepted"],"a":0,"k":"c1"},{"q":"The increasing numbers of ________ disturbed the leaders of Quraysh.","o":["Jews","fighters","prophets","Muslims"],"a":3,"k":"c1"},{"q":"Muslims ________ the cruelty of Quraysh.","o":["depended","endured","escaped","modified"],"a":1,"k":"c1"},{"q":"The Prophet (PBUH) was subjected to harassment and bullying from the people of Quraysh ________ .","o":["verbally","physically","vaguely","verbally and physically"],"a":3,"k":"c1"},{"q":"The early Muslims first immigrated to ________ .","o":["Syria","Egypt","Abyssinia","Yathrib"],"a":2,"k":"c1"},{"q":"Muslims shouldn’t show any ________ towards others.","o":["love","mercy","hostility","blame"],"a":2,"k":"c1"},{"q":"The mosque is a place of ________ and calmness.","o":["danger","risk","threat","haven"],"a":3,"k":"c1"},{"q":"Muslims shouldn’t ________ anyone.","o":["calumniate","rely on","speak to","endure"],"a":0,"k":"c1"},{"q":"Together with 75 people from Yathrib, ________ secretly met the Prophet (PBUH) in Aqaba.","o":["Al-’Abbas","Mus’ab ibn ’Umair","Abu Bakr","Umar ibn Al-Khattab"],"a":1,"k":"c1"},{"q":"Most of the Muslims ________ from Makkah to Medina.","o":["left","traveled","went","immigrated"],"a":3,"k":"c1"},{"q":"________ was the first Ambassador to Islam who led the first Friday prayer in Yathrib.","o":["Ali ibn Abu Talib","Zaid ibn Haritha","Mus’ab ibn ’Umair","Abu Bakr"],"a":2,"k":"c1"},{"q":"The Prophet (PBUH) was accompanied by his uncle ________ in the Second Pledge of Aqaba.","o":["Al-’Abbas","Abu Talib","Abu Lahab","Hamza"],"a":0,"k":"c1"},{"q":"The Second Aqaba Pledge was attended by ________ men and 2 women.","o":["12","75","73","100"],"a":2,"k":"c1"},{"q":"The people of Yathrib promised to ________ the Prophet (PBUH) and the Muslims if they came to Yathrib.","o":["calumniate","cheat","fight","protect"],"a":3,"k":"c1"},{"q":"Mus’ab ibn ’Umair played a role in the ________ of Islam in Yathrib.","o":["publishing","spread","exile","communication"],"a":1,"k":"c1"},{"q":"The Prophet (PBUH) applied a/an ________ system of governance.","o":["physical","divine","ancient","old"],"a":1,"k":"c1"},{"q":"The Prophet (PBUH) built a mosque to ________ brotherhood among Muslims.","o":["strengthen","apply","refuse","believe"],"a":0,"k":"c1"},{"q":"The Emigrants and Supporters were united through a ________ of brotherhood.","o":["connect","value","contract","governance"],"a":2,"k":"c1"},{"q":"________ should be built on justice.","o":["Posts","Governance","Gobs","Governments"],"a":1,"k":"c1"},{"q":"The Charter of Madinah (Medina) guaranteed ________ for religious minorities.","o":["arguments","society","protection","harm"],"a":2,"k":"c1"},{"q":"The Islamic political system is a ________ for Muslims and non-Muslims.","o":["duty","depression","law","guardianship"],"a":3,"k":"c1"},{"q":"Through the contract of brotherhood, the Prophet could strengthen the relationship between the ________ .","o":["Emigrants and Jews","Emigrants and Supporters","Supporters and Atheists","Quraysh and Jews"],"a":1,"k":"c1"},{"q":"The Prophet (PBUH) set up a ________ for the Muslims to meet their needs.","o":["charter","caravan","market","contract"],"a":2,"k":"c1"},{"q":"Non-Muslim citizens enjoyed the same protection and ________ as the Muslims.","o":["rights","fights","battles","mosques"],"a":0,"k":"c1"},{"q":"As Islam is a ________ system of life, every aspect of life is dealt with properly.","o":["detected","divine","human","disloyal"],"a":1,"k":"c1"},{"q":"The people of Quraysh could not ________ the success of the Prophet (PBUH).","o":["deal","treat","tolerate","do"],"a":2,"k":"c1"},{"q":"Muslims struggle a lot against religious ________ .","o":["depression","oppression","mission","freedom"],"a":1,"k":"c1"},{"q":"Some Muslims died under the ________ .","o":["torture","turtle","torrent","trouble"],"a":0,"k":"c1"},{"q":"Allah (SWT) gave the Prophet (PBUH) ________ to defend himself and his companions.","o":["permission","survival","amnesty","belongings"],"a":0,"k":"c1"},{"q":"Muslims had to struggle for their ________ .","o":["survival","arrival","revival","coexistence"],"a":0,"k":"c1"},{"q":"The Battle of ________ turned out to be one of the greatest victories in Islamic history.","o":["October","Badr","Ohod","Yarmouk"],"a":1,"k":"c1"},{"q":"The people of Quraysh deprived the Muslims who immigrated to Medina of their ________ .","o":["mosques","books","duties","belongings"],"a":3,"k":"c1"},{"q":"The Muslims fought so that Kabah would be a ________ for the worship of Allah (SWT), the Creator, and the spiritual center of Islam.","o":["department","tomb","sanctuary","museum"],"a":2,"k":"c1"},{"q":"The number of Muslims in the battle was almost ________ of that of Quraysh.","o":["one-quarter","one-third","double","triple"],"a":1,"k":"c1"},{"q":"The Prophet (PBUH) delivered his Last ________ at Mount Arafat.","o":["Duty","Sermon","Respect","Battle"],"a":1,"k":"c1"},{"q":"Islam is a complete way of life that created a ________ known worldwide for its advanced learning.","o":["sermon","ceremony","title","civilization"],"a":3,"k":"c1"},{"q":"Prophet Muhammad (PBUH) left an unrivalled ________ .","o":["legacy","device","money","property"],"a":0,"k":"c1"},{"q":"The Islamic system is ________ in dealing with any case.","o":["equal","ordinary","unmatched","surpassed"],"a":2,"k":"c1"},{"q":"Islam ________ tribes and nations from different races and ethnicities.","o":["unified","left","separated","disapproved"],"a":0,"k":"c1"},{"q":"The Prophet (PBUH) was buried in ________ .","o":["Makkah","Medina","Jerusalem","Hira"],"a":1,"k":"c1"},{"q":"Islam is a system that showed a lot of ________ for women that they had never witnessed before.","o":["contempt","hatred","respect","envy"],"a":2,"k":"c1"},{"q":"Through uniting people of different races, Islam brought ________ to the world.","o":["detention","harassment","war","peace"],"a":3,"k":"c1"},{"q":"According to the system of Islam, the leaders are supposed to be guardians and ________ of their people.","o":["servants","masters","warriors","enemies"],"a":0,"k":"c1"},{"q":"The Prophet treated his wives and daughters ________ .","o":["carelessly","commonly","kindly","roughly"],"a":2,"k":"c1"},{"q":"All Muslims ________ in the Oneness of Allah (SWT), His Names, and His Attributes.","o":["believe","relief","thank","think"],"a":0,"k":"c2"},{"q":"The human body is a ________ of the greatness of the Creator.","o":["machine","wander","sign","signal"],"a":2,"k":"c2"},{"q":"This balanced universe is under the control of ________ .","o":["Allah (SWT)","human","nature","artificial intelligence"],"a":0,"k":"c2"},{"q":"The great ________ of the universe is a certain proof of the Oneness of the Creator.","o":["balance","chaos","things","trees"],"a":0,"k":"c2"},{"q":"The correct knowledge of Allah (SWT) is the right path to reach our ________ .","o":["desires","destination","truth","estimation"],"a":2,"k":"c2"},{"q":"The order of the universe is so precise that it is sometimes called ’the ________ balance of nature’.","o":["untrue","delicate","rigid","flexible"],"a":1,"k":"c2"},{"q":"Belief in Allah (SWT) is the cornerstone of the ________ of Islam.","o":["test","prayer","faith","fight"],"a":2,"k":"c2"},{"q":"Without the power and knowledge of the Creator, ________ would be expected.","o":["chaos","order","faith","belief"],"a":0,"k":"c2"},{"q":"The foundation upon which Islam rests is an accurate ________ of Allah (SWT).","o":["force","power","knowledge","expectation"],"a":2,"k":"c2"},{"q":"The delicate balance of nature is a ________ that the Creator has perfect knowledge and power.","o":["detection","derivation","doubt","testament"],"a":3,"k":"c2"},{"q":"You should know that people cannot help you if you do not ________ them. They are reliable.","o":["interest","trust","burst","resist"],"a":1,"k":"c2"},{"q":"Believing in Allah, His Names and Attributes has a lot of ________ effects on life.","o":["positive","negative","bad","harmful"],"a":0,"k":"c2"},{"q":"Muslims adore Allah (SWT) alone. “Adore” means ________ .","o":["disobey","fear","worship","respect"],"a":2,"k":"c2"},{"q":"When Muslims have a deep belief in Allah (SWT), they can overcome ________ so easily.","o":["challenge","crime","criminal","adversity"],"a":3,"k":"c2"},{"q":"The Names of Allah (SWT) are ________ in number.","o":["limited","countless","improper","derived"],"a":1,"k":"c2"},{"q":"The proper knowledge of the names and attributes of Allah (SWT) ________ our relationship with Him.","o":["weakens","represents","believes","strengthens"],"a":3,"k":"c2"},{"q":"A Muslim who memorizes and acts upon the ninety-nine Names of Allah (SWT) is rewarded by ________ .","o":["Paradise","Hell","wealth","health"],"a":0,"k":"c2"},{"q":"We can use Allah’s (SWT) names to ________ Him.","o":["believe","call on","explain","depend"],"a":1,"k":"c2"},{"q":"When you devote yourself to someone, it means that you ________ to them.","o":["lie","submit","invite","apply"],"a":1,"k":"c3"},{"q":"The word “submission” is ________ from the word “submit”.","o":["derived","arrived","deprived","survived"],"a":0,"k":"c3"},{"q":"Islamic worship ________ both ritual acts of devotion and inner feelings.","o":["make","include","exclude","take"],"a":1,"k":"c3"},{"q":"Having great ________ upon Allah (SWT) alone does not mean to quit working hard.","o":["reliance","worship","submission","thought"],"a":2,"k":"c3"},{"q":"Submitting to Allah (SWT) is the ________ of worship.","o":["source","resource","suspect","essence"],"a":3,"k":"c3"},{"q":"The Islamic concept of worship is ________ .","o":["local","broad","narrow","limited"],"a":1,"k":"c3"},{"q":"We can submit to Allah (SWT), but it is ________ to love Him.","o":["repeated","detected","necessary","unnecessary"],"a":2,"k":"c3"},{"q":"Worship includes putting all your ________ and reliance in Allah (SWT).","o":["trust","despair","fear","award"],"a":0,"k":"c3"},{"q":"Helping the poor and the needy is an act of ________ .","o":["cheering","worship","falsehood","malice"],"a":1,"k":"c3"},{"q":"Living according to the teachings of Islam is the ________ of worship.","o":["essence","suffering","pay","pray"],"a":0,"k":"c3"},{"q":"The inner feelings included in Islamic worship are trust, love, fear, hope, and ________ .","o":["anger","contentment","jealousy","pride"],"a":1,"k":"c3"},{"q":"Allah sent messengers to ________ people to His right path.","o":["mislead","guide","avoid","invade"],"a":1,"k":"c3"},{"q":"The validity of any act of worship depends on sincerity and ________ the Prophet.","o":["following","criticizing","questioning","ignoring"],"a":0,"k":"c3"},{"q":"The true Muslim does or abstains from doing anything for fear of ________ .","o":["the Prophets","Allah (SWT)","Reward","Law"],"a":1,"k":"c3"},{"q":"Allah (SWT) has sent the ________ and revealed the Scriptures to guide humankind to the right path.","o":["angels","companions","martyrs","messengers"],"a":3,"k":"c3"},{"q":"Whenever you do good things or ________ evil, you do that for fear of Allah (SWT).","o":["avoid","bring about","abide","abstain"],"a":0,"k":"c3"}]},"G12":{"name":"تالتة ثانوي","cats":[{"key":"c0","name":"أدبي · وحدة ٧","color":"#35d0ba"},{"key":"c1","name":"علمي · وحدة ٧","color":"#ffc94a"},{"key":"c2","name":"صح أم غلط","color":"#8b6cff"}],"qs":[{"q":"The airline will ____ a boarding pass to every passenger at the check-in desk.","o":["steal","issue","shine","reduce"],"a":1,"k":"c0"},{"q":"A loud ____ went off in the terminal, so everyone left the building quickly.","o":["alarm","perfume","souvenir","lounge"],"a":0,"k":"c0"},{"q":"The airport ____ were friendly and helped us find the right gate.","o":["staff","taste","size","sign"],"a":0,"k":"c0"},{"q":"Having a ____ of things to pack helps you not to forget anything.","o":["disaster","checklist","strike","concert"],"a":1,"k":"c0"},{"q":"The tourist bought a ____ so that he could find the best places to visit.","o":["liquid","gate","guidebook","queue"],"a":2,"k":"c0"},{"q":"Passengers must wait patiently in a long ____ to pass through security.","o":["queue","luxury","perfume","souvenir"],"a":0,"k":"c0"},{"q":"The loudspeaker ____ that the flight to Dubai had been delayed.","o":["packed","realized","shined","announced"],"a":3,"k":"c0"},{"q":"The manager tried to ____ the passengers that their bags were safe.","o":["steal","reduce","reassure","grab"],"a":2,"k":"c0"},{"q":"Because of the storm, the flight was ____ to another airport.","o":["rerouted","reassured","packed","stolen"],"a":0,"k":"c0"},{"q":"A wide ____ of fruits and sweets was on sale in the airport shop.","o":["disaster","lounge","checkpoint","variety"],"a":3,"k":"c0"},{"q":"We ____ for the taxi for an hour when it finally arrived.","o":["waited","had been waiting","have been waiting","wait"],"a":1,"k":"c0"},{"q":"No sooner ____ the airport than it began to rain.","o":["had we reached","we had reached","did we reach","we reached"],"a":0,"k":"c0"},{"q":"____ his bags, he went to the check-in desk.","o":["Having packed","Have packed","To have pack","Pack"],"a":0,"k":"c0"},{"q":"Not until the officer had checked the visa ____ to enter.","o":["the traveller was allowed","was the traveller allowed","the traveller had allowed","did the traveller allowed"],"a":1,"k":"c0"},{"q":"On ____ the announcement, the passengers moved to Gate 6.","o":["hearing","heard","to hear","hear"],"a":0,"k":"c0"},{"q":"The flight ____ by the time we got to the gate.","o":["has left","had left","leaves","was leaving"],"a":1,"k":"c0"},{"q":"She was tired because she ____ for ten hours.","o":["had been travelling","travels","is travelling","travelled"],"a":0,"k":"c0"},{"q":"Hardly ____ the plane when it started to move.","o":["he had boarded","had he boarded","he boarded","has he boarded"],"a":1,"k":"c0"},{"q":"After the passengers ____ their luggage, they went to the lounge.","o":["had checked in","have checked","check","are checking"],"a":0,"k":"c0"},{"q":"He asked me if I ____ my passport at home.","o":["left","had left","have left","leave"],"a":1,"k":"c0"},{"q":"A Glimpse of Revelation III: The word \"apostasy\" means ____.","o":["building a mosque","abandoning one's religion","helping the poor","writing a book"],"a":1,"k":"c0"},{"q":"A Glimpse of Revelation III: The word \"rebellion\" means ____.","o":["a kind of gift","a long journey","an act of fighting against authority","a quiet agreement"],"a":2,"k":"c0"},{"q":"A Glimpse of Revelation III: The word \"contributions\" means ____.","o":["things given to help a purpose","serious mistakes","long speeches","small rewards"],"a":0,"k":"c0"},{"q":"A Glimpse of Revelation III: The word \"bequeathed\" means ____.","o":["destroyed","borrowed","hidden","left to others after death"],"a":3,"k":"c0"},{"q":"A Glimpse of Revelation III: Uthman ibn Affan (RA) was known for his ____.","o":["fear and weakness","generosity, humility and dedication to Islam","love of travel","interest in trade only"],"a":1,"k":"c0"},{"q":"The departure hall was ____ with travellers on the first day of the holiday.","o":["guidebook","luxury","bustling","souvenir"],"a":2,"k":"c1"},{"q":"Passengers must show their passports at the security ____ before they enter the gate area.","o":["concert","perfume","variety","checkpoint"],"a":3,"k":"c1"},{"q":"You are not allowed to carry large bottles of ____ in your hand luggage.","o":["lounge","liquid","souvenir","terminal"],"a":1,"k":"c1"},{"q":"Because of the heavy fog, the airline had to ____ all the morning flights.","o":["transfer","pack","cancel","grab"],"a":2,"k":"c1"},{"q":"Passengers who are waiting for a connecting flight can relax in the ____.","o":["disaster","lounge","checkpoint","strike"],"a":1,"k":"c1"},{"q":"We are leaving for Aswan today. Our final ____ is the Nile Hotel.","o":["document","concert","destination","procedure"],"a":2,"k":"c1"},{"q":"He felt very ____ when he missed his flight by only two minutes.","o":["confident","specific","flexible","frustrated"],"a":3,"k":"c1"},{"q":"Before flying home, she bought some ____ for her friends.","o":["procedures","souvenirs","terminals","restrictions"],"a":1,"k":"c1"},{"q":"Please ____ your bag carefully so that it does not go over the weight limit.","o":["announce","depart","pack","realize"],"a":2,"k":"c1"},{"q":"Missing the last bus on a rainy night can turn a nice trip into a real ____.","o":["luxury","guidebook","lounge","disaster"],"a":3,"k":"c1"},{"q":"By the time we reached the airport, the plane ____.","o":["was already leaving","had already left","has already left","already left"],"a":1,"k":"c1"},{"q":"She did not feel relaxed until she ____ through security.","o":["was passing","has passed","passes","had passed"],"a":3,"k":"c1"},{"q":"____ the form, the passenger handed it to the officer.","o":["To have filled out","Fill","Having filled","Having been filled"],"a":2,"k":"c1"},{"q":"Hardly ____ the gate when the announcement was made.","o":["we had reached","have we reached","had we reached","we reached"],"a":2,"k":"c1"},{"q":"He ____ for two hours when his flight was finally called.","o":["has been waiting","waits","was waiting","had been waiting"],"a":3,"k":"c1"},{"q":"It wasn't until the plane had landed ____ they switched on their phones.","o":["that","when","than","after"],"a":0,"k":"c1"},{"q":"The suitcase ____ before the officer arrived.","o":["had been checked","was checking","has been checked","had checked"],"a":0,"k":"c1"},{"q":"Sara was exhausted because she ____ all night.","o":["is studying","had been studying","has studied","studied"],"a":1,"k":"c1"},{"q":"On ____ the terminal, he looked for the sign to Gate 5.","o":["to enter","entering","enter","entered"],"a":1,"k":"c1"},{"q":"I'd rather you ____ me about the delay yesterday.","o":["have told","told","tell","had told"],"a":3,"k":"c1"},{"q":"A Glimpse of Revelation III: The word \"obsolete\" means ____.","o":["easy to understand","very modern","extremely important","out of date and no longer used"],"a":3,"k":"c1"},{"q":"A Glimpse of Revelation III: The word \"essence\" means ____.","o":["the basic nature of something","a small mistake","a final result","a kind of tool"],"a":0,"k":"c1"},{"q":"A Glimpse of Revelation III: The Qur'an encourages Muslims to ____.","o":["observe and think about creation","avoid science","stop asking questions","ignore nature"],"a":0,"k":"c1"},{"q":"A Glimpse of Revelation III: Uthman ibn Affan (RA) used his wealth to support the Muslim community.","o":["True","False"],"a":0,"k":"c2"},{"q":"A Glimpse of Revelation III: Uthman ibn Affan (RA) looked for power for his own personal gain.","o":["True","False"],"a":1,"k":"c2"},{"q":"A Glimpse of Revelation III: When Moses (BPUH) arrived at the well in Madyan, he waited until the two women asked him for help.","o":["True","False"],"a":1,"k":"c2"},{"q":"A Glimpse of Revelation III: The behaviour of Moses (BPUH) at the well shows modesty in action.","o":["True","False"],"a":0,"k":"c2"},{"q":"A Glimpse of Revelation III: Islam spread and expanded its territory during the era of the Four Rightly-Guided Caliphs.","o":["True","False"],"a":0,"k":"c2"}]},"Bac2":{"name":"٢ بكالوريا","cats":[{"key":"c0","name":"وحدة ١","color":"#35d0ba"}],"qs":[{"q":"A lifestyle account shows only carefully selected achievements and removes ordinary moments. The account is best described as ____ .","o":["balanced","curated","private","unrelated"],"a":1,"k":"c0"},{"q":"Hind begins to judge her ordinary school day against influencers’ holiday photographs. This is an example of ____ .","o":["social comparison","mindful consumption","structural support","personal agency"],"a":0,"k":"c0"},{"q":"Which sentence is the most neutral?","o":["Anyone who rests is lazy.","This routine is absolutely perfect for everyone.","Some students may find an early routine helpful.","Only unsuccessful people miss a workout."],"a":2,"k":"c0"},{"q":"Which persuasive technique is used in “Can any teenager realistically maintain this routine every day?”","o":["An intensifier","A rhetorical question","An absolute word","A relative clause"],"a":1,"k":"c0"},{"q":"Doctors recommend regular exercise to counter the effects of a/an ............... routine.","o":["active","energetic","sedentary","mindful"],"a":2,"k":"c0"},{"q":"Health experts recommend combining a/an ____ lifestyle with physical activity to combat the risks of a sedentary routine.","o":["biased","underestimated","balanced","mindless"],"a":2,"k":"c0"},{"q":"Mindful consumption includes being aware of ____ .","o":["only the amount of food on a plate","food, media, products, and information we take in","only the number of hours spent studying","competitive sports results"],"a":1,"k":"c0"},{"q":"Maintaining physical health and mental balance is essential for achieving overall well-being. Based on the context, what does “well-being” mean?","o":["The ability to succeed in difficult tasks","A state of being healthy, comfortable, and happy","The habit of following a strict daily routine","A feeling of excitement caused by achievement"],"a":1,"k":"c0"},{"q":"A post showing only perfect moments is ………….. .","o":["curated","sedentary","structural","measurable"],"a":0,"k":"c0"},{"q":"Comparing ordinary life with influencers’ best moments is ……………. .","o":["social comparison","mindfulness","agency","nutrition"],"a":0,"k":"c0"},{"q":"Students ………… regularly often concentrate better.","o":["sleep","sleeping","slept","sleeps"],"a":1,"k":"c0"},{"q":"………….. balanced meals, teenagers can support steady energy.","o":["Choosing","Chosen","Choose","Chose"],"a":0,"k":"c0"},{"q":"Paying careful attention to the present moment is …………… .","o":["mindfulness","bias","agency","pressure"],"a":0,"k":"c0"},{"q":"A lifestyle with very little movement is ……………. .","o":["sedentary","curated","mindful","balanced"],"a":0,"k":"c0"},{"q":"Teenagers ………….. by supportive families may maintain healthier habits.","o":["encouraged","encouraging","encourage","encourages"],"a":0,"k":"c0"},{"q":"The habits ………….. reduce stress can be practiced daily.","o":["which","where","when","whose"],"a":0,"k":"c0"},{"q":"Language that strongly favors one side shows ………….. .","o":["bias","resilience","mindfulness","nutrition"],"a":0,"k":"c0"},{"q":"Food that provides the body with what it needs supports good …………. .","o":["nutrition","comparison","advertising","isolation"],"a":0,"k":"c0"},{"q":"People …………. regularly may improve physical and mental well-being.","o":["exercising","exercised","exercise","exercises"],"a":0,"k":"c0"},{"q":"………… by family members, many teenagers maintain healthier routines.","o":["Supported","Supporting","Support","Supports"],"a":0,"k":"c0"},{"q":"“Actions can improve health, even if change takes time.” This belief best shows ............ .","o":["self-efficacy","social comparison","highlight-reel effect","sedentary behavior"],"a":0,"k":"c0"},{"q":"Which situation is a structural barrier?","o":["A student chooses not to bring sneakers.","A neighborhood has no safe pavement or affordable sports facility.","A teenager prefers reading to football.","A family reminds a child to sleep earlier."],"a":1,"k":"c0"},{"q":"Which example is a nudge?","o":["Banning every drink except water.","Placing free water stations beside school entrances.","Punishing students who buy snacks.","Removing all choice from the cafeteria."],"a":1,"k":"c0"},{"q":"Agency refers to a person’s ability to ............","o":["make choices and take independent action","copy the behavior of influencers","avoid all social expectations","control other people’s decisions"],"a":0,"k":"c0"},{"q":"Which factor is most likely to weaken a claim based on a school survey?","o":["A clearly described sample","A very small or unrepresentative sample","A question about stress","A table showing percentages"],"a":1,"k":"c0"},{"q":"Why might access to counselling affect mental health outcomes?","o":["Support is useful only for top-performing students.","Students cannot manage stress in any other way.","Students need a realistic opportunity to seek guidance when problems arise.","Counselling removes all academic demands."],"a":2,"k":"c0"},{"q":"A sedentary lifestyle with little physical movement can harm health. The word “sedentary” means “____”.","o":["energetic","active","inactive","mindful"],"a":2,"k":"c0"},{"q":"A …………. is a health expert who gives advice on diet and nutrition.","o":["nutritionist","curator","representative","psychologist"],"a":0,"k":"c0"},{"q":"The workshop aims to …………. students to take control of their financial future.","o":["weaken","empower","restrain","deprive"],"a":1,"k":"c0"},{"q":"The power to make choices and act independently is ………….. .","o":["agency","bias","nutrition","isolation"],"a":0,"k":"c0"},{"q":"Belief in one’s ability to succeed is …………… .","o":["self-efficacy","social comparison","sedentary behavior","bias"],"a":0,"k":"c0"},{"q":"The ability to recover after difficulty is ………….. .","o":["resilience","curation","nutrition","pressure"],"a":0,"k":"c0"},{"q":"A gentle policy that encourages a choice without forcing it is a ………… .","o":["nudge","bias","comparison","claim"],"a":0,"k":"c0"},{"q":"A health expert who advises about diet is a ………….. .","o":["nutritionist","curator","representative","journalist"],"a":0,"k":"c0"}]}};
+let QUESTIONS=[], CATS=[], GRADE=null, pools={};
+
+/* ---------- utils ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const AR = n => String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const LETTERS = ['A','B','C','D'];
+const catOf = q => q.k;
+
+const nCats = n => n===1 ? 'قسم واحد' : AR(n)+' أقسام';
+function selectGrade(g){
+  GRADE=g; const B=BANK[g]; QUESTIONS=B.qs; CATS=B.cats; pools={};
+  CATS.forEach(c=>pools[c.key]=shuffle(QUESTIONS.filter(q=>q.k===c.key)));
+  try{localStorage.setItem('hasti_ch_grade',g);}catch(e){}
+  $('#gradeSub').textContent=B.name+' — إنجليزي';
+  $('#homeInfo').textContent=AR(QUESTIONS.length)+' سؤال من بنك أسئلة '+B.name+'، في '+nCats(CATS.length)+'. اختار طريقة اللعب.';
+  $('#wheelInfo').textContent=nCats(CATS.length)+' · '+CATS.map(c=>c.name).join(' / ');
+  $$('.gbtn').forEach(b=>b.classList.toggle('on',b.dataset.g===g));
+  const nq=$('#nQ'); [...nq.options].forEach(o=>{ o.disabled=+o.value>QUESTIONS.length; });
+  if(+nq.value>QUESTIONS.length){ nq.value=[...nq.options].filter(o=>!o.disabled).pop().value; }
+  drawWheel&&typeof wx!=='undefined'&&drawWheel(rot);
+}
+function pick(catKey){
+  let p = pools[catKey];
+  if(!p.length){ pools[catKey]=shuffle(QUESTIONS.filter(q=>catOf(q)===catKey)); p=pools[catKey]; }
+  return p.pop();
+}
+
+/* ---------- sound ---------- */
+let AC=null, muted=false;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AC=null; } } if(AC&&AC.state==='suspended')AC.resume(); return AC; }
+function tone(freq,dur=.09,type='sine',gain=.07,delay=0){
+  if(muted) return; const c=ac(); if(!c) return;
+  const o=c.createOscillator(), g=c.createGain();
+  o.type=type; o.frequency.value=freq; o.connect(g); g.connect(c.destination);
+  const t=c.currentTime+delay;
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(gain,t+.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.start(t); o.stop(t+dur+.03);
+}
+const sfx={
+  tick(){ tone(1500,.03,'square',.028); },
+  correct(){ tone(659,.1); tone(988,.13,'sine',.08,.09); },
+  wrong(){ tone(200,.22,'sawtooth',.06); tone(150,.24,'sawtooth',.05,.08); },
+  win(){ [523,659,784,1046].forEach((f,i)=>tone(f,.22,'triangle',.08,i*.12)); },
+  click(){ tone(880,.05,'square',.03); }
+};
+
+/* ---------- confetti ---------- */
+const cvs=$('#confetti'), ctx=cvs.getContext('2d');
+let parts=[], raf=null;
+function confetti(n=90){
+  cvs.style.display='block'; cvs.width=innerWidth; cvs.height=innerHeight;
+  parts=[]; const cols=['#ffc94a','#35d0ba','#8b6cff','#ff5c8a','#f3f5ff'];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*220,y:innerHeight*.34,
+    vx:(Math.random()-.5)*7,vy:Math.random()*-9-2,g:.28+Math.random()*.18,
+    s:5+Math.random()*7,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,life:1});
+  if(!raf) raf=requestAnimationFrame(draw);
+}
+function draw(){
+  ctx.clearRect(0,0,cvs.width,cvs.height); let alive=false;
+  parts.forEach(p=>{ p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life-=.006;
+    if(p.y<cvs.height+40&&p.life>0){alive=true;}
+    ctx.save(); ctx.globalAlpha=Math.max(0,p.life); ctx.translate(p.x,p.y); ctx.rotate(p.r);
+    ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*1.6); ctx.restore(); });
+  if(alive){ raf=requestAnimationFrame(draw); } else { raf=null; ctx.clearRect(0,0,cvs.width,cvs.height); cvs.style.display='none'; }
+}
+function floatText(txt,color){
+  const d=document.createElement('div'); d.className='float'; d.textContent=txt; d.style.color=color||'var(--gold)';
+  document.body.appendChild(d); setTimeout(()=>d.remove(),950);
+}
+
+/* ---------- navigation ---------- */
+let view='home';
+function go(v){
+  if(view==='screen' && v!=='screen') resetScreen();
+  if(view==='online' && v!=='online') resetOnline();
+  if(view==='tt' && v!=='tt') resetTT();
+  view=v; $$('.view').forEach(s=>s.classList.remove('on'));
+  const el=$('#v-'+v); if(el) el.classList.add('on');
+  $('#back').style.display = v==='home'?'none':'grid';
+  window.scrollTo(0,0);
+  if(v==='screen') $('#back').style.display='none';
+  if(v!=='screen'&&v!=='wheel'&&v!=='online') stopScreenTimer();
+  if(v==='board') loadBoard();
+}
+$('#back').onclick=()=>{ stopScreenTimer(); go('home'); };
+function resetScreen(){ stopScreenTimer(); $('#sc-play').style.display='none'; $('#sc-end').style.display='none'; $('#sc-setup').style.display='block'; sc=null; }
+function resetOnline(){ clearInterval(onTimer); $('#on-play').style.display='none'; $('#on-end').style.display='none'; $('#on-start').style.display='block'; renderHist(); }
+$$('[data-go]').forEach(b=>b.onclick=()=>{ sfx.click(); go(b.dataset.go); if(b.dataset.go==='wheel') drawWheel(rot); });
+$('#help').onclick=()=>{ $('#sheet').classList.add('on'); };
+$('#sheetClose').onclick=()=>{ $('#sheet').classList.remove('on'); };
+$('#snd').onclick=()=>{ muted=!muted; $('#snd').textContent=muted?'🔇':'🔊'; if(!muted)sfx.click(); };
+
+/* ---------- WHEEL ---------- */
+const wc=$('#wheel'), wx=wc.getContext('2d');
+const R=360; let SEG=360;
+let rot=0, spinning=false;
+function drawWheel(rotation){
+  if(!CATS.length) return;
+  SEG=360/CATS.length;
+  const S=720; wx.clearRect(0,0,S,S); const cx=S/2, cy=S/2, r=R-14;
+  CATS.forEach((c,i)=>{
+    const a0=(i*SEG-90+rotation)*Math.PI/180, a1=((i+1)*SEG-90+rotation)*Math.PI/180;
+    wx.beginPath(); wx.moveTo(cx,cy); wx.arc(cx,cy,r,a0,a1); wx.closePath();
+    const g=wx.createRadialGradient(cx,cy,40,cx,cy,r);
+    g.addColorStop(0,c.color+'dd'); g.addColorStop(1,c.color);
+    wx.fillStyle=g; wx.fill();
+    wx.strokeStyle='rgba(11,16,48,.55)'; wx.lineWidth=6; wx.stroke();
+    // label
+    wx.save(); wx.translate(cx,cy); wx.rotate((a0+a1)/2);
+    wx.textAlign='right'; wx.fillStyle='#0b1030'; wx.font='900 27px Cairo, system-ui, sans-serif';
+    const parts=c.name.split(' · ');
+    wx.fillText(parts[0], r-34, -6);
+    wx.font='800 22px Cairo, system-ui, sans-serif'; wx.fillStyle='rgba(11,16,48,.72)';
+    wx.fillText(parts[1]||'', r-34, 24);
+    wx.restore();
+  });
+  wx.beginPath(); wx.arc(cx,cy,r+7,0,Math.PI*2); wx.strokeStyle='rgba(255,255,255,.22)'; wx.lineWidth=10; wx.stroke();
+  wx.beginPath(); wx.arc(cx,cy,60,0,Math.PI*2); wx.fillStyle='#0b1030'; wx.fill();
+  wx.strokeStyle='rgba(255,255,255,.3)'; wx.lineWidth=4; wx.stroke();
+}
+function spinWheel(){
+  if(spinning) return; spinning=true; $('#spinbtn').disabled=true;
+  ac();
+  const turns=4+Math.random()*3;
+  const target=rot+turns*360+Math.random()*360;
+  const start=rot, dur=4200, t0=performance.now(); let lastSeg=-1;
+  const ease=t=>1-Math.pow(1-t,3.2);
+  function frame(now){
+    const p=Math.min(1,(now-t0)/dur);
+    rot=start+(target-start)*ease(p);
+    drawWheel(rot);
+    const seg=Math.floor((((360-(rot%360))%360))/SEG);
+    if(seg!==lastSeg){ lastSeg=seg; if(p<.97) sfx.tick(); }
+    if(p<1){ requestAnimationFrame(frame); }
+    else{
+      spinning=false; $('#spinbtn').disabled=false;
+      rot=((rot%360)+360)%360; drawWheel(rot);
+      const idx=Math.floor(((360-rot)%360)/SEG)%CATS.length;
+      sfx.win();
+      setTimeout(()=>openQuestion(CATS[idx]),320);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+$('#spin').onclick=spinWheel; $('#spinbtn').onclick=spinWheel;
+drawWheel(0);
+
+/* wheel question overlay reuses the screen challenge question card */
+let wheelMode=false;
+function openQuestion(cat){
+  const q=pick(cat.key);
+  wheelMode=true;
+  $('#v-wheel').classList.remove('on');
+  showWheelQ(cat,q);
+}
+let wheelQEl=null;
+function showWheelQ(cat,q){
+  if(!wheelQEl){
+    wheelQEl=document.createElement('section');
+    wheelQEl.className='view'; wheelQEl.id='v-wheelq';
+    wheelQEl.innerHTML=`<div class="qwrap">
+      <div class="qmeta"><span class="chip" id="wqCat"></span></div>
+      <div class="qtext big" id="wqQ"></div>
+      <div class="opts" id="wqOpts"></div>
+      <div id="wqNext" style="display:none;display:grid;gap:10px">
+        <button class="btn" id="wqSpin">لُف العجلة تاني</button>
+        <button class="btn ghost" data-go="home">الرئيسية</button>
+      </div>
+    </div>`;
+    $('.wrap').appendChild(wheelQEl);
+  }
+  $('#wqCat').textContent=cat.name;
+  $('#wqQ').textContent=q.q;
+  const box=$('#wqOpts'); box.innerHTML='';
+  q.o.forEach((txt,i)=>{
+    const b=document.createElement('button'); b.className='opt';
+    b.innerHTML=`<span class="k">${LETTERS[i]}</span><span>${txt}</span>`;
+    b.onclick=()=>{
+      if(box.dataset.done) return; box.dataset.done='1';
+      $$('.opt',box).forEach((o,j)=>{ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
+      if(i===q.a){ sfx.correct(); floatText('صح ✅','var(--green)'); confetti(40); } else { sfx.wrong(); floatText('الإجابة الصح '+LETTERS[q.a],'var(--red)'); }
+      $('#wqNext').style.display='grid';
+    };
+    box.appendChild(b);
+  });
+  box.dataset.done='';
+  $('#wqNext').style.display='none';
+  $('#wqSpin').onclick=()=>{ wheelQEl.classList.remove('on'); $('#v-wheel').classList.add('on'); spinWheel(); };
+  $$('[data-go]',wheelQEl).forEach(b=>b.onclick=()=>{ sfx.click(); go('home'); });
+  $$('.view').forEach(s=>s.classList.remove('on')); wheelQEl.classList.add('on');
+  $('#back').style.display='grid';
+}
+
+/* ---------- SCREEN CHALLENGE ---------- */
+const TEAM_COLORS=['var(--t1)','var(--t2)','var(--t3)','var(--t4)'];
+const TEAM_NAMES=['الفريق الأول','الفريق التاني','الفريق التالت','الفريق الرابع'];
+function renderNameFields(){
+  const n=+$('#nTeams').value, box=$('#teamNames'); box.innerHTML='';
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div'); d.className='field';
+    d.innerHTML=`<label>اسم الفريق ${AR(i+1)}</label><input value="${TEAM_NAMES[i]}" maxlength="18" data-i="${i}">`;
+    box.appendChild(d);
+  }
+}
+$('#nTeams').onchange=renderNameFields; renderNameFields();
+
+let sc=null, scTimer=null;
+$('#startScreen').onclick=()=>{
+  ac();
+  const n=+$('#nTeams').value, count=+$('#nQ').value, secs=+$('#nT').value;
+  const names=$$('#teamNames input').map((inp,i)=>inp.value.trim()||TEAM_NAMES[i]);
+  const pool=shuffle(poolFor($('#scGrade').value,$('#scCat').value,$('#scDiff').value));
+  if(!pool.length){ alert('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  const qs=pool.slice(0,Math.min(count,pool.length));
+  sc={teams:names.map((nm,i)=>({name:nm,score:0,color:TEAM_COLORS[i]})),qs,i:0,turn:0,secs,phase:'ask',answered:false};
+  $('#sc-setup').style.display='none'; $('#sc-end').style.display='none'; $('#sc-play').style.display='flex';
+  $('#back').style.display='grid';
+  scRenderTeams(); scLoad();
+};
+function scRenderTeams(){
+  const box=$('#scTeams'); box.innerHTML='';
+  box.style.gridTemplateColumns=`repeat(${Math.min(sc.teams.length,4)},1fr)`;
+  sc.teams.forEach((t,i)=>{
+    const d=document.createElement('div'); d.className='team'+(i===sc.turn&&sc.phase==='ask'?' act':'');
+    d.innerHTML=`<div class="nm" style="color:${t.color}">${t.name}</div><div class="sc">${t.score}</div>`;
+    box.appendChild(d);
+  });
+}
+function scLoad(){
+  const q=sc.qs[sc.i]; sc.q=q; sc.phase='ask'; sc.answered=false;
+  $('#scQn').textContent=`سؤال ${AR(sc.i+1)} / ${AR(sc.qs.length)}`;
+  $('#scCat').textContent=CATS.find(c=>c.key===catOf(q)).name;
+  $('#scTurn').textContent='دور: '+sc.teams[sc.turn].name;
+  $('#scQ').textContent=q.q;
+  $('#scNextWrap').style.display='none';
+  const box=$('#scOpts'); box.innerHTML='';
+  q.o.forEach((txt,i)=>{
+    const b=document.createElement('button'); b.className='opt';
+    b.innerHTML=`<span class="k">${LETTERS[i]}</span><span>${txt}</span>`;
+    b.onclick=()=>scAnswer(i);
+    box.appendChild(b);
+  });
+  scRenderTeams(); startScTimer();
+}
+function startScTimer(){
+  stopScreenTimer();
+  let left=sc.secs*1000; const total=left;
+  $('#scBar').style.width='100%'; $('#scNum').textContent=AR(sc.secs);
+  scTimer=setInterval(()=>{
+    left-=100;
+    const pct=Math.max(0,left/total*100);
+    $('#scBar').style.width=pct+'%';
+    $('#scNum').textContent=AR(Math.ceil(Math.max(0,left)/1000));
+    if(left<=5000&&left%1000<100&&left>0) tone(880,.06,'square',.03);
+    if(left<=0){ stopScreenTimer(); if(sc.phase==='ask') scAnswer(-1); }
+  },100);
+}
+function stopScreenTimer(){ if(scTimer){ clearInterval(scTimer); scTimer=null; } }
+function scAnswer(i){
+  if(!sc||sc.answered) return; sc.answered=true; sc.phase='reveal'; stopScreenTimer();
+  const q=sc.q, box=$('#scOpts');
+  $$('.opt',box).forEach((o,j)=>{ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
+  if(i===q.a){
+    const bonus=Math.round(5*Math.max(0,+$('#scNum').textContent.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))/sc.secs));
+    const pts=10+bonus;
+    sc.teams[sc.turn].score+=pts;
+    sfx.correct(); floatText('+'+pts,'var(--green)'); confetti(50);
+  } else {
+    sfx.wrong(); floatText(i===-1?'الوقت خلص ⏰':'غلط ❌','var(--red)');
+  }
+  scRenderTeams();
+  $('#scNextWrap').style.display='block';
+  $('#scNext').textContent = sc.i+1>=sc.qs.length ? 'النتيجة النهائية' : 'السؤال اللي بعده';
+}
+$('#scNext').onclick=()=>{
+  sfx.click();
+  sc.i++; sc.turn=(sc.turn+1)%sc.teams.length;
+  if(sc.i>=sc.qs.length) scEnd(); else scLoad();
+};
+function scEnd(){
+  stopScreenTimer();
+  $('#sc-play').style.display='none'; $('#sc-end').style.display='block';
+  const sorted=[...sc.teams].sort((a,b)=>b.score-a.score);
+  const top=sorted[0], tie=sorted.filter(t=>t.score===top.score).length>1;
+  $('#scWinner').textContent = tie ? 'تعادل!' : 'الفريق الفايز: '+top.name;
+  $('#scWinner').style.color = top.color;
+  $('#scWinnerSub').textContent = tie ? 'نفس الدرجة — إعادة الجولة تحسم' : 'بـ '+top.score+' نقطة';
+  const box=$('#scFinal'); box.innerHTML='';
+  sorted.forEach((t,i)=>{
+    const d=document.createElement('div'); d.className='li';
+    d.innerHTML=`<span class="n">${i+1}</span><span style="color:${t.color}">${t.name}</span><span class="v">${t.score}</span>`;
+    box.appendChild(d);
+  });
+  sfx.win(); confetti(160);
+}
+$('#scAgain').onclick=()=>{ $('#sc-end').style.display='none'; $('#sc-setup').style.display='block'; $('#back').style.display='none'; };
+
+/* ---------- ONLINE ---------- */
+let on=null, onTimer=null;
+$('#onName').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#onStart').click(); });
+$('#onStart').onclick=()=>{
+  const nm=$('#onName').value.trim();
+  if(nm.length<2){ $('#onName').focus(); $('#onName').style.borderColor='var(--red)'; return; }
+  ac();
+  const g=$('#onGrade').value||GRADE;
+  const pool=shuffle(poolFor(g,$('#onCat').value,$('#onDiff').value));
+  if(!pool.length){ alert('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  const n=Math.min(+$('#onN').value||10,pool.length);
+  startOnline(nm,pool.slice(0,n),g);
+};
+function startOnline(name,qs,g){
+  on={name:name,qs:qs,i:0,score:0,right:0,ans:[],grade:g||GRADE,hw:HW?HW.id:''};
+  $('#on-start').style.display='none'; $('#on-end').style.display='none'; $('#on-play').style.display='flex';
+  $('#onReviewCard').style.display='none'; $('#onSentNote').textContent='';
+  $('#back').style.display='grid';
+  onLoad();
+}
+function onLoad(){
+  const q=on.qs[on.i]; on.q=q; on.locked=false;
+  $('#onQn').textContent=`سؤال ${AR(on.i+1)} / ${AR(on.qs.length)}`;
+  $('#onScore').textContent=on.score+' نقطة';
+  $('#onQ').textContent=q.q;
+  const box=$('#onOpts'); box.innerHTML='';
+  q.o.forEach((txt,i)=>{
+    const b=document.createElement('button'); b.className='opt';
+    b.innerHTML=`<span class="k">${LETTERS[i]}</span><span>${txt}</span>`;
+    b.onclick=()=>onAnswer(i);
+    box.appendChild(b);
+  });
+  startOnTimer();
+}
+function startOnTimer(){
+  clearInterval(onTimer);
+  let left=20000; const total=20000; const t0=performance.now();
+  $('#onBar').style.width='100%'; $('#onNum').textContent='٢٠';
+  onTimer=setInterval(()=>{
+    left=total-(performance.now()-t0);
+    $('#onBar').style.width=Math.max(0,left/total*100)+'%';
+    $('#onNum').textContent=AR(Math.ceil(Math.max(0,left)/1000));
+    if(left<=0){ clearInterval(onTimer); onAnswer(-1); }
+  },80);
+}
+function onAnswer(i){
+  if(on.locked) return; on.locked=true; clearInterval(onTimer);
+  const q=on.q, box=$('#onOpts');
+  on.ans.push({q:q,c:i});
+  $$('.opt',box).forEach((o,j)=>{ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
+  const secsLeft=+$('#onNum').textContent.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  if(i===q.a){
+    const pts=10+Math.round(secsLeft/2);
+    on.score+=pts; on.right++;
+    sfx.correct(); floatText('+'+pts,'var(--green)');
+  } else { sfx.wrong(); floatText(i===-1?'الوقت خلص ⏰':'غلط','var(--red)'); }
+  $('#onScore').textContent=on.score+' نقطة';
+  setTimeout(()=>{
+    on.i++;
+    if(on.i>=on.qs.length) onEnd(); else onLoad();
+  },1100);
+}
+function onEnd(){
+  clearInterval(onTimer);
+  $('#on-play').style.display='none'; $('#on-end').style.display='block';
+  $('#onFinal').textContent=on.score;
+  $('#onEmoji').textContent = on.right/on.qs.length>=.9?'🏆':on.right/on.qs.length>=.7?'🎉':on.right/on.qs.length>=.5?'👏':'💪';
+  $('#onSub').textContent=`${on.right} من ${on.qs.length} صح · ${on.name}`;
+  if(on.right/on.qs.length>=.7){ sfx.win(); confetti(120); }
+  saveHistory(on);
+  renderReview();
+  submitResult(on);
+}
+function renderReview(){
+  const wrong=on.ans.filter(a=>a.c!==a.q.a);
+  on.mistakes=wrong.map(a=>a.q);
+  const card=$('#onReviewCard'), box=$('#onReview');
+  if(!wrong.length){ card.style.display='none'; return; }
+  card.style.display='block';
+  $('#onRevSub').textContent='غلطت في '+AR(wrong.length)+' من '+AR(on.qs.length)+'. دي الأسئلة اللي غلطت فيها وإجابتها الصح:';
+  box.innerHTML='';
+  wrong.forEach(a=>{
+    const d=document.createElement('div'); d.className='rv';
+    const chosen=a.c<0?'مجاش وقت':a.q.o[a.c];
+    d.innerHTML='<div class="rq2">'+esc(a.q.q)+'</div>'+
+      '<div class="ra bad">إجابتك: '+esc(chosen)+'</div>'+
+      '<div class="ra good">الصح: '+esc(a.q.o[a.q.a])+'</div>';
+    box.appendChild(d);
+  });
+}
+$('#onRedo').onclick=()=>{
+  if(!on||!on.mistakes||!on.mistakes.length) return;
+  sfx.click();
+  startOnline(on.name, shuffle(on.mistakes).slice(0,10), on.grade);
+};
+function submitResult(o){
+  if(!SYNC_URL) return;
+  const note=$('#onSentNote');
+  try{
+    fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({action:'submit',grade:o.grade,name:o.name,score:o.score,right:o.right,total:o.qs.length,mode:o.hw?'hw':'online',hw:o.hw||''})})
+      .then(r=>r.json()).then(d=>{ if(d&&d.ok) note.textContent=o.hw?'النتيجة وصلت للمستر ✓':'النتيجة اتسجلت في لوحة الصدارة ✓'; })
+      .catch(()=>{});
+  }catch(e){}
+}
+function histKey(){ return 'hasti_challenges_v1'; }
+function getHist(){ try{ return JSON.parse(localStorage.getItem(histKey())||'[]'); }catch(e){ return []; } }
+function saveHistory(o){
+  try{
+    const h=getHist(); h.push({name:o.name,score:o.score,right:o.right,at:Date.now()});
+    localStorage.setItem(histKey(),JSON.stringify(h.slice(-30)));
+  }catch(e){}
+  renderHist();
+}
+function renderHist(){
+  const h=getHist().slice().sort((a,b)=>b.score-a.score).slice(0,5);
+  const box=$('#onHist'); if(!h.length){ box.innerHTML='<div class="small">لسه مفيش نتايج.</div>'; return; }
+  box.innerHTML='';
+  h.forEach((r,i)=>{
+    const d=document.createElement('div'); d.className='li';
+    d.innerHTML=`<span class="n">${i+1}</span><span>${r.name}</span><span class="v">${r.score}</span>`;
+    box.appendChild(d);
+  });
+}
+renderHist();
+function waText(o){
+  return `نتيجة تحدي ${BANK[GRADE].name}\nالاسم: ${o.name}\nالدرجة: ${o.score}\nصح: ${o.right} من ${o.qs.length}`;
+}
+$('#onSend').onclick=()=>{
+  const txt=encodeURIComponent(waText(on));
+  window.open('https://wa.me/201005445395?text='+txt,'_blank');
+};
+$('#onCopy').onclick=async()=>{
+  try{ await navigator.clipboard.writeText(waText(on)); $('#onCopy').textContent='اتنسخت ✓'; }
+  catch(e){ $('#onCopy').textContent='مقدرتش أنسخ — اختار النص بإيدك'; }
+  setTimeout(()=>{ $('#onCopy').textContent='انسخ النتيجة'; },2200);
+};
+$('#onAgain').onclick=()=>{
+  $('#on-end').style.display='none'; $('#on-start').style.display='block';
+  $('#onName').value=''; $('#onName').style.borderColor=''; renderHist();
+};
+
+/* ---------- keyboard: space to spin ---------- */
+addEventListener('keydown',e=>{
+  if(e.code==='Space'&&view==='wheel'&&document.activeElement.tagName!=='INPUT'){ e.preventDefault(); spinWheel(); }
+});
+
+/* ================= helpers: difficulty, pools, selectors ================= */
+const SYNC_URL='https://script.google.com/macros/s/AKfycbxbxjtQL_hpCFV6PD_3eG2SZQZICTJe16GM1jMj7obaPLw9ElJvqVWoO3KI3-fcKjs/exec';
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function difficulty(q){
+  if(q.o.length===2) return 'easy';
+  const L=q.q.length, m=Math.max.apply(null,q.o.map(function(o){return o.length;}));
+  if(L>=110||m>=45) return 'hard';
+  if(L<=60&&m<=25) return 'easy';
+  return 'mid';
+}
+function tagAll(){ Object.keys(BANK).forEach(function(g){ BANK[g].qs.forEach(function(q){ if(!q.d) q.d=difficulty(q); }); }); }
+function poolFor(g,cat,diff){
+  let qs=BANK[g]?BANK[g].qs:[];
+  if(cat&&cat!=='all') qs=qs.filter(function(q){return q.k===cat;});
+  if(diff&&diff!=='all') qs=qs.filter(function(q){return q.d===diff;});
+  return qs;
+}
+function fillGrades(sel,cur){
+  const el=$(sel); if(!el) return; el.innerHTML='';
+  Object.keys(BANK).forEach(function(g){ const o=document.createElement('option'); o.value=g; o.textContent=BANK[g].name; el.appendChild(o); });
+  el.value=(cur&&BANK[cur])?cur:GRADE;
+}
+function fillCats(gradeSel,catSel){
+  const g=$(gradeSel).value, el=$(catSel); if(!el) return;
+  const prev=el.value||'all'; el.innerHTML='';
+  const all=document.createElement('option'); all.value='all'; all.textContent='كل الأقسام ('+AR(BANK[g].qs.length)+')'; el.appendChild(all);
+  BANK[g].cats.forEach(function(c){
+    const n=BANK[g].qs.filter(function(q){return q.k===c.key;}).length;
+    const o=document.createElement('option'); o.value=c.key; o.textContent=c.name+' ('+AR(n)+')'; el.appendChild(o);
+  });
+  el.value=[].some.call(el.options,function(o){return o.value===prev;})?prev:'all';
+}
+function fillDiff(gradeSel,catSel,diffSel){
+  const g=$(gradeSel).value, cat=$(catSel).value, el=$(diffSel); if(!el) return;
+  const prev=el.value||'all'; const pool=poolFor(g,cat,'all');
+  el.innerHTML='';
+  [['all','كل المستويات'],['easy','سهل'],['mid','متوسط'],['hard','صعب']].forEach(function(p){
+    const n=p[0]==='all'?pool.length:pool.filter(function(q){return q.d===p[0];}).length;
+    const o=document.createElement('option'); o.value=p[0]; o.textContent=p[1]+' ('+AR(n)+')'; if(!n) o.disabled=true; el.appendChild(o);
+  });
+  el.value=[].some.call(el.options,function(o){return o.value===prev&&!o.disabled;})?prev:'all';
+}
+function setupSelectors(pfx,grade){
+  fillGrades('#'+pfx+'Grade',grade);
+  fillCats('#'+pfx+'Grade','#'+pfx+'Cat');
+  fillDiff('#'+pfx+'Grade','#'+pfx+'Cat','#'+pfx+'Diff');
+  $('#'+pfx+'Grade').onchange=function(){ fillCats('#'+pfx+'Grade','#'+pfx+'Cat'); fillDiff('#'+pfx+'Grade','#'+pfx+'Cat','#'+pfx+'Diff'); };
+  $('#'+pfx+'Cat').onchange=function(){ fillDiff('#'+pfx+'Grade','#'+pfx+'Cat','#'+pfx+'Diff'); };
+}
+
+/* ================= two teams ================= */
+let tt=null;
+function resetTT(){
+  $('#tt-play').style.display='none'; $('#tt-end').style.display='none'; $('#tt-setup').style.display='block'; tt=null;
+}
+function ttStart(){
+  const g=$('#ttGrade').value, cat=$('#ttCat').value, diff=$('#ttDiff').value, n=+$('#ttN').value;
+  const pool=shuffle(poolFor(g,cat,diff));
+  if(pool.length<4){ alert('مفيش أسئلة كفاية في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  const total=Math.min(n*2,pool.length);
+  tt={a:$('#ttA').value.trim()||'فريق أ', b:$('#ttB').value.trim()||'فريق ب', sa:0, sb:0, qs:pool.slice(0,total), i:0, answered:false};
+  $('#tt-setup').style.display='none'; $('#tt-end').style.display='none'; $('#tt-play').style.display='flex';
+  $('#back').style.display='grid';
+  ttLoad();
+}
+function ttLoad(){
+  tt.answered=false;
+  const q=tt.qs[tt.i], turn=tt.i%2;
+  const board=$('#ttBoard'); board.innerHTML='';
+  [[tt.a,tt.sa,0],[tt.b,tt.sb,1]].forEach(function(x){
+    const d=document.createElement('div'); d.className='team'+(x[2]===turn?' act':'');
+    d.innerHTML='<div class="nm">'+esc(x[0])+'</div><div class="sc">'+AR(x[1])+'</div>';
+    board.appendChild(d);
+  });
+  $('#ttQn').textContent='سؤال '+AR(tt.i+1)+' / '+AR(tt.qs.length);
+  const c=CATS.find(function(c){return c.key===q.k;});
+  $('#ttCat2').textContent=c?c.name:'—';
+  $('#ttTurn').textContent='دور '+(turn===0?tt.a:tt.b);
+  $('#ttQ').textContent=q.q;
+  const box=$('#ttOpts'); box.innerHTML='';
+  q.o.forEach(function(txt,i){
+    const b=document.createElement('button'); b.className='opt';
+    b.innerHTML='<span class="k">'+LETTERS[i]+'</span><span>'+esc(txt)+'</span>';
+    b.onclick=function(){ ttAnswer(i); };
+    box.appendChild(b);
+  });
+  $('#ttNextWrap').style.display='none';
+}
+function ttAnswer(i){
+  if(!tt||tt.answered) return; tt.answered=true;
+  const q=tt.qs[tt.i], turn=tt.i%2;
+  $$('#ttOpts .opt').forEach(function(o,j){ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
+  if(i===q.a){ if(turn===0) tt.sa+=10; else tt.sb+=10; sfx.correct(); floatText('+١٠','var(--green)'); }
+  else { sfx.wrong(); floatText('غلط','var(--red)'); }
+  const cards=$$('#ttBoard .team');
+  if(cards[0]) cards[0].querySelector('.sc').textContent=AR(tt.sa);
+  if(cards[1]) cards[1].querySelector('.sc').textContent=AR(tt.sb);
+  $('#ttNext').textContent=(tt.i+1>=tt.qs.length)?'شوف النتيجة':'السؤال اللي بعده';
+  $('#ttNextWrap').style.display='block';
+}
+$('#ttNext').onclick=function(){
+  if(!tt) return;
+  tt.i++;
+  if(tt.i>=tt.qs.length){ ttEnd(); return; }
+  ttLoad();
+};
+function ttEnd(){
+  $('#tt-play').style.display='none'; $('#tt-end').style.display='block';
+  const win=tt.sa===tt.sb?null:(tt.sa>tt.sb?tt.a:tt.b);
+  $('#ttWinner').textContent=win?(win+' كسب'):'تعادل';
+  $('#ttWinnerSub').textContent=tt.a+' '+AR(tt.sa)+' · '+tt.b+' '+AR(tt.sb);
+  const box=$('#ttFinal'); box.innerHTML='';
+  [[tt.a,tt.sa],[tt.b,tt.sb]].forEach(function(x){
+    const d=document.createElement('div'); d.className='li';
+    d.innerHTML='<span>'+esc(x[0])+'</span><span class="v">'+AR(x[1])+'</span>';
+    box.appendChild(d);
+  });
+  if(win) sfx.win();
+}
+$('#ttStart').onclick=function(){ sfx.click(); ttStart(); };
+$('#ttAgain').onclick=function(){ sfx.click(); resetTT(); };
+
+/* ================= leaderboard ================= */
+function jsonp(url){
+  return new Promise(function(res,rej){
+    const cb='hasti_cb_'+Math.floor(Math.random()*1e9);
+    const s=document.createElement('script');
+    const to=setTimeout(function(){ done(); rej(new Error('timeout')); },9000);
+    function done(){ clearTimeout(to); try{ delete window[cb]; }catch(e){ window[cb]=undefined; } if(s.parentNode) s.parentNode.removeChild(s); }
+    window[cb]=function(d){ done(); res(d); };
+    s.onerror=function(){ done(); rej(new Error('net')); };
+    s.src=url+(url.indexOf('?')>=0?'&':'?')+'callback='+cb;
+    document.body.appendChild(s);
+  });
+}
+const MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function fmtWeek(w){
+  const s=String(w); if(s.length!==8) return '';
+  return AR(+s.slice(6,8))+' '+MO[+s.slice(4,6)-1];
+}
+function loadBoard(){
+  const g=$('#bdGrade').value||GRADE, list=$('#bdList');
+  list.innerHTML='<div class="small">بيتحمّل…</div>';
+  $('#bdWeek').textContent=''; $('#bdNote').textContent='';
+  if(!SYNC_URL){ list.innerHTML='<div class="small">لوحة الصدارة محتاجة تفعيل.</div>'; return; }
+  jsonp(SYNC_URL+'?action=board&grade='+encodeURIComponent(g)).then(function(d){
+    if(!d||!d.ok||!d.board) throw new Error('bad');
+    const b=d.board;
+    $('#bdWeek').textContent='أسبوع السبت '+fmtWeek(b.week);
+    if(!b.top.length){ list.innerHTML='<div class="small">لسه محدش لعب في الأسبوع ده. خلي الطلبة يلعبوا تحدي الأونلاين.</div>'; return; }
+    list.innerHTML='';
+    b.top.forEach(function(r,i){
+      const d2=document.createElement('div'); d2.className='li';
+      d2.innerHTML='<span class="n">'+AR(i+1)+'</span><span>'+esc(r.name)+'</span>'+
+        '<span class="small" style="margin-inline-start:6px">'+AR(r.right)+'/'+AR(r.total)+'</span>'+
+        '<span class="v">'+AR(r.score)+'</span>';
+      list.appendChild(d2);
+    });
+    $('#bdNote').textContent='أحسن نتيجة لكل طالب في الأسبوع ده · '+AR(b.total)+' طالب';
+  }).catch(function(){
+    list.innerHTML='<div class="small">لوحة الصدارة مش متاحة دلوقتي. جرّب تاني بعد شوية.</div>';
+  });
+}
+
+/* ================= homework ================= */
+let HW=null;
+function hwMakeLink(){
+  const g=$('#hwGrade').value, cat=$('#hwCat').value, diff=$('#hwDiff').value, n=$('#hwN').value;
+  const id=(Math.random().toString(36).slice(2,6)+Math.random().toString(36).slice(2,6)).toUpperCase();
+  const base=location.origin+location.pathname.replace(/[^\/]*$/,'');
+  const link=base+'?hw='+id+'&g='+g+'&c='+encodeURIComponent(cat)+'&d='+diff+'&n='+n;
+  HW={id:id, link:link, g:g};
+  $('#hwLink').value=link;
+  $('#hwOut').style.display='block';
+  $('#hwResBox').innerHTML='';
+  return link;
+}
+$('#hwMake').onclick=function(){ sfx.click(); hwMakeLink(); };
+$('#hwCopy').onclick=async function(){
+  try{ await navigator.clipboard.writeText($('#hwLink').value); $('#hwCopy').textContent='اتنسخ ✓'; }
+  catch(e){ $('#hwLink').select(); }
+};
+$('#hwWa').onclick=function(){
+  const msg='تحدي البيت من مستر طارق داود\nافتح اللينك والعب:\n'+$('#hwLink').value;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+};
+$('#hwRes').onclick=function(){
+  if(!HW){ return; }
+  const box=$('#hwResBox');
+  box.innerHTML='<div class="small">بيتحمّل…</div>';
+  jsonp(SYNC_URL+'?action=hw&id='+encodeURIComponent(HW.id)).then(function(d){
+    if(!d||!d.ok||!d.hw) throw new Error('bad');
+    const rows=d.hw.rows||[];
+    if(!rows.length){ box.innerHTML='<div class="small">لسه محدش حل الواجب ده.</div>'; return; }
+    box.innerHTML='';
+    rows.forEach(function(r,i){
+      const d2=document.createElement('div'); d2.className='li';
+      d2.innerHTML='<span class="n">'+AR(i+1)+'</span><span>'+esc(r.name)+'</span>'+
+        '<span class="small" style="margin-inline-start:6px">'+AR(r.right)+'/'+AR(r.total)+'</span>'+
+        '<span class="v">'+AR(r.score)+'</span>';
+      box.appendChild(d2);
+    });
+  }).catch(function(){ box.innerHTML='<div class="small">مش قادر أجيب النتايج دلوقتي.</div>'; });
+};
+function initHw(){
+  const p=new URLSearchParams(location.search);
+  const id=p.get('hw');
+  if(!id) return;
+  HW={id:id};
+  const g=p.get('g'), c=p.get('c'), d=p.get('d'), n=p.get('n');
+  if(g&&BANK[g]){ $('#onGrade').value=g; fillCats('#onGrade','#onCat'); }
+  if(c&&[].some.call($('#onCat').options,function(o){return o.value===c;})) $('#onCat').value=c;
+  fillDiff('#onGrade','#onCat','#onDiff');
+  if(d&&[].some.call($('#onDiff').options,function(o){return o.value===d;})) $('#onDiff').value=d;
+  if(n&&[].some.call($('#onN').options,function(o){return o.value===n;})) $('#onN').value=n;
+  const gg=g&&BANK[g]?g:$('#onGrade').value;
+  const catName=$('#onCat').selectedOptions[0]?$('#onCat').selectedOptions[0].textContent:'';
+  $('#hwBanner').style.display='block';
+  $('#hwBanner').textContent='تحدي البيت من مستر طارق داود · '+BANK[gg].name+' · '+catName;
+  go('online');
+}
+
+(function(){
+  const box=$('#grades'); Object.keys(BANK).forEach(g=>{ const b=document.createElement('button'); b.className='gbtn'; b.dataset.g=g; b.textContent=BANK[g].name; b.onclick=()=>{sfx.click();selectGrade(g);}; box.appendChild(b); });
+  let g=null; try{g=localStorage.getItem('hasti_ch_grade');}catch(e){}
+  const q=new URLSearchParams(location.search).get('g'); if(q&&BANK[q]) g=q;
+  selectGrade(BANK[g]?g:'G8');
+  tagAll();
+  setupSelectors('sc',GRADE);
+  setupSelectors('tt',GRADE);
+  setupSelectors('on',GRADE);
+  setupSelectors('hw',GRADE);
+  fillGrades('#bdGrade',GRADE);
+  $('#bdGrade').onchange=loadBoard;
+  initHw();
+})();
+</script>
+</body>
+</html>
