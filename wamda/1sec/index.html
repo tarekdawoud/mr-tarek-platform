@@ -10,6 +10,7 @@ header{background:#1d4e89;color:#fff;text-align:center;padding:26px 16px;padding
 header h1{margin:0 0 6px;font-size:30px;font-weight:900}header p{margin:0;font-size:17px;opacity:.9}
 header .cr{margin:6px auto 0;font-size:12.5px;font-weight:700;line-height:1.45;max-width:340px;opacity:.92}
 header .ph{margin:3px 0 0;font-size:15px}header .ph a{color:#fff;text-decoration:none;font-weight:900;letter-spacing:.6px;direction:ltr;display:inline-block}
+.buy{display:inline-block;margin:2px 0 10px;font-size:14px;color:#1d4e89;font-weight:700;text-decoration:underline}
 .tabs{display:flex;gap:8px;margin:14px 0 6px}.tb{flex:1;padding:13px 8px;border:0;border-radius:12px;background:#e3eaf4;color:#1d4e89;font-weight:900;font-size:16px;font-family:inherit}.tb.on{background:#1d4e89;color:#fff}
 .bl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.bl a{flex:1 1 30%;text-align:center;background:#1d4e89;color:#fff;text-decoration:none;padding:12px 6px;border-radius:11px;font-size:14px;font-weight:700}
 .au{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}.au .tl{font-size:14px;color:#1d4e89;font-weight:900}.au .ti{font-size:13px;color:#5a6b82;direction:ltr;text-align:left;margin:2px 0 7px}.au audio{width:100%;height:34px}
@@ -105,16 +106,17 @@ button.p.lk{background:#1d4e89}
 <p>الكود بيفتح كل دروس الصف المدفوعة في الزيارة دي.</p>
 <input id="lki" type="text" autocomplete="off" autocapitalize="characters" placeholder="الكود">
 <div class="lke" id="lke"></div>
+<a class="buy" id="buy" href="#" target="_blank" rel="noopener">اشتري كود</a>
 <button class="lkb" type="button" id="lks">فتح الدرس</button>
 </div></div>
 <script>
-var WAMDA={endpoint:"https://script.google.com/macros/s/AKfycbxkMNcaVOwhPeX3pGbYHwqZpLMzW_8zPTmpw8-D_mYvuGHISvEmNNBK1E4a4_04soK0Fw/exec",free:2,on:true};
+var WAMDA={endpoint:"https://script.google.com/macros/s/AKfycbxkMNcaVOwhPeX3pGbYHwqZpLMzW_8zPTmpw8-D_mYvuGHISvEmNNBK1E4a4_04soK0Fw/exec",free:2,on:true,wa:"https://wa.me/201005445395?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D9%88%D8%AF%20%D8%AF%D8%B1%D9%88%D8%B3%20%D8%A7%D9%84%D9%88%D9%85%D8%B6%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A"};
 var pending=null;
 function openPlayer(id){var f=document.getElementById('plf');f.src='https://drive.google.com/file/d/'+id+'/preview';document.getElementById('pl').classList.add('on');document.body.style.overflow='hidden';}
 function closePlayer(){var f=document.getElementById('plf');f.src='';document.getElementById('pl').classList.remove('on');document.body.style.overflow='';}
 function ck(g){return 'wamda_ids_'+g;}
 function ids(g){try{return JSON.parse(sessionStorage.getItem(ck(g))||'{}');}catch(e){return {};}}
-function openLock(g,o){pending={g:g,o:o};document.getElementById('lke').textContent='';document.getElementById('lki').value='';document.getElementById('lks').disabled=false;document.getElementById('lk').classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('lki').focus();},60);}
+function openLock(g,o){pending={g:g,o:o};var bu=document.getElementById('buy');if(bu)bu.href=WAMDA.wa;document.getElementById('lke').textContent='';document.getElementById('lki').value='';document.getElementById('lks').disabled=false;document.getElementById('lk').classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('lki').focus();},60);}
 function closeLock(){document.getElementById('lk').classList.remove('on');document.body.style.overflow='';}
 function cards(g){return [].slice.call(document.querySelectorAll('button.p.lk[data-g="'+g+'"]')).sort(function(a,b){return Number(a.dataset.l)-Number(b.dataset.l);});}
 function mapIds(j,g){var v=(j&&(j.videos||j.ids||j.fileIds))||null;var want={};var out={};
