@@ -126,6 +126,18 @@ function mapIds(j,g){var v=(j&&(j.videos||j.ids||j.fileIds))||null;var want={};v
   if(want[o])out[o]=String(id);});
  return out;}
 function markOpen(){document.querySelectorAll('button.p.lk').forEach(function(b){var g=b.dataset.g;var m=ids(g);if(m[b.dataset.l]){b.textContent='شاهد الفيديو';b.classList.remove('lk');b.dataset.f=m[b.dataset.l];}});}
+function devDid(){try{var k='wamda_did';var v=localStorage.getItem(k);if(!v){v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10));localStorage.setItem(k,v);}return v;}catch(e){return '';}}
+function devInfo(){var o={ua:'',lang:'',tz:'',screen:'',win:'',did:''};
+try{o.ua=navigator.userAgent||'';}catch(e){}
+try{o.lang=navigator.language||'';}catch(e){}
+try{o.tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'';}catch(e){}
+try{if(window.screen&&typeof screen.width==='number'){o.screen=screen.width+'x'+screen.height;}}catch(e){}
+try{if(typeof window.innerWidth==='number'&&typeof window.innerHeight==='number'){o.win=window.innerWidth+'x'+window.innerHeight;}}catch(e){}
+o.did=devDid();
+return o;}
+function devQuery(){var o=devInfo();var q='';
+['ua','lang','tz','screen','win','did'].forEach(function(k){q+='&'+k+'='+encodeURIComponent(o[k]||'');});
+return q;}
 function redeem(){var p=pending;if(!p)return;var e=document.getElementById('lke');var code=(document.getElementById('lki').value||'').trim();if(!code){e.textContent='اكتب الكود الأول.';return;}
 e.textContent='جاري التحقق...';document.getElementById('lks').disabled=true;
 var cb='wamda_cb_'+Math.floor(Math.random()*1e9);var done=false;var sc=document.createElement('script');
@@ -136,7 +148,7 @@ function handle(j){j=j||{};var e2=document.getElementById('lke');var norm=mapIds
  else{e2.textContent=(j&&(j.message||j.error))?(j.message||j.error):'الكود غير صحيح.';}}
 window[cb]=finish;
 sc.onerror=function(){finish({ok:false,error:'تعذر الاتصال. جرب تاني.'});};
-sc.src=WAMDA.endpoint+'?grade='+encodeURIComponent(p.g)+'&code='+encodeURIComponent(code)+'&callback='+cb;
+sc.src=WAMDA.endpoint+'?grade='+encodeURIComponent(p.g)+'&code='+encodeURIComponent(code)+'&callback='+cb+devQuery();
 document.body.appendChild(sc);
 setTimeout(function(){finish({ok:false,error:'الاتصال بطيء. جرب تاني.'});},20000);}
 document.addEventListener('click',function(e){var b=e.target.closest('button.p');if(!b)return;if(b.dataset.f){openPlayer(b.dataset.f);return;}if(b.dataset.l){var g=b.dataset.g,o=b.dataset.l;var m=ids(g);if(m[o]){openPlayer(m[o]);}else{openLock(g,o);}}});
