@@ -10,6 +10,9 @@ header{background:#1d4e89;color:#fff;text-align:center;padding:26px 16px;padding
 header h1{margin:0 0 6px;font-size:30px;font-weight:900}header p{margin:0;font-size:17px;opacity:.9}
 header .cr{margin:6px auto 0;font-size:12.5px;font-weight:700;line-height:1.45;max-width:340px;opacity:.92}
 header .ph{margin:3px 0 0;font-size:15px}header .ph a{color:#fff;text-decoration:none;font-weight:900;letter-spacing:.6px;direction:ltr;display:inline-block}
+.tabs{display:flex;gap:8px;margin:14px 0 6px}.tb{flex:1;padding:13px 8px;border:0;border-radius:12px;background:#e3eaf4;color:#1d4e89;font-weight:900;font-size:16px;font-family:inherit}.tb.on{background:#1d4e89;color:#fff}
+.bl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.bl a{flex:1 1 30%;text-align:center;background:#1d4e89;color:#fff;text-decoration:none;padding:12px 6px;border-radius:11px;font-size:14px;font-weight:700}
+.au{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}.au .tl{font-size:14px;color:#1d4e89;font-weight:900}.au .ti{font-size:13px;color:#5a6b82;direction:ltr;text-align:left;margin:2px 0 7px}.au audio{width:100%;height:34px}
 main{max-width:760px;margin:0 auto;padding:16px}
 h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:24px;font-weight:900;color:#1d4e89;margin:24px 0 10px;padding:8px 12px;background:#e3ecf7;border-radius:10px;text-align:center}
 .gr{margin-bottom:10px}.gr summary{cursor:pointer;list-style:none;background:#1d4e89;color:#fff;border-radius:10px;padding:13px 14px;font-size:19px;font-weight:900;font-family:'Hamdeen Bold',Cairo,sans-serif}
@@ -41,7 +44,8 @@ button.p.lk{background:#1d4e89}
 
 <header><h1>ومضة من الوحي</h1><p>الصف الثالث الثانوي - فيديو لكل درس</p><p class="cr">منصة مستر طارق داود - خبير اللغة الإنجليزية وحاصل على شهادة CELTA من جامعة كامبريدج</p><p class="ph"><a href="tel:+201005445395">01005445395</a></p></header>
 <main>
-<h2 class="sec">تالتة ثانوي</h2>
+<div class="tabs"><button class="tb on" type="button" data-t="v">الفيديوهات</button><button class="tb" type="button" data-t="b">الكتاب والصوتيات</button></div>
+<div id="pv"><h2 class="sec">تالتة ثانوي</h2>
 <details class="gr"><summary>الوحدة ١: الخلفاء الراشدون</summary>
 <div class="les"><div class="t">Lesson 1 - Muslims&#x27; Tragic Loss</div><div class="a">مصاب المسلمين الجلل</div><button class="p" type="button" data-f="1NBTgjHZmfjGHsCE1O9ts89t3mYSPW8LU">شاهد الفيديو</button></div>
 <div class="les"><div class="t">Lesson 2 - The First Caliph Abu Bakr al-Siddiq</div><div class="a">الخليفة الأول أبو بكر الصديق</div><button class="p" type="button" data-f="1kfW8qJMioQHEFsa5vqO881okWubx_kOd">شاهد الفيديو</button></div>
@@ -66,7 +70,35 @@ button.p.lk{background:#1d4e89}
 <div class="les"><div class="t">Lesson 2 - Abu Dharr (APWH)</div><div class="a">أبو ذر الغفاري</div><span class="s">قريباً</span></div>
 <div class="les"><div class="t">Lesson 3 - Abu Ja&#x27;far al-Tahawi</div><div class="a">أبو جعفر الطحاوي</div><span class="s">قريباً</span></div>
 <div class="les"><div class="t">Lesson 4 - Rufaidah Al-Aslamiyah (APWH)</div><div class="a">رفيدة الأسلمية</div><span class="s">قريباً</span></div>
-</details>
+</details></div>
+<div id="pb" hidden><h2 class="sec">الكتاب والصوتيات</h2>
+<p class="note">الملفات من الموقع الرسمي للأزهر. الصوتيات لكل درس تحت.</p>
+<div class="bl"><a href="https://mtrl.azhar.gov.eg/education/2026/glimpse/A%20Glimpse%20of%20Revelation%20III.pdf" target="_blank" rel="noopener">كتاب الطالب</a><a href="https://mtrl.azhar.gov.eg/education/tg/T%20G%20-%20A%20Glimpse%20of%20Revelation%20III.pdf" target="_blank" rel="noopener">دليل المعلم</a><a href="https://mtrl.azhar.gov.eg/education/sounds/sounds/A%20Glimpse%20of%20Revelation/A%20Glimpse%20of%20Revelation%20III.rar" target="_blank" rel="noopener">صوتيات الكتاب</a></div>
+<details class="gr"><summary>صوتيات الكتاب - 23 درس</summary>
+<div class="au"><div class="tl">الوحدة ١ · الدرس ١ (p2)</div><div class="ti">Muslims&#x27; Tragic Loss</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un1-l1-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ١ · الدرس ٢ (p8)</div><div class="ti">The First Caliph Abū Bakr al-Ṣi&#x27;ddīq</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un1-l2-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ١ · الدرس ٣ (p14)</div><div class="ti">The Second Caliph ʻUmar ibn al-Khaṭṭāb</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un1-l3-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ١ · الدرس ٤ (p21)</div><div class="ti">The Third Caliph ʻUthmān ibn ʻAffān</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un1-l4-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ١ · الدرس ٥ (p27)</div><div class="ti">The Fourth Caliph; ʻAli ibnu Abi Ṭaalib</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un1-l5-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٢ · الدرس ١ (p34)</div><div class="ti">The Islamic Perspective of Transaction</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un2-l1-b.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٢ · الدرس ٢ (p40)</div><div class="ti">Economic System of Islam</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un2-l2-b.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٢ · الدرس ٤ (p52)</div><div class="ti">General Principles</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un2-l4-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٣ · الدرس ١ (p59)</div><div class="ti">The Concept of Sufism</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un3-l1-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٣ · الدرس ٢ (p64)</div><div class="ti">Sufism as Behavior</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un3-l2-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٣ · الدرس ٣ (p69)</div><div class="ti">The Spiritual Journey of Sufis</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un3-l3-b.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٣ · الدرس ٤ (p74)</div><div class="ti">The True Struggle</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un3-l4-b.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٤ · الدرس ١ (p81)</div><div class="ti">The Miracle of Qurʾān</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un4-l1-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٤ · الدرس ٢ (p87)</div><div class="ti">The Word of Allah (GBTH</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un4-l2-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٤ · الدرس ٣ (p93)</div><div class="ti">The Message of Qurʾān</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un4-l3-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٤ · الدرس ٤ (p99)</div><div class="ti">Qurʾān and Science</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un4-l4-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٥ · الدرس ١ (p105)</div><div class="ti">Moderateness</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un5-l1-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٥ · الدرس ٢ (p111)</div><div class="ti">Moderate</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un5-l2-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٥ · الدرس ٣ (p117)</div><div class="ti">Modesty</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un5-l3-b.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٦ · الدرس ١ (p129)</div><div class="ti">Isa (Jesus</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un6-l1-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٦ · الدرس ٢ (p135)</div><div class="ti">Abū Dharr (APWH</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un6-l2-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٦ · الدرس ٣ (p141)</div><div class="ti">Abū Jaʻfar al-Ṭaḥāwī</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un6-l3-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٦ · الدرس ٤ (p146)</div><div class="ti">Rufaida Al-Aslamiya (APWH</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse3/un6-l4-a.mp3"></audio></div>
+</details></div>
 <a class="bk" href="../">كل الصفوف</a>
 <a class="bk" href="../../">رجوع للمنصة</a>
 <div class="pl" id="pl"><div class="plbox">
@@ -119,5 +151,6 @@ document.getElementById('lks').addEventListener('click',redeem);
 document.getElementById('lki').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();redeem();}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePlayer();closeLock();}});
 markOpen();
+document.querySelectorAll('button.tb').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('button.tb').forEach(function(x){x.classList.remove('on');});b.classList.add('on');var v=(b.dataset.t==='v');var pv=document.getElementById('pv'),pb=document.getElementById('pb');if(pv)pv.hidden=!v;if(pb)pb.hidden=v;window.scrollTo(0,0);});});
 </script>
 </main></body></html>
