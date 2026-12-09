@@ -1,12 +1,165 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>استرداد كود الملف - منصة مستر طارق داود</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
-<meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbxXYovcjkuBZRRPxRzPYXOgMmnfCx7qiY5MsrNDwZ5n5chZbNGettphGXKOEFEwdsXe5Q/exec">
-<style>body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;background:#f4f7fb;color:#1b2a41;text-align:center;padding:48px 16px}
-h1{font-size:24px;color:#1d4e89;margin:0 0 10px}p{font-size:17px;color:#556}
-a.btn{display:inline-block;margin-top:14px;background:#1d4e89;color:#fff;text-decoration:none;padding:12px 24px;border-radius:9px;font-weight:900}</style></head>
-<body><h1>منصة مستر طارق داود</h1>
-<p>جارٍ فتح صفحة الكود…</p>
-<a class="btn" href="https://script.google.com/macros/s/AKfycbxXYovcjkuBZRRPxRzPYXOgMmnfCx7qiY5MsrNDwZ5n5chZbNGettphGXKOEFEwdsXe5Q/exec">اضغط هنا لو الصفحة ما فتحتش</a>
-<script>location.replace("https://script.google.com/macros/s/AKfycbxXYovcjkuBZRRPxRzPYXOgMmnfCx7qiY5MsrNDwZ5n5chZbNGettphGXKOEFEwdsXe5Q/exec");</script>
-</body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منهج تالتة ثانوي الترم الثاني — الوحدات ٧-١٢ + الإسلاميك</title>
+<meta name="theme-color" content="#1d4e89">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#1b2a41;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;
+     min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:22px 14px 40px}
+.card{width:100%;max-width:520px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(29,78,137,.12);padding:26px 20px 20px;text-align:center}
+.brand{font-size:13px;color:#7b8aa3;margin-bottom:8px}
+h1{font-size:23px;line-height:1.55;color:#1d4e89;margin:0 0 8px;font-weight:900}
+.sub{font-size:15px;color:#5b6b85;margin:0 0 18px;line-height:1.8}
+label{display:block;font-size:15px;color:#1b2a41;margin:0 0 8px;text-align:right}
+input{width:100%;font-family:inherit;font-size:22px;font-weight:900;letter-spacing:2px;text-align:center;
+      padding:14px 12px;border:2px solid #cfdcee;border-radius:12px;background:#f9fbfe;color:#1d4e89;direction:ltr}
+input:focus{outline:none;border-color:#1d4e89;background:#fff}
+.btn{display:block;width:100%;margin-top:12px;background:#1d4e89;color:#fff;border:0;border-radius:12px;
+     font-family:inherit;font-size:18px;font-weight:900;padding:15px;cursor:pointer;text-decoration:none}
+.btn[disabled]{opacity:.6}
+.btn.ghost{background:#fff;color:#1d4e89;border:2px solid #1d4e89}
+.btn.sample{margin-top:20px;background:#eef4fc;color:#1d4e89;border:2px dashed #8fb0d6;font-size:16px}
+.hint{font-size:13px;color:#7b8aa3;margin:12px 0 0;line-height:1.8}
+.err{background:#fdecec;color:#a52020;border-radius:12px;padding:13px 14px;font-size:15px;margin-top:14px;line-height:1.7}
+.ok{background:#eaf7ee;color:#1c7a3c;border-radius:12px;padding:13px 14px;font-size:16px;margin:0 0 4px;line-height:1.7}
+.foot{margin-top:22px;padding-top:16px;border-top:1px solid #e8eef7;font-size:14px;color:#5b6b85}
+.foot a{color:#1d4e89}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">منصة مستر طارق داود</div>
+  <h1 id="title">منهج تالتة ثانوي الترم الثاني — الوحدات ٧-١٢ + الإسلاميك</h1>
+  <p class="sub" id="note">اكتب الكود اللي وصلك من مستر طارق، والملف هيتفتحلك على طول.</p>
+
+  <div id="step1">
+    <label for="code">اكتب الكود اللي وصلك</label>
+    <input id="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX">
+    <button id="go" class="btn" type="button">افتح الملف</button>
+    <p class="hint">الكود بيشتغل <b>مرة واحدة بس</b>.</p>
+    <a id="sample" class="btn ghost sample" href="https://drive.google.com/file/d/1nsz-CZwcAnQ4FjsRCczWb1EMKBBYGYkJ/view" target="_blank" rel="noopener">عينة مجانية: الوحدة 7 كاملة (٣٧ صفحة)</a>
+    <p class="hint">العينة مجانية ومن غير كود — تشوف منها شكل المنهج قبل ما تشتري.</p>
+  </div>
+
+  <div id="step2" class="hide">
+    <p class="ok" id="okmsg">تمام ✅</p>
+    <div id="files"></div>
+    <a id="open" class="btn ghost" target="_blank" rel="noopener">افتح الملف في المتصفح</a>
+    <p class="hint" id="dlhint"></p>
+  </div>
+
+  <div id="err" class="err hide"></div>
+
+  <div class="foot">محتاج كود؟ <a id="wa" href="https://wa.me/201005445395" target="_blank" rel="noopener">اشتري كود من مستر طارق على واتساب</a></div>
+</div>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbxXYovcjkuBZRRPxRzPYXOgMmnfCx7qiY5MsrNDwZ5n5chZbNGettphGXKOEFEwdsXe5Q/exec';
+var WA_MSG = 'عايز أشتري كود منهج تالتة ثانوي الترم التاني نسخة الأزهر';
+
+function el(id){ return document.getElementById(id); }
+
+function norm(s){
+  s = String(s || '');
+  var ar = '٠١٢٣٤٥٦٧٨٩', fa = '۰۱۲۳۴۵۶۷۸۹', o = '';
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charAt(i), a = ar.indexOf(c), f = fa.indexOf(c);
+    if (a >= 0) o += String(a);
+    else if (f >= 0) o += String(f);
+    else { var u = c.toUpperCase(); if ((u >= 'A' && u <= 'Z') || (u >= '0' && u <= '9')) o += u; }
+  }
+  return o;
+}
+
+function jsonp(params, done, timeoutMs){
+  var name = 'hasAPI_' + Math.floor(Math.random() * 1e9);
+  var s = document.createElement('script');
+  var finished = false;
+  var timer = setTimeout(function(){ finish({ ok:false, msg:'مشكلة في الاتصال. جرّب تاني بعد شوية.' }); }, timeoutMs || 40000);
+  function finish(r){
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    try { delete window[name]; } catch(e) { window[name] = undefined; }
+    if (s.parentNode) s.parentNode.removeChild(s);
+    done(r);
+  }
+  window[name] = function(r){ finish(r); };
+  s.onerror = function(){ finish({ ok:false, msg:'مشكلة في الاتصال. جرّب تاني بعد شوية.' }); };
+  var q = [];
+  for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) q.push(k + '=' + encodeURIComponent(params[k]));
+  s.src = API + '?' + q.join('&') + '&callback=' + name;
+  document.head.appendChild(s);
+}
+
+jsonp({ action:'config' }, function(r){
+  if (!r || !r.ok || !r.cfg) return;
+  var c = r.cfg;
+  if (c.title) { el('title').textContent = c.title; document.title = c.title; }
+  if (c.note) el('note').textContent = c.note;
+  if (c.sample) el('sample').href = c.sample;
+  if (c.sampleText) el('sample').textContent = c.sampleText;
+  if (c.whatsapp) el('wa').href = 'https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent(WA_MSG);
+});
+
+function b64blob(b64, type){
+  var bin = atob(b64), n = bin.length, arr = new Uint8Array(n);
+  for (var i = 0; i < n; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], {type: type || 'application/pdf'});
+}
+
+var busy = false;
+
+function fail(msg){
+  el('err').textContent = msg;
+  el('err').classList.remove('hide');
+  el('go').disabled = false;
+  el('go').textContent = 'افتح الملف';
+  busy = false;
+}
+
+el('go').addEventListener('click', function(){
+  if (busy) return;
+  el('err').classList.add('hide');
+  var c = norm(el('code').value);
+  if (c.length < 6) { fail('اكتب الكود كامل.'); return; }
+  busy = true;
+  el('go').disabled = true;
+  el('go').textContent = 'بنتأكد من الكود…';
+
+  jsonp({ action:'redeem', code:c, ua:navigator.userAgent }, function(r){
+    if (!r || !r.ok) { fail((r && r.msg) || 'حصلت مشكلة، جرّب تاني.'); return; }
+    var box = el('files');
+    box.innerHTML = '';
+    var first = null;
+    (r.files || []).forEach(function(f){
+      var url = URL.createObjectURL(b64blob(f.b64, f.mime));
+      var a = document.createElement('a');
+      a.className = 'btn';
+      a.textContent = 'تحميل ' + f.label;
+      a.href = url;
+      a.setAttribute('download', f.name);
+      box.appendChild(a);
+      if (!first) first = url;
+    });
+    if (first) el('open').href = first;
+    el('okmsg').textContent = r.msg || 'تمام ✅';
+    el('dlhint').textContent = r.hint || '';
+    el('step1').classList.add('hide');
+    el('step2').classList.remove('hide');
+    busy = false;
+  }, 90000);
+});
+
+el('code').addEventListener('keydown', function(e){
+  if (e.key === 'Enter') el('go').click();
+});
+</script>
+</body>
+</html>
