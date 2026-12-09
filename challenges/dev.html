@@ -507,7 +507,7 @@ function go(v){
   window.scrollTo(0,0);
   if(v==='screen') $('#back').style.display='none';
   if(v!=='screen'&&v!=='wheel'&&v!=='online') stopScreenTimer();
-  if(v==='board') loadBoard();
+  if(v==='board'){ $('#bdGrade').value=GRADE; loadBoard(); }
 }
 $('#back').onclick=()=>{ stopScreenTimer(); go('home'); };
 function resetScreen(){ stopScreenTimer(); $('#sc-play').style.display='none'; $('#sc-end').style.display='none'; $('#sc-setup').style.display='block'; sc=null; }
@@ -789,7 +789,7 @@ function onEnd(){
   $('#on-play').style.display='none'; $('#on-end').style.display='block';
   $('#onFinal').textContent=on.score;
   $('#onEmoji').textContent = on.right/on.qs.length>=.9?'🏆':on.right/on.qs.length>=.7?'🎉':on.right/on.qs.length>=.5?'👏':'💪';
-  $('#onSub').textContent=`${on.right} من ${on.qs.length} صح · ${on.name}`;
+  $('#onSub').textContent=`${AR(on.right)} من ${AR(on.qs.length)} صح · ${on.name}`;
   if(on.right/on.qs.length>=.7){ sfx.win(); confetti(120); }
   saveHistory(on);
   renderReview();
@@ -848,7 +848,7 @@ function renderHist(){
 }
 renderHist();
 function waText(o){
-  return `نتيجة تحدي ${BANK[GRADE].name}\nالاسم: ${o.name}\nالدرجة: ${o.score}\nصح: ${o.right} من ${o.qs.length}`;
+  return `نتيجة تحدي ${BANK[GRADE].name}\nالاسم: ${o.name}\nالدرجة: ${o.score}\nصح: ${AR(o.right)} من ${AR(o.qs.length)}`;
 }
 $('#onSend').onclick=()=>{
   const txt=encodeURIComponent(waText(on));
@@ -875,7 +875,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&a
 function difficulty(q){
   if(q.o.length===2) return 'easy';
   const L=q.q.length, m=Math.max.apply(null,q.o.map(function(o){return o.length;}));
-  if(L>=110||m>=45) return 'hard';
+  if(L>=85||m>=35) return 'hard';
   if(L<=60&&m<=25) return 'easy';
   return 'mid';
 }
@@ -1063,10 +1063,19 @@ $('#hwRes').onclick=function(){
     if(!d||!d.ok||!d.hw) throw new Error('bad');
     const rows=d.hw.rows||[];
     if(!rows.length){ box.innerHTML='<div class="small">لسه محدش حل الواجب ده.</div>'; return; }
+    const best={}, plays={};
+    rows.forEach(function(r){
+      const k=r.name||'—';
+      plays[k]=(plays[k]||0)+1;
+      if(!best[k]||r.score>best[k].score) best[k]=r;
+    });
+    const list=Object.keys(best).map(function(k){ return {name:k, score:best[k].score, right:best[k].right, total:best[k].total, plays:plays[k]}; });
+    list.sort(function(a,b){ return b.score-a.score; });
     box.innerHTML='';
-    rows.forEach(function(r,i){
+    list.forEach(function(r,i){
       const d2=document.createElement('div'); d2.className='li';
       d2.innerHTML='<span class="n">'+AR(i+1)+'</span><span>'+esc(r.name)+'</span>'+
+        (r.plays>1?'<span class="small" style="margin-inline-start:6px">'+AR(r.plays)+' محاولات</span>':'')+
         '<span class="small" style="margin-inline-start:6px">'+AR(r.right)+'/'+AR(r.total)+'</span>'+
         '<span class="v">'+AR(r.score)+'</span>';
       box.appendChild(d2);
@@ -1107,4 +1116,4 @@ function initHw(){
 })();
 </script>
 </body>
-</html>
+    </html>
