@@ -10,6 +10,9 @@ header{background:#1d4e89;color:#fff;text-align:center;padding:26px 16px;padding
 header h1{margin:0 0 6px;font-size:30px;font-weight:900}header p{margin:0;font-size:17px;opacity:.9}
 header .cr{margin:6px auto 0;font-size:12.5px;font-weight:700;line-height:1.45;max-width:340px;opacity:.92}
 header .ph{margin:3px 0 0;font-size:15px}header .ph a{color:#fff;text-decoration:none;font-weight:900;letter-spacing:.6px;direction:ltr;display:inline-block}
+.tabs{display:flex;gap:8px;margin:14px 0 6px}.tb{flex:1;padding:13px 8px;border:0;border-radius:12px;background:#e3eaf4;color:#1d4e89;font-weight:900;font-size:16px;font-family:inherit}.tb.on{background:#1d4e89;color:#fff}
+.bl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.bl a{flex:1 1 30%;text-align:center;background:#1d4e89;color:#fff;text-decoration:none;padding:12px 6px;border-radius:11px;font-size:14px;font-weight:700}
+.au{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}.au .tl{font-size:14px;color:#1d4e89;font-weight:900}.au .ti{font-size:13px;color:#5a6b82;direction:ltr;text-align:left;margin:2px 0 7px}.au audio{width:100%;height:34px}
 main{max-width:760px;margin:0 auto;padding:16px}
 h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:24px;font-weight:900;color:#1d4e89;margin:24px 0 10px;padding:8px 12px;background:#e3ecf7;border-radius:10px;text-align:center}
 .gr{margin-bottom:10px}.gr summary{cursor:pointer;list-style:none;background:#1d4e89;color:#fff;border-radius:10px;padding:13px 14px;font-size:19px;font-weight:900;font-family:'Hamdeen Bold',Cairo,sans-serif}
@@ -41,7 +44,8 @@ button.p.lk{background:#1d4e89}
 
 <header><h1>ومضة من الوحي</h1><p>الصف الأول الثانوي - فيديو لكل درس</p><p class="cr">منصة مستر طارق داود - خبير اللغة الإنجليزية وحاصل على شهادة CELTA من جامعة كامبريدج</p><p class="ph"><a href="tel:+201005445395">01005445395</a></p></header>
 <main>
-<h2 class="sec">أولى ثانوي</h2>
+<div class="tabs"><button class="tb on" type="button" data-t="v">الفيديوهات</button><button class="tb" type="button" data-t="b">الكتاب والصوتيات</button></div>
+<div id="pv"><h2 class="sec">أولى ثانوي</h2>
 <details class="gr"><summary>الوحدة ٢: أركان الإيمان</summary>
 <div class="les"><div class="t">Lesson 1 - The Existence and Oneness of Allah</div><div class="a">وجود الله وتوحيده</div><span class="s">قريباً</span></div>
 <div class="les"><div class="t">Lesson 2 - Belief in the Existence of Angels</div><div class="a">الإيمان بوجود الملائكة</div><span class="s">قريباً</span></div>
@@ -56,7 +60,39 @@ button.p.lk{background:#1d4e89}
 <div class="les"><div class="t">Lesson 3 - Obligatory Almsgiving (Zaka)</div><div class="a">الزكاة</div><span class="s">قريباً</span></div>
 <div class="les"><div class="t">Lesson 4 - Fasting (Sawm)</div><div class="a">الصوم</div><span class="s">قريباً</span></div>
 <div class="les"><div class="t">Lesson 5 - Pilgrimage (Hajj)</div><div class="a">الحج</div><span class="s">قريباً</span></div>
-</details>
+</details></div>
+<div id="pb" hidden><h2 class="sec">الكتاب والصوتيات</h2>
+<p class="note">الملفات من الموقع الرسمي للأزهر. الصوتيات لكل درس تحت.</p>
+<div class="bl"><a href="https://mtrl.azhar.gov.eg/education/2026/glimpse/A%20Glimpse%20of%20Revelation%20I.pdf" target="_blank" rel="noopener">كتاب الطالب</a><a href="https://mtrl.azhar.gov.eg/education/tg/T%20G%20-%20A%20Glimpse%20of%20Revelation%20I.pdf" target="_blank" rel="noopener">دليل المعلم</a><a href="https://mtrl.azhar.gov.eg/education/sounds/sounds/A%20Glimpse%20of%20Revelation/A%20Glimpse%20of%20Revelation%20I.rar" target="_blank" rel="noopener">صوتيات الكتاب</a></div>
+<details class="gr"><summary>صوتيات الكتاب - 27 درس</summary>
+<div class="au"><div class="tl">الوحدة ١ · الدرس ١ (p2)</div><div class="ti">The Concept of Religion</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un1-l1-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ١ · الدرس ٢ (p6)</div><div class="ti">The Purpose of True Religion</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un1-l2-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ١ · الدرس ٣ (p11)</div><div class="ti">The Islamic Concept of Religion</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un1-l3-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٢ · الدرس ١ (p17)</div><div class="ti">The Existence and Oneness of Allah</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un2-l1-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٢ · الدرس ٢ (p22)</div><div class="ti">Belief in the Existence of Angels</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un2-l2-b.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٢ · الدرس ٣ (p27)</div><div class="ti">Belief in the Divine Books</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un2-l3-b.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٢ · الدرس ٤ (p33)</div><div class="ti">Belief in Allah&#x27;s Messengers</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un2-l4-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٢ · الدرس ٥ (p39)</div><div class="ti">Belief in the Last Day</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un2-l5-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٢ · الدرس ٦ (p45)</div><div class="ti">The Divine Decree</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un2-l6-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٣ · الدرس ١ (p51)</div><div class="ti">The Profession of Faith - Shahāda</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un3-l1-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٣ · الدرس ٢ (p56)</div><div class="ti">Prayer - Ṣalāh</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un3-l2-b.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٣ · الدرس ٣ (p61)</div><div class="ti">Obligatory Almsgiving - Zakāh</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un3-l3-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٣ · الدرس ٤ (p66)</div><div class="ti">Fasting - Ṣawm</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un3-l4-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٣ · الدرس ٥ (p71)</div><div class="ti">Pilgrimage - Hajj</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un3-l5-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٤ · الدرس ١ (p78)</div><div class="ti">Sources of Islamic Law - Shariā</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un4-l1-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٤ · الدرس ٢ (p83)</div><div class="ti">The Prophet&#x27;s Tradition - The Sunna</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un4-l2-b.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٤ · الدرس ٣ (p87)</div><div class="ti">Consensus - Ijmāʾ</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un4-l3-b.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٤ · الدرس ٤ (p91)</div><div class="ti">Analogical Reasoning - Qiyās</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un4-l4-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٤ · الدرس ٥ (p95)</div><div class="ti">The Other Sources of Islamic law</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un4-l5-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٥ · الدرس ١ (p100)</div><div class="ti">Honesty</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un5-l1-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٥ · الدرس ٢ (p105)</div><div class="ti">Truthfulness</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un5-l2-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٥ · الدرس ٣ (p110)</div><div class="ti">Striving for Excellence</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un5-l3-b.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٥ · الدرس ٤ (p115)</div><div class="ti">Commitment to Mutual Respect</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un5-l4-b.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٦ · الدرس ١ (p121)</div><div class="ti">Prophet Abraham - Father of Prophets</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un6-l1-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٦ · الدرس ٢ (p126)</div><div class="ti">Abu Hurayrah</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un6-l2-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٦ · الدرس ٣ (p132)</div><div class="ti">Mother of the Believers</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un6-l3-a.mp3"></audio></div>
+<div class="au"><div class="tl">الوحدة ٦ · الدرس ٤ (p138)</div><div class="ti">The Sultan of Scholars</div><audio controls preload="none" src="/mr-tarek-platform/books/audio/glimpse1/un6-l4-a.mp3"></audio></div>
+</details></div>
 <a class="bk" href="../">كل الصفوف</a>
 <a class="bk" href="../../">رجوع للمنصة</a>
 <div class="pl" id="pl"><div class="plbox">
@@ -109,5 +145,6 @@ document.getElementById('lks').addEventListener('click',redeem);
 document.getElementById('lki').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();redeem();}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePlayer();closeLock();}});
 markOpen();
+document.querySelectorAll('button.tb').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('button.tb').forEach(function(x){x.classList.remove('on');});b.classList.add('on');var v=(b.dataset.t==='v');var pv=document.getElementById('pv'),pb=document.getElementById('pb');if(pv)pv.hidden=!v;if(pb)pb.hidden=v;window.scrollTo(0,0);});});
 </script>
 </main></body></html>
