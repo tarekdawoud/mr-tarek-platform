@@ -76,15 +76,25 @@ function ck(g){return 'wamda_ids_'+g;}
 function ids(g){try{return JSON.parse(sessionStorage.getItem(ck(g))||'{}');}catch(e){return {};}}
 function openLock(g,o){pending={g:g,o:o};document.getElementById('lke').textContent='';document.getElementById('lki').value='';document.getElementById('lks').disabled=false;document.getElementById('lk').classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('lki').focus();},60);}
 function closeLock(){document.getElementById('lk').classList.remove('on');document.body.style.overflow='';}
-function markOpen(){var m={};document.querySelectorAll('button.p.lk').forEach(function(b){var g=b.dataset.g;if(!m[g])m[g]=ids(g);if(m[g][b.dataset.l]){b.textContent='شاهد الفيديو';b.classList.remove('lk');b.dataset.f=m[g][b.dataset.l];}});}
+function cards(g){return [].slice.call(document.querySelectorAll('button.p.lk[data-g="'+g+'"]')).sort(function(a,b){return Number(a.dataset.l)-Number(b.dataset.l);});}
+function mapIds(j,g){var v=(j&&(j.videos||j.ids||j.fileIds))||null;var want={};var out={};
+ cards(g).forEach(function(b){want[String(b.dataset.l)]=1;});
+ if(!v||typeof v!=='object')return out;
+ Object.keys(v).forEach(function(k){var e=v[k];if(!e||typeof e!=='object')return;
+  var o=(e.order!=null?e.order:(e.lesson!=null?e.lesson:(e.l!=null?e.l:null)));
+  var id=(e.file_id||e.fileId||e.id||null);
+  if(o==null||!id)return;o=String(o);
+  if(want[o])out[o]=String(id);});
+ return out;}
+function markOpen(){document.querySelectorAll('button.p.lk').forEach(function(b){var g=b.dataset.g;var m=ids(g);if(m[b.dataset.l]){b.textContent='شاهد الفيديو';b.classList.remove('lk');b.dataset.f=m[b.dataset.l];}});}
 function redeem(){var p=pending;if(!p)return;var e=document.getElementById('lke');var code=(document.getElementById('lki').value||'').trim();if(!code){e.textContent='اكتب الكود الأول.';return;}
 e.textContent='جاري التحقق...';document.getElementById('lks').disabled=true;
 var cb='wamda_cb_'+Math.floor(Math.random()*1e9);var done=false;var sc=document.createElement('script');
 function finish(res){if(done)return;done=true;try{delete window[cb];}catch(x){window[cb]=null;}if(sc.parentNode)sc.parentNode.removeChild(sc);document.getElementById('lks').disabled=false;handle(res);}
-function handle(j){j=j||{};var v=j.videos||j.ids||j.fileIds||null;var norm={};
- if(v&&typeof v==='object'){Object.keys(v).forEach(function(k){var val=v[k];if(val&&typeof val==='object'){val=val.id||val.file_id||val.fileId;}if(val)norm[String(k)]=String(val);});}
- if(j.ok!==false&&Object.keys(norm).length){sessionStorage.setItem(ck(p.g),JSON.stringify(norm));closeLock();markOpen();if(norm[p.o]){openPlayer(norm[p.o]);}else{e.textContent='الكود صح، بس الدرس ده لسه مش متاح.';}
- }else{e.textContent=(j&&(j.message||j.error))?(j.message||j.error):'الكود غير صحيح.';}}
+function handle(j){j=j||{};var e2=document.getElementById('lke');var norm=mapIds(j,p.g);
+ if(j.ok!==false&&Object.keys(norm).length){sessionStorage.setItem(ck(p.g),JSON.stringify(norm));closeLock();markOpen();if(norm[p.o]){openPlayer(norm[p.o]);}else{e2.textContent='الكود صح، بس الدرس ده لسه مش متاح.';}}
+ else if(j.ok!==false){e2.textContent='الكود صح، بس في مشكلة في ترتيب الدروس. كلم مستر طارق.';}
+ else{e2.textContent=(j&&(j.message||j.error))?(j.message||j.error):'الكود غير صحيح.';}}
 window[cb]=finish;
 sc.onerror=function(){finish({ok:false,error:'تعذر الاتصال. جرب تاني.'});};
 sc.src=WAMDA.endpoint+'?grade='+encodeURIComponent(p.g)+'&code='+encodeURIComponent(code)+'&callback='+cb;
