@@ -27,6 +27,14 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:24px;font-weight:90
 .bk{display:block;text-align:center;text-decoration:none;padding:12px;margin-top:18px;font-size:18px;font-weight:900;background:#1d4e89;color:#fff;border-radius:8px}
 .glink{display:block;text-decoration:none;background:#0f7b57;color:#fff;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:20px;font-weight:900}
 .glink small{display:block;font-size:14px;font-weight:700;opacity:.9;margin-top:4px}
+.lkbox{width:100%;max-width:420px;background:#fff;border-radius:14px;padding:20px 18px;position:relative;text-align:center}
+.lkbox h3{margin:6px 0 6px;font-size:22px;color:#1d4e89}
+.lkbox p{margin:0 0 12px;font-size:15px;color:#667;font-weight:700;line-height:1.5}
+.lkbox input{width:100%;box-sizing:border-box;border:2px solid #cfd8e3;border-radius:9px;padding:12px;font-size:19px;font-family:inherit;font-weight:900;text-align:center;letter-spacing:2px}
+.lke{min-height:20px;margin:8px 0;font-size:14px;color:#b0543a;font-weight:900}
+.lkb{width:100%;border:0;border-radius:9px;background:#0f7b57;color:#fff;padding:13px;font-size:17px;font-weight:900;font-family:inherit;cursor:pointer}
+.lkb[disabled]{opacity:.6}
+button.p.lk{background:#1d4e89}
 </style></head><body>
 
 <header><h1>ومضة من الوحي</h1><p>الصف الثاني الثانوي - فيديو لكل درس</p></header>
@@ -51,10 +59,41 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:24px;font-weight:90
 <button class="plx" type="button" onclick="closePlayer()" aria-label="إغلاق">✕</button>
 <div class="plwrap"><iframe id="plf" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="فيديو الدرس"></iframe></div>
 </div></div>
+<div class="pl" id="lk"><div class="lkbox">
+<button class="plx" type="button" onclick="closeLock()" aria-label="إغلاق">✕</button>
+<h3>ادخل الكود</h3>
+<p>الكود بيفتح كل دروس الصف المدفوعة في الزيارة دي.</p>
+<input id="lki" type="text" autocomplete="off" autocapitalize="characters" placeholder="الكود">
+<div class="lke" id="lke"></div>
+<button class="lkb" type="button" id="lks">فتح الدرس</button>
+</div></div>
 <script>
+var WAMDA={endpoint:"https://script.google.com/macros/s/AKfycbxkMNcaVOwhPeX3pGbYHwqZpLMzW_8zPTmpw8-D_mYvuGHISvEmNNBK1E4a4_04soK0Fw/exec",free:2,on:true};
+var pending=null;
 function openPlayer(id){var f=document.getElementById('plf');f.src='https://drive.google.com/file/d/'+id+'/preview';document.getElementById('pl').classList.add('on');document.body.style.overflow='hidden';}
 function closePlayer(){var f=document.getElementById('plf');f.src='';document.getElementById('pl').classList.remove('on');document.body.style.overflow='';}
-document.addEventListener('click',function(e){var b=e.target.closest('button.p');if(b&&b.dataset.f){openPlayer(b.dataset.f);}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePlayer();}});
+function ck(g){return 'wamda_ids_'+g;}
+function ids(g){try{return JSON.parse(sessionStorage.getItem(ck(g))||'{}');}catch(e){return {};}}
+function openLock(g,o){pending={g:g,o:o};document.getElementById('lke').textContent='';document.getElementById('lki').value='';document.getElementById('lks').disabled=false;document.getElementById('lk').classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('lki').focus();},60);}
+function closeLock(){document.getElementById('lk').classList.remove('on');document.body.style.overflow='';}
+function markOpen(){var m={};document.querySelectorAll('button.p.lk').forEach(function(b){var g=b.dataset.g;if(!m[g])m[g]=ids(g);if(m[g][b.dataset.l]){b.textContent='شاهد الفيديو';b.classList.remove('lk');b.dataset.f=m[g][b.dataset.l];}});}
+function redeem(){var p=pending;if(!p)return;var e=document.getElementById('lke');var code=(document.getElementById('lki').value||'').trim();if(!code){e.textContent='اكتب الكود الأول.';return;}
+e.textContent='جاري التحقق...';document.getElementById('lks').disabled=true;
+var cb='wamda_cb_'+Math.floor(Math.random()*1e9);var done=false;var sc=document.createElement('script');
+function finish(res){if(done)return;done=true;try{delete window[cb];}catch(x){window[cb]=null;}if(sc.parentNode)sc.parentNode.removeChild(sc);document.getElementById('lks').disabled=false;handle(res);}
+function handle(j){j=j||{};var v=j.videos||j.ids||j.fileIds||null;var norm={};
+ if(v&&typeof v==='object'){Object.keys(v).forEach(function(k){var val=v[k];if(val&&typeof val==='object'){val=val.id||val.file_id||val.fileId;}if(val)norm[String(k)]=String(val);});}
+ if(j.ok!==false&&Object.keys(norm).length){sessionStorage.setItem(ck(p.g),JSON.stringify(norm));closeLock();markOpen();if(norm[p.o]){openPlayer(norm[p.o]);}else{e.textContent='الكود صح، بس الدرس ده لسه مش متاح.';}
+ }else{e.textContent=(j&&(j.message||j.error))?(j.message||j.error):'الكود غير صحيح.';}}
+window[cb]=finish;
+sc.onerror=function(){finish({ok:false,error:'تعذر الاتصال. جرب تاني.'});};
+sc.src=WAMDA.endpoint+'?grade='+encodeURIComponent(p.g)+'&code='+encodeURIComponent(code)+'&callback='+cb;
+document.body.appendChild(sc);
+setTimeout(function(){finish({ok:false,error:'الاتصال بطيء. جرب تاني.'});},20000);}
+document.addEventListener('click',function(e){var b=e.target.closest('button.p');if(!b)return;if(b.dataset.f){openPlayer(b.dataset.f);return;}if(b.dataset.l){var g=b.dataset.g,o=b.dataset.l;var m=ids(g);if(m[o]){openPlayer(m[o]);}else{openLock(g,o);}}});
+document.getElementById('lks').addEventListener('click',redeem);
+document.getElementById('lki').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();redeem();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePlayer();closeLock();}});
+markOpen();
 </script>
 </main></body></html>
