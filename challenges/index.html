@@ -291,13 +291,14 @@ const AR = n => String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const LETTERS = ['A','B','C','D'];
 const catOf = q => q.k;
 
+const nCats = n => n===1 ? 'قسم واحد' : AR(n)+' أقسام';
 function selectGrade(g){
   GRADE=g; const B=BANK[g]; QUESTIONS=B.qs; CATS=B.cats; pools={};
   CATS.forEach(c=>pools[c.key]=shuffle(QUESTIONS.filter(q=>q.k===c.key)));
   try{localStorage.setItem('hasti_ch_grade',g);}catch(e){}
   $('#gradeSub').textContent=B.name+' — إنجليزي';
-  $('#homeInfo').textContent=AR(QUESTIONS.length)+' سؤال من بنك أسئلة '+B.name+'، في '+AR(CATS.length)+' أقسام. اختار طريقة اللعب.';
-  $('#wheelInfo').textContent=AR(CATS.length)+' أقسام · '+CATS.map(c=>c.name).join(' / ');
+  $('#homeInfo').textContent=AR(QUESTIONS.length)+' سؤال من بنك أسئلة '+B.name+'، في '+nCats(CATS.length)+'. اختار طريقة اللعب.';
+  $('#wheelInfo').textContent=nCats(CATS.length)+' · '+CATS.map(c=>c.name).join(' / ');
   $$('.gbtn').forEach(b=>b.classList.toggle('on',b.dataset.g===g));
   const nq=$('#nQ'); [...nq.options].forEach(o=>{ o.disabled=+o.value>QUESTIONS.length; });
   if(+nq.value>QUESTIONS.length){ nq.value=[...nq.options].filter(o=>!o.disabled).pop().value; }
@@ -689,4 +690,4 @@ addEventListener('keydown',e=>{
 })();
 </script>
 </body>
-</html>
+  </html>
