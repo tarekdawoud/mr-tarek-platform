@@ -224,6 +224,19 @@ th,td{white-space:normal;word-break:break-word}
   </section>
 </main>
 
+  <!-- ===== payments ===== -->
+  <section id="vPay" class="hide">
+    <div class="card">
+      <h2>المصاريف</h2>
+      <label>الصف</label><select id="payGradeSel"></select>
+      <label>المجموعة</label><select id="payGroupSel"></select>
+      <button class="btn alt" id="payGo2">اعرض طلاب المجموعة</button>
+      <div class="msg" id="payMsg2"></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="payAll">الكل دفع</button></div>
+      <div id="payList"></div>
+    </div>
+  </section>
+
 <nav class="noprint">
   <button data-v="Scan" class="on"><b>▣</b>مسح</button>
   <button data-v="Att"><b>✓</b>حضور</button>
@@ -232,6 +245,7 @@ th,td{white-space:normal;word-break:break-word}
   <button data-v="Stats"><b>▤</b>أرقام</button>
   <button data-v="Plan"><b>⚙</b>إعدادات</button>
   <button data-v="Sched"><b>▦</b>جدول</button>
+  <button data-v="Pay"><b>£</b>مصاريف</button>
 </nav>
 
 <script>
@@ -285,7 +299,7 @@ function start(){
   api('meta',{},function(m){
     if(m.error){ say('lockMsg',m.error,'err'); logout(); return }
     S.meta=m;
-    fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade'); fillGrades('plGrade'); fillGrades('asGradeSel'); fillGrades('pickGrade'); fillGrades('scGrade'); fillNewGroups();
+    fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade'); fillGrades('plGrade'); fillGrades('asGradeSel'); fillGrades('pickGrade'); fillGrades('scGrade'); fillGrades('payGradeSel'); fillNewGroups();
     api('plans',{},function(pd){
       if(pd&&pd.list){ S.plansAll={}; for(var i=0;i<pd.list.length;i++){ S.plansAll[pd.list[i].group]={sys:pd.list[i].sys,amount:pd.list[i].amount,days:pd.list[i].days,time:pd.list[i].time}; } }
     });
@@ -300,7 +314,7 @@ function start(){
 
 /* ---------- views ---------- */
 function show(v){
-  ['Lock','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu'].forEach(function(k){
+  ['Lock','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay'].forEach(function(k){
     var e=$('v'+k); if(e) e.className=(k===v?'':'hide');
   });
   var nav=document.querySelectorAll('nav button');
@@ -804,6 +818,52 @@ $('logGo').onclick=function(){
 };
 
 /* ---------- group plans ---------- */
+/* ---------- payments tab ---------- */
+$('payGradeSel').onchange=function(){ fillGroups('payGradeSel','payGroupSel') };
+$('payGroupSel').onchange=function(){ $('payList').innerHTML=''; say('payMsg2','') };
+function payLoad(){
+  var g=$('payGradeSel').value, gr=$('payGroupSel').value;
+  if(!gr){ say('payMsg2','اختار المجموعة الأول','err'); return }
+  say('payMsg2','بيجيب الطلاب...');
+  api('paylist',{grade:g,group:gr},function(d){
+    if(d.error){ say('payMsg2',d.error,'err'); return }
+    S.payList=d;
+    var h='<div class="small" style="margin:6px 0">عدد الطلاب: <b>'+d.count+'</b> — الشهر: '+esc(d.month)+
+      (d.cfgAmount?(' — مبلغ المجموعة: '+d.cfgAmount):' — مبلغ المجموعة مش متسجل')+'</div>';
+    for(var i=0;i<d.list.length;i++){
+      var x=d.list[i];
+      h+='<div class="row" style="align-items:center;border-bottom:1px solid #eee;padding:6px 0">'+
+         '<div style="flex:1"><div style="font-weight:700">'+esc(x.name)+'</div>'+
+         '<div class="small">'+esc(x.sys)+' — '+(x.amount?x.amount+' جنيه':'مفيش مبلغ')+(x.fromGroup?' (من المجموعة)':'')+
+         (x.paid?(' — مدفوع '+x.paid):'')+(x.due>0?(' — عليه '+x.due):'')+'</div></div>'+
+         (x.done?'<span class="small" style="color:#1a7f37;font-weight:700">دفع ✓</span>':'<button class="btn sm payOne" data-n="'+esc(x.name)+'">دفع</button>')+
+         '</div>';
+    }
+    $('payList').innerHTML=h;
+    say('payMsg2','');
+    var bs=$('payList').querySelectorAll('.payOne');
+    for(var j=0;j<bs.length;j++){ bs[j].onclick=function(){ payRun('one',this.getAttribute('data-n')) } }
+  });
+}
+function payRun(mode,name){
+  var g=$('payGradeSel').value, gr=$('payGroupSel').value;
+  var d=S.payList||{list:[]};
+  if(mode==='all'){
+    var todo=[],total=0;
+    for(var i=0;i<d.list.length;i++){ if(!d.list[i].done&&d.list[i].amount){ todo.push(d.list[i]); total+=d.list[i].amount } }
+    if(!todo.length){ say('payMsg2','كل الطلاب دافعين أو مفيش مبالغ متسجلة','err'); return }
+    if(!confirm('هتسجل دفعة لـ '+todo.length+' طالب بإجمالي '+total+' جنيه. تكمل؟')) return;
+  }
+  say('payMsg2','بيسجل...');
+  api('payrun',{grade:g,group:gr,mode:mode,name:name||''},function(r){
+    if(r.error){ say('payMsg2',r.error,'err'); return }
+    say('payMsg2',r.msg+(r.skipped&&r.skipped.length?(' — اتخطى: '+r.skipped.length+' طالب من غير مبلغ'):''),'ok');
+    payLoad();
+  });
+}
+$('payGo2').onclick=payLoad;
+$('payAll').onclick=function(){ payRun('all') };
+
 $('plGo').onclick=function(){
   var g=$('plGrade').value; if(!g){ say('plMsg','اختار الصف','err'); return }
   say('plMsg','بيجيب المجموعات...');
