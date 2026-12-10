@@ -61,6 +61,7 @@ th,td{white-space:normal;word-break:break-word}
   <h1>لوحة مستر طارق <span class="who" id="who"></span></h1>
   <button id="mAssist" class="noprint">مساعدين</button>
   <button id="out" class="noprint">خروج</button>
+  <span id="netChip" class="hide" style="position:absolute;top:6px;left:8px;background:#fff;color:#0b3d6b;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:700"></span>
 </header>
 
 <main>
@@ -259,42 +260,147 @@ function say(id,t,cls){var e=$(id);if(e){e.textContent=t||'';e.className='msg '+
 function store(){try{localStorage.setItem('hasti_admin',JSON.stringify({token:S.token,name:S.name,role:S.role}))}catch(e){}}
 function unstore(){try{localStorage.removeItem('hasti_admin')}catch(e){}}
 
-function api(act,params,cb){
+/* ---------- أوفلاين: IndexedDB + طابور مزامنة ---------- */
+var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'paylist':1};
+function uid_(){ return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
+function idb_(){
+  return new Promise(function(res,rej){
+    var r=indexedDB.open('hasti-db',1);
+    r.onupgradeneeded=function(e){ var d=e.target.result;
+      if(!d.objectStoreNames.contains('q')) d.createObjectStore('q',{keyPath:'id'});
+      if(!d.objectStoreNames.contains('kv')) d.createObjectStore('kv');
+    };
+    r.onsuccess=function(){ res(r.result) };
+    r.onerror=function(){ rej(r.error) };
+  });
+}
+function qPut(rec){ return idb_().then(function(d){ return new Promise(function(res,rej){ var t=d.transaction('q','readwrite'); t.objectStore('q').put(rec); t.oncomplete=function(){res(1)}; t.onerror=function(){rej(t.error)} }) }) }
+function qAll(){ return idb_().then(function(d){ return new Promise(function(res,rej){ var t=d.transaction('q','readonly'); var rq=t.objectStore('q').getAll(); rq.onsuccess=function(){res(rq.result||[])}; rq.onerror=function(){rej(rq.error)} }) }) }
+function qDel(id){ return idb_().then(function(d){ return new Promise(function(res,rej){ var t=d.transaction('q','readwrite'); t.objectStore('q').delete(id); t.oncomplete=function(){res(1)}; t.onerror=function(){rej(t.error)} }) }) }
+function kvSet(k,v){ return idb_().then(function(d){ return new Promise(function(res,rej){ var t=d.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); t.oncomplete=function(){res(1)}; t.onerror=function(){rej(t.error)} }) }) }
+function kvGet(k){ return idb_().then(function(d){ return new Promise(function(res,rej){ var t=d.transaction('kv','readonly'); var rq=t.objectStore('kv').get(k); rq.onsuccess=function(){res(rq.result)}; rq.onerror=function(){rej(rq.error)} }) }) }
+
+function pend_(){
+  qAll().then(function(q){
+    var c=$('netChip'); if(!c) return;
+    var n=q.length, off=(navigator.onLine===false);
+    if(!n&&!off){ c.className='hide'; return }
+    c.className='';
+    c.textContent=(off?'أوفلاين':'')+(off&&n?' · ':'')+(n?('هيتزامن '+n):'');
+  }).catch(function(){});
+}
+function jsonp_(act,params,cb){
+  var name='hcb'+Math.floor(Math.random()*1e9);
+  var q='?api=2&act='+encodeURIComponent(act)+'&callback='+name+'&token='+encodeURIComponent(S.token);
+  for(var k in (params||{})){ if(params[k]!==undefined&&params[k]!==null) q+='&'+k+'='+encodeURIComponent(params[k]); }
+  var sc=document.createElement('script'); var done=false;
+  function fin(d){ if(done) return; done=true; try{ delete window[name] }catch(e){ window[name]=null } if(sc.parentNode) sc.parentNode.removeChild(sc); cb(d) }
+  window[name]=function(d){ fin(d||{error:'مفيش رد'}) };
+  sc.onerror=function(){ fin(null) };
+  sc.src=API+q; document.body.appendChild(sc);
+  setTimeout(function(){ fin(null) },45000);
+}
+function send_(act,params,cb){
   var q='?api=2&act='+encodeURIComponent(act)+'&token='+encodeURIComponent(S.token);
   for(var k in (params||{})){ if(params[k]!==undefined&&params[k]!==null) q+='&'+k+'='+encodeURIComponent(params[k]); }
   var x=new XMLHttpRequest();
   x.open('GET',API+q,true); x.timeout=45000;
   x.onload=function(){
     var d=null;
-    try{ d=JSON.parse(x.responseText); }catch(e){ d={error:'رد غير مفهوم من السيرفر'} }
-    if(d&&d.auth){ logout(); return; }
-    cb(d||{error:'مفيش رد'});
+    try{ d=JSON.parse(x.responseText); }catch(e){}
+    if(!d){ jsonp_(act,params,function(d2){ if(!d2){ cb(null,true); return } if(d2.auth){ logout(); return } cb(d2,false) }); return }
+    if(d&&d.auth){ logout(); return }
+    cb(d,false);
   };
-  x.onerror=function(){ cb({error:'مشكلة في النت، جرّب تاني'}) };
-  x.ontimeout=function(){ cb({error:'السيرفر اتأخر، جرّب تاني'}) };
+  x.onerror=function(){ jsonp_(act,params,function(d2){ if(!d2){ cb(null,true); return } if(d2.auth){ logout(); return } cb(d2,false) }) };
+  x.ontimeout=function(){ jsonp_(act,params,function(d2){ if(!d2){ cb(null,true); return } if(d2.auth){ logout(); return } cb(d2,false) }) };
   x.send();
 }
+function api(act,params,cb){
+  params=params||{};
+  var isRead=!!READ_ACTS[act];
+  if(!isRead){ params.uid=params.uid||uid_() }
+  var ck='c:'+act+':'+JSON.stringify(params);
+  if(isRead&&navigator.onLine===false){
+    kvGet(ck).then(function(v){ if(v){ v.cached=1; cb(v); return } cb({error:'محتاج نت للجزء ده',offline:1}) }).catch(function(){ cb({error:'محتاج نت للجزء ده',offline:1}) });
+    return;
+  }
+  send_(act,params,function(d,netErr){
+    if(netErr){
+      if(!isRead){
+        qPut({id:params.uid,act:act,params:params,ts:Date.now()}).then(function(){ pend_(); cb({ok:1,queued:1,msg:'اتسجل على الجهاز، هيتزامن أول ما النت يرجع'}) });
+        return;
+      }
+      kvGet(ck).then(function(v){ if(v){ v.cached=1; cb(v); return } cb({error:'مشكلة في النت، جرّب تاني'}) }).catch(function(){ cb({error:'مشكلة في النت، جرّب تاني'}) });
+      return;
+    }
+    if(isRead&&d&&!d.error){ kvSet(ck,d).catch(function(){}); }
+    cb(d||{error:'مفيش رد'});
+  });
+}
+var syncing=false;
+function syncNow(){
+  if(syncing||navigator.onLine===false) return;
+  syncing=true;
+  qAll().then(function(q){
+    if(!q.length){ syncing=false; pend_(); return }
+    q.sort(function(a,b){ return a.ts-b.ts });
+    var i=0;
+    function next(){
+      if(i>=q.length){ syncing=false; pend_(); return }
+      var it=q[i++];
+      send_(it.act,it.params,function(d,netErr){
+        if(netErr){ syncing=false; pend_(); return }
+        if(d&&d.auth){ syncing=false; pend_(); say('lockMsg','لازم تدخل تاني عشان المزامنة','err'); return }
+        if(d&&d.error){ it.lastErr=d.error; qPut(it); i=q.length; syncing=false; pend_(); return }
+        qDel(it.id).then(next);
+      });
+    }
+    next();
+  }).catch(function(){ syncing=false });
+}
+window.addEventListener('online',function(){ pend_(); syncNow() });
+window.addEventListener('offline',function(){ pend_() });
 
 /* ---------- login ---------- */
+function hashCode_(c){ var h=5381; c=String(c||''); for(var i=0;i<c.length;i++){ h=((h<<5)+h+c.charCodeAt(i))|0 } return 'h'+(h>>>0) }
 function login(code){
   say('lockMsg','بيدخل...');
-  api('login',{},function(){});
-  var x=new XMLHttpRequest();
-  x.open('GET',API+'?api=2&act=login&code='+encodeURIComponent(code),true); x.timeout=45000;
-  x.onload=function(){
-    var d=null; try{ d=JSON.parse(x.responseText); }catch(e){}
-    if(!d){ say('lockMsg','رد غير مفهوم، جرّب تاني','err'); return }
+  var saved=null; try{ saved=JSON.parse(localStorage.getItem('hasti_login')||'null') }catch(e){}
+  if(navigator.onLine===false){
+    if(saved&&saved.h===hashCode_(code)&&saved.token){
+      S.token=saved.token; S.name=saved.name||''; S.role=saved.role||'admin'; store();
+      $('lockCode').value='';
+      start();
+      setTimeout(function(){ say('lockMsg','داخل أوفلاين — البيانات هتتزامن لما النت يرجع','ok') },600);
+      return;
+    }
+    say('lockMsg','مفيش نت، والكود ده مش محفوظ على الجهاز','err'); return;
+  }
+  var done=false;
+  function ok(d){
+    if(done) return; done=true;
+    if(!d){ 
+      if(saved&&saved.h===hashCode_(code)&&saved.token){ S.token=saved.token; S.name=saved.name||''; S.role=saved.role||'admin'; store(); $('lockCode').value=''; start(); return }
+      say('lockMsg','مشكلة في النت، جرّب تاني','err'); return;
+    }
     if(d.error){ say('lockMsg',d.error,'err'); return }
     S.token=d.token; S.name=d.name||''; S.role=d.role||'admin'; store();
+    try{ localStorage.setItem('hasti_login',JSON.stringify({h:hashCode_(code),token:d.token,name:S.name,role:S.role})) }catch(e){}
     $('lockCode').value='';
     start();
-  };
-  x.onerror=function(){ say('lockMsg','مشكلة في النت','err') };
+  }
+  var x=new XMLHttpRequest();
+  x.open('GET',API+'?api=2&act=login&code='+encodeURIComponent(code),true); x.timeout=25000;
+  x.onload=function(){ var d=null; try{ d=JSON.parse(x.responseText) }catch(e){}; ok(d) };
+  x.onerror=function(){ jsonp_('login',{code:code},function(d){ ok(d) }) };
+  x.ontimeout=function(){ jsonp_('login',{code:code},function(d){ ok(d) }) };
   x.send();
 }
 function logout(){ S.token='';S.name='';S.role='';S.meta=null;unstore(); $('who').textContent=''; show('Lock') }
 
 function start(){
+  pend_(); setTimeout(function(){ syncNow() },1500);
   $('who').textContent=S.name?('— '+S.name+' · 01005445395'+(S.role==='admin'?' (أدمن)':' (مساعد)')):'';
   api('meta',{},function(m){
     if(m.error){ say('lockMsg',m.error,'err'); logout(); return }
@@ -834,7 +940,7 @@ function payLoad(){
       var x=d.list[i];
       h+='<div class="row" style="align-items:center;border-bottom:1px solid #eee;padding:6px 0">'+
          '<div style="flex:1"><div style="font-weight:700">'+esc(x.name)+'</div>'+
-         '<div class="small">'+esc(x.sys)+' — '+(x.amount?x.amount+' جنيه':'مفيش مبلغ')+(x.fromGroup?' (من المجموعة)':'')+
+         '<div class="small">'+esc(x.sys)+' — '+(x.amount?x.amount+' جنيه':'مفيش مبلغ')+(x.fromGroup?' (من المجموعة)':'')+(x.fromLedger?' (آخر مبلغ متسجل)':'')+
          (x.paid?(' — مدفوع '+x.paid):'')+(x.due>0?(' — عليه '+x.due):'')+'</div></div>'+
          (x.done?'<span class="small" style="color:#1a7f37;font-weight:700">دفع ✓</span>':'<button class="btn sm payOne" data-n="'+esc(x.name)+'">دفع</button>')+
          '</div>';
