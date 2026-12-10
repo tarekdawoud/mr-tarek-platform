@@ -1,0 +1,35 @@
+name: fetch-timetables
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download azhar timetables
+        run: |
+          set -euo pipefail
+          mkdir -p timetables/azhar
+          cd timetables/azhar
+          dl () { curl -sSL --retry 3 --max-time 300 -o "$2" "https://drive.google.com/uc?export=download&id=$1"; }
+          dl 12UmTpJYjEH434OtZw_CVecSjlgIQyTz2 azhar-primary-4.jpg
+          dl 1IdqN6dd34b1smjevFmzQrXhEG2V9n5ZI azhar-primary-5.jpg
+          dl 1teOYAFzP0vXvzCEilcDOgmqIutBl3NMz azhar-primary-6.jpg
+          dl 1m43ZzfoXXoKpnh-2tEzZKoelH2UPiILh azhar-prep-1.jpg
+          dl 1uFZNJnsp8m7-wXoYoamyM4UKEPppUBZ2 azhar-prep-2.jpg
+          dl 1N26DAqFggUvJtGlveLe2IwQUAsRvjJAW azhar-prep-3.jpg
+          dl 1JHLgXvY8YTiMCtK7YGVROkjgi33wM4ZZ azhar-prep-3-qualifying.jpg
+          dl 1Ud3nYu-9VnxuoCKqBhVc9HuVfbYZ0fhB azhar-sec-1-bacc.jpg
+          dl 1Y0XSaA_KorBzIZSNh4FZCKXxbYOE1Hgt azhar-sec-2-science.jpg
+          dl 1TGkyHkMhng17FmtuEkwnRBk4V9XhGPA5 azhar-sec-2-arts.jpg
+          ls -l
+          file azhar-prep-3.jpg
+      - name: Commit
+        run: |
+          git config user.name "assets-bot"
+          git config user.email "assets-bot@users.noreply.github.com"
+          git add timetables/azhar
+          git commit -m "Add Azhar term-1 timetables 2026/2027" || echo "nothing to commit"
+          git push
