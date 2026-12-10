@@ -353,7 +353,22 @@ body{padding-bottom:92px}
     <div class="listrow" data-go="Sched"><div class="ic">&#128197;</div><span>جدول الحصص</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Stats"><div class="ic">&#128202;</div><span>الأرقام والمتأخرات</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Assist"><div class="ic">&#129489;&#8205;&#128188;</div><span>المساعدين</span><span class="ar">&#8249;</span></div>
+    <div class="listrow" id="moreCode"><div class="ic">&#128273;</div><span>تغيير كود الأدمن</span><span class="ar">&#8249;</span></div>
     <div class="listrow" id="moreLogout"><div class="ic">&#128682;</div><span>خروج</span><span class="ar">&#8249;</span></div>
+  </section>
+
+  <!-- ===== change admin code ===== -->
+  <section id="vCode" class="hide">
+    <div class="shead"><button class="icbtn" id="codeBack">&#8250;</button><div class="ttl">تغيير كود الأدمن</div><span style="width:42px"></span></div>
+    <div class="card">
+      <p class="small">الكود الجديد لازم 6 حروف أو أرقام على الأقل. بيتخزن مشفّر، ومش هينفع نرجّعه بعد كده - فاحفظه في مكان آمن.</p>
+      <label>الكود الجديد</label>
+      <input id="nc1" type="password" autocomplete="new-password" placeholder="6 حروف أو أرقام على الأقل">
+      <label>تأكيد الكود الجديد</label>
+      <input id="nc2" type="password" autocomplete="new-password" placeholder="اكتبه تاني">
+      <button class="btn" id="codeGo">احفظ الكود الجديد</button>
+      <div class="msg" id="ncMsg"></div>
+    </div>
   </section>
 
 <nav class="appbar2 noprint">
@@ -1274,7 +1289,7 @@ function loadSessions(){
 
 
 /* ================= app shell (stage 1) ================= */
-var APPVIEWS=['Lock','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More'];
+var APPVIEWS=['Lock','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More','Code'];
 function show(v){
   if(v==='Scan' && !window.__homeShown){ window.__homeShown=1; v='Home' }
   for(var i=0;i<APPVIEWS.length;i++){ var e=$('v'+APPVIEWS[i]); if(e) e.className=(APPVIEWS[i]===v?'':'hide') }
@@ -1401,6 +1416,24 @@ if($('stList')) $('stList').onclick=function(e){
   if(act==='g'){ openStudent(code); return }
   if(act==='m'){ openStudent(code); setTimeout(function(){ var p=$('payType'); if(p&&p.scrollIntoView) p.scrollIntoView({block:'center'}) },1100); return }
 };
+
+/* ===== change admin code ===== */
+if($('moreCode') && (!S || S.role!=='admin')) $('moreCode').style.display='none';
+if($('moreCode')) $('moreCode').onclick=function(){ show('Code') };
+if($('codeBack')) $('codeBack').onclick=function(){ show('More') };
+if($('codeGo')) $('codeGo').onclick=function(){
+  var a=$('nc1').value.trim(), b=$('nc2').value.trim();
+  if(a.length<6){ say('ncMsg','الكود لازم 6 حروف أو أرقام على الأقل','err'); return }
+  if(a!==b){ say('ncMsg','الكودين مش متطابقين','err'); return }
+  say('ncMsg','بيحفظ…');
+  api('setadmincode',{code:a},function(r){
+    if(r.error){ say('ncMsg',r.error,'err'); return }
+    if(r.token){ S.token=r.token; store() }
+    $('nc1').value=''; $('nc2').value='';
+    say('ncMsg',r.msg||'اتغيّر الكود','ok');
+  });
+};
+
 if(S && S.token){ window.__homeShown=1; try{ show('Home') }catch(e){} }
 (function(){ var nav=document.querySelector('nav'); var lk=$('vLock'); if(nav&&lk&&lk.className.indexOf('hide')<0) nav.style.display='none'; })();
 
