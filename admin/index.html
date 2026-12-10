@@ -2,10 +2,11 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لوحة مستر طارق</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1d4e89"><link rel="apple-touch-icon" href="../icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="../fonts.css">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px;background:#f4f7fb;color:#1b2a41;padding-bottom:76px}
+body{margin:0;font-family:'Hamdeen Bold','Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px;background:#f4f7fb;color:#1b2a41;padding-bottom:76px}
 header{background:#1d4e89;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
 header h1{margin:0;font-size:19px;flex:1}
 header .who{font-size:13px;opacity:.9;font-weight:400}
@@ -82,6 +83,12 @@ th,td{white-space:normal;word-break:break-word}
       <button class="btn" id="camGo">افتح الكاميرا</button>
       <div id="scanner" class="hide"><video id="vid" playsinline autoplay muted></video><div class="fr"></div></div>
       <button class="btn alt hide" id="camStop">اقفل الكاميرا</button>
+      <button class="btn alt" id="pickGo">اختيار من الصف / المجموعة</button>
+      <div id="pickBox" class="hide">
+        <label>الصف</label><select id="pickGrade"></select>
+        <label>المجموعة</label><select id="pickGroup"></select>
+        <div id="pickList"></div>
+      </div>
       <label>أو اكتب كود الطالب</label>
       <div class="row"><input id="manCode" type="tel" inputmode="numeric" placeholder="كود الطالب"><button class="btn sm" id="manGo" style="flex:0 0 90px;margin:0">فتح</button></div>
       <div class="msg" id="scanMsg"></div>
@@ -245,11 +252,11 @@ function login(code){
 function logout(){ S.token='';S.name='';S.role='';S.meta=null;unstore(); $('who').textContent=''; show('Lock') }
 
 function start(){
-  $('who').textContent=S.name?('— '+S.name+(S.role==='admin'?' (أدمن)':' (مساعد)')):'';
+  $('who').textContent=S.name?('— '+S.name+' · 01005445395'+(S.role==='admin'?' (أدمن)':' (مساعد)')):'';
   api('meta',{},function(m){
     if(m.error){ say('lockMsg',m.error,'err'); logout(); return }
     S.meta=m;
-    fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade'); fillGrades('plGrade'); fillGrades('asGradeSel');
+    fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade'); fillGrades('plGrade'); fillGrades('asGradeSel'); fillGrades('pickGrade');
     renderAsGroups();
     show('Scan');
   });
@@ -452,6 +459,33 @@ $('camGo').onclick=function(){
 $('camStop').onclick=function(){ stopCam(); say('scanMsg','') };
 $('manGo').onclick=function(){ var c=codeFrom($('manCode').value); if(!c){ say('scanMsg','الكود مش مفهوم','err'); return } $('manCode').value=''; openStudent(c) };
 $('manCode').onkeydown=function(e){ if(e.key==='Enter') $('manGo').click() };
+
+/* اختيار طالب من الصف/المجموعة (بديل المسح) */
+$('pickGo').onclick=function(){
+  var b=$('pickBox');
+  b.className=(b.className==='hide'?'':'hide');
+  if(b.className!=='hide'){ fillGroups('pickGrade','pickGroup'); pickLoad(); }
+};
+$('pickGrade').onchange=function(){ fillGroups('pickGrade','pickGroup'); pickLoad() };
+$('pickGroup').onchange=pickLoad;
+function pickLoad(){
+  var g=$('pickGrade').value, gr=$('pickGroup').value;
+  if(!g) return;
+  $('pickList').innerHTML='<p class="small">بيجيب الطلاب...</p>';
+  api('groupcodes',{grade:g,group:gr},function(d){
+    if(d.error){ $('pickList').innerHTML='<p class="small">'+esc(d.error)+'</p>'; return }
+    var l=d.list||[];
+    if(!l.length){ $('pickList').innerHTML='<p class="small">مفيش طلاب بكود في المجموعة دي.</p>'; return }
+    var h='';
+    for(var i=0;i<l.length;i++){
+      h+='<div class="st"><span class="nm">'+esc(l[i].name)+'<div class="gd">كود '+esc(l[i].code)+(d.limit?(' — '+l[i].count+' من '+d.limit):'')+'</div></span>'+
+         '<button class="btn sm" style="flex:0 0 70px;margin:0" data-c="'+esc(l[i].code)+'">افتح</button></div>';
+    }
+    $('pickList').innerHTML=h;
+    var bs=$('pickList').querySelectorAll('button[data-c]');
+    for(var k=0;k<bs.length;k++){ bs[k].onclick=function(){ openStudent(this.getAttribute('data-c')) } }
+  });
+}
 
 /* ---------- group attendance ---------- */
 function loadGroupList(){
