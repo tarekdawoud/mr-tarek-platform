@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لوحة مستر طارق</title>
-<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#1d4e89">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1d4e89"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box}
@@ -47,6 +47,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #eef2f8;font-weight:400}
 th{color:#465a75;font-weight:700;font-size:13px}
 .qr{display:block;margin:8px auto;width:180px;height:180px}
+.warnbox{background:#fdeceb;border:2px solid #b3261e;color:#8c1d18;border-radius:10px;padding:10px;margin:10px 0;font-size:15px;line-height:1.5}
 @media print{nav,header,.noprint{display:none!important}body{padding:0;background:#fff}main{padding:0}}
 </style></head><body>
 
@@ -162,6 +163,18 @@ th{color:#465a75;font-weight:700;font-size:13px}
     </div>
   </section>
 
+  <!-- ===== group plans ===== -->
+  <section id="vPlan" class="hide">
+    <div class="card">
+      <h2>خطط المجموعات (عدد الحصص في الشهر)</h2>
+      <p class="small">٤ حصص = حصة ساعتين كل أسبوع. ٨ حصص = حصتين كل أسبوع، ساعة وساعة. لو المجموعة من غير نظام، مش هيطلع أي إشعار.</p>
+      <label>الصف</label><select id="plGrade"></select>
+      <button class="btn alt" id="plGo">اعرض مجموعات الصف</button>
+      <div class="msg" id="plMsg"></div>
+      <div id="plList"></div>
+    </div>
+  </section>
+
   <!-- ===== student card ===== -->
   <section id="vStu" class="hide">
     <div class="card" id="stuCard"></div>
@@ -174,6 +187,7 @@ th{color:#465a75;font-weight:700;font-size:13px}
   <button data-v="Search"><b>⌕</b>بحث</button>
   <button data-v="New"><b>+</b>جديد</button>
   <button data-v="Stats"><b>▤</b>أرقام</button>
+  <button data-v="Plan"><b>⚙</b>إعدادات</button>
 </nav>
 
 <script>
@@ -227,14 +241,14 @@ function start(){
   api('meta',{},function(m){
     if(m.error){ say('lockMsg',m.error,'err'); logout(); return }
     S.meta=m;
-    fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade');
+    fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade'); fillGrades('plGrade');
     show('Scan');
   });
 }
 
 /* ---------- views ---------- */
 function show(v){
-  ['Lock','Scan','Att','Search','New','Stats','Assist','Stu'].forEach(function(k){
+  ['Lock','Scan','Att','Search','New','Stats','Assist','Plan','Stu'].forEach(function(k){
     var e=$('v'+k); if(e) e.className=(k===v?'':'hide');
   });
   var nav=document.querySelectorAll('nav button');
@@ -298,10 +312,13 @@ function renderStudent(d){
   }
   var qr=PAGE+'?code='+encodeURIComponent(d.code);
   $('stuCard').innerHTML=
+    '<div id="overBox" class="hide"></div>'+
     '<h2>'+esc(d.name)+'</h2>'+
     '<p class="small">'+esc(d.gradeName||d.grade)+' — '+esc(d.group||'بدون مجموعة')+' — تليفون: '+esc(d.phone||'—')+
       (d.status?'<span class="tag red">'+esc(d.status)+'</span>':'')+'</p>'+
     '<p class="small">حضر '+d.present+' — غاب '+d.absent+' — الكود: <b>'+esc(d.code)+'</b></p>'+
+    (d.planLimit?('<p class="small">الشهر ده ('+esc(d.month)+'): <b>'+d.monthCount+' من '+d.planLimit+'</b> حصة</p>'):'<p class="small">المجموعة دي من غير خطة شهرية.</p>')+
+    (d.over?('<div class="warnbox">⚠️ '+esc(d.planLimit<=4?'حساب جديد':'حصة زيادة')+': الطالب عدّى '+d.planLimit+' حصص الشهر ده (وصل '+d.monthCount+')</div>'):'')+
     '<div>'+ses+'</div>'+
     '<div class="row" style="margin-top:10px">'+
       '<button class="btn ok" id="stP">حاضر</button><button class="btn warn" id="stA">غايب</button></div>'+
@@ -367,7 +384,11 @@ function renderStudent(d){
 function attend(code,val){
   api('attend',{code:code,value:val},function(r){
     say('stMsg',r.error||r.msg||'اتسجل',r.error?'err':'ok');
-    if(!r.error) setTimeout(function(){ openStudent(code) },900);
+    if(r.over){
+      var b=document.getElementById('overBox');
+      if(b){ b.className='warnbox'; b.innerHTML='⚠️ '+esc(r.kind||'حصة زيادة')+': '+esc(r.notice||'')+(r.extra?(' — اتسجل عليه '+r.extra+' في المصاريف'):'') }
+    }
+    if(!r.error) setTimeout(function(){ openStudent(code) },r.over?1800:900);
   });
 }
 
@@ -458,6 +479,7 @@ $('attAll').onclick=function(){
   say('attMsg','بيسجل...');
   api('bulk',{grade:g,group:gr,value:'حاضر'},function(r){
     say('attMsg',r.error||r.msg,r.error?'err':'ok');
+    if(r.over){ $('attMsg').className='warnbox'; $('attMsg').innerHTML='⚠️ '+esc(r.notice||'') }
     if(!r.error) loadGroupList();
   });
 };
@@ -609,7 +631,42 @@ $('logGo').onclick=function(){
   });
 };
 
+/* ---------- group plans ---------- */
+$('plGo').onclick=function(){
+  var g=$('plGrade').value; if(!g){ say('plMsg','اختار الصف','err'); return }
+  say('plMsg','بيجيب المجموعات...');
+  api('plans',{},function(d){
+    if(d.error){ say('plMsg',d.error,'err'); return }
+    var all=d.list||[], l=[];
+    for(var i=0;i<all.length;i++){ if(all[i].grade===g) l.push(all[i]) }
+    say('plMsg',l.length?('عدد المجموعات: '+l.length):'مفيش مجموعات في الصف ده',l.length?'ok':'err');
+    S.plans=l;
+    var h='';
+    for(var j=0;j<l.length;j++){
+      var x=l[j];
+      h+='<div class="card" style="margin:8px 0;padding:10px"><div class="small" style="font-weight:700;font-size:15px">'+esc(x.group)+'</div>'+
+        '<div class="row" style="margin-top:6px"><select class="plLim" data-i="'+j+'"><option value="0">بدون نظام</option><option value="4"'+(x.limit===4?' selected':'')+'>٤ حصص في الشهر</option><option value="8"'+(x.limit===8?' selected':'')+'>٨ حصص في الشهر</option></select>'+
+        '<input class="plDur" data-i="'+j+'" type="text" placeholder="مدة الحصة" value="'+esc(x.dur||'')+'"></div>'+
+        '<div class="row" style="margin-top:6px"><input class="plPrice" data-i="'+j+'" type="number" inputmode="decimal" placeholder="سعر الحصة الزيادة" value="'+esc(x.price||'')+'">'+
+        '<select class="plAuto" data-i="'+j+'"><option value="0"'+(x.auto?'':' selected')+'>الزيادة مش بتتحسب فلوس</option><option value="1"'+(x.auto?' selected':'')+'>الزيادة تتسجل في المصاريف</option></select></div>'+
+        '<button class="btn sm plSave" data-i="'+j+'">احفظ الخطة</button></div>';
+    }
+    $('plList').innerHTML=h;
+    var bs=$('plList').querySelectorAll('.plSave');
+    for(var k=0;k<bs.length;k++){
+      bs[k].onclick=function(){
+        var i=this.getAttribute('data-i');
+        var q=function(c){ return document.querySelector('.'+c+'[data-i="'+i+'"]').value };
+        api('saveplan',{group:S.plans[i].group,limit:q('plLim'),dur:q('plDur'),price:q('plPrice'),auto:q('plAuto')},function(r){
+          say('plMsg',r.error||r.msg,r.error?'err':'ok');
+        });
+      };
+    }
+  });
+};
+
 /* ---------- boot ---------- */
+if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js').catch(function(){}) }catch(e){} }
 try{
   var saved=JSON.parse(localStorage.getItem('hasti_admin')||'null');
   if(saved&&saved.token){ S.token=saved.token; S.name=saved.name; S.role=saved.role; start() }
