@@ -636,7 +636,6 @@ $('nGo').onclick=function(){
   var sys=$('nSys').value, amt=$('nAmount').value.trim();
   if(!name){ say('nMsg','اكتب اسم الطالب','err'); return }
   if(!gr){ say('nMsg',isNew?'اكتب اسم المجموعة الجديدة':'اختار المجموعة','err'); return }
-  if(!amt||Number(amt)<=0){ say('nMsg','اكتب المبلغ اللي هيدفعه الطالب','err'); return }
   say('nMsg','بيعمل الكود...');
   api('newstudent',{name:name,phone:phone,grade:g,group:gr,sys:sys,amount:amt,newgrp:(isNew?'1':'0')},function(d){
     if(d.error){ say('nMsg',d.error,'err'); return }
