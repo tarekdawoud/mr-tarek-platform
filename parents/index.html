@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>متابعة أولياء الأمور | مستر طارق داود</title>
+<meta name="theme-color" content="#1d4e89">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<meta name="robots" content="noindex">
+<style>
+  :root{--navy:#1d4e89;--navy2:#163a66;--bg:#f4f7fb;--card:#fff;--ink:#17222e;--muted:#5b6b7c;--line:#e2e9f1;--gold:#c9a227;--green:#1f8a5f;--red:#c0392b}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px 40px}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 14px 18px;border-radius:0 0 18px 18px;margin-bottom:14px}
+  header h1{margin:0;font-size:19px;font-weight:800}
+  header p{margin:4px 0 0;font-size:13px;opacity:.9}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(23,34,46,.04)}
+  .card h2{margin:0 0 10px;font-size:16px;color:var(--navy);display:flex;align-items:center;gap:8px}
+  .card h2 .ic{width:26px;height:26px;border-radius:8px;background:#eaf1fa;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  input{width:100%;padding:12px 14px;border:1px solid #d7e1ec;border-radius:10px;font:inherit;background:#fff;letter-spacing:1px}
+  input:focus{outline:2px solid #cfe0f4;border-color:var(--navy)}
+  button{width:100%;margin-top:10px;padding:13px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.6}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .err{color:var(--red);font-size:13px;margin-top:8px;min-height:18px}
+  .hide{display:none!important}
+  .who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .who .n{font-size:17px;font-weight:800}
+  .who .g{font-size:13px;color:var(--muted);margin-top:2px}
+  .pill{background:#eef4fb;color:var(--navy);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+  .stat{background:#f7fafd;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:20px;line-height:1.2}
+  .stat span{font-size:12px;color:var(--muted)}
+  .stat.ok b{color:var(--green)}.stat.no b{color:var(--red)}
+  .bar{height:8px;background:#eef2f7;border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#1f8a5f,#35b17e)}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .row:last-child{border-bottom:0}
+  .row .k{color:var(--muted)}
+  .row .v{font-weight:700}
+  .gtitle{font-size:13px;font-weight:800;color:var(--navy);margin:12px 0 4px}
+  .gtitle:first-child{margin-top:0}
+  .empty{font-size:13px;color:var(--muted);padding:6px 0}
+  .foot{text-align:center;font-size:12px;color:var(--muted);margin-top:16px;line-height:1.8}
+  .out{background:none;border:0;color:var(--navy);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;width:auto;margin:0;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>متابعة أولياء الأمور</h1>
+    <p>مستر طارق داود — حضور ودرجات ابنك في مكان واحد</p>
+  </header>
+
+  <section id="login">
+    <div class="card">
+      <h2><span class="ic">🔑</span> الدخول</h2>
+      <label for="code">كود الطالب اللي المستر أعطاه لك</label>
+      <input id="code" inputmode="numeric" autocomplete="off" placeholder="مثال: 12345678" maxlength="12">
+      <button id="go">دخول</button>
+      <div class="err" id="err"></div>
+      <div class="hint">الكود بيخصّ ابنك بس. متدّيهوش لحد، ولو ضاع كلّم المستر.</div>
+    </div>
+  </section>
+
+  <section id="app" class="hide">
+    <div class="card">
+      <div class="who">
+        <div>
+          <div class="n" id="sname">—</div>
+          <div class="g" id="sgroup">—</div>
+        </div>
+        <span class="pill" id="sgrade">—</span>
+      </div>
+      <div style="margin-top:10px"><button class="out" id="out">خروج</button></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="ic">📅</span> الحضور والغياب</h2>
+      <div class="stats">
+        <div class="stat ok"><b id="ap">0</b><span>حاضر</span></div>
+        <div class="stat no"><b id="aa">0</b><span>غياب</span></div>
+        <div class="stat"><b id="at">0</b><span>إجمالي الحصص</span></div>
+      </div>
+      <div class="bar"><i id="abar" style="width:0%"></i></div>
+      <div id="sessions" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="ic">📊</span> الدرجات</h2>
+      <div id="grades"><div class="empty">مفيش درجات مسجّلة لحد دلوقتي.</div></div>
+      <div id="gtotal" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card" id="hwcard" hidden>
+      <h2><span class="ic">📝</span> الواجبات</h2>
+      <div id="hw"></div>
+    </div>
+
+    <div class="foot">
+      البيانات بتتحدّث أول ما المستر يسجّل الحضور أو الدرجة.<br>
+      لو في حاجة مش مفهومة، كلّم المستر على 01005445395.
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec';
+  var KEY='parents.code';
+  var $=function(id){return document.getElementById(id)};
+  var jsonpN=0;
+  function jsonp(code){
+    return new Promise(function(res,rej){
+      var name='pcb'+(++jsonpN)+'_'+Date.now().toString(36);
+      var s=document.createElement('script');
+      var done=false;
+      var t=setTimeout(function(){ if(done)return; done=true; cleanup(); rej(new Error('timeout')) },20000);
+      function cleanup(){ clearTimeout(t); try{delete window[name]}catch(e){window[name]=undefined} if(s.parentNode)s.parentNode.removeChild(s) }
+      window[name]=function(d){ if(done)return; done=true; cleanup(); res(d) };
+      s.onerror=function(){ if(done)return; done=true; cleanup(); rej(new Error('net')) };
+      s.src=API+'?api=1&id='+encodeURIComponent('w'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(code)+'&callback='+name;
+      document.head.appendChild(s);
+    });
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function num(v){var n=parseFloat(String(v==null?'':v).replace(/[^\d.\-]/g,''));return isNaN(n)?null:n}
+
+  function show(on){
+    $('login').classList.toggle('hide',on);
+    $('app').classList.toggle('hide',!on);
+  }
+
+  function render(d){
+    $('sname').textContent=d.name||'—';
+    $('sgroup').textContent=d.group?('المجموعة: '+d.group):'';
+    $('sgrade').textContent=d.grade||'';
+
+    var att=d.att||{};
+    var p=+att.present||0, a=+att.absent||0, t=+att.total||0;
+    $('ap').textContent=p; $('aa').textContent=a; $('at').textContent=t;
+    var pct=t?Math.round(p*100/t):0;
+    $('abar').style.width=pct+'%';
+
+    var sess=Array.isArray(att.sessions)?att.sessions:[];
+    if(sess.length){
+      var rows=sess.slice(-8).reverse().map(function(x){
+        var date=x.d||x.date||x.day||'';
+        var st=(x.s===1||x.s===true||x.status==='present')?'حاضر':((x.s===0||x.status==='absent')?'غايب':'');
+        return '<div class="row"><span class="k">'+esc(date)+'</span><span class="v">'+esc(st)+'</span></div>';
+      }).join('');
+      $('sessions').innerHTML=rows;
+    } else {
+      $('sessions').innerHTML='<div class="empty">مفيش حصص مسجّلة لحد دلوقتي.</div>';
+    }
+
+    var g=d.grades||{};
+    var groups=Array.isArray(g.groups)?g.groups:[];
+    var html='';
+    groups.forEach(function(gr){
+      var items=(gr.items||[]).filter(function(it){ return it && it.v!=='' && it.v!=null });
+      if(!items.length) return;
+      html+='<div class="gtitle">'+esc(gr.title||'')+'</div>';
+      items.forEach(function(it){
+        html+='<div class="row"><span class="k">'+esc(it.h||'')+'</span><span class="v">'+esc(it.v)+'</span></div>';
+      });
+    });
+    $('grades').innerHTML=html||'<div class="empty">مفيش درجات مسجّلة لحد دلوقتي.</div>';
+    var tot='';
+    if(g.total!==''&&g.total!=null) tot+='<div class="row"><span class="k">الإجمالي</span><span class="v">'+esc(g.total)+'</span></div>';
+    if(g.rating!==''&&g.rating!=null) tot+='<div class="row"><span class="k">التقدير</span><span class="v">'+esc(g.rating)+'</span></div>';
+    $('gtotal').innerHTML=tot;
+
+    var hw=Array.isArray(d.hw)?d.hw:[];
+    if(hw.length){
+      $('hwcard').hidden=false;
+      $('hw').innerHTML=hw.slice(0,10).map(function(h){
+        return '<div class="row"><span class="k">'+esc(h.title||h.name||'')+'</span><span class="v">'+esc(h.status||h.v||'')+'</span></div>';
+      }).join('');
+    } else {
+      $('hwcard').hidden=true;
+    }
+  }
+
+  function load(code){
+    $('err').textContent='';
+    $('go').disabled=true;
+    jsonp(code).then(function(d){
+      $('go').disabled=false;
+      if(!d||d.error||!d.name){
+        $('err').textContent=(d&&d.error)?d.error:'الكود غلط. راجع الكود اللي المستر أعطاه لك.';
+        return;
+      }
+      try{localStorage.setItem(KEY,code)}catch(e){}
+      render(d); show(true);
+    }).catch(function(){
+      $('go').disabled=false;
+      $('err').textContent='مفيش نت أو السيرفر مش بيرد. جرّب تاني.';
+    });
+  }
+
+  $('go').onclick=function(){
+    var c=String($('code').value||'').replace(/[٠-٩]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'.indexOf(x)}).replace(/\s/g,'');
+    if(!c){ $('err').textContent='اكتب الكود الأول.'; return }
+    load(c);
+  };
+  $('code').addEventListener('keydown',function(e){ if(e.key==='Enter') $('go').click() });
+  $('out').onclick=function(){ try{localStorage.removeItem(KEY)}catch(e){} $('code').value=''; show(false) };
+
+  var saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(saved){ $('code').value=saved; load(saved) }
+
+  if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}) }) }
+})();
+</script>
+</body>
+</html>
