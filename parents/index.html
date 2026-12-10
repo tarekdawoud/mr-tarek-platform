@@ -150,9 +150,11 @@
     var sess=Array.isArray(att.sessions)?att.sessions:[];
     if(sess.length){
       var rows=sess.slice(-8).reverse().map(function(x){
-        var date=x.d||x.date||x.day||'';
-        var st=(x.s===1||x.s===true||x.status==='present')?'حاضر':((x.s===0||x.status==='absent')?'غايب':'');
-        return '<div class="row"><span class="k">'+esc(date)+'</span><span class="v">'+esc(st)+'</span></div>';
+        var lbl=(x.l||'')+(x.d?(' — '+x.d):'');
+        var sv=String(x.s==null?'':x.s);
+        var st=(sv==='present'||x.s===1||x.s===true)?'حاضر':((sv==='absent'||x.s===0)?'غايب':'');
+        var cls=(st==='غايب')?'v" style="color:#c0392b':'v';
+        return '<div class="row"><span class="k">'+esc(lbl)+'</span><span class="'+cls+'">'+esc(st)+'</span></div>';
       }).join('');
       $('sessions').innerHTML=rows;
     } else {
