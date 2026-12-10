@@ -91,6 +91,16 @@
       <div id="sessions" style="margin-top:10px"></div>
     </div>
 
+    <div class="card" id="paycard" hidden>
+      <h2><span class="ic">💰</span> المدفوعات</h2>
+      <div class="stats">
+        <div class="stat"><b id="pamt">0</b><span>المطلوب</span></div>
+        <div class="stat ok"><b id="ppaid">0</b><span>المدفوع</span></div>
+        <div class="stat no"><b id="pdue">0</b><span>المتأخر</span></div>
+      </div>
+      <div id="prows" style="margin-top:10px"></div>
+    </div>
+
     <div class="card">
       <h2><span class="ic">📊</span> الدرجات</h2>
       <div id="grades"><div class="empty">مفيش درجات مسجّلة لحد دلوقتي.</div></div>
@@ -111,7 +121,7 @@
 
 <script>
 (function(){
-  var API='https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec';
+  var API='https://script.google.com/macros/s/AKfycbzpG63AxgHHbpGNgifDj1sDXgis7DIFQ47oQDPDr7PLD-N4sZgX1vwUOiHgduzMIMpong/exec';
   var KEY='parents.code';
   var $=function(id){return document.getElementById(id)};
   var jsonpN=0;
@@ -124,7 +134,7 @@
       function cleanup(){ clearTimeout(t); try{delete window[name]}catch(e){window[name]=undefined} if(s.parentNode)s.parentNode.removeChild(s) }
       window[name]=function(d){ if(done)return; done=true; cleanup(); res(d) };
       s.onerror=function(){ if(done)return; done=true; cleanup(); rej(new Error('net')) };
-      s.src=API+'?api=1&id='+encodeURIComponent('w'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(code)+'&callback='+name;
+      s.src=API+'?api=1&id='+encodeURIComponent('w'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(code)+'&pay=1&callback='+name;
       document.head.appendChild(s);
     });
   }
@@ -159,6 +169,22 @@
       $('sessions').innerHTML=rows;
     } else {
       $('sessions').innerHTML='<div class="empty">مفيش حصص مسجّلة لحد دلوقتي.</div>';
+    }
+
+    var pay=d.pay;
+    if(pay && (pay.amount||pay.paid||pay.due)){
+      $('paycard').hidden=false;
+      $('pamt').textContent=Math.round(pay.amount||0);
+      $('ppaid').textContent=Math.round(pay.paid||0);
+      $('pdue').textContent=Math.round(pay.due||0);
+      var pr=(pay.rows||[]).slice(0,6).map(function(x){
+        var lbl=(x.m||'')+(x.t?(' — '+x.t):'');
+        var v=(Math.round(x.a||0)+' مطلوب / '+Math.round(x.p||0)+' مدفوع');
+        return '<div class="row"><span class="k">'+esc(lbl)+'</span><span class="v">'+esc(v)+'</span></div>';
+      }).join('');
+      $('prows').innerHTML=pr||'';
+    } else {
+      $('paycard').hidden=true;
     }
 
     var g=d.grades||{};
