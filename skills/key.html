@@ -13,15 +13,21 @@ main{max-width:560px;margin:0 auto;padding:16px}
 .note{font-size:16px;color:#7a5b00;background:#fff3cd;border:1px solid #e0c26a;border-radius:8px;padding:10px 12px;margin:0 0 14px}
 label{display:block;font-size:16px;color:#1d4e89;margin:12px 0 6px}
 input,select{width:100%;box-sizing:border-box;font-family:inherit;font-weight:700;font-size:17px;padding:11px 12px;border:2px solid #cfdcec;border-radius:8px;background:#f9fbfe;color:#1b2a41}
-button{width:100%;margin-top:18px;font-family:inherit;font-weight:900;font-size:18px;padding:13px;border:0;border-radius:9px;background:#1d4e89;color:#fff;cursor:pointer}
+button{width:100%;margin-top:16px;font-family:inherit;font-weight:900;font-size:18px;padding:13px;border:0;border-radius:9px;background:#1d4e89;color:#fff;cursor:pointer}
+button[disabled]{opacity:.6}
 button.alt{background:#0f7b57;margin-top:8px}
 .err{color:#a11;font-size:15px;margin-top:10px;min-height:20px}
+.ok{background:#e6f2ec;border:1px solid #a9d3c2;color:#0f5c40;border-radius:9px;padding:14px;font-size:17px;margin:0 0 12px}
+.hide{display:none}
 .bk{display:block;text-align:center;text-decoration:none;padding:12px;margin-top:18px;font-size:18px;font-weight:900;background:#fff;color:#1d4e89;border:2px solid #1d4e89;border-radius:8px}
+.sub{font-size:14px;color:#667;margin-top:6px}
 </style></head><body>
 <header><h1>مفتاح الإجابة</h1><p>المفتاح بيتبعت بعد الموافقة — مش بيتحمّل على طول</p></header>
 <main>
 <p class="note">اكتب اسمك وإيميلك واختار المهارة، وابعت الطلب. بعد ما مستر طارق يوافق، المفتاح هيوصلك على نفس الإيميل.</p>
 <div class="c">
+<div class="ok hide" id="okbox"></div>
+<div id="form">
 <label for="nm">اسمك</label>
 <input id="nm" type="text" autocomplete="name" placeholder="اكتب اسمك">
 <label for="em">إيميلك</label>
@@ -35,24 +41,56 @@ button.alt{background:#0f7b57;margin-top:8px}
 <option value="باقي مهارات الامتحان">باقي مهارات الامتحان</option>
 </select>
 <div class="err" id="err"></div>
-<button id="wa" type="button">ابعت الطلب على واتساب</button>
-<button id="ml" class="alt" type="button">ابعت الطلب على الإيميل</button>
+<button id="send" type="button">ابعت الطلب</button>
+<div class="sub">لو حصلت مشكلة في الإرسال، ابعت نفس البيانات على واتساب أو إيميل مستر طارق:</div>
+<button id="wa" class="alt" type="button">ابعت على واتساب</button>
+<button id="ml" class="alt" type="button">ابعت على الإيميل</button>
+</div>
 </div>
 <a class="bk" href="./">الرجوع لصفحة المهارات</a>
 </main>
 <script>
-var WA="201005445395", MAIL="tarekdawoud2005@gmail.com";
+var API="https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec";
+var SRC="مهارات اللغة", WA="201005445395", MAIL="tarekdawoud2005@gmail.com";
 function q(n){return document.getElementById(n)}
+function cid(){var k="td_rid",v=null;try{v=localStorage.getItem(k)}catch(e){}
+ if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem(k,v)}catch(e){}}
+ return v}
 var m=/[?&]s=([^&]*)/.exec(location.search);
 if(m){var v=decodeURIComponent(m[1].replace(/\+/g," "));for(var i=0;i<q("sk").options.length;i++){if(q("sk").options[i].value===v)q("sk").selectedIndex=i}}
-function build(){
+function data(){
  var nm=q("nm").value.trim(), em=q("em").value.trim(), sk=q("sk").value;
- if(!nm){q("err").textContent="اكتب اسمك الأول.";return null}
+ if(nm.length<2){q("err").textContent="اكتب اسمك الأول (حرفين على الأقل).";return null}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){q("err").textContent="اكتب إيميل صح عشان المفتاح يوصلك.";return null}
  q("err").textContent="";
- return "طلب مفتاح إجابة - منصة مستر طارق داود\nالمهارة: "+sk+"\nالاسم: "+nm+"\nالإيميل: "+em;
+ return {name:nm,email:em,skill:sk};
 }
-q("wa").onclick=function(){var t=build();if(t)location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(t)};
-q("ml").onclick=function(){var t=build();if(t)location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("طلب مفتاح إجابة - "+q("sk").value)+"&body="+encodeURIComponent(t)};
+function msgText(d){
+ return "طلب مفتاح إجابة - منصة مستر طارق داود\nالمهارة: "+d.skill+"\nالاسم: "+d.name+"\nالإيميل: "+d.email;
+}
+function fallback(text){q("err").textContent=text}
+q("wa").onclick=function(){var d=data();if(d)location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msgText(d))};
+q("ml").onclick=function(){var d=data();if(d)location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("طلب مفتاح إجابة - "+d.skill)+"&body="+encodeURIComponent(msgText(d))};
+q("send").onclick=function(){
+ var d=data(); if(!d) return;
+ var btn=q("send"); btn.disabled=true; btn.textContent="بنسجّل طلبك…";
+ var cb="tdcb"+Math.floor(Math.random()*1e9), done=false, sc=document.createElement("script");
+ function finish(ok,text){
+  if(done) return; done=true;
+  try{delete window[cb]}catch(e){window[cb]=undefined}
+  if(sc.parentNode) sc.parentNode.removeChild(sc);
+  btn.disabled=false; btn.textContent="ابعت الطلب";
+  if(ok){q("form").className="hide";q("okbox").className="ok";q("okbox").textContent=text}
+  else {fallback(text)}
+ }
+ window[cb]=function(r){
+  if(r&&r.ok){finish(true, r.dup? "الطلب ده متسجل عندنا بالفعل — مستر طارق هيوافق ويبعتلك المفتاح على "+d.email : "اتسجل طلبك. هنراجعه ونبعتلك المفتاح على "+d.email+" بعد الموافقة.")}
+  else {finish(false,"مقدرناش نسجّل الطلب دلوقتي ("+((r&&r.error)||"مشكلة في الاتصال")+"). ابعت نفس البيانات على واتساب أو إيميل مستر طارق من الأزرار اللي تحت.")}
+ };
+ var u=API+"?api=3&name="+encodeURIComponent(d.name)+"&email="+encodeURIComponent(d.email)+"&skill="+encodeURIComponent(d.skill)+"&src="+encodeURIComponent(SRC)+"&id="+encodeURIComponent(cid())+"&callback="+cb;
+ sc.src=u; sc.onerror=function(){finish(false,"مقدرناش نسجّل الطلب دلوقتي (مشكلة في الاتصال). ابعت نفس البيانات على واتساب أو إيميل مستر طارق من الأزرار اللي تحت.")};
+ document.body.appendChild(sc);
+ setTimeout(function(){finish(false,"الطلب أخد وقت ومحصلش تأكيد. جرّب تاني، أو ابعت نفس البيانات على واتساب أو إيميل مستر طارق من الأزرار اللي تحت.")},15000);
+};
 </script>
 </body></html>
