@@ -1298,6 +1298,7 @@ function show(v){
   for(var j=0;j<btns.length;j++){ btns[j].className=(btns[j].getAttribute('data-v')===v?'on':'') }
   if(nav) nav.style.display=(v==='Lock')?'none':'flex';
   if(v!=='Scan'){ try{ stopCam() }catch(e){} }
+  if(v==='More'){ var mc=$('moreCode'); if(mc) mc.style.display=(S&&S.role==='admin')?'':'none' }
   window.scrollTo(0,0);
 }
 var stuPrev='Students';
@@ -1418,7 +1419,6 @@ if($('stList')) $('stList').onclick=function(e){
 };
 
 /* ===== change admin code ===== */
-if($('moreCode') && (!S || S.role!=='admin')) $('moreCode').style.display='none';
 if($('moreCode')) $('moreCode').onclick=function(){ show('Code') };
 if($('codeBack')) $('codeBack').onclick=function(){ show('More') };
 if($('codeGo')) $('codeGo').onclick=function(){
