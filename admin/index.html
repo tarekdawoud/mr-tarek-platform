@@ -58,6 +58,52 @@ th,td{white-space:normal;word-break:break-word}
 #vPlan select{width:100%;max-width:100%;font-size:14px;text-overflow:ellipsis}
 #vPlan input,#vPlan select{max-width:100%}
 #vPlan .grpRow{display:flex;align-items:center;border-bottom:1px solid #eee;padding:9px 0;gap:8px}
+
+/* ===== app shell (stage 1) ===== */
+body{padding-bottom:92px}
+.appbar2{position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;background:#fff;border-top:1px solid #e3ebf6;box-shadow:0 -6px 18px #0b3d6b1a;padding:7px 2px calc(9px + env(safe-area-inset-bottom))}
+.appbar2 button{flex:1;background:none;border:0;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#8a9bb0;font-family:inherit;font-weight:800;font-size:11.5px}
+.appbar2 button .i{font-size:20px;line-height:1}
+.appbar2 button.on{color:#1d4e89}
+.hello{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 16px}
+.hello .hi{font-size:15px;color:#6b7c93;font-weight:700}
+.hello .nm{font-size:21px;font-weight:900;color:#123a63;margin-top:2px}
+.hello .ava{width:54px;height:54px;border-radius:50%;background:#1d4e89;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:900;letter-spacing:1px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{background:#fff;border:1px solid #e4ecf7;border-radius:18px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:9px;box-shadow:0 3px 10px #0b3d6b12;color:#16385f;font-weight:900;font-size:13px;line-height:1.3;text-align:center;cursor:pointer}
+.tile:active{transform:scale(.97)}
+.tile .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#e8f0fa}
+.tile.c2 .ic{background:#e6f4ee}.tile.c3 .ic{background:#fdf0e3}.tile.c4 .ic{background:#f3e9fb}
+.tile.c5 .ic{background:#eaf1fb}.tile.c6 .ic{background:#fdeaea}
+.secttl{display:flex;align-items:center;gap:10px;margin:20px 2px 12px;font-size:17px;font-weight:900;color:#123a63}
+.secttl:after{content:'';flex:1;height:1px;background:#e3ebf6}
+.listrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e4ecf7;border-radius:14px;padding:13px 14px;margin-bottom:10px;font-weight:800;color:#16385f;cursor:pointer;font-size:15px}
+.listrow .ic{width:38px;height:38px;border-radius:12px;background:#e8f0fa;display:grid;place-items:center;font-size:18px}
+.listrow .ar{margin-inline-start:auto;color:#9fb0c6;font-size:20px}
+.shead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.shead .ttl{flex:1;text-align:center;font-size:20px;font-weight:900;color:#123a63}
+.icbtn{width:42px;height:42px;border-radius:50%;border:1px solid #e4ecf7;background:#fff;display:grid;place-items:center;font-size:18px;color:#1d4e89;cursor:pointer;font-family:inherit}
+.ssearch{display:flex;gap:8px;margin-bottom:10px}
+.ssearch input{flex:1;margin:0}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.frow select{margin:0}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.frow3 select{margin:0}
+.countrow{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 10px;font-size:14px;color:#6b7c93;font-weight:800}
+.scard{background:#fff;border:1px solid #e4ecf7;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 3px 10px #0b3d6b10}
+.scard .top{display:flex;gap:10px;align-items:flex-start}
+.scard .av{width:52px;height:52px;border-radius:50%;background:#eef3fa;display:grid;place-items:center;font-size:24px;color:#7c93ad;flex:0 0 52px}
+.scard .nm{font-size:16px;font-weight:900;color:#123a63}
+.scard .mt{font-size:12.5px;color:#6b7c93;margin-top:3px;font-weight:700}
+.badge{font-size:11.5px;font-weight:900;border-radius:20px;padding:4px 9px;white-space:nowrap}
+.badge.ok{background:#e6f7ee;color:#127a45}
+.badge.no{background:#fdeaea;color:#c62828}
+.sq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px;padding-top:11px;border-top:1px solid #eef3fa}
+.sq button{padding:11px 6px;border-radius:11px;border:1px solid #dfe8f4;background:#f8fbff;font-family:inherit;font-weight:800;font-size:13px;color:#1d4e89;cursor:pointer}
+.sq button.ok{color:#127a45;border-color:#cfeadd;background:#f2fbf6}
+.sq button.no{color:#c62828;border-color:#f6d7d7;background:#fdf5f5}
+.empty{text-align:center;color:#8a9bb0;padding:26px 10px;font-weight:800}
+
 </style></head><body>
 
 <header>
@@ -249,15 +295,73 @@ th,td{white-space:normal;word-break:break-word}
     </div>
   </section>
 
-<nav class="noprint">
-  <button data-v="Scan" class="on"><b>▣</b>مسح</button>
-  <button data-v="Att"><b>✓</b>حضور</button>
-  <button data-v="Search"><b>⌕</b>بحث</button>
-  <button data-v="New"><b>+</b>جديد</button>
-  <button data-v="Stats"><b>▤</b>أرقام</button>
-  <button data-v="Plan"><b>⚙</b>إعدادات</button>
-  <button data-v="Sched"><b>▦</b>جدول</button>
-  <button data-v="Pay"><b>£</b>مصاريف</button>
+
+  <!-- ===== app home ===== -->
+  <section id="vHome" class="hide">
+    <div class="hello">
+      <div><div class="hi">مرحبا &#128075;</div><div class="nm">مستر طارق داوود</div></div>
+      <div class="ava">TD</div>
+    </div>
+    <div class="tiles">
+      <div class="tile c1" data-go="Students"><div class="ic">&#128101;</div><span>الطلاب</span></div>
+      <div class="tile c2" data-go="Att"><div class="ic">&#10003;</div><span>حضور مجموعة</span></div>
+      <div class="tile c3" data-go="Scan"><div class="ic">&#9635;</div><span>مسح كارت</span></div>
+      <div class="tile c4" data-go="Pay"><div class="ic">&#128179;</div><span>المصاريف</span></div>
+      <div class="tile c5" data-go="Plan"><div class="ic">&#128193;</div><span>المجموعات</span></div>
+      <div class="tile c6" data-go="Sched"><div class="ic">&#128197;</div><span>جدول الحصص</span></div>
+      <div class="tile c2" data-go="Stats"><div class="ic">&#128202;</div><span>الأرقام</span></div>
+      <div class="tile c3" data-go="New"><div class="ic">&#10133;</div><span>طالب جديد</span></div>
+      <div class="tile c4" data-go="Codes"><div class="ic">&#128273;</div><span>أكواد المجموعة</span></div>
+    </div>
+    <div class="secttl">الإدارة</div>
+    <div class="listrow" data-go="Assist"><div class="ic">&#129489;&#8205;&#128188;</div><span>المساعدين</span><span class="ar">&#8249;</span></div>
+    <div class="listrow" data-go="Sched"><div class="ic">&#128197;</div><span>جدول الحصص</span><span class="ar">&#8249;</span></div>
+    <div class="listrow" id="hmLogout"><div class="ic">&#128682;</div><span>خروج</span><span class="ar">&#8249;</span></div>
+  </section>
+
+  <!-- ===== students list ===== -->
+  <section id="vStudents" class="hide">
+    <div class="shead">
+      <button class="icbtn" id="stBack">&#8250;</button>
+      <div class="ttl">الطلاب</div>
+      <button class="icbtn" id="stQrBtn">&#9635;</button>
+    </div>
+    <div class="ssearch">
+      <input id="stQ" type="search" placeholder="ابحث بالاسم أو التليفون...">
+      <button class="icbtn" id="stGoBtn">&#128269;</button>
+    </div>
+    <div class="frow3">
+      <select id="stGrade"></select>
+      <select id="stGroup"></select>
+      <select id="stSort">
+        <option value="name">الاسم</option>
+        <option value="due">الأعلى مديونية</option>
+        <option value="group">المجموعة</option>
+        <option value="code">الكود</option>
+      </select>
+    </div>
+    <div class="countrow"><span id="stCount"></span><span id="stSum"></span></div>
+    <div id="stList"><div class="empty">بيجيب الطلاب…</div></div>
+  </section>
+
+  <!-- ===== more ===== -->
+  <section id="vMore" class="hide">
+    <div class="shead"><button class="icbtn" id="moreBack">&#8250;</button><div class="ttl">المزيد</div><span style="width:42px"></span></div>
+    <div class="listrow" data-go="New"><div class="ic">&#10133;</div><span>طالب جديد</span><span class="ar">&#8249;</span></div>
+    <div class="listrow" data-go="Codes"><div class="ic">&#128273;</div><span>أكواد المجموعة</span><span class="ar">&#8249;</span></div>
+    <div class="listrow" data-go="Plan"><div class="ic">&#128193;</div><span>إعدادات المجموعات</span><span class="ar">&#8249;</span></div>
+    <div class="listrow" data-go="Sched"><div class="ic">&#128197;</div><span>جدول الحصص</span><span class="ar">&#8249;</span></div>
+    <div class="listrow" data-go="Stats"><div class="ic">&#128202;</div><span>الأرقام والمتأخرات</span><span class="ar">&#8249;</span></div>
+    <div class="listrow" data-go="Assist"><div class="ic">&#129489;&#8205;&#128188;</div><span>المساعدين</span><span class="ar">&#8249;</span></div>
+    <div class="listrow" id="moreLogout"><div class="ic">&#128682;</div><span>خروج</span><span class="ar">&#8249;</span></div>
+  </section>
+
+<nav class="appbar2 noprint">
+  <button data-v="Home" class="on"><span class="i">&#127968;</span>الرئيسية</button>
+  <button data-v="Students"><span class="i">&#128101;</span>الطلاب</button>
+  <button data-v="Att"><span class="i">&#10003;</span>الحضور</button>
+  <button data-v="Pay"><span class="i">&#128179;</span>المصاريف</button>
+  <button data-v="More"><span class="i">&#9776;</span>المزيد</button>
 </nav>
 
 <script>
@@ -1176,6 +1280,137 @@ try{
   else show('Lock');
 }catch(e){ show('Lock') }
 })();
+
+/* ================= app shell (stage 1) ================= */
+var APPVIEWS=['Lock','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More'];
+function show(v){
+  if(v==='Scan' && !window.__homeShown){ window.__homeShown=1; v='Home' }
+  for(var i=0;i<APPVIEWS.length;i++){ var e=$('v'+APPVIEWS[i]); if(e) e.className=(APPVIEWS[i]===v?'':'hide') }
+  var nav=document.querySelector('nav');
+  var btns=document.querySelectorAll('nav button');
+  for(var j=0;j<btns.length;j++){ btns[j].className=(btns[j].getAttribute('data-v')===v?'on':'') }
+  if(nav) nav.style.display=(v==='Lock')?'none':'flex';
+  if(v!=='Scan'){ try{ stopCam() }catch(e){} }
+  window.scrollTo(0,0);
+}
+var stuPrev='Students';
+function stuInit(){
+  var sel=$('stGrade'); if(!sel) return;
+  if(!sel.options.length){
+    var g=gradeList(), h='<option value="">كل الصفوف</option>';
+    for(var i=0;i<g.length;i++) h+='<option value="'+esc(g[i].k)+'">'+esc(g[i].t)+'</option>';
+    sel.innerHTML=h;
+  }
+  stuGroups();
+}
+function stuGroups(){
+  var g=$('stGrade').value, m=gradeList(), h='<option value="">كل المجموعات</option>', seen={};
+  for(var i=0;i<m.length;i++){
+    if(g && m[i].k!==g) continue;
+    var gg=m[i].groups||[];
+    for(var j=0;j<gg.length;j++){ if(!seen[gg[j]]){ seen[gg[j]]=1; h+='<option value="'+esc(gg[j])+'">'+esc(gg[j])+'</option>' } }
+  }
+  $('stGroup').innerHTML=h;
+}
+function stuLoad(){
+  stuInit();
+  var p={grade:$('stGrade').value,group:$('stGroup').value,q:$('stQ').value.trim(),sort:$('stSort').value};
+  $('stList').innerHTML='<div class="empty">بيجيب الطلاب…</div>';
+  $('stCount').textContent='';
+  $('stSum').textContent='';
+  api('students',p,function(d){
+    if(d.error){ $('stList').innerHTML='<div class="empty">'+esc(d.error)+'</div>'; return }
+    stuRender(d);
+  });
+}
+function stuRender(d){
+  var l=d.list||[];
+  $('stCount').textContent='النتائج: '+l.length;
+  $('stSum').textContent=(d.dueCount?('عليهم فلوس: '+d.dueCount):'');
+  if(!l.length){ $('stList').innerHTML='<div class="empty">مفيش طلاب مطابقين</div>'; return }
+  var h='';
+  for(var i=0;i<l.length;i++){
+    var x=l[i];
+    var badge=x.done?'<span class="badge ok">دفع &#10003;</span>':(x.due>0?'<span class="badge no">عليه '+x.due+'</span>':'<span class="badge no">لم يدفع</span>');
+    h+='<div class="scard">'+
+       '<div class="top"><div class="av">&#128100;</div>'+
+       '<div style="flex:1"><div class="nm">'+esc(x.name)+'</div>'+
+       '<div class="mt">'+esc(x.grade)+' &middot; '+esc(x.group||'بدون مجموعة')+'</div>'+
+       '<div class="mt" dir="ltr" style="text-align:right">'+esc(x.phone||'—')+(x.code?(' &middot; '+esc(x.code)):'')+'</div></div>'+
+       badge+'</div>'+
+       '<div class="sq">'+
+       '<button data-act="p" data-code="'+esc(x.code)+'" class="ok">&#10003; حاضر</button>'+
+       '<button data-act="a" data-code="'+esc(x.code)+'" class="no">&#10005; غائب</button>'+
+       '<button data-act="g" data-code="'+esc(x.code)+'">&#9734; تسجيل الدرجات</button>'+
+       '<button data-act="m" data-code="'+esc(x.code)+'">&#9636; تسجيل مصاريف</button>'+
+       '</div></div>';
+  }
+  $('stList').innerHTML=h;
+}
+var _openStudent=openStudent;
+openStudent=function(code){
+  var cur=document.querySelector('main section:not(.hide)');
+  stuPrev=cur?(cur.id.replace(/^v/,'')):'Students';
+  _openStudent(code);
+  setTimeout(function(){
+    var card=$('stuCard'); if(!card) return;
+    var bs=card.querySelectorAll('button');
+    var back=bs[bs.length-1];
+    if(back){ back.textContent='&#8250; رجوع'; back.onclick=function(){ show(stuPrev); if(stuPrev==='Students') stuLoad() } }
+  },500);
+};
+var _logout=logout;
+logout=function(){ window.__homeShown=0; _logout() };
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('[data-go]'):null;
+  if(!t) return;
+  var go=t.getAttribute('data-go');
+  if(go==='Codes'){ show('Search'); setTimeout(function(){ var b=$('gcGo'); if(b&&b.scrollIntoView) b.scrollIntoView({block:'center'}) },120); return }
+  show(go);
+  if(go==='Students'){ stuLoad() }
+  if(go==='Plan'){ try{ grpLoad() }catch(e){} }
+  if(go==='Att' && $('attGroup') && $('attGroup').value){ try{ loadGroupList() }catch(e){} }
+});
+var _navBtns=document.querySelectorAll('nav button');
+for(var ni=0;ni<_navBtns.length;ni++){
+  _navBtns[ni].onclick=function(){
+    var v=this.getAttribute('data-v');
+    show(v);
+    if(v==='Students') stuLoad();
+    if(v==='Att' && $('attGroup') && $('attGroup').value){ try{ loadGroupList() }catch(e){} }
+  };
+}
+if($('stGrade')) $('stGrade').onchange=function(){ stuGroups(); stuLoad() };
+if($('stGroup')) $('stGroup').onchange=function(){ stuLoad() };
+if($('stSort')) $('stSort').onchange=function(){ stuLoad() };
+if($('stGoBtn')) $('stGoBtn').onclick=function(){ stuLoad() };
+if($('stQ')){ $('stQ').onkeydown=function(e){ if(e.key==='Enter') stuLoad() }; $('stQ').oninput=function(){ clearTimeout(window.__stQ); window.__stQ=setTimeout(stuLoad,450) } }
+if($('stBack')) $('stBack').onclick=function(){ show('Home') };
+if($('stQrBtn')) $('stQrBtn').onclick=function(){ show('Scan') };
+if($('moreBack')) $('moreBack').onclick=function(){ show('Home') };
+if($('hmLogout')) $('hmLogout').onclick=function(){ logout() };
+if($('moreLogout')) $('moreLogout').onclick=function(){ logout() };
+if($('stList')) $('stList').onclick=function(e){
+  var b=e.target.closest?e.target.closest('button[data-act]'):null;
+  if(!b) return;
+  var code=b.getAttribute('data-code'), act=b.getAttribute('data-act');
+  if(!code){ b.textContent='مفيش كود'; return }
+  if(act==='p'||act==='a'){
+    var val=(act==='p')?'حاضر':'غايب', old=b.innerHTML;
+    b.innerHTML='…';
+    api('attend',{code:code,value:val},function(r){
+      if(r.error){ b.innerHTML=r.error; return }
+      b.innerHTML=(val==='حاضر')?'&#10003; حاضر':'&#10005; غايب';
+      b.style.opacity='.55';
+    });
+    return;
+  }
+  if(act==='g'){ openStudent(code); return }
+  if(act==='m'){ openStudent(code); setTimeout(function(){ var p=$('payType'); if(p&&p.scrollIntoView) p.scrollIntoView({block:'center'}) },1100); return }
+};
+(function(){ var nav=document.querySelector('nav'); var lk=$('vLock'); if(nav&&lk&&lk.className.indexOf('hide')<0) nav.style.display='none'; })();
+
 </script>
 <script src="../scan/jsQR.min.js"></script>
 </body></html>
