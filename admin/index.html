@@ -1272,14 +1272,6 @@ function loadSessions(){
   });
 }
 
-/* ---------- boot ---------- */
-if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js').catch(function(){}) }catch(e){} }
-try{
-  var saved=JSON.parse(localStorage.getItem('hasti_admin')||'null');
-  if(saved&&saved.token){ S.token=saved.token; S.name=saved.name; S.role=saved.role; start() }
-  else show('Lock');
-}catch(e){ show('Lock') }
-})();
 
 /* ================= app shell (stage 1) ================= */
 var APPVIEWS=['Lock','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More'];
@@ -1412,6 +1404,14 @@ if($('stList')) $('stList').onclick=function(e){
 if(S && S.token){ window.__homeShown=1; try{ show('Home') }catch(e){} }
 (function(){ var nav=document.querySelector('nav'); var lk=$('vLock'); if(nav&&lk&&lk.className.indexOf('hide')<0) nav.style.display='none'; })();
 
+/* ---------- boot ---------- */
+if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js').catch(function(){}) }catch(e){} }
+try{
+  var saved=JSON.parse(localStorage.getItem('hasti_admin')||'null');
+  if(saved&&saved.token){ S.token=saved.token; S.name=saved.name; S.role=saved.role; start() }
+  else show('Lock');
+}catch(e){ show('Lock') }
+})();
 </script>
 <script src="../scan/jsQR.min.js"></script>
 </body></html>
