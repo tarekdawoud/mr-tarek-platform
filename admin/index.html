@@ -150,8 +150,11 @@ th{color:#465a75;font-weight:700;font-size:13px}
     <div class="card">
       <h2>مساعد جديد</h2>
       <label>الاسم</label><input id="asName" type="text">
-      <label>الصفوف المسموحة (فاضية = كل الصفوف)</label><input id="asGrades" type="text" placeholder="G5,G6">
-      <label>المجموعات المسموحة (فاضية = كل المجموعات، افصل بينهم |)</label><input id="asGroups" type="text" placeholder="مجموعة 1|مجموعة 2">
+      <label>رقم التليفون</label><input id="asPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
+      <label>الصف (اختار عشان تطلع مجموعاته)</label><select id="asGradeSel"></select>
+      <label>المجموعات المسموحة (اختار واحدة أو أكتر)</label>
+      <div id="asGroupsBox"></div>
+      <div id="asPicked" class="small" style="margin-top:6px"></div>
       <button class="btn" id="asSave">اعمل كود المساعد</button>
       <div class="msg" id="asSaveMsg"></div>
       <div id="asOut"></div>
@@ -241,7 +244,8 @@ function start(){
   api('meta',{},function(m){
     if(m.error){ say('lockMsg',m.error,'err'); logout(); return }
     S.meta=m;
-    fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade'); fillGrades('plGrade');
+    fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade'); fillGrades('plGrade'); fillGrades('asGradeSel');
+    renderAsGroups();
     show('Scan');
   });
 }
@@ -586,10 +590,10 @@ function loadAssist(){
     if(d.error){ say('asMsg',d.error,'err'); return }
     var l=d.list||[];
     say('asMsg',l.length?('عدد المساعدين: '+l.length):'مفيش مساعدين لسه',l.length?'ok':'');
-    var h='<table><tr><th>الاسم</th><th>الصفوف</th><th>الحالة</th><th></th></tr>';
+    var h='<table><tr><th>الاسم</th><th>التليفون</th><th>الصفوف</th><th>المجموعات</th><th>الحالة</th><th></th></tr>';
     for(var i=0;i<l.length;i++){
       var a=l[i];
-      h+='<tr><td>'+esc(a.name)+'</td><td>'+esc(a.grades||'كل الصفوف')+'</td><td>'+esc(a.status||'')+'</td>'+
+      h+='<tr><td>'+esc(a.name)+'</td><td dir="ltr">'+esc(a.phone||'—')+'</td><td>'+esc(a.grades||'كل الصفوف')+'</td><td style="font-size:12px">'+esc((a.groups||'كل المجموعات').split('|').join('، '))+'</td><td>'+esc(a.status||'')+'</td>'+
          '<td><button class="btn sm warn" style="margin:0;padding:6px 8px;font-size:13px" data-n="'+esc(a.name)+'">إيقاف</button></td></tr>';
     }
     h+='</table>';
@@ -604,16 +608,54 @@ function loadAssist(){
   });
 }
 $('asGo').onclick=loadAssist;
+
+/* اختيار مجموعات المساعد */
+S.picked={};
+function gradeGroups(k){
+  var m=gradeList();
+  for(var i=0;i<m.length;i++){ if(m[i].k===k) return m[i].groups||[] }
+  return [];
+}
+function renderAsGroups(){
+  var k=$('asGradeSel').value, gs=gradeGroups(k), h='';
+  if(!gs.length){ $('asGroupsBox').innerHTML='<p class="small">مفيش مجموعات مسجلة للصف ده.</p>'; renderPicked(); return }
+  for(var i=0;i<gs.length;i++){
+    var g=gs[i], on=S.picked[g]?1:0;
+    h+='<label style="display:flex;align-items:center;gap:8px;margin:6px 0;font-size:15px;font-weight:700">'+
+       '<input type="checkbox" class="asChk" data-g="'+esc(g)+'" data-k="'+esc(k)+'"'+(on?' checked':'')+' style="width:22px;height:22px;flex:0 0 22px">'+
+       '<span>'+esc(g)+'</span></label>';
+  }
+  $('asGroupsBox').innerHTML=h;
+  var cs=$('asGroupsBox').querySelectorAll('.asChk');
+  for(var j=0;j<cs.length;j++){
+    cs[j].onchange=function(){
+      var g=this.getAttribute('data-g'), kk=this.getAttribute('data-k');
+      if(this.checked){ S.picked[g]=kk } else { delete S.picked[g] }
+      renderPicked();
+    };
+  }
+  renderPicked();
+}
+function renderPicked(){
+  var ks=Object.keys(S.picked);
+  if(!ks.length){ $('asPicked').innerHTML='مفيش مجموعات مختارة — لو سبتها فاضية المساعد هيشوف كل المجموعات.'; return }
+  var h='مختار ('+ks.length+'): ';
+  for(var i=0;i<ks.length;i++){ h+='<span class="pill p">'+esc(ks[i])+'</span>' }
+  $('asPicked').innerHTML=h;
+}
+$('asGradeSel').onchange=renderAsGroups;
 $('asSave').onclick=function(){
-  var n=$('asName').value.trim();
+  var n=$('asName').value.trim(), ph=$('asPhone').value.trim();
   if(!n){ say('asSaveMsg','اكتب الاسم','err'); return }
-  api('saveassistant',{name:n,grades:$('asGrades').value.trim(),groups:$('asGroups').value.trim()},function(r){
+  var gs=Object.keys(S.picked), grades={}, gl=[];
+  for(var i=0;i<gs.length;i++){ var k=S.picked[gs[i]]; if(!grades[k]){ grades[k]=1; gl.push(k) } }
+  api('saveassistant',{name:n,phone:ph,grades:gl.join(','),groups:gs.join('|')},function(r){
     if(r.error){ say('asSaveMsg',r.error,'err'); return }
     say('asSaveMsg',r.msg,'ok');
     if(r.code){
       $('asOut').innerHTML='<div class="big">'+esc(r.code)+'</div><p class="small">الكود ده للمساعد '+esc(n)+' — بيدخل بيه اللوحة، وبيتوقف في أي وقت من هنا.</p>';
     }
-    $('asName').value='';$('asGrades').value='';$('asGroups').value='';
+    $('asName').value='';$('asPhone').value='';S.picked={};renderAsGroups();
     loadAssist();
   });
 };
