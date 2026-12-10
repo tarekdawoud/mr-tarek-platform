@@ -21,10 +21,11 @@ button.alt{background:#0f7b57;margin-top:8px}
 .hide{display:none}
 .bk{display:block;text-align:center;text-decoration:none;padding:12px;margin-top:18px;font-size:18px;font-weight:900;background:#fff;color:#1d4e89;border:2px solid #1d4e89;border-radius:8px}
 .sub{font-size:14px;color:#667;margin-top:6px}
+.ttl{background:#f9fbfe;border:2px solid #cfdcec;border-radius:8px;padding:11px 12px;font-size:17px;color:#1b2a41;line-height:1.45}
 </style></head><body>
 <header><h1>مفتاح الإجابة</h1><p>المفتاح بيتبعت بعد الموافقة — مش بيتحمّل على طول</p></header>
 <main>
-<p class="note">اكتب اسمك وإيميلك واختار المهارة، وابعت الطلب. بعد ما مستر طارق يوافق، المفتاح هيوصلك على نفس الإيميل.</p>
+<p class="note" id="note">اكتب اسمك وإيميلك واختار المهارة، وابعت الطلب. بعد ما مستر طارق يوافق، المفتاح هيوصلك على نفس الإيميل.</p>
 <div class="c">
 <div class="ok hide" id="okbox"></div>
 <div id="form">
@@ -32,14 +33,15 @@ button.alt{background:#0f7b57;margin-top:8px}
 <input id="nm" type="text" autocomplete="name" placeholder="اكتب اسمك">
 <label for="em">إيميلك</label>
 <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="example@gmail.com">
-<label for="sk">المهارة</label>
+<div id="skwrap"><label for="sk">المهارة</label>
 <select id="sk">
 <option value="الترجمة">الترجمة</option>
 <option value="المقال">المقال</option>
 <option value="المحادثة">المحادثة</option>
 <option value="القطعة">القطعة</option>
 <option value="باقي مهارات الامتحان">باقي مهارات الامتحان</option>
-</select>
+</select></div>
+<div id="tbox" class="hide"><label>الملف المطلوب</label><div class="ttl" id="ttl"></div></div>
 <div class="err" id="err"></div>
 <button id="send" type="button">ابعت الطلب</button>
 <div class="sub">لو حصلت مشكلة في الإرسال، ابعت نفس البيانات على واتساب أو إيميل مستر طارق:</div>
@@ -47,26 +49,33 @@ button.alt{background:#0f7b57;margin-top:8px}
 <button id="ml" class="alt" type="button">ابعت على الإيميل</button>
 </div>
 </div>
-<a class="bk" href="./">الرجوع لصفحة المهارات</a>
+<a class="bk" id="bk" href="./">الرجوع لصفحة المهارات</a>
 </main>
 <script>
 var API="https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec";
-var SRC="مهارات اللغة", WA="201005445395", MAIL="tarekdawoud2005@gmail.com";
+var WA="201005445395", MAIL="tarekdawoud2005@gmail.com";
+function qp(k){var m=new RegExp("[?&]"+k+"=([^&]*)").exec(location.search);return m?decodeURIComponent(m[1].replace(/\+/g," ")):""}
+var SRC=qp("src")||"مهارات اللغة", TITLE=qp("t");
 function q(n){return document.getElementById(n)}
 function cid(){var k="td_rid",v=null;try{v=localStorage.getItem(k)}catch(e){}
  if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem(k,v)}catch(e){}}
  return v}
 var m=/[?&]s=([^&]*)/.exec(location.search);
 if(m){var v=decodeURIComponent(m[1].replace(/\+/g," "));for(var i=0;i<q("sk").options.length;i++){if(q("sk").options[i].value===v)q("sk").selectedIndex=i}}
+if(TITLE){
+ q("skwrap").className="hide"; q("tbox").className=""; q("ttl").textContent=TITLE;
+ q("note").textContent="اكتب اسمك وإيميلك وابعت الطلب. بعد ما مستر طارق يوافق، مفتاح الإجابة هيوصلك على نفس الإيميل.";
+ var bk=q("bk"); bk.href="../reviews/"; bk.textContent="الرجوع للمراجعات والنماذج";
+}
 function data(){
- var nm=q("nm").value.trim(), em=q("em").value.trim(), sk=q("sk").value;
+ var nm=q("nm").value.trim(), em=q("em").value.trim(), sk=TITLE||q("sk").value;
  if(nm.length<2){q("err").textContent="اكتب اسمك الأول (حرفين على الأقل).";return null}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){q("err").textContent="اكتب إيميل صح عشان المفتاح يوصلك.";return null}
  q("err").textContent="";
  return {name:nm,email:em,skill:sk};
 }
 function msgText(d){
- return "طلب مفتاح إجابة - منصة مستر طارق داود\nالمهارة: "+d.skill+"\nالاسم: "+d.name+"\nالإيميل: "+d.email;
+ return "طلب مفتاح إجابة - منصة مستر طارق داود\n"+(TITLE?"الملف: ":"المهارة: ")+d.skill+"\nالاسم: "+d.name+"\nالإيميل: "+d.email;
 }
 function fallback(text){q("err").textContent=text}
 q("wa").onclick=function(){var d=data();if(d)location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msgText(d))};
