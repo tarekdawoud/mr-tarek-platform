@@ -376,7 +376,7 @@ function store(){try{localStorage.setItem('hasti_admin',JSON.stringify({token:S.
 function unstore(){try{localStorage.removeItem('hasti_admin')}catch(e){}}
 
 /* ---------- أوفلاين: IndexedDB + طابور مزامنة ---------- */
-var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'paylist':1,'payhist':1};
+var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1};
 function uid_(){ return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
 function idb_(){
   return new Promise(function(res,rej){
