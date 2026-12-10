@@ -235,6 +235,8 @@ th,td{white-space:normal;word-break:break-word}
       <div class="msg" id="payMsg2"></div>
       <div class="row" style="margin-top:10px"><button class="btn" id="payAll">الكل دفع</button></div>
       <div id="payList"></div>
+      <div class="row" style="margin-top:14px"><button class="btn alt" id="payHistGo">المدفوعات المسجلة</button></div>
+      <div id="payHist"></div>
     </div>
   </section>
 
@@ -261,7 +263,7 @@ function store(){try{localStorage.setItem('hasti_admin',JSON.stringify({token:S.
 function unstore(){try{localStorage.removeItem('hasti_admin')}catch(e){}}
 
 /* ---------- أوفلاين: IndexedDB + طابور مزامنة ---------- */
-var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'paylist':1};
+var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'paylist':1,'payhist':1};
 function uid_(){ return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
 function idb_(){
   return new Promise(function(res,rej){
@@ -979,14 +981,72 @@ function payRun(mode,name){
     if(!todo.length){ say('payMsg2','كل الطلاب دافعين أو مفيش مبالغ متسجلة','err'); return }
     if(!confirm('هتسجل دفعة لـ '+todo.length+' طالب بإجمالي '+total+' جنيه. تكمل؟')) return;
   }
+  if(mode!=='all'){
+    var xn=null, dd=S.payList||{list:[]};
+    for(var q=0;q<dd.list.length;q++){ if(dd.list[q].name===name){ xn=dd.list[q]; break } }
+    var amtTxt=(xn&&xn.amount)?(xn.amount+' جنيه'):'المبلغ المسجل';
+    if(!confirm('تسجيل دفع لـ '+name+' بمبلغ '+amtTxt+'؟')) return;
+  }
   say('payMsg2','بيسجل...');
   api('payrun',{grade:g,group:gr,mode:mode,name:name||''},function(r){
     if(r.error){ say('payMsg2',r.error,'err'); return }
     say('payMsg2',r.msg+(r.skipped&&r.skipped.length?(' — اتخطى: '+r.skipped.length+' طالب من غير مبلغ'):''),'ok');
     if(r.queued) return;
+    if(r.token) undoBar(r.token);
     payLoad();
+    if($('payHist').innerHTML) payHistLoad();
   });
 }
+function undoBar(tok){
+  var old=document.getElementById('undoBar'); if(old) old.remove();
+  var d=document.createElement('div'); d.id='undoBar';
+  d.style.cssText='position:fixed;left:10px;right:10px;bottom:78px;z-index:99;background:#0b3d2e;color:#fff;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px #0005;font-size:15px;font-weight:700';
+  d.innerHTML='<div style="flex:1">تم تسجيل الدفعة</div><button id="undoGo" style="background:#fff;color:#0b3d2e;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:900">تراجع</button><button id="undoX" aria-label="إغلاق" style="background:transparent;color:#cfe8e0;border:0;font:inherit;font-size:20px;line-height:1">✕</button>';
+  document.body.appendChild(d);
+  var t=setTimeout(function(){ d.remove() },60000);
+  document.getElementById('undoX').onclick=function(){ clearTimeout(t); d.remove() };
+  document.getElementById('undoGo').onclick=function(){
+    clearTimeout(t);
+    d.innerHTML='<div style="flex:1">بيتراجع...</div>';
+    api('payundo',{token:tok},function(r){
+      d.innerHTML='<div style="flex:1">'+esc(r.error?r.error:(r.msg||'اتلغت'))+'</div>';
+      setTimeout(function(){ d.remove() },5000);
+      if(!r.error){ payLoad(); if($('payHist').innerHTML) payHistLoad(); }
+    });
+  };
+}
+function payHistLoad(){
+  var g=$('payGradeSel').value, gr=$('payGroupSel').value;
+  if(!gr){ say('payMsg2','اختار المجموعة الأول','err'); return }
+  $('payHist').innerHTML='<div class="small">بيجيب المدفوعات...</div>';
+  api('payhist',{grade:g,group:gr},function(d){
+    if(d.error){ $('payHist').innerHTML='<div class="small" style="color:#b00">'+esc(d.error)+'</div>'; return }
+    var l=d.list||[];
+    if(!l.length){ $('payHist').innerHTML='<div class="small">مفيش مدفوعات مسجلة للمجموعة دي</div>'; return }
+    var h='<div class="small" style="margin:8px 0;font-weight:700">آخر '+l.length+' دفعة</div>';
+    for(var i=0;i<l.length;i++){
+      var x=l[i];
+      h+='<div class="row" style="align-items:center;border-bottom:1px solid #eee;padding:7px 0">'+
+         '<div style="flex:1"><div style="font-weight:700">'+esc(x.name)+'</div>'+
+         '<div class="small">'+esc(x.date||'')+' — مدفوع '+x.paid+' جنيه</div></div>'+
+         '<button class="btn sm delPay" data-row="'+x.row+'" data-n="'+esc(x.name)+'" style="background:#b3261e">حذف</button></div>';
+    }
+    $('payHist').innerHTML=h;
+    var bs=$('payHist').querySelectorAll('.delPay');
+    for(var j=0;j<bs.length;j++){ bs[j].onclick=function(){ payHistDel(this.getAttribute('data-row'),this.getAttribute('data-n')) } }
+  });
+}
+function payHistDel(row,name){
+  var g=$('payGradeSel').value, gr=$('payGroupSel').value;
+  if(!confirm('هتمسح دفعة '+name+' المسجلة في صف '+row+'؟ ده بيمسح الصف من شيت المصاريف.')) return;
+  if(!confirm('تأكيد أخير: مسح الدفعة نهائي؟')) return;
+  api('paydel',{grade:g,group:gr,row:row,name:name},function(r){
+    if(r.error){ say('payMsg2',r.error,'err'); return }
+    say('payMsg2',r.msg||'اتمسح','ok');
+    payHistLoad(); payLoad();
+  });
+}
+$('payHistGo').onclick=payHistLoad;
 $('payGo2').onclick=payLoad;
 $('payAll').onclick=function(){ payRun('all') };
 
