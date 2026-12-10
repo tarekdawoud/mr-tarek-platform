@@ -666,12 +666,12 @@ $('stGo').onclick=function(){
         h+='<div class="card" style="margin:8px 0;padding:10px">'+
           '<div class="small" style="font-weight:700;font-size:15px">'+esc(g.group||g.gradeName)+'</div>'+
           '<div class="small">'+esc(g.gradeName)+' — حصة '+esc(g.num)+(g.time?(' — '+esc(g.time)):'')+(g.lesson?(' — درس: '+esc(g.lesson)):'')+'</div>'+
-          '<div class="small" style="margin-top:4px"><span class="tag green">دفعوا: '+g.paid+'</span><span class="tag red">مدفعوش: '+g.unpaid+'</span></div>';
+          '<div class="small" style="margin-top:4px"><span class="tag green">دفعوا: '+g.paid+'</span><span class="tag red">مدفعوش: '+g.unpaid+'</span>'+(g.unk?('<span class="tag">مبلغ مسجل: '+g.unk+'</span>'):'')+'</div>';
         for(var j=0;j<g.students.length;j++){
           var st=g.students[j];
           h+='<div class="st"><span class="nm">'+esc(st.name)+'<div class="gd">'+esc(st.phone||'')+'</div></span>'+
              '<span class="tag">'+esc(st.sys||'شهري')+(st.amount?(' '+st.amount+' ج'):'')+'</span>'+
-             (st.paid?'<span class="tag green">دفع</span>':'<span class="tag red">مدفعش</span>')+
+             (st.paid?'<span class="tag green">دفع</span>':(st.unk?'<span class="tag">مبلغ مسجل</span>':'<span class="tag red">مدفعش</span>'))+
              (st.due?('<span class="tag red">عليه '+st.due+'</span>'):'')+'</div>';
         }
         h+='</div>';
