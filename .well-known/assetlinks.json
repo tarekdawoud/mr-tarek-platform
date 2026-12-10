@@ -10,5 +10,17 @@
         "91:CF:9C:C3:FC:79:E0:81:9E:41:5C:17:26:28:35:9D:15:57:97:A1:36:A7:2E:40:E8:3C:9F:FD:25:3E:A0:6F"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.tarekdawoud.parents",
+      "sha256_cert_fingerprints": [
+        "CD:65:08:FB:B6:7C:0F:11:64:77:43:71:8E:63:42:E1:0F:A6:61:CD:A0:83:3E:0D:36:2A:93:3C:AA:F5:93:0A"
+      ]
+    }
   }
 ]
