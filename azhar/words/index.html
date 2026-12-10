@@ -110,7 +110,7 @@ function openUnit(n){
   state.unit=n; state.i=0; state.flipped=false; state.known={}; state.review={}; state.quiz=null;
   $('unitsView').classList.add('hide'); $('unitView').classList.remove('hide');
   var u=unitObj();
-  $('uTitle').innerHTML='الوحدة '+ar(u.unit)+' — '+u.title+' <span style="font-size:15px;color:#33475f;display:block">'+u.titleAr+'</span>';
+  $('uTitle').innerHTML='الوحدة '+ar(u.unit)+'<span style="display:block;direction:ltr;font-size:19px;margin-top:5px">'+u.title+'</span><span style="display:block;font-size:15px;color:#33475f;margin-top:3px">'+u.titleAr+'</span>';
   setTab('save'); window.scrollTo({top:0,behavior:'smooth'});
 }
 function setTab(t){
