@@ -286,6 +286,9 @@ function start(){
     if(m.error){ say('lockMsg',m.error,'err'); logout(); return }
     S.meta=m;
     fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade'); fillGrades('plGrade'); fillGrades('asGradeSel'); fillGrades('pickGrade'); fillGrades('scGrade'); fillNewGroups();
+    api('plans',{},function(pd){
+      if(pd&&pd.list){ S.plansAll={}; for(var i=0;i<pd.list.length;i++){ S.plansAll[pd.list[i].group]={sys:pd.list[i].sys,amount:pd.list[i].amount,days:pd.list[i].days,time:pd.list[i].time}; } }
+    });
     var sn=document.querySelector('nav button[data-v="Sched"]');
     if(sn) sn.style.display=(S.meta&&S.meta.canSched)?'':'none';
     var now=new Date(), p2=function(x){return (x<10?'0':'')+x};
@@ -344,7 +347,13 @@ function fillNewGroups(){
   $('nGroupNew').className='hide'; $('nGroupNew').value='';
 }
 $('nGrade').onchange=function(){ fillNewGroups() };
-$('nGroup').onchange=function(){ $('nGroupNew').className=($('nGroup').value==='__new')?'':'hide' };
+$('nGroup').onchange=function(){
+  var v=$('nGroup').value;
+  $('nGroupNew').className=(v==='__new')?'':'hide';
+  if(!v||v==='__new') return;
+  var pl=(S.plansAll||{})[v];
+  if(pl){ if(pl.sys) $('nSys').value=pl.sys; if(pl.amount) $('nAmount').value=pl.amount; }
+};
 $('attGrade').onchange=function(){ fillGroups('attGrade','attGroup'); loadGroupList() };
 $('attGroup').onchange=function(){ loadGroupList() };
 $('gcGrade').onchange=function(){ fillGroups('gcGrade','gcGroup') };
@@ -808,11 +817,16 @@ $('plGo').onclick=function(){
     for(var j=0;j<l.length;j++){
       var x=l[j];
       h+='<div class="card" style="margin:8px 0;padding:10px"><div class="small" style="font-weight:700;font-size:15px">'+esc(x.group)+'</div>'+
-        '<div class="row" style="margin-top:6px"><select class="plLim" data-i="'+j+'"><option value="0">بدون نظام</option><option value="4"'+(x.limit===4?' selected':'')+'>٤ حصص في الشهر</option><option value="8"'+(x.limit===8?' selected':'')+'>٨ حصص في الشهر</option></select>'+
+        '<div class="small">عدد الطلاب: <b>'+(x.students||0)+'</b></div>'+
+        '<label>خطة الحصص</label><div class="row"><select class="plLim" data-i="'+j+'"><option value="0">بدون نظام</option><option value="4"'+(x.limit===4?' selected':'')+'>٤ حصص في الشهر</option><option value="8"'+(x.limit===8?' selected':'')+'>٨ حصص في الشهر</option></select>'+
         '<input class="plDur" data-i="'+j+'" type="text" placeholder="مدة الحصة" value="'+esc(x.dur||'')+'"></div>'+
-        '<div class="row" style="margin-top:6px"><input class="plPrice" data-i="'+j+'" type="number" inputmode="decimal" placeholder="سعر الحصة الزيادة" value="'+esc(x.price||'')+'">'+
+        '<label>الدفع</label><div class="row"><select class="plSys" data-i="'+j+'"><option value="شهري"'+((x.sys||'شهري')==='شهري'?' selected':'')+'>شهري</option><option value="بالحصة"'+(x.sys==='بالحصة'?' selected':'')+'>بالحصة</option></select>'+
+        '<input class="plAmount" data-i="'+j+'" type="number" inputmode="numeric" placeholder="المبلغ" value="'+esc(x.amount||'')+'"></div>'+
+        '<label>الجدول</label><div class="row"><input class="plDays" data-i="'+j+'" type="text" placeholder="أيام الحصص (مثلاً السبت والثلاثاء)" value="'+esc(x.days||'')+'">'+
+        '<input class="plTime" data-i="'+j+'" type="text" placeholder="موعد الحصة (مثلاً 5:00 م)" value="'+esc(x.time||'')+'"></div>'+
+        '<label>سعر الحصة الزيادة</label><div class="row"><input class="plPrice" data-i="'+j+'" type="number" inputmode="decimal" placeholder="سعر الحصة الزيادة" value="'+esc(x.price||'')+'">'+
         '<select class="plAuto" data-i="'+j+'"><option value="0"'+(x.auto?'':' selected')+'>الزيادة مش بتتحسب فلوس</option><option value="1"'+(x.auto?' selected':'')+'>الزيادة تتسجل في المصاريف</option></select></div>'+
-        '<button class="btn sm plSave" data-i="'+j+'">احفظ الخطة</button></div>';
+        '<button class="btn sm plSave" data-i="'+j+'">احفظ إعدادات المجموعة</button></div>';
     }
     $('plList').innerHTML=h;
     var bs=$('plList').querySelectorAll('.plSave');
@@ -820,8 +834,10 @@ $('plGo').onclick=function(){
       bs[k].onclick=function(){
         var i=this.getAttribute('data-i');
         var q=function(c){ return document.querySelector('.'+c+'[data-i="'+i+'"]').value };
-        api('saveplan',{group:S.plans[i].group,limit:q('plLim'),dur:q('plDur'),price:q('plPrice'),auto:q('plAuto')},function(r){
+        api('saveplan',{group:S.plans[i].group,limit:q('plLim'),dur:q('plDur'),price:q('plPrice'),auto:q('plAuto'),
+                        sys:q('plSys'),amount:q('plAmount'),days:q('plDays'),time:q('plTime')},function(r){
           say('plMsg',r.error||r.msg,r.error?'err':'ok');
+          if(!r.error) setTimeout(function(){ $('plGo').click() },900);
         });
       };
     }
@@ -830,7 +846,11 @@ $('plGo').onclick=function(){
 
 /* ---------- جدول الحصص ---------- */
 $('scGrade').onchange=function(){ fillGroups('scGrade','scGroup'); loadSessions() };
-$('scGroup').onchange=loadSessions;
+$('scGroup').onchange=function(){
+  var pl=(S.plansAll||{})[$('scGroup').value];
+  if(pl&&pl.time&&!$('scTime').value) $('scTime').value=pl.time;
+  loadSessions();
+};
 $('scAdd').onclick=function(){
   var g=$('scGrade').value, gr=$('scGroup').value, d=$('scDate').value;
   if(!g){ say('scMsg','اختار الصف','err'); return }
