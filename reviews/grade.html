@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعات ونماذج العام | منصة مستر طارق داود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<header><h1 id="h1">مراجعات ونماذج العام</h1><p id="sub">الترم الأول ٢٠٢٦-٢٠٢٧</p></header>
+<main>
+<div id="demoNote" class="note demo hide">معاينة بشكل تجريبي: الأسماء والمصادر اللي في الصفحة دي أمثلة للشكل بس، مفيش ملفات حقيقية.</div>
+<p class="note perm">الملفات بتتحمل على طول من المنصة. مفتاح الإجابة بيتبعت بعد الموافقة — دوس على «اطلب مفتاح الإجابة».</p>
+<input id="q" class="q" type="search" placeholder="ابحث باسم المراجعة أو المصدر">
+<div id="body"></div>
+<a class="bk" id="bk" href="./">الرجوع للمراحل</a>
+</main>
+<script src="app.js"></script><script src="data.js"></script>
+<script>
+(function(){
+ if(RV.demo())document.getElementById("demoNote").className="note demo";
+ var st=RV.qp("s"), g=RV.qp("g");
+ document.getElementById("h1").textContent=g||"مراجعات ونماذج العام";
+ document.getElementById("sub").textContent="الترم الأول ٢٠٢٦-٢٠٢٧ · "+st;
+ document.title=g+" | مراجعات ونماذج العام";
+ document.getElementById("bk").href="stage.html?s="+encodeURIComponent(st);
+ document.getElementById("bk").textContent="الرجوع لصفوف "+st;
+ var all=RV.items().filter(function(it){return it.st===st&&it.g===g});
+ var body=document.getElementById("body"), inp=document.getElementById("q");
+ function render(){
+  var v=RV.norm(inp.value);
+  while(body.firstChild)body.removeChild(body.firstChild);
+  var shown=0;
+  RV.types.forEach(function(ty){
+   var list=all.filter(function(it){return it.ty===ty&&(!v||RV.norm([it.t,it.src,it.g,it.ty].join(" ")).indexOf(v)>=0)});
+   if(v&&!list.length)return;
+   var sec=RV.el("div","sec");
+   var h=RV.el("h2",null,ty); sec.appendChild(h);
+   sec.appendChild(RV.el("div","count",list.length?list.length+(list.length===1?" ملف":" ملفات"):""));
+   if(!list.length)sec.appendChild(RV.empty("لسه مفيش "+ty+" للصف ده. بنحدّثها أول بأول."));
+   else list.forEach(function(it){sec.appendChild(RV.itemRow(it))});
+   body.appendChild(sec); shown+=list.length;
+  });
+  if(v&&!shown)body.appendChild(RV.empty("مفيش نتائج مطابقة. جرّب كلمة تانية."));
+ }
+ inp.oninput=render; render();
+})();
+</script>
+</body></html>
