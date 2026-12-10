@@ -1409,6 +1409,7 @@ if($('stList')) $('stList').onclick=function(e){
   if(act==='g'){ openStudent(code); return }
   if(act==='m'){ openStudent(code); setTimeout(function(){ var p=$('payType'); if(p&&p.scrollIntoView) p.scrollIntoView({block:'center'}) },1100); return }
 };
+if(S && S.token){ window.__homeShown=1; try{ show('Home') }catch(e){} }
 (function(){ var nav=document.querySelector('nav'); var lk=$('vLock'); if(nav&&lk&&lk.className.indexOf('hide')<0) nav.style.display='none'; })();
 
 </script>
