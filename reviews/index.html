@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعات ونماذج العام | منصة مستر طارق داود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<header><h1>مراجعات ونماذج العام</h1><p>الترم الأول ٢٠٢٦-٢٠٢٧ · ابتدائي وإعدادي وثانوي وبكالوريا</p></header>
+<main>
+<div id="demoNote" class="note demo hide">معاينة بشكل تجريبي: الأسماء والمصادر اللي في الصفحة دي أمثلة للشكل بس، مفيش ملفات حقيقية.</div>
+<p class="note perm">الملفات بتتحمل على طول من المنصة. مفتاح الإجابة بيتبعت بعد الموافقة — دوس على «اطلب مفتاح الإجابة».</p>
+<input id="q" class="q" type="search" placeholder="ابحث باسم المراجعة أو المصدر أو الصف">
+<div id="res" class="hide"></div>
+<div id="hub">
+<h2>اختار المرحلة</h2>
+<div class="grid" id="stages"></div>
+</div>
+<a class="bk" href="../">الرجوع للصفحة الرئيسية</a>
+</main>
+<script src="app.js"></script><script src="data.js"></script>
+<script>
+(function(){
+ if(RV.demo())document.getElementById("demoNote").className="note demo";
+ var all=RV.items(), stg=document.getElementById("stages");
+ RV.stages.forEach(function(S){
+  var n=all.filter(function(it){return it.st===S.s}).length;
+  var a=RV.el("a","c"); a.href="stage.html?s="+encodeURIComponent(S.s);
+  a.appendChild(RV.el("h3",null,S.s));
+  a.appendChild(RV.el("small",null,S.grades.length+" صفوف · "+n+(n===1?" ملف":" ملفات")));
+  stg.appendChild(a);
+ });
+ var inp=document.getElementById("q"), res=document.getElementById("res"), hub=document.getElementById("hub");
+ function render(){
+  var v=RV.norm(inp.value);
+  while(res.firstChild)res.removeChild(res.firstChild);
+  if(!v){res.className="hide";hub.className="";return}
+  hub.className="hide";res.className="";
+  var hits=all.filter(function(it){return RV.norm([it.t,it.src,it.g,it.st,it.ty].join(" ")).indexOf(v)>=0});
+  res.appendChild(RV.el("div","count",hits.length?hits.length+" نتيجة":""));
+  if(!hits.length){res.appendChild(RV.el("div","empty","مفيش نتائج مطابقة. جرّب كلمة تانية."));return}
+  hits.slice(0,100).forEach(function(it){res.appendChild(RV.itemRow(it))});
+ }
+ inp.oninput=render;
+ var q0=RV.qp("q"); if(q0){inp.value=q0}
+ render();
+})();
+</script>
+</body></html>

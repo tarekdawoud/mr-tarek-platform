@@ -1,0 +1,26 @@
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:19px;background:#f4f7fb;color:#1b2a41}
+header{background:#1d4e89;color:#fff;text-align:center;padding:26px 16px}
+header h1{margin:0 0 6px;font-size:30px;font-weight:900}header p{margin:0;font-size:17px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:16px}
+h2{margin:22px 0 10px;font-size:23px;font-weight:900;color:#1d4e89}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.c{display:block;background:#fff;border-radius:10px;padding:14px;text-decoration:none;color:#1d4e89;box-shadow:0 1px 4px #0002}
+.c h3{margin:0 0 4px;font-size:21px;font-weight:900}.c small{display:block;font-size:14px;color:#667;font-weight:700}
+.note{font-size:15px;color:#667;margin:14px 0}
+.note.perm{font-size:16px;color:#7a5b00;background:#fff3cd;border:1px solid #e0c26a;border-radius:8px;padding:10px 12px}
+.note.demo{font-size:16px;color:#8a2d00;background:#ffe9d6;border:1px solid #e0a06a;border-radius:8px;padding:10px 12px}
+.q{display:block;width:100%;box-sizing:border-box;font-family:inherit;font-weight:700;font-size:17px;padding:12px 14px;border:2px solid #cfdcec;border-radius:10px;background:#fff;color:#1b2a41;margin:6px 0 4px}
+.it{background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 1px 4px #0002;margin:0 0 10px}
+.itt{font-size:18px;font-weight:900;color:#1b2a41;line-height:1.35}
+.itm{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:700;color:#1d4e89;background:#eaf1fa;border-radius:999px;padding:3px 10px}
+.chip.ty{color:#0f5c40;background:#e6f2ec}.chip.g{color:#7a5b00;background:#fff3cd}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btns a,.btns .dis{flex:1 1 auto;text-align:center;text-decoration:none;background:#1d4e89;color:#fff;border-radius:7px;padding:9px 10px;font-size:15px;font-weight:900}
+.btns .dis{background:#dde6f1;color:#8b9bb0}
+.btns a.k{background:#0f7b57}
+.empty{background:#fff;border-radius:10px;padding:16px;color:#667;font-size:16px;box-shadow:0 1px 4px #0002}
+.count{font-size:14px;color:#667;font-weight:700;margin:0 0 8px}
+.sec{margin-top:6px}.sec h2{font-size:20px;margin:18px 0 8px}
+.bk{display:block;text-align:center;text-decoration:none;padding:12px;margin-top:18px;font-size:18px;font-weight:900;background:#fff;color:#1d4e89;border:2px solid #1d4e89;border-radius:8px}
+.hide{display:none}

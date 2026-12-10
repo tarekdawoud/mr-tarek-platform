@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعات ونماذج العام | منصة مستر طارق داود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<header><h1 id="h1">مراجعات ونماذج العام</h1><p id="sub">الترم الأول ٢٠٢٦-٢٠٢٧</p></header>
+<main>
+<div id="demoNote" class="note demo hide">معاينة بشكل تجريبي: الأسماء والمصادر اللي في الصفحة دي أمثلة للشكل بس، مفيش ملفات حقيقية.</div>
+<p class="note perm">الملفات بتتحمل على طول من المنصة. مفتاح الإجابة بيتبعت بعد الموافقة — دوس على «اطلب مفتاح الإجابة».</p>
+<input id="q" class="q" type="search" placeholder="ابحث باسم المراجعة أو المصدر أو الصف">
+<div id="res" class="hide"></div>
+<div id="hub">
+<h2>اختار الصف</h2>
+<div class="grid" id="grades"></div>
+</div>
+<a class="bk" href="./">الرجوع للمراحل</a>
+</main>
+<script src="app.js"></script><script src="data.js"></script>
+<script>
+(function(){
+ if(RV.demo())document.getElementById("demoNote").className="note demo";
+ var st=RV.qp("s"), S=null;
+ RV.stages.forEach(function(x){if(x.s===st)S=x});
+ if(!S){
+  document.getElementById("h1").textContent="اختار المرحلة";
+  document.getElementById("sub").textContent="الترم الأول ٢٠٢٦-٢٠٢٧";
+  document.getElementById("hub").appendChild(RV.empty("اختار المرحلة الأول من صفحة المراجعات."));
+  document.getElementById("q").className="q hide";
+  return;
+ }
+ document.getElementById("h1").textContent="مراجعات "+S.s;
+ document.getElementById("sub").textContent="الترم الأول ٢٠٢٦-٢٠٢٧ · "+S.s;
+ document.title="مراجعات "+S.s+" | منصة مستر طارق داود";
+ var all=RV.items().filter(function(it){return it.st===S.s});
+ var box=document.getElementById("grades");
+ S.grades.forEach(function(g){
+  var gi=all.filter(function(it){return it.g===g});
+  var a=RV.el("a","c"); a.href="grade.html?s="+encodeURIComponent(S.s)+"&g="+encodeURIComponent(g);
+  a.appendChild(RV.el("h3",null,g));
+  a.appendChild(RV.el("small",null,gi.length?gi.length+" ملف":  "لسه مفيش ملفات"));
+  box.appendChild(a);
+ });
+ var inp=document.getElementById("q"), res=document.getElementById("res"), hub=document.getElementById("hub");
+ function render(){
+  var v=RV.norm(inp.value);
+  while(res.firstChild)res.removeChild(res.firstChild);
+  if(!v){res.className="hide";hub.className="";return}
+  hub.className="hide";res.className="";
+  var hits=all.filter(function(it){return RV.norm([it.t,it.src,it.g,it.ty].join(" ")).indexOf(v)>=0});
+  res.appendChild(RV.el("div","count",hits.length?hits.length+" نتيجة":""));
+  if(!hits.length){res.appendChild(RV.el("div","empty","مفيش نتائج مطابقة في المرحلة دي. جرّب كلمة تانية."));return}
+  hits.slice(0,100).forEach(function(it){res.appendChild(RV.itemRow(it))});
+ }
+ inp.oninput=render; render();
+})();
+</script>
+</body></html>
