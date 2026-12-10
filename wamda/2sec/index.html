@@ -58,7 +58,7 @@ button.p.lk{background:#1d4e89}
 </details>
 <details class="gr"><summary>الوحدة ٣: العبادات في الإسلام</summary>
 <div class="les"><div class="t">Lesson 1 - The Concept of Worship</div><div class="a">مفهوم العبادة</div><button class="p lk" type="button" data-l="8" data-g="2sec">ادخل الكود</button></div>
-<div class="les"><div class="t">Lesson 2 - Acts of worship</div><div class="a">أنواع العبادات</div><span class="s">قريباً</span></div>
+<div class="les"><div class="t">Lesson 2 - Acts of worship</div><div class="a">أنواع العبادات</div><button class="p lk" type="button" data-l="9" data-g="2sec">ادخل الكود</button></div>
 </details></div>
 <div id="pb" hidden><h2 class="sec">الكتاب والصوتيات</h2>
 <p class="note">الملفات من الموقع الرسمي للأزهر. الصوتيات لكل درس تحت.</p>
@@ -119,9 +119,9 @@ function cards(g){return [].slice.call(document.querySelectorAll('button.p.lk[da
 function mapIds(j,g){var v=(j&&(j.videos||j.ids||j.fileIds))||null;var want={};var out={};
  cards(g).forEach(function(b){want[String(b.dataset.l)]=1;});
  if(!v||typeof v!=='object')return out;
- Object.keys(v).forEach(function(k){var e=v[k];var o=null,id=null;
-  if(typeof e==='string'||typeof e==='number'){o=k;id=String(e);}
-  else if(e&&typeof e==='object'){o=(e.order!=null?e.order:(e.lesson!=null?e.lesson:(e.l!=null?e.l:k)));id=(e.file_id||e.fileId||e.id||null);}
+ Object.keys(v).forEach(function(k){var e=v[k];if(!e||typeof e!=='object')return;
+  var o=(e.order!=null?e.order:(e.lesson!=null?e.lesson:(e.l!=null?e.l:null)));
+  var id=(e.file_id||e.fileId||e.id||null);
   if(o==null||!id)return;o=String(o);
   if(want[o])out[o]=String(id);});
  return out;}
@@ -138,50 +138,24 @@ return o;}
 function devQuery(){var o=devInfo();var q='';
 ['ua','lang','tz','screen','win','did'].forEach(function(k){q+='&'+k+'='+encodeURIComponent(o[k]||'');});
 return q;}
-var PLATFORM="https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec";
-var PAGE_SET="2sec";
-function jsonp(url,cb){var s=document.createElement('script');var nm='wcb'+Math.floor(Math.random()*1e9);var done=false;
- function fin(o){if(done)return;done=true;try{delete window[nm];}catch(x){window[nm]=null;}if(s.parentNode)s.parentNode.removeChild(s);cb(o);}
- window[nm]=fin;s.onerror=function(){fin({ok:false,error:'net'});};
- s.src=url+(url.indexOf('?')<0?'?':'&')+'callback='+nm;document.body.appendChild(s);
- setTimeout(function(){fin({ok:false,error:'timeout'});},20000);}
-function platCheck(code,grade,cb){jsonp(PLATFORM+'?api=5&code='+encodeURIComponent(code)+'&grade='+encodeURIComponent(grade)+'&id='+encodeURIComponent(devDid()),cb);}
-function saved(){try{return JSON.parse(localStorage.getItem('wamda_student')||'null');}catch(e){return null;}}
-function saveSt(o){try{localStorage.setItem('wamda_student',JSON.stringify(o));}catch(e){}}
-function clearSt(){try{localStorage.removeItem('wamda_student');localStorage.removeItem(ck(PAGE_SET));sessionStorage.removeItem(ck(PAGE_SET));}catch(e){}}
-function whoBar(name){var el=document.getElementById('whobar');
- if(!el){el=document.createElement('div');el.id='whobar';el.dir='rtl';
-  el.style.cssText='margin:10px 12px 14px;padding:10px 12px;border-radius:12px;background:#12355b;color:#fff;font:600 14px/1.6 system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:10px';
-  var a=document.querySelector('.les');if(a&&a.parentNode)a.parentNode.insertBefore(el,a);else document.body.insertBefore(el,document.body.firstChild);}
- el.innerHTML='<span>أهلاً '+name+' — فيديوهات صفك مفتوحة</span><button type="button" id="whoout" style="background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:8px;padding:6px 10px;font:600 12px system-ui;cursor:pointer">تغيير الكود</button>';
- var b=document.getElementById('whoout');if(b&&!b._w){b._w=1;b.onclick=function(){clearSt();location.reload();};}}
-function unlockAll(j){var m=mapIds(j,PAGE_SET);if(Object.keys(m).length){try{localStorage.setItem(ck(PAGE_SET),JSON.stringify(m));}catch(e){}try{sessionStorage.setItem(ck(PAGE_SET),JSON.stringify(m));}catch(e){}markOpen();}return m;}
-function applyStudent(j,code,openLesson){saveSt({code:code,name:j.name||'',set:PAGE_SET,at:Date.now()});if(j.name)whoBar(j.name);
- var m=unlockAll(j);var e=document.getElementById('lke');
- if(openLesson&&m[openLesson]){closeLock();openPlayer(m[openLesson]);return;}
- if(!Object.keys(m).length){if(e)e.textContent='كودك صح يا '+(j.name||'')+'، بس فيديوهات صفك لسه بتنزل على المنصة. جرّب تاني بعد شوية.';return;}
- closeLock();}
-function redeem(){var p=pending;if(!p)return;var e=document.getElementById('lke');var code=(document.getElementById('lki').value||'').trim();
- if(!code){e.textContent='اكتب الكود الأول.';return;}
- e.textContent='جاري التحقق...';document.getElementById('lks').disabled=true;
- jsonp(WAMDA.endpoint+'?grade='+encodeURIComponent(p.g)+'&code='+encodeURIComponent(code)+devQuery(),function(j){
-  j=j||{};
-  if(j.ok!==false&&Object.keys(mapIds(j,p.g)).length){document.getElementById('lks').disabled=false;saveSt({code:code,name:j.name||'',set:p.g,at:Date.now()});unlockAll(j);closeLock();var m=ids(p.g);if(m[p.o])openPlayer(m[p.o]);return;}
-  platCheck(code,p.g,function(r){document.getElementById('lks').disabled=false;r=r||{};
-   if(r.ok){applyStudent(r,code,p.o);return;}
-   if(r.error==='other_grade'){e.textContent='كودك صح يا '+(r.name||'')+'، بس فيديوهات صفك على صفحة '+r.set+'. افتح صفحة صفك من هناك.';return;}
-   if(r.error==='no_videos'){e.textContent='مفيش فيديوهات على المنصة لصفك دلوقتي. كلم مستر طارق.';return;}
-   if(r.error==='not_found'){e.textContent='الكود مش صح، راجع كودك أو كلم مستر طارق.';return;}
-   e.textContent=(j.message||'الكود مش صح، راجع كودك أو كلم مستر طارق.');});
- });
-}
-function boot(){var s=saved();if(s&&s.set===PAGE_SET&&s.code){platCheck(s.code,PAGE_SET,function(r){if(r&&r.ok){applyStudent(r,s.code,null);}else if(r&&(r.error==='not_found'||r.error==='other_grade')){clearSt();}});}}
+function redeem(){var p=pending;if(!p)return;var e=document.getElementById('lke');var code=(document.getElementById('lki').value||'').trim();if(!code){e.textContent='اكتب الكود الأول.';return;}
+e.textContent='جاري التحقق...';document.getElementById('lks').disabled=true;
+var cb='wamda_cb_'+Math.floor(Math.random()*1e9);var done=false;var sc=document.createElement('script');
+function finish(res){if(done)return;done=true;try{delete window[cb];}catch(x){window[cb]=null;}if(sc.parentNode)sc.parentNode.removeChild(sc);document.getElementById('lks').disabled=false;handle(res);}
+function handle(j){j=j||{};var e2=document.getElementById('lke');var norm=mapIds(j,p.g);
+ if(j.ok!==false&&Object.keys(norm).length){sessionStorage.setItem(ck(p.g),JSON.stringify(norm));closeLock();markOpen();if(norm[p.o]){openPlayer(norm[p.o]);}else{e2.textContent='الكود صح، بس الدرس ده لسه مش متاح.';}}
+ else if(j.ok!==false){e2.textContent='الكود صح، بس في مشكلة في ترتيب الدروس. كلم مستر طارق.';}
+ else{e2.textContent=(j&&(j.message||j.error))?(j.message||j.error):'الكود غير صحيح.';}}
+window[cb]=finish;
+sc.onerror=function(){finish({ok:false,error:'تعذر الاتصال. جرب تاني.'});};
+sc.src=WAMDA.endpoint+'?grade='+encodeURIComponent(p.g)+'&code='+encodeURIComponent(code)+'&callback='+cb+devQuery();
+document.body.appendChild(sc);
+setTimeout(function(){finish({ok:false,error:'الاتصال بطيء. جرب تاني.'});},20000);}
 document.addEventListener('click',function(e){var b=e.target.closest('button.p');if(!b)return;if(b.dataset.f){openPlayer(b.dataset.f);return;}if(b.dataset.l){var g=b.dataset.g,o=b.dataset.l;var m=ids(g);if(m[o]){openPlayer(m[o]);}else{openLock(g,o);}}});
 document.getElementById('lks').addEventListener('click',redeem);
 document.getElementById('lki').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();redeem();}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePlayer();closeLock();}});
 markOpen();
-boot();
 document.querySelectorAll('button.tb').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('button.tb').forEach(function(x){x.classList.remove('on');});b.classList.add('on');var v=(b.dataset.t==='v');var pv=document.getElementById('pv'),pb=document.getElementById('pb');if(pv)pv.hidden=!v;if(pb)pb.hidden=v;window.scrollTo(0,0);});});
 </script>
 </main></body></html>
