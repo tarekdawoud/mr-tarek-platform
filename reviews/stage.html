@@ -18,7 +18,7 @@
 </div>
 <a class="bk" href="./">الرجوع للمراحل</a>
 </main>
-<script src="app.js"></script><script src="data.js"></script>
+<script src="app.js"></script><script>document.write('<script src="data.js?v='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
 <script>
 (function(){
  if(RV.demo())document.getElementById("demoNote").className="note demo";
