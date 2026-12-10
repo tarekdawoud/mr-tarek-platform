@@ -44,7 +44,7 @@ app.innerHTML=h+'</div>';location.hash=k}
 function grade(i){var g=D[i];var h='<button class="back" onclick="stage(\''+g.stage+'\')">← '+g.stage+'</button><h2>'+esc(g.title)+'</h2>';
 g.groups.forEach(function(r){if(!r.f.length)return;
 h+='<h3>'+r.t+(r.sup?' <span class="lock">تفتح بطلب إذن</span>':'')+'</h3>';
-h+='<div class="grid">';r.f.forEach(function(x){h+='<a class="c f" href="'+x.u+'" target="_blank" rel="noopener">'+esc(x.n)+'</a>'});h+='</div>'});
+h+='<div class="grid">';r.f.forEach(function(x){var ku=r.sup?("../skills/key.html?src="+encodeURIComponent("قسم المستوى الرفيع")+"&t="+encodeURIComponent(x.n+" - "+g.title)):0;h+='<a class="c f" href="'+(ku||x.u)+'" target="_blank" rel="noopener">'+esc(x.n)+'</a>'});h+='</div>'});
 app.innerHTML=h;location.hash='g'+i;window.scrollTo(0,0)}
 var H=location.hash.slice(1);if(/^g\d+$/.test(H)&&D[+H.slice(1)])grade(+H.slice(1));else if(ST.some(function(s){return s[0]==H}))stage(H);else stages();
 </script></body></html>
