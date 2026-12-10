@@ -78,7 +78,7 @@ function start(){
   done=false;retry.style.display='none';help.style.display='none';
   if(!window.isSecureContext||location.protocol!=='https:'){
     fail('الكاميرا مش مسموحة على اللينك ده. لازم تفتح المنصة من لينك https.',
-      'افتح المنصة من لينك https://tarekdawoud.github.io/mr-tarek-platform/scan/ وبعدين دوس الزرار تاني. أو استخدم زرار تصوير الكارت تحت.');return}
+      'افتح المنصة من لينك https://mrtarekdawoud.com/scan/ وبعدين دوس الزرار تاني. أو استخدم زرار تصوير الكارت تحت.');return}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     fail('المتصفح ده مش بيفتح الكاميرا من الصفحة.',
       'جرّب تفتح اللينك من كروم أو سفاري، أو استخدم زرار تصوير الكارت تحت.');return}
