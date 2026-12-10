@@ -101,6 +101,13 @@ function go(){
   });
 }
 document.getElementById('code').addEventListener('keydown',function(e){ if(e.key==='Enter') go() });
+var qm=(location.search||'').match(/[?&]code=([^&]+)/);
+if(qm){
+  var qc='';
+  try{ qc=decodeURIComponent(qm[1]) }catch(e){ qc=qm[1] }
+  qc=qc.replace(/\s/g,'');
+  if(qc){ document.getElementById('code').value=qc; go(); }
+}
 function pick(p,btn){
   var ts=document.querySelectorAll('.tab');
   for(var i=0;i<ts.length;i++) ts[i].classList.remove('on');
