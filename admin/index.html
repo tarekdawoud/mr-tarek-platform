@@ -70,7 +70,7 @@ th,td{white-space:normal;word-break:break-word}
     <div class="card">
       <h2>ادخل الكود</h2>
       <label>كود الأدمن أو كود المساعد</label>
-      <input id="lockCode" type="tel" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••">
+      <input id="lockCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="كود الأدمن">
       <button class="btn" id="lockGo">دخول</button>
       <div class="msg" id="lockMsg"></div>
       <p class="small">الكود بيتحفظ على الجهاز، مش هتحتاجه كل مرة.</p>
@@ -365,6 +365,7 @@ window.addEventListener('offline',function(){ pend_() });
 /* ---------- login ---------- */
 function hashCode_(c){ var h=5381; c=String(c||''); for(var i=0;i<c.length;i++){ h=((h<<5)+h+c.charCodeAt(i))|0 } return 'h'+(h>>>0) }
 function login(code){
+  code=normCode_(code);
   say('lockMsg','بيدخل...');
   var saved=null; try{ saved=JSON.parse(localStorage.getItem('hasti_login')||'null') }catch(e){}
   if(navigator.onLine===false){
@@ -384,7 +385,7 @@ function login(code){
       if(saved&&saved.h===hashCode_(code)&&saved.token){ S.token=saved.token; S.name=saved.name||''; S.role=saved.role||'admin'; store(); $('lockCode').value=''; start(); return }
       say('lockMsg','مشكلة في النت، جرّب تاني','err'); return;
     }
-    if(d.error){ say('lockMsg',d.error,'err'); return }
+    if(d.error){ say('lockMsg',(/كود|الكود/.test(d.error)?'الكود مش صح — راجع الكود وجرب تاني':d.error),'err'); return }
     S.token=d.token; S.name=d.name||''; S.role=d.role||'admin'; store();
     try{ localStorage.setItem('hasti_login',JSON.stringify({h:hashCode_(code),token:d.token,name:S.name,role:S.role})) }catch(e){}
     $('lockCode').value='';
@@ -433,7 +434,13 @@ document.querySelectorAll('nav button').forEach(function(b){
 });
 $('mAssist').onclick=function(){ show('Assist'); loadAssist() };
 $('out').onclick=function(){ logout() };
-$('lockGo').onclick=function(){ var c=$('lockCode').value.trim(); if(!c){say('lockMsg','اكتب الكود','err');return} login(c) };
+function normCode_(c){ return String(c||'').replace(/[\s\u200f\u200e]/g,'').toUpperCase() }
+$('lockGo').onclick=function(){
+  var c=normCode_($('lockCode').value);
+  if(!c){ say('lockMsg','الخانة فاضية — اكتب كود الأدمن','err'); $('lockCode').focus(); return }
+  login(c);
+};
+$('lockCode').oninput=function(){ var v=normCode_(this.value); if(v!==this.value) this.value=v };
 $('lockCode').onkeydown=function(e){ if(e.key==='Enter'){ $('lockGo').click() } };
 
 /* ---------- meta selects ---------- */
