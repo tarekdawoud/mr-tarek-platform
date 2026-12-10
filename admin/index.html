@@ -1539,6 +1539,8 @@ function paySheet(code){
       var pEl=$('shPaid'), dEl=$('shDue');
       if(pEl) pEl.textContent=paidSum||0;
       if(dEl) dEl.textContent=Math.max(0,(reqSum||amt)-discSum-paidSum);
+      if($('shReq') && !$('shReq').value && reqSum){ $('shReq').value=reqSum }
+      if($('shPay') && !$('shPay').value && reqSum){ $('shPay').value=reqSum }
       if(!mine.length){ box.innerHTML='<div class="small">مفيش عمليات مسجلة للطالب ده</div>'; return }
       var h2='';
       for(var j=0;j<mine.length&&j<8;j++){
