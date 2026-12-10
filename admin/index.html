@@ -23,7 +23,7 @@ button.btn.warn{background:#b3261e}
 button.btn.sm{padding:9px;font-size:15px;margin:6px 0 0}
 .row{display:flex;gap:8px}.row>*{flex:1}
 nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #dde5f0;display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:0;background:none;font:inherit;font-size:12px;color:#63799a;padding:9px 2px 8px;cursor:pointer}
+nav button{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:11px;color:#63799a;padding:8px 1px 7px;cursor:pointer}
 nav button b{display:block;font-size:19px;line-height:1.1}
 nav button.on{color:#1d4e89;background:#eef4fc}
 .hide{display:none!important}
@@ -145,7 +145,8 @@ th,td{white-space:normal;word-break:break-word}
   <section id="vStats" class="hide">
     <div class="card">
       <h2>أرقام النهاردة</h2>
-      <button class="btn alt" id="stGo">حدّث</button>
+      <button class="btn alt" id="stGo">حدّث شغل النهاردة</button>
+      <button class="btn alt" id="stGoOld">المتأخرات والإجماليات</button>
       <div class="msg" id="stMsg"></div>
       <div id="stOut"></div>
     </div>
@@ -167,6 +168,10 @@ th,td{white-space:normal;word-break:break-word}
       <label>المجموعات المسموحة (اختار واحدة أو أكتر)</label>
       <div id="asGroupsBox"></div>
       <div id="asPicked" class="small" style="margin-top:6px"></div>
+      <label style="display:flex;align-items:center;gap:8px;margin-top:10px">
+        <input id="asSched" type="checkbox" style="width:22px;height:22px;flex:0 0 22px">
+        <span>المساعد ده يشوف جدول الحصص</span>
+      </label>
       <button class="btn" id="asSave">اعمل كود المساعد</button>
       <div class="msg" id="asSaveMsg"></div>
       <div id="asOut"></div>
@@ -190,6 +195,26 @@ th,td{white-space:normal;word-break:break-word}
     </div>
   </section>
 
+  <!-- ===== sessions schedule ===== -->
+  <section id="vSched" class="hide">
+    <div class="card">
+      <h2>جدول الحصص</h2>
+      <label>الصف</label><select id="scGrade"></select>
+      <label>المجموعة</label><select id="scGroup"></select>
+      <div class="row" style="margin-top:8px"><input id="scDate" type="date"><input id="scTime" type="time"></div>
+      <label>رقم الحصة (سيبه فاضي وهو بيعد لوحده)</label>
+      <input id="scNum" type="number" inputmode="numeric" placeholder="مثلاً 5">
+      <label>الدرس</label><input id="scLesson" type="text" placeholder="رقم أو عنوان الدرس">
+      <label>ملاحظات</label><input id="scNotes" type="text">
+      <button class="btn" id="scAdd">سجّل الحصة</button>
+      <div class="msg" id="scMsg"></div>
+    </div>
+    <div class="card">
+      <h2>حصص المجموعة</h2>
+      <div id="scList"><p class="small">اختار الصف والمجموعة.</p></div>
+    </div>
+  </section>
+
   <!-- ===== student card ===== -->
   <section id="vStu" class="hide">
     <div class="card" id="stuCard"></div>
@@ -203,6 +228,7 @@ th,td{white-space:normal;word-break:break-word}
   <button data-v="New"><b>+</b>جديد</button>
   <button data-v="Stats"><b>▤</b>أرقام</button>
   <button data-v="Plan"><b>⚙</b>إعدادات</button>
+  <button data-v="Sched"><b>▦</b>جدول</button>
 </nav>
 
 <script>
@@ -256,7 +282,11 @@ function start(){
   api('meta',{},function(m){
     if(m.error){ say('lockMsg',m.error,'err'); logout(); return }
     S.meta=m;
-    fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade'); fillGrades('plGrade'); fillGrades('asGradeSel'); fillGrades('pickGrade');
+    fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade'); fillGrades('plGrade'); fillGrades('asGradeSel'); fillGrades('pickGrade'); fillGrades('scGrade');
+    var sn=document.querySelector('nav button[data-v="Sched"]');
+    if(sn) sn.style.display=(S.meta&&S.meta.canSched)?'':'none';
+    var now=new Date(), p2=function(x){return (x<10?'0':'')+x};
+    var dEl=document.getElementById('scDate'); if(dEl) dEl.value=now.getFullYear()+'-'+p2(now.getMonth()+1)+'-'+p2(now.getDate());
     renderAsGroups();
     show('Scan');
   });
@@ -264,7 +294,7 @@ function start(){
 
 /* ---------- views ---------- */
 function show(v){
-  ['Lock','Scan','Att','Search','New','Stats','Assist','Plan','Stu'].forEach(function(k){
+  ['Lock','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu'].forEach(function(k){
     var e=$('v'+k); if(e) e.className=(k===v?'':'hide');
   });
   var nav=document.querySelectorAll('nav button');
@@ -604,10 +634,42 @@ $('nGo').onclick=function(){
 /* ---------- stats ---------- */
 $('stGo').onclick=function(){
   say('stMsg','بسأل...');
+  api('dayboard',{},function(b){
+    if(b.error){ say('stMsg',b.error,'err'); return }
+    var h='<p class="small">تاريخ النهاردة: '+esc(b.today)+'</p>';
+    if(!b.groups.length){
+      say('stMsg','مفيش حصص في الجدول النهاردة','err');
+      h+='<p class="small">مفيش مجموعات عندها حصة النهاردة حسب الجدول.</p>';
+    }else{
+      say('stMsg','', '');
+      for(var i=0;i<b.groups.length;i++){
+        var g=b.groups[i];
+        h+='<div class="card" style="margin:8px 0;padding:10px">'+
+          '<div class="small" style="font-weight:700;font-size:15px">'+esc(g.group||g.gradeName)+'</div>'+
+          '<div class="small">'+esc(g.gradeName)+' — حصة '+esc(g.num)+(g.time?(' — '+esc(g.time)):'')+(g.lesson?(' — درس: '+esc(g.lesson)):'')+'</div>'+
+          '<div class="small" style="margin-top:4px"><span class="tag green">دفعوا: '+g.paid+'</span><span class="tag red">مدفعوش: '+g.unpaid+'</span></div>';
+        for(var j=0;j<g.students.length;j++){
+          var st=g.students[j];
+          h+='<div class="st"><span class="nm">'+esc(st.name)+'<div class="gd">'+esc(st.phone||'')+'</div></span>'+
+             (st.paid?'<span class="tag green">دفع</span>':'<span class="tag red">مدفعش</span>')+
+             (st.due?('<span class="tag red">عليه '+st.due+'</span>'):'')+'</div>';
+        }
+        h+='</div>';
+      }
+    }
+    $('stOut').innerHTML=h;
+  });
+};
+
+var stOldBtn=document.getElementById('stGoOld');
+if(stOldBtn) stOldBtn.onclick=function(){
+  say('stMsg','بسأل...');
   api('stats',{},function(d){
     if(d.error){ say('stMsg',d.error,'err'); return }
     say('stMsg','');
     var h='<p class="small">تاريخ النهاردة: '+esc(d.todayLabel)+'</p>'+
+      (d.sessions&&d.sessions.length?('<div class="card" style="margin:8px 0;padding:10px"><div class="small" style="font-weight:700">حصص النهاردة في الجدول ('+d.sessions.length+')</div>'+
+        d.sessions.map(function(x){ return '<div class="st"><span class="nm">'+esc(x.group||x.gradeName)+'<div class="gd">'+esc(x.gradeName)+' — حصة '+esc(x.num)+'</div></span></div>' }).join('')+'</div>'):'<p class="small">مفيش حصص متسجلة في الجدول النهاردة.</p>')+
       '<div class="row"><div class="card" style="text-align:center"><div class="big">'+d.today+'</div><div class="small">سجّلوا حضور النهاردة</div></div>'+
       '<div class="card" style="text-align:center"><div class="big">'+d.debtors.length+'</div><div class="small">عليهم فلوس</div></div></div>'+
       '<div class="card" style="text-align:center"><div class="big">'+d.owed+'</div><div class="small">إجمالي المتأخرات</div></div>';
@@ -629,10 +691,10 @@ function loadAssist(){
     if(d.error){ say('asMsg',d.error,'err'); return }
     var l=d.list||[];
     say('asMsg',l.length?('عدد المساعدين: '+l.length):'مفيش مساعدين لسه',l.length?'ok':'');
-    var h='<table><tr><th>الاسم</th><th>التليفون</th><th>الصفوف</th><th>المجموعات</th><th>الحالة</th><th></th></tr>';
+    var h='<table><tr><th>الاسم</th><th>التليفون</th><th>الصفوف</th><th>المجموعات</th><th>الجدول</th><th>الحالة</th><th></th></tr>';
     for(var i=0;i<l.length;i++){
       var a=l[i];
-      h+='<tr><td>'+esc(a.name)+'</td><td dir="ltr">'+esc(a.phone||'—')+'</td><td>'+esc(a.grades||'كل الصفوف')+'</td><td style="font-size:12px">'+esc((a.groups||'كل المجموعات').split('|').join('، '))+'</td><td>'+esc(a.status||'')+'</td>'+
+      h+='<tr><td>'+esc(a.name)+'</td><td dir="ltr">'+esc(a.phone||'—')+'</td><td>'+esc(a.grades||'كل الصفوف')+'</td><td style="font-size:12px">'+esc((a.groups||'كل المجموعات').split('|').join('، '))+'</td><td>'+(a.sched?'الجدول ✓':'بدون جدول')+'</td><td>'+esc(a.status||'')+'</td>'+
          '<td><button class="btn sm warn" style="margin:0;padding:6px 8px;font-size:13px" data-n="'+esc(a.name)+'">إيقاف</button></td></tr>';
     }
     h+='</table>';
@@ -688,13 +750,13 @@ $('asSave').onclick=function(){
   if(!n){ say('asSaveMsg','اكتب الاسم','err'); return }
   var gs=Object.keys(S.picked), grades={}, gl=[];
   for(var i=0;i<gs.length;i++){ var k=S.picked[gs[i]]; if(!grades[k]){ grades[k]=1; gl.push(k) } }
-  api('saveassistant',{name:n,phone:ph,grades:gl.join(','),groups:gs.join('|')},function(r){
+  api('saveassistant',{name:n,phone:ph,grades:gl.join(','),groups:gs.join('|'),sched:($('asSched').checked?'1':'0')},function(r){
     if(r.error){ say('asSaveMsg',r.error,'err'); return }
     say('asSaveMsg',r.msg,'ok');
     if(r.code){
       $('asOut').innerHTML='<div class="big">'+esc(r.code)+'</div><p class="small">الكود ده للمساعد '+esc(n)+' — بيدخل بيه اللوحة، وبيتوقف في أي وقت من هنا.</p>';
     }
-    $('asName').value='';$('asPhone').value='';S.picked={};renderAsGroups();
+    $('asName').value='';$('asPhone').value='';S.picked={};$('asSched').checked=false;renderAsGroups();
     loadAssist();
   });
 };
@@ -745,6 +807,40 @@ $('plGo').onclick=function(){
     }
   });
 };
+
+/* ---------- جدول الحصص ---------- */
+$('scGrade').onchange=function(){ fillGroups('scGrade','scGroup'); loadSessions() };
+$('scGroup').onchange=loadSessions;
+$('scAdd').onclick=function(){
+  var g=$('scGrade').value, gr=$('scGroup').value, d=$('scDate').value;
+  if(!g){ say('scMsg','اختار الصف','err'); return }
+  if(!d){ say('scMsg','اختار التاريخ','err'); return }
+  say('scMsg','بيسجل...');
+  api('addsession',{grade:g,group:gr,date:d,time:$('scTime').value,num:$('scNum').value,lesson:$('scLesson').value,notes:$('scNotes').value},function(r){
+    if(r.error){ say('scMsg',r.error,'err'); return }
+    say('scMsg',r.msg,'ok');
+    if(r.over){ $('scMsg').className='warnbox'; $('scMsg').innerHTML='⚠️ '+esc(r.notice||'') }
+    $('scNum').value='';$('scLesson').value='';$('scNotes').value='';
+    loadSessions();
+  });
+};
+function loadSessions(){
+  var g=$('scGrade').value, gr=$('scGroup').value;
+  if(!g) return;
+  api('sessions',{grade:g,group:gr},function(d){
+    if(d.error){ $('scList').innerHTML='<p class="small">'+esc(d.error)+'</p>'; return }
+    var l=d.list||[];
+    var head='<p class="small">الشهر '+esc(d.month)+': '+(d.limit?('<b>'+d.monthCount+' من '+d.limit+'</b> حصة'):(d.monthCount+' حصة مسجلة (المجموعة من غير خطة)'))+'</p>';
+    if(!l.length){ $('scList').innerHTML=head+'<p class="small">مفيش حصص مسجلة.</p>'; return }
+    var h=head+'<div class="tblwrap"><table><tr><th>التاريخ</th><th>الوقت</th><th>حصة</th><th>الدرس</th><th>سجّلها</th></tr>';
+    for(var i=0;i<l.length;i++){
+      var x=l[i];
+      h+='<tr><td style="white-space:nowrap">'+esc(x.date)+'</td><td>'+esc(x.time||'—')+'</td><td>'+esc(x.num)+'</td><td>'+esc(x.lesson||'—')+'</td><td>'+esc(x.who)+'</td></tr>';
+    }
+    h+='</table></div>';
+    $('scList').innerHTML=h;
+  });
+}
 
 /* ---------- boot ---------- */
 if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js').catch(function(){}) }catch(e){} }
