@@ -1,0 +1,23 @@
+name: decode-assets
+on:
+  push:
+    paths:
+      - 'timetables/*.b64'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: decode
+        run: |
+          for f in timetables/*.b64; do base64 -d "$f" > "${f%.b64}"; done
+          ls -l timetables
+      - name: commit
+        run: |
+          git config user.name "assets-bot"
+          git config user.email "assets-bot@users.noreply.github.com"
+          git add timetables
+          git diff --cached --quiet || (git commit -m "Add timetable image" && git push)
