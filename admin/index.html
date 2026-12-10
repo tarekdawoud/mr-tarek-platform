@@ -104,6 +104,34 @@ body{padding-bottom:92px}
 .sq button.no{color:#c62828;border-color:#f6d7d7;background:#fdf5f5}
 .empty{text-align:center;color:#8a9bb0;padding:26px 10px;font-weight:800}
 
+
+/* ===== stage2 bottom sheets ===== */
+.sheetwrap{position:fixed;inset:0;background:#0b1c2c66;z-index:120;display:flex;align-items:flex-end;justify-content:center}
+.sheetwrap.hide{display:none}
+.sheet{background:#fff;width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:14px 14px 24px;max-height:88vh;overflow:auto;box-shadow:0 -8px 24px #0003}
+.sheet .hd{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.sheet .hd .t{flex:1;font-size:18px;color:#1d4e89}
+.sheet .x{background:#eef3fa;border:0;border-radius:10px;width:38px;height:38px;font:inherit;font-size:18px;color:#465a75}
+.sheet label{display:block;font-size:13px;color:#465a75;margin:8px 0 4px;font-weight:400}
+.sheet input{width:100%;padding:12px;border:1px solid #cfdcec;border-radius:10px;font:inherit;background:#fff}
+.kpis{display:flex;gap:8px;margin:8px 0 10px}
+.kpi{flex:1;background:#f4f7fb;border:1px solid #e3ebf6;border-radius:12px;padding:9px 4px;text-align:center}
+.kpi b{display:block;font-size:18px;color:#1b2a41}
+.kpi span{font-size:12px;color:#5b7290;font-weight:400}
+.two{display:flex;gap:8px}
+.two>div{flex:1}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.acts button{border:0;border-radius:12px;padding:13px 6px;font:inherit;font-size:15px;background:#eef3fa;color:#1d4e89}
+.acts button.pay{background:#0b6b3a;color:#fff}
+.acts button.debt{background:#b3261e;color:#fff}
+.acts button.undo{background:#fdf1e3;color:#8a4b00}
+.hrow{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eef2f8;padding:9px 0}
+.hrow .n{flex:1;font-size:15px}
+.hrow .s{font-size:12px;color:#6b7f99;font-weight:400}
+.hrow .del{background:#b3261e;color:#fff;border:0;border-radius:9px;padding:7px 11px;font:inherit;font-size:13px}
+.gitem{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.gitem label{flex:0 0 42%;margin:0;font-size:14px;color:#1b2a41}
+.gitem input{flex:1}
 </style></head><body>
 
 <header>
@@ -370,6 +398,8 @@ body{padding-bottom:92px}
       <div class="msg" id="ncMsg"></div>
     </div>
   </section>
+
+<div id="sheetWrap" class="sheetwrap hide"><div class="sheet" id="sheetBody"></div></div>
 
 <nav class="appbar2 noprint">
   <button data-v="Home" class="on"><span class="i">&#127968;</span>الرئيسية</button>
@@ -1414,9 +1444,163 @@ if($('stList')) $('stList').onclick=function(e){
     });
     return;
   }
-  if(act==='g'){ openStudent(code); return }
-  if(act==='m'){ openStudent(code); setTimeout(function(){ var p=$('payType'); if(p&&p.scrollIntoView) p.scrollIntoView({block:'center'}) },1100); return }
+  if(act==='g'){ gradeSheet(code); return }
+  if(act==='m'){ paySheet(code); return }
 };
+
+
+/* ===== stage2: bottom sheets (payments / grades) ===== */
+function openSheet(html){
+  var w=$('sheetWrap'); if(!w) return;
+  $('sheetBody').innerHTML=html;
+  w.classList.remove('hide');
+  document.body.style.overflow='hidden';
+}
+function closeSheet(){
+  var w=$('sheetWrap'); if(!w) return;
+  w.classList.add('hide'); $('sheetBody').innerHTML='';
+  document.body.style.overflow='';
+}
+function sheetHd_(title){
+  return '<div class="hd"><div class="t">'+esc(title)+'</div><button class="x" id="shX">&#10005;</button></div>';
+}
+function sheetX_(){
+  var x=$('shX'); if(x) x.onclick=closeSheet;
+}
+if($('sheetWrap')) $('sheetWrap').onclick=function(e){ if(e.target===this) closeSheet() };
+
+function shNum_(v){ return Number(String(v||'').replace(/[^0-9.-]/g,''))||0 }
+
+function paySheet(code){
+  openSheet(sheetHd_('المصاريف')+'<div class="small">بيجيب بيانات الطالب...</div>');
+  sheetX_();
+  api('student',{code:code},function(d){
+    if(d.error){ $('sheetBody').innerHTML=sheetHd_('المصاريف')+'<div class="msg err">'+esc(d.error)+'</div>'; sheetX_(); return }
+    var amt=Number(d.amount)||0;
+    var h=sheetHd_(d.name);
+    h+='<div class="small" style="margin-bottom:8px">'+esc(d.gradeName||d.grade)+' &middot; '+esc(d.group||'بدون مجموعة')+' &middot; '+esc(d.sys||'شهري')+' &middot; شهر '+esc(d.month||'')+'</div>';
+    h+='<div class="kpis"><div class="kpi"><b id="shAmtReq">'+(amt||'—')+'</b><span>المطلوب</span></div><div class="kpi"><b id="shPaid">—</b><span>المدفوع</span></div><div class="kpi"><b id="shDue">—</b><span>المتبقي</span></div></div>';
+    h+='<div class="two"><div><label>المطلوب (جنيه)</label><input id="shReq" type="tel" inputmode="numeric" value="'+(amt||'')+'" placeholder="0"></div><div><label>الخصم (جنيه)</label><input id="shDisc" type="tel" inputmode="numeric" value="0" placeholder="0"></div></div>';
+    h+='<div><label>المدفوع (جنيه)</label><input id="shPay" type="tel" inputmode="numeric" value="'+(amt||'')+'" placeholder="0"></div>';
+    h+='<div class="acts"><button class="pay" id="shPayGo">تسجيل الدفع</button><button class="debt" id="shDebt">دين / لم يدفع</button><button class="undo" id="shUndo">إلغاء آخر عملية</button><button id="shRefresh">تحديث</button></div>';
+    h+='<div class="msg" id="shMsg"></div>';
+    h+='<div style="margin-top:12px;font-size:15px;color:#1d4e89;font-weight:700">سجل الشهر</div><div id="shHist"><div class="small">بيجيب السجل...</div></div>';
+    $('sheetBody').innerHTML=h; sheetX_();
+    var info=d;
+    function refresh(){ paySheet(code) }
+    $('shPayGo').onclick=function(){
+      var req=shNum_($('shReq').value), pay=shNum_($('shPay').value);
+      if(req<=0){ say('shMsg','اكتب المطلوب الأول','err'); return }
+      if(pay<=0){ say('shMsg','المدفوع لازم يكون أكبر من صفر — استخدم زر «دين / لم يدفع»','err'); return }
+      if(!confirm('تسجيل دفعة '+pay+' جنيه لـ '+info.name+'؟\nالمطلوب: '+req+' — الخصم: '+disc+' — المدفوع: '+pay)) return;
+      say('shMsg','بيسجل...');
+      var disc=shNum_($('shDisc').value);
+      if(disc>req){ say('shMsg','الخصم أكبر من المطلوب','err'); return }
+      api('pay',{code:code,type:(info.sys||'شهري'),amount:req,paid:pay,discount:disc},function(r){
+        if(r.error){ say('shMsg',r.error,'err'); return }
+        say('shMsg',r.msg||'اتسجلت','ok');
+        setTimeout(refresh,900);
+      });
+    };
+    $('shDebt').onclick=function(){
+      var req=shNum_($('shReq').value);
+      if(req<=0){ say('shMsg','اكتب المطلوب الأول','err'); return }
+      if(!confirm('تسجيل دين '+req+' جنيه على '+info.name+' (مدفوع صفر — خصم '+shNum_($('shDisc').value)+')؟')) return;
+      say('shMsg','بيسجل...');
+      var disc2=shNum_($('shDisc').value);
+      if(disc2>req){ say('shMsg','الخصم أكبر من المطلوب','err'); return }
+      api('pay',{code:code,type:(info.sys||'شهري'),amount:req,paid:0,discount:disc2},function(r){
+        if(r.error){ say('shMsg',r.error,'err'); return }
+        say('shMsg',r.msg||'اتسجل الدين','ok');
+        setTimeout(refresh,900);
+      });
+    };
+    $('shRefresh').onclick=refresh;
+    $('shUndo').onclick=function(){
+      say('shMsg','بيدور على آخر عملية...');
+      api('payhist',{grade:info.grade,group:info.group},function(hd){
+        if(hd.error){ say('shMsg',hd.error,'err'); return }
+        var l=hd.list||[], best=null;
+        for(var i=0;i<l.length;i++){ if(l[i].name===info.name){ var rw=Number(l[i].row)||0; if(!best||rw>Number(best.row)) best=l[i] } }
+        if(!best){ say('shMsg','مفيش عمليات مسجلة للطالب ده','err'); return }
+        if(!confirm('هتمسح آخر عملية لـ '+info.name+'؟\nمدفوع '+best.paid+' جنيه — '+best.date+'\n(صف '+best.row+' في شيت المصاريف)')) return;
+        api('paydel',{grade:info.grade,group:info.group,row:best.row,name:info.name},function(r2){
+          if(r2.error){ say('shMsg',r2.error,'err'); return }
+          say('shMsg',r2.msg||'اتلغت العملية','ok');
+          setTimeout(refresh,900);
+        });
+      });
+    };
+    api('payhist',{grade:info.grade,group:info.group},function(hd){
+      var box=$('shHist'); if(!box) return;
+      if(hd.error){ box.innerHTML='<div class="small" style="color:#b00">'+esc(hd.error)+'</div>'; return }
+      var l=hd.list||[], mine=[], paidSum=0, reqSum=0, discSum=0;
+      for(var i=0;i<l.length;i++){ if(l[i].name===info.name){ mine.push(l[i]); paidSum+=Number(l[i].paid)||0; reqSum+=Number(l[i].amount)||0; discSum+=Number(l[i].disc)||0 } }
+      var pEl=$('shPaid'), dEl=$('shDue');
+      if(pEl) pEl.textContent=paidSum||0;
+      if(dEl) dEl.textContent=Math.max(0,(reqSum||amt)-discSum-paidSum);
+      if(!mine.length){ box.innerHTML='<div class="small">مفيش عمليات مسجلة للطالب ده</div>'; return }
+      var h2='';
+      for(var j=0;j<mine.length&&j<8;j++){
+        var x=mine[j];
+        h2+='<div class="hrow"><div class="n">مدفوع '+esc(x.paid)+' جنيه'+(x.disc?(' — خصم '+esc(x.disc)):'')+'<div class="s">'+esc(x.date||'')+(x.type?(' &middot; '+esc(x.type)):'')+'</div></div><button class="del" data-row="'+esc(x.row)+'">حذف</button></div>';
+      }
+      box.innerHTML=h2;
+      var bs=box.querySelectorAll('.del');
+      for(var k=0;k<bs.length;k++){
+        bs[k].onclick=function(){
+          var row=this.getAttribute('data-row');
+          if(!confirm('هتمسح العملية المسجلة في صف '+row+' لـ '+info.name+'؟')) return;
+          if(!confirm('تأكيد أخير: مسح العملية نهائي؟')) return;
+          api('paydel',{grade:info.grade,group:info.group,row:row,name:info.name},function(r3){
+            if(r3.error){ say('shMsg',r3.error,'err'); return }
+            setTimeout(refresh,600);
+          });
+        };
+      }
+    });
+  });
+}
+
+function gradeSheet(code){
+  openSheet(sheetHd_('تسجيل الدرجات')+'<div class="small">بيجيب الدرجات...</div>');
+  sheetX_();
+  api('student',{code:code},function(d){
+    if(d.error){ $('sheetBody').innerHTML=sheetHd_('تسجيل الدرجات')+'<div class="msg err">'+esc(d.error)+'</div>'; sheetX_(); return }
+    var g=d.grades||[];
+    var h=sheetHd_(d.name)+'<div class="small" style="margin-bottom:10px">'+esc(d.gradeName||d.grade)+' &middot; '+esc(d.group||'بدون مجموعة')+'</div>';
+    if(!g.length) h+='<div class="empty">مفيش أعمدة درجات للصف ده</div>';
+    for(var i=0;i<g.length;i++){
+      h+='<div class="gitem"><label>'+esc(g[i].l)+'</label><input class="gin" data-col="'+esc(g[i].l)+'" data-old="'+esc(g[i].v||'')+'" type="tel" inputmode="decimal" value="'+esc(g[i].v||'')+'" placeholder="—"></div>';
+    }
+    if(g.length) h+='<button class="btn" id="shSaveG" style="margin-top:8px">احفظ الدرجات</button>';
+    h+='<div class="msg" id="shMsg"></div>';
+    $('sheetBody').innerHTML=h; sheetX_();
+    var btn=$('shSaveG');
+    if(btn) btn.onclick=function(){
+      var ins=$('sheetBody').querySelectorAll('.gin'), todo=[];
+      for(var i=0;i<ins.length;i++){
+        var v=ins[i].value.trim(), old=ins[i].getAttribute('data-old')||'';
+        if(v!==old) todo.push({col:ins[i].getAttribute('data-col'),v:v});
+      }
+      if(!todo.length){ say('shMsg','مفيش تغيير','err'); return }
+      say('shMsg','بيحفظ '+todo.length+' درجة...');
+      var done=0, errs=0;
+      for(var j=0;j<todo.length;j++){
+        (function(t){
+          api('grade',{code:code,col:t.col,value:t.v},function(r){
+            done++;
+            if(r&&r.error) errs++;
+            if(done===todo.length){
+              if(errs) say('shMsg','اتحفظ '+done+' — فيهم '+errs+' مش اتحفظوا','err');
+              else say('shMsg','اتحفظت '+done+' درجة','ok');
+            }
+          });
+        })(todo[j]);
+      }
+    };
+  });
+}
 
 /* ===== change admin code ===== */
 if($('moreCode')) $('moreCode').onclick=function(){ show('Code') };
