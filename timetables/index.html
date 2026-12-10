@@ -20,6 +20,9 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
 .pr{background:#e3ecf7;color:#1d4e89}
 .note{font-size:15px;color:#667;margin:8px 0 0}
 .bk{display:block;text-align:center;text-decoration:none;padding:12px;margin-top:18px;font-size:18px;font-weight:900;background:#1d4e89;color:#fff;border-radius:8px}
+#ttToast{position:fixed;left:12px;right:12px;bottom:16px;background:#0f2b4d;color:#fff;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.55;box-shadow:0 6px 20px #0005;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:99}
+#ttToast.show{opacity:1;transform:none}
+.acts button:disabled{opacity:.65}
 @media print{
  header,.acts,.bk,.note,h2.sec{display:none!important}
  body{background:#fff}
@@ -40,8 +43,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
 <span class="meta">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
 <a href="exam-3prep-general-f1-2026-27.jpg" target="_blank" rel="noopener"><img class="shot" src="exam-3prep-general-f1-2026-27.jpg" alt="جدول امتحان شهادة إتمام التعليم الأساسي — الصف الثالث الإعدادي عام — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
 <div class="acts">
-<a class="dl" href="exam-3prep-general-f1-2026-27.jpg" download>تحميل الجدول</a>
-<button class="pr" type="button" onclick="printCard('c-3prep-general')">طباعة</button>
+<button class="dl" type="button" data-act="dl" data-src="exam-3prep-general-f1-2026-27.jpg">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="exam-3prep-general-f1-2026-27.jpg" data-id="c-3prep-general">طباعة</button>
 </div>
 </div>
 <h2 class="sec" id="azhar">جداول الأزهر الشريف</h2>
@@ -50,8 +53,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
 <span class="meta">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
 <a href="azhar/azhar-primary-4.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-primary-4.jpg" alt="جدول امتحان الصف الرابع الابتدائي الأزهري — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
 <div class="acts">
-<a class="dl" href="azhar/azhar-primary-4.jpg" download>تحميل الجدول</a>
-<button class="pr" type="button" onclick="printCard('c-azhar-primary-4')">طباعة</button>
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-primary-4.jpg">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-primary-4.jpg" data-id="c-azhar-primary-4">طباعة</button>
 </div>
 </div>
 <div class="c" id="c-azhar-primary-5">
@@ -59,8 +62,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
 <span class="meta">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
 <a href="azhar/azhar-primary-5.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-primary-5.jpg" alt="جدول امتحان الصف الخامس الابتدائي الأزهري — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
 <div class="acts">
-<a class="dl" href="azhar/azhar-primary-5.jpg" download>تحميل الجدول</a>
-<button class="pr" type="button" onclick="printCard('c-azhar-primary-5')">طباعة</button>
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-primary-5.jpg">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-primary-5.jpg" data-id="c-azhar-primary-5">طباعة</button>
 </div>
 </div>
 <div class="c" id="c-azhar-primary-6">
@@ -68,8 +71,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
 <span class="meta">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
 <a href="azhar/azhar-primary-6.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-primary-6.jpg" alt="جدول امتحان إتمام المرحلة الابتدائية الأزهرية — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
 <div class="acts">
-<a class="dl" href="azhar/azhar-primary-6.jpg" download>تحميل الجدول</a>
-<button class="pr" type="button" onclick="printCard('c-azhar-primary-6')">طباعة</button>
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-primary-6.jpg">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-primary-6.jpg" data-id="c-azhar-primary-6">طباعة</button>
 </div>
 </div>
 <div class="c" id="c-azhar-prep-1">
@@ -77,8 +80,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
 <span class="meta">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
 <a href="azhar/azhar-prep-1.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-prep-1.jpg" alt="جدول امتحان الصف الأول الإعدادي الأزهري — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
 <div class="acts">
-<a class="dl" href="azhar/azhar-prep-1.jpg" download>تحميل الجدول</a>
-<button class="pr" type="button" onclick="printCard('c-azhar-prep-1')">طباعة</button>
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-prep-1.jpg">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-prep-1.jpg" data-id="c-azhar-prep-1">طباعة</button>
 </div>
 </div>
 <div class="c" id="c-azhar-prep-2">
@@ -86,8 +89,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
 <span class="meta">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
 <a href="azhar/azhar-prep-2.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-prep-2.jpg" alt="جدول امتحان الصف الثاني الإعدادي الأزهري — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
 <div class="acts">
-<a class="dl" href="azhar/azhar-prep-2.jpg" download>تحميل الجدول</a>
-<button class="pr" type="button" onclick="printCard('c-azhar-prep-2')">طباعة</button>
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-prep-2.jpg">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-prep-2.jpg" data-id="c-azhar-prep-2">طباعة</button>
 </div>
 </div>
 <div class="c" id="c-azhar-prep-3">
@@ -95,8 +98,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
 <span class="meta">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
 <a href="azhar/azhar-prep-3.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-prep-3.jpg" alt="جدول امتحان الشهادة الإعدادية الأزهرية — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
 <div class="acts">
-<a class="dl" href="azhar/azhar-prep-3.jpg" download>تحميل الجدول</a>
-<button class="pr" type="button" onclick="printCard('c-azhar-prep-3')">طباعة</button>
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-prep-3.jpg">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-prep-3.jpg" data-id="c-azhar-prep-3">طباعة</button>
 </div>
 </div>
 <div class="c" id="c-azhar-prep-3-qualifying">
@@ -104,8 +107,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
 <span class="meta">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
 <a href="azhar/azhar-prep-3-qualifying.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-prep-3-qualifying.jpg" alt="جدول امتحان البرنامج التأهيلي للملحقين على الشهادة الإعدادية الأزهرية — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
 <div class="acts">
-<a class="dl" href="azhar/azhar-prep-3-qualifying.jpg" download>تحميل الجدول</a>
-<button class="pr" type="button" onclick="printCard('c-azhar-prep-3-qualifying')">طباعة</button>
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-prep-3-qualifying.jpg">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-prep-3-qualifying.jpg" data-id="c-azhar-prep-3-qualifying">طباعة</button>
 </div>
 </div>
 <div class="c" id="c-azhar-sec-1-bacc">
@@ -113,8 +116,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
 <span class="meta">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
 <a href="azhar/azhar-sec-1-bacc.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-sec-1-bacc.jpg" alt="جدول امتحان الصف الأول الثانوي الأزهري بكالوريا — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
 <div class="acts">
-<a class="dl" href="azhar/azhar-sec-1-bacc.jpg" download>تحميل الجدول</a>
-<button class="pr" type="button" onclick="printCard('c-azhar-sec-1-bacc')">طباعة</button>
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-sec-1-bacc.jpg">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-sec-1-bacc.jpg" data-id="c-azhar-sec-1-bacc">طباعة</button>
 </div>
 </div>
 <div class="c" id="c-azhar-sec-2-science">
@@ -122,8 +125,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
 <span class="meta">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
 <a href="azhar/azhar-sec-2-science.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-sec-2-science.jpg" alt="جدول امتحان الصف الثاني الثانوي الأزهري علمي — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
 <div class="acts">
-<a class="dl" href="azhar/azhar-sec-2-science.jpg" download>تحميل الجدول</a>
-<button class="pr" type="button" onclick="printCard('c-azhar-sec-2-science')">طباعة</button>
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-sec-2-science.jpg">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-sec-2-science.jpg" data-id="c-azhar-sec-2-science">طباعة</button>
 </div>
 </div>
 <div class="c" id="c-azhar-sec-2-arts">
@@ -131,20 +134,115 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
 <span class="meta">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
 <a href="azhar/azhar-sec-2-arts.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-sec-2-arts.jpg" alt="جدول امتحان الصف الثاني الثانوي الأزهري أدبي — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
 <div class="acts">
-<a class="dl" href="azhar/azhar-sec-2-arts.jpg" download>تحميل الجدول</a>
-<button class="pr" type="button" onclick="printCard('c-azhar-sec-2-arts')">طباعة</button>
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-sec-2-arts.jpg">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-sec-2-arts.jpg" data-id="c-azhar-sec-2-arts">طباعة</button>
 </div>
 </div>
 <p class="note">اضغط على أي صورة لعرضها بالحجم الكامل والزوم.</p>
 <a class="bk" href="../">الرجوع للصفحة الرئيسية</a>
 </main>
 <script>
-function printCard(id){
-  document.body.classList.add('print-one');
-  var cards=document.querySelectorAll('.c');
-  for(var i=0;i<cards.length;i++){ cards[i].classList.toggle('printing', cards[i].id===id); }
-  window.print();
-}
-window.onafterprint=function(){ document.body.classList.remove('print-one'); var c=document.querySelectorAll('.c.printing'); for(var i=0;i<c.length;i++) c[i].classList.remove('printing'); };
+(function(){
+  var IN_APP=/WhatsApp|FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent);
+  var tEl=null,tT=null;
+  function toast(msg,ms){
+    if(!tEl){ tEl=document.createElement('div'); tEl.id='ttToast'; document.body.appendChild(tEl); }
+    tEl.textContent=msg; tEl.className='show';
+    clearTimeout(tT); tT=setTimeout(function(){ tEl.className=''; }, ms||4200);
+  }
+  function absUrl(u){ try{ return new URL(u,location.href).href; }catch(e){ return u; } }
+  function loadImg(src){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){res(i);}; i.onerror=function(){rej(new Error('img'));}; i.src=absUrl(src); }); }
+  function enc(s){ return new TextEncoder().encode(s); }
+  function buildPdf(jpg,iw,ih){
+    var PW=595.28,PH=841.89,M=14;
+    var k=Math.min((PW-2*M)/iw,(PH-2*M)/ih);
+    var w=iw*k,h=ih*k,x=(PW-w)/2,y=(PH-h)/2;
+    var content='q\n'+w.toFixed(2)+' 0 0 '+h.toFixed(2)+' '+x.toFixed(2)+' '+y.toFixed(2)+' cm\n/Im0 Do\nQ\n';
+    var cs=enc(content),parts=[],pos=0,offs=[];
+    function add(u){ var b=(typeof u==='string')?enc(u):u; parts.push(b); pos+=b.length; }
+    function obj(n,dict,data){
+      offs[n]=pos; add(n+' 0 obj\n<<'+dict);
+      if(data){ add(' /Length '+data.length+'>>\nstream\n'); add(data); add('\nendstream\nendobj\n'); }
+      else add('>>\nendobj\n');
+    }
+    add('%PDF-1.4\n');
+    obj(1,'/Type/Catalog/Pages 2 0 R',null);
+    obj(2,'/Type/Pages/Kids[3 0 R]/Count 1',null);
+    obj(3,'/Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources<</XObject<</Im0 5 0 R>>/ProcSet[/PDF/ImageC]>>/Contents 4 0 R',null);
+    obj(4,'',cs);
+    obj(5,'/Type/XObject/Subtype/Image/Width '+iw+'/Height '+ih+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode',jpg);
+    var xref=pos;
+    var t='xref\n0 6\n0000000000 65535 f \n';
+    for(var i=1;i<=5;i++){ t+=('0000000000'+offs[i]).slice(-10)+' 00000 n \n'; }
+    t+='trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+xref+'\n%%EOF\n';
+    add(t);
+    var total=0,j; for(j=0;j<parts.length;j++) total+=parts[j].length;
+    var out=new Uint8Array(total),o=0;
+    for(j=0;j<parts.length;j++){ out.set(parts[j],o); o+=parts[j].length; }
+    return out;
+  }
+  function saveBlob(blob,name){
+    var a=document.createElement('a'),url=URL.createObjectURL(blob);
+    a.href=url; a.download=name; a.style.display='none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); },12000);
+  }
+  function safeName(t){ return (t||'جدول الامتحانات').replace(/[\\/:*?"<>|\n]+/g,' ').replace(/\s+/g,' ').trim().slice(0,70); }
+  function dl(btn,src,title){
+    var old=btn?btn.textContent:'';
+    if(btn){ btn.disabled=true; btn.textContent='بيتجهّز…'; }
+    function done(){ if(btn){ btn.disabled=false; btn.textContent=old; } }
+    loadImg(src).then(function(img){
+      var iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+      var sc=Math.min(1,2600/Math.max(iw,ih));
+      var cv=document.createElement('canvas');
+      cv.width=Math.max(1,Math.round(iw*sc)); cv.height=Math.max(1,Math.round(ih*sc));
+      var ctx=cv.getContext('2d');
+      ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+      ctx.drawImage(img,0,0,cv.width,cv.height);
+      var b64=cv.toDataURL('image/jpeg',0.92).split(',')[1];
+      var bin=atob(b64),arr=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+      var pdf=buildPdf(arr,cv.width,cv.height);
+      saveBlob(new Blob([pdf],{type:'application/pdf'}),safeName(title)+'.pdf');
+      done();
+      toast(IN_APP?'الملف اتجهّز — لو مش لقيته في التحميلات، افتح الصفحة في كروم أو اضغط على الصورة مطوّل واختار «حفظ»':'الجدول اتحمّل PDF',IN_APP?8000:4000);
+    }).catch(function(){
+      done();
+      var w=window.open(absUrl(src),'_blank');
+      toast(w?'التحميل المباشر مش مدعوم في المتصفح ده — الصورة اتفتحت، اضغط عليها مطوّل واختار «حفظ الصورة»':'اسمح بالنوافذ المنبثقة وحاول تاني',8000);
+    });
+  }
+  function pr(src,title){
+    var url=absUrl(src);
+    var safe=(title||'').replace(/[<>&"]/g,' ');
+    var html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+      +'<meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safe+'</title>'
+      +'<style>@page{size:A4 portrait;margin:8mm}html,body{margin:0;padding:0;background:#fff;font-family:Tahoma,Arial,sans-serif}'
+      +'.bar{display:flex;gap:8px;padding:10px;background:#1d4e89}'
+      +'.bar button{flex:1;padding:13px;font-size:17px;font-weight:700;border:0;border-radius:8px;background:#fff;color:#1d4e89;font-family:inherit}'
+      +'.bar .x{flex:0 0 auto;background:transparent;color:#fff;font-size:22px;padding:4px 16px}'
+      +'img{display:block;width:100%;height:auto;margin:0 auto}'
+      +'@media print{.bar{display:none!important}img{width:100%;height:auto;max-height:281mm;object-fit:contain;page-break-after:avoid}}'
+      +'</style></head><body><div class="bar"><button onclick="window.print()">اطبع الجدول</button>'
+      +'<button class="x" onclick="window.close()">✕</button></div>'
+      +'<img src="'+url+'" alt="">'
+      +'<scr'+'ipt>window.addEventListener("load",function(){setTimeout(function(){try{window.print();}catch(e){}},450);});</scr'+'ipt>'
+      +'</body></html>';
+    var w=window.open('','_blank');
+    if(!w){ toast('المتصفح منع نافذة الطباعة — اسمح بالنوافذ المنبثقة وحاول تاني',7000); return; }
+    try{ w.document.open(); w.document.write(html); w.document.close(); }
+    catch(e){ w.location.href=url; }
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-act]'):null;
+    if(!b) return;
+    var card=b.closest('.c'),src=b.getAttribute('data-src');
+    var h=card?card.querySelector('h3'):null;
+    var title=h?h.textContent.trim():'';
+    if(b.getAttribute('data-act')==='dl') dl(b,src,title); else pr(src,title);
+  });
+  window.TTDownload=dl; window.TTPrint=pr;
+})();
 </script>
 </body></html>
