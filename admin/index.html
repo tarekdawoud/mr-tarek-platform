@@ -964,6 +964,7 @@ function payRun(mode,name){
   api('payrun',{grade:g,group:gr,mode:mode,name:name||''},function(r){
     if(r.error){ say('payMsg2',r.error,'err'); return }
     say('payMsg2',r.msg+(r.skipped&&r.skipped.length?(' — اتخطى: '+r.skipped.length+' طالب من غير مبلغ'):''),'ok');
+    if(r.queued) return;
     payLoad();
   });
 }
