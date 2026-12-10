@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عرض الملف | منصة مستر طارق داود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.frame{width:100%;height:78vh;border:0;border-radius:10px;background:#fff;box-shadow:0 1px 4px #0002}
+.tip{font-size:14px;color:#667;margin:8px 0 10px}
+</style></head><body>
+<header><h1 id="h1">عرض الملف</h1><p id="sub">الترم الأول ٢٠٢٦-٢٠٢٧</p></header>
+<main>
+<p class="note perm">الملف بيتعرض هنا جوه المنصة. مفتاح الإجابة بيتبعت بعد الموافقة — دوس على «اطلب مفتاح الإجابة».</p>
+<div id="box"></div>
+<a class="bk" id="bk" href="./">الرجوع للمراجعات والنماذج</a>
+</main>
+<script src="app.js"></script>
+<script>
+(function(){
+ var id=RV.qp("id"), t=RV.qp("t"), g=RV.qp("g");
+ if(t) document.getElementById("h1").textContent=t;
+ if(g) document.getElementById("sub").textContent=g+" · الترم الأول ٢٠٢٦-٢٠٢٧";
+ document.title=(t||"عرض الملف")+" | منصة مستر طارق داود";
+ var box=document.getElementById("box");
+ if(!id){ box.appendChild(RV.empty("مفيش ملف مفتوح. ارجع واختار ملف من القسم.")); return }
+ var f=document.createElement("iframe"); f.className="frame"; f.setAttribute("allow","autoplay");
+ f.src="https://drive.google.com/file/d/"+encodeURIComponent(id)+"/preview";
+ box.appendChild(f);
+ box.appendChild(RV.el("div","tip","لو الملف مش ظاهر، جرّب تفتحه من زرار «تحميل» أو حدّث الصفحة."));
+ var a=document.createElement("a"); a.className="bk"; a.style.marginTop="10px";
+ a.textContent="تحميل الملف"; a.target="_blank"; a.rel="noopener";
+ a.href="https://drive.google.com/uc?export=download&id="+encodeURIComponent(id);
+ box.appendChild(a);
+})();
+</script>
+</body></html>
