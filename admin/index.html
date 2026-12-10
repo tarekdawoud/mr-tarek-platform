@@ -55,6 +55,9 @@ html,body{overflow-x:hidden;max-width:100%}
 table{font-size:13px}
 th,td{white-space:normal;word-break:break-word}
 @media print{nav,header,.noprint{display:none!important}body{padding:0;background:#fff}main{padding:0}}
+#vPlan select{width:100%;max-width:100%;font-size:14px;text-overflow:ellipsis}
+#vPlan input,#vPlan select{max-width:100%}
+#vPlan .grpRow{display:flex;align-items:center;border-bottom:1px solid #eee;padding:9px 0;gap:8px}
 </style></head><body>
 
 <header>
@@ -190,12 +193,18 @@ th,td{white-space:normal;word-break:break-word}
   <!-- ===== group plans ===== -->
   <section id="vPlan" class="hide">
     <div class="card">
-      <h2>خطط المجموعات (عدد الحصص في الشهر)</h2>
+      <h2>إعدادات المجموعات</h2>
       <p class="small">٤ حصص = حصة ساعتين كل أسبوع. ٨ حصص = حصتين كل أسبوع، ساعة وساعة. لو المجموعة من غير نظام، مش هيطلع أي إشعار.</p>
-      <label>الصف</label><select id="plGrade"></select>
-      <button class="btn alt" id="plGo">اعرض مجموعات الصف</button>
-      <div class="msg" id="plMsg"></div>
-      <div id="plList"></div>
+      <div id="grpListWrap">
+        <input id="grpSearch" type="text" placeholder="دوّر باسم المجموعة أو الصف">
+        <div class="msg" id="grpMsg"></div>
+        <div id="grpList"></div>
+      </div>
+      <div id="grpDetail" class="hide">
+        <button class="btn alt" id="grpBack">← رجوع للقايمة</button>
+        <div class="msg" id="grpMsg2"></div>
+        <div id="grpForm"></div>
+      </div>
     </div>
   </section>
 
@@ -434,7 +443,7 @@ function show(v){
 document.querySelectorAll('nav button').forEach(function(b){
   b.onclick=function(){
     show(b.getAttribute('data-v'));
-    if(b.getAttribute('data-v')==='Att'){
+    if(b.getAttribute('data-v')==='Plan'){ grpLoad() }else if(b.getAttribute('data-v')==='Att'){
       if($('attGroup').value) loadGroupList();
       else { attSeq++; S.groupCodes=[]; $('attList').innerHTML='<p class="small">اختار المجموعة.</p>'; say('attMsg','اختار الصف والمجموعة') }
     }
@@ -1050,45 +1059,76 @@ $('payHistGo').onclick=payHistLoad;
 $('payGo2').onclick=payLoad;
 $('payAll').onclick=function(){ payRun('all') };
 
-$('plGo').onclick=function(){
-  var g=$('plGrade').value; if(!g){ say('plMsg','اختار الصف','err'); return }
-  say('plMsg','بيجيب المجموعات...');
+var GR={list:[],cur:null};
+function grpLoad(){
+  say('grpMsg','بيجيب المجموعات...');
   api('plans',{},function(d){
-    if(d.error){ say('plMsg',d.error,'err'); return }
-    var all=d.list||[], l=[];
-    for(var i=0;i<all.length;i++){ if(all[i].grade===g) l.push(all[i]) }
-    say('plMsg',l.length?('عدد المجموعات: '+l.length):'مفيش مجموعات في الصف ده',l.length?'ok':'err');
-    S.plans=l;
-    var h='';
-    for(var j=0;j<l.length;j++){
-      var x=l[j];
-      h+='<div class="card" style="margin:8px 0;padding:10px"><div class="small" style="font-weight:700;font-size:15px">'+esc(x.group)+'</div>'+
-        '<div class="small">عدد الطلاب: <b>'+(x.students||0)+'</b></div>'+
-        '<label>خطة الحصص</label><div class="row"><select class="plLim" data-i="'+j+'"><option value="0">بدون نظام</option><option value="4"'+(x.limit===4?' selected':'')+'>٤ حصص في الشهر</option><option value="8"'+(x.limit===8?' selected':'')+'>٨ حصص في الشهر</option></select>'+
-        '<input class="plDur" data-i="'+j+'" type="text" placeholder="مدة الحصة" value="'+esc(x.dur||'')+'"></div>'+
-        '<label>الدفع</label><div class="row"><select class="plSys" data-i="'+j+'"><option value="شهري"'+((x.sys||'شهري')==='شهري'?' selected':'')+'>شهري</option><option value="بالحصة"'+(x.sys==='بالحصة'?' selected':'')+'>بالحصة</option></select>'+
-        '<input class="plAmount" data-i="'+j+'" type="number" inputmode="numeric" placeholder="المبلغ" value="'+esc(x.amount||'')+'"></div>'+
-        '<label>الجدول</label><div class="row"><input class="plDays" data-i="'+j+'" type="text" placeholder="أيام الحصص (مثلاً السبت والثلاثاء)" value="'+esc(x.days||'')+'">'+
-        '<input class="plTime" data-i="'+j+'" type="text" placeholder="موعد الحصة (مثلاً 5:00 م)" value="'+esc(x.time||'')+'"></div>'+
-        '<label>سعر الحصة الزيادة</label><div class="row"><input class="plPrice" data-i="'+j+'" type="number" inputmode="decimal" placeholder="سعر الحصة الزيادة" value="'+esc(x.price||'')+'">'+
-        '<select class="plAuto" data-i="'+j+'"><option value="0"'+(x.auto?'':' selected')+'>الزيادة مش بتتحسب فلوس</option><option value="1"'+(x.auto?' selected':'')+'>الزيادة تتسجل في المصاريف</option></select></div>'+
-        '<button class="btn sm plSave" data-i="'+j+'">احفظ إعدادات المجموعة</button></div>';
-    }
-    $('plList').innerHTML=h;
-    var bs=$('plList').querySelectorAll('.plSave');
-    for(var k=0;k<bs.length;k++){
-      bs[k].onclick=function(){
-        var i=this.getAttribute('data-i');
-        var q=function(c){ return document.querySelector('.'+c+'[data-i="'+i+'"]').value };
-        api('saveplan',{group:S.plans[i].group,limit:q('plLim'),dur:q('plDur'),price:q('plPrice'),auto:q('plAuto'),
-                        sys:q('plSys'),amount:q('plAmount'),days:q('plDays'),time:q('plTime')},function(r){
-          say('plMsg',r.error||r.msg,r.error?'err':'ok');
-          if(!r.error) setTimeout(function(){ $('plGo').click() },900);
-        });
-      };
-    }
+    if(d.error){ say('grpMsg',d.error,'err'); return }
+    GR.list=d.list||[]; say('grpMsg',''); grpRender();
   });
-};
+}
+function grpRender(){
+  var q=($('grpSearch').value||'').trim(), h='', n=0;
+  for(var i=0;i<GR.list.length;i++){
+    var x=GR.list[i];
+    if(q && (x.group+' '+x.gradeName).indexOf(q)<0) continue;
+    n++;
+    h+='<div class="grpRow"><div style="flex:1"><div style="font-weight:700">'+esc(x.group)+'</div>'+
+       '<div class="small">'+esc(x.gradeName)+' — '+x.students+' طالب'+(x.limit?(' · '+x.limit+' حصة'):'')+(x.amount?(' · '+x.amount+' جنيه'):'')+'</div></div>'+
+       '<button class="btn sm grpOpen" data-i="'+i+'">تعديل</button></div>';
+  }
+  $('grpList').innerHTML = n? h : '<div class="small">مفيش مجموعة بالاسم ده</div>';
+  var bs=$('grpList').querySelectorAll('.grpOpen');
+  for(var k=0;k<bs.length;k++){ bs[k].onclick=function(){ grpOpen(+this.getAttribute('data-i')) } }
+}
+function grpOpen(i){
+  var x=GR.list[i]; GR.cur=x;
+  $('grpListWrap').classList.add('hide'); $('grpDetail').classList.remove('hide');
+  say('grpMsg2','');
+  $('grpForm').innerHTML=
+    '<label>اسم المجموعة</label><input id="grName" type="text" value="'+esc(x.group)+'">'+
+    '<label>خطة الحصص</label><div class="row"><select id="grLim"><option value="0">بدون نظام</option><option value="4"'+(Number(x.limit)===4?' selected':'')+'>٤ حصص في الشهر</option><option value="8"'+(Number(x.limit)===8?' selected':'')+'>٨ حصص في الشهر</option></select>'+
+    '<input id="grDur" type="text" placeholder="مدة الحصة" value="'+esc(x.dur||'')+'"></div>'+
+    '<label>الدفع</label><div class="row"><select id="grSys"><option value="شهري"'+((x.sys||'شهري')==='شهري'?' selected':'')+'>شهري</option><option value="بالحصة"'+(x.sys==='بالحصة'?' selected':'')+'>بالحصة</option></select>'+
+    '<input id="grAmount" type="number" inputmode="numeric" placeholder="المبلغ" value="'+(x.amount?x.amount:'')+'"></div>'+
+    '<label>الجدول</label><div class="row"><input id="grDays" type="text" placeholder="أيام الحصص" value="'+esc(x.days||'')+'"><input id="grTime" type="text" placeholder="موعد الحصة" value="'+esc(x.time||'')+'"></div>'+
+    '<label>سعر الحصة الزيادة</label><div class="row"><input id="grPrice" type="number" inputmode="decimal" placeholder="سعر الحصة الزيادة" value="'+(x.price?x.price:'')+'">'+
+    '<select id="grAuto"><option value="0"'+(x.auto?'':' selected')+'>مش بتتحسب فلوس</option><option value="1"'+(x.auto?' selected':'')+'>تتسجل في المصاريف</option></select></div>'+
+    '<button class="btn" id="grSave">حفظ والإرجاع للقايمة</button>'+
+    '<button class="btn" id="grDel" style="background:#b3261e;margin-top:8px">حذف المجموعة</button>';
+  $('grSave').onclick=grpSave; $('grDel').onclick=grpDel;
+}
+function grpSave(){
+  var x=GR.cur; if(!x) return;
+  var newName=($('grName').value||'').trim()||x.group;
+  var doSave=function(){
+    api('saveplan',{group:newName,limit:$('grLim').value,dur:$('grDur').value,price:$('grPrice').value,auto:$('grAuto').value,sys:$('grSys').value,amount:$('grAmount').value,days:$('grDays').value,time:$('grTime').value},function(r){
+      if(r.error){ say('grpMsg2',r.error,'err'); return }
+      grpBack(); grpLoad(); say('grpMsg','اتحفظت إعدادات '+newName,'ok');
+    });
+  };
+  if(newName!==x.group){
+    if(!confirm('هتغيّر اسم المجموعة من «'+x.group+'» لـ «'+newName+'» في كل الشيتات. تكمل؟')) return;
+    api('grouprename',{old:x.group,new:newName,grade:x.grade},function(r){
+      if(r.error){ say('grpMsg2',r.error,'err'); return }
+      doSave();
+    });
+  } else doSave();
+}
+function grpDel(){
+  var x=GR.cur; if(!x) return;
+  if(x.students>0){ say('grpMsg2','مش هينفع تحذف — فيها '+x.students+' طالب. انقلهم الأول','err'); return }
+  if(!confirm('هتحذف مجموعة «'+x.group+'» نهائي؟')) return;
+  if(!confirm('تأكيد أخير: حذف المجموعة وإعداداتها؟')) return;
+  api('groupdel',{group:x.group,grade:x.grade},function(r){
+    if(r.error){ say('grpMsg2',r.error,'err'); return }
+    grpBack(); grpLoad(); say('grpMsg',r.msg,'ok');
+  });
+}
+function grpBack(){ $('grpDetail').classList.add('hide'); $('grpListWrap').classList.remove('hide'); GR.cur=null; }
+$('grpBack').onclick=grpBack;
+$('grpSearch').oninput=grpRender;
+$('grpSearch').onkeyup=grpRender;
 
 /* ---------- جدول الحصص ---------- */
 $('scGrade').onchange=function(){ fillGroups('scGrade','scGroup'); loadSessions() };
