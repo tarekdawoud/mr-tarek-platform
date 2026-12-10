@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.tarekdawoud.admin",
+      "sha256_cert_fingerprints": [
+        "91:CF:9C:C3:FC:79:E0:81:9E:41:5C:17:26:28:35:9D:15:57:97:A1:36:A7:2E:40:E8:3C:9F:FD:25:3E:A0:6F"
+      ]
+    }
+  }
+]
