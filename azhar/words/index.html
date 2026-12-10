@@ -166,57 +166,41 @@ function advance(n){
 
 /* ---------- listening ---------- */
 var voiceOn=false;
-var _ttsU=null,_ttsVoices=[],_ttsStarted=false,_ttsAudio=null;
+var _ttsU=null,_ttsStarted=false,_ttsTries=0;
 function ttsHint(m){
   var el=document.getElementById('ttsHint');
   if(!el){ el=document.createElement('p'); el.id='ttsHint'; el.className='note'; el.dir='rtl'; el.style.color='#b3261e';
     var p=document.getElementById('panel'); if(p) p.appendChild(el); else document.body.appendChild(el); }
   el.textContent=m||'';
 }
-function ttsLoadVoices(){ try{ _ttsVoices=(window.speechSynthesis&&window.speechSynthesis.getVoices())||[]; }catch(e){ _ttsVoices=[]; } }
-function ttsVoice(){
-  var vs=_ttsVoices.length?_ttsVoices:((window.speechSynthesis&&window.speechSynthesis.getVoices())||[]);
-  var en=vs.filter(function(v){return /^en/i.test(v.lang||'');});
-  if(!en.length) return null;
-  var gb=en.filter(function(v){return /^en[-_]GB/i.test(v.lang||'');});
-  var pool=gb.length?gb:en;
-  var loc=pool.filter(function(v){return v.localService;});
-  return (loc.length?loc:pool)[0];
-}
-function speakFile(text, finish){
-  try{
-    if(_ttsAudio){ try{_ttsAudio.pause();}catch(e){} }
-    var a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q='+encodeURIComponent(text));
-    _ttsAudio=a; a.preload='auto';
-    a.onended=function(){ if(finish) finish(); };
-    a.onerror=function(){ ttsHint('الصوت مش شغال على المتصفح ده. جرّب تفتح الصفحة من Chrome، أو زوّد صوت الوسائط.'); if(finish) finish(); };
-    var pr=a.play();
-    if(pr&&pr.catch){ pr.catch(function(){ ttsHint('الصوت مش شغال على المتصفح ده. جرّب تفتح الصفحة من Chrome، أو زوّد صوت الوسائط.'); if(finish) finish(); }); }
-  }catch(e){ ttsHint('الصوت مش شغال على المتصفح ده.'); if(finish) finish(); }
-}
 function speak(text, cb){
   text=String(text||'');
   var ss=window.speechSynthesis;
+  if(!ss||typeof SpeechSynthesisUtterance==='undefined'){ ttsHint('المتصفح ده مش بيدعم النطق — جرّب تفتح الصفحة من Chrome.'); if(cb) cb(); return; }
   var done=false;
   function finish(){ if(done) return; done=true; if(cb) cb(); }
-  if(!ss||typeof SpeechSynthesisUtterance==='undefined'){ speakFile(text, finish); return; }
-  var busy=false; try{ busy=ss.speaking||ss.pending; }catch(e){}
-  if(busy){ try{ ss.cancel(); }catch(e){} }
-  function run(){
+  _ttsTries=0;
+  function attempt(){
+    _ttsTries++;
     var u=new SpeechSynthesisUtterance(text);
-    u.lang='en-GB'; u.rate=0.85; u.pitch=1;
-    var v=ttsVoice(); if(v) u.voice=v;
+    u.lang='en-GB'; u.rate=0.85; u.pitch=1; u.volume=1;
     _ttsStarted=false; _ttsU=u;
     u.onstart=function(){ _ttsStarted=true; ttsHint(''); };
     u.onend=function(){ _ttsU=null; finish(); };
-    u.onerror=function(){ _ttsU=null; if(!done){ try{ss.cancel();}catch(e){} speakFile(text, finish); } };
-    try{ ss.speak(u); }catch(e){ speakFile(text, finish); return; }
-    setTimeout(function(){ if(!_ttsStarted&&!done){ try{ ss.cancel(); }catch(e){} speakFile(text, finish); } }, 1600);
+    u.onerror=function(){ _ttsU=null; if(!done){ if(_ttsTries<2){ setTimeout(attempt,300); } else { ttsHint('الصوت مش شغال على المتصفح ده — جرّب تفتح الصفحة من Chrome، أو اتأكد إن صوت الوسائط مش مكتوم.'); finish(); } } };
+    try{ ss.speak(u); }catch(e){ if(_ttsTries<2){ setTimeout(attempt,300); } else { ttsHint('الصوت مش شغال على المتصفح ده.'); finish(); } return; }
+    setTimeout(function(){
+      if(!_ttsStarted&&!done){
+        try{ ss.cancel(); }catch(e){}
+        if(_ttsTries<2){ setTimeout(attempt,350); }
+        else { ttsHint('الصوت مش شغال على المتصفح ده — جرّب تفتح الصفحة من Chrome، أو اتأكد إن صوت الوسائط مش مكتوم.'); finish(); }
+      }
+    }, 2600);
   }
-  if(busy){ setTimeout(run, 90); }
-  else { try{ if(ss.paused) ss.resume(); }catch(e){} run(); }
+  var busy=false; try{ busy=ss.speaking||ss.pending; }catch(e){}
+  if(busy){ try{ ss.cancel(); }catch(e){} setTimeout(attempt, 80); }
+  else { try{ if(ss.paused) ss.resume(); }catch(e){} attempt(); }
 }
-if(window.speechSynthesis){ ttsLoadVoices(); try{ window.speechSynthesis.onvoiceschanged=ttsLoadVoices; }catch(e){} }
 function renderListen(){
   var ws=words();
   var html='<div class="row"><button class="btn" id="playAll">اسمع كل كلمات الوحدة</button></div>';
@@ -225,7 +209,7 @@ function renderListen(){
     html+='<div class="li" id="li'+i+'"><span class="w">'+x.w+'</span><span class="a">'+x.ar+'</span><button class="sp" data-i="'+i+'">🔊</button></div>';
   });
   html+='</div>';
-  html+='<p class="note">النطق بيشتغل من صوت المتصفح، ولو المتصفح مطنّش بيشتغل تلقائيًا ملف صوت للكلمة. لو لسه مفيش صوت، زوّد صوت الوسائط أو افتح الصفحة من Chrome.</p>';
+  html+='<p class="note">النطق بيشتغل من صوت المتصفح. لو مفيش صوت: زوّد صوت الوسائط، أو افتح الصفحة من Chrome (متصفحات التطبيقات زي واتساب/فيسبوك ساعات بتمنع النطق).</p>';
   $('panel').innerHTML=html;
   var bs=$('panel').querySelectorAll('.sp');
   for(var i=0;i<bs.length;i++){
