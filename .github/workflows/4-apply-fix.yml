@@ -1,0 +1,24 @@
+name: apply-site-fix
+on:
+  push:
+    paths:
+      - '.github/workflows/*apply-fix*'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          set -e
+          if [ ! -f 1-index.html ]; then echo "already applied"; exit 0; fi
+          cp 1-index.html index.html
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          git add index.html
+          git rm -q 1-index.html
+          git rm -q .github/workflows/*apply-fix*
+          git commit -m "منصة: شيل كتب المعاصر وجيم والعمالقة الكاملة ودليل/تحضير المعلم من ملفات الصفوف"
+          git push
