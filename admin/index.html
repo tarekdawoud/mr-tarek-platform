@@ -134,7 +134,10 @@ th,td{white-space:normal;word-break:break-word}
       <label>اسم الطالب</label><input id="nName" type="text">
       <label>تليفون ولي الأمر</label><input id="nPhone" type="tel" inputmode="tel">
       <label>الصف</label><select id="nGrade"></select>
-      <label>المجموعة</label><input id="nGroup" type="text" placeholder="اسم المجموعة زي ما هو في شيت الطلاب">
+      <label>المجموعة</label><select id="nGroup"></select>
+      <input id="nGroupNew" type="text" class="hide" placeholder="اسم المجموعة الجديدة">
+      <label>نظام الحصص</label><select id="nSys"><option value="شهري">شهري</option><option value="بالحصة">بالحصة</option></select>
+      <label>المبلغ (ج.م)</label><input id="nAmount" type="number" inputmode="numeric" placeholder="مثلاً 400">
       <button class="btn" id="nGo">اعمل كود واطبع كارت</button>
       <div class="msg" id="nMsg"></div>
       <div id="nOut"></div>
@@ -282,7 +285,7 @@ function start(){
   api('meta',{},function(m){
     if(m.error){ say('lockMsg',m.error,'err'); logout(); return }
     S.meta=m;
-    fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade'); fillGrades('plGrade'); fillGrades('asGradeSel'); fillGrades('pickGrade'); fillGrades('scGrade');
+    fillGrades('attGrade'); fillGrades('gcGrade'); fillGrades('nGrade'); fillGrades('plGrade'); fillGrades('asGradeSel'); fillGrades('pickGrade'); fillGrades('scGrade'); fillNewGroups();
     var sn=document.querySelector('nav button[data-v="Sched"]');
     if(sn) sn.style.display=(S.meta&&S.meta.canSched)?'':'none';
     var now=new Date(), p2=function(x){return (x<10?'0':'')+x};
@@ -331,6 +334,17 @@ function fillGroups(gs,gr){
   for(var j=0;j<gs2.length;j++) h+='<option value="'+esc(gs2[j])+'">'+esc(gs2[j])+'</option>';
   $(gr).innerHTML=h;
 }
+function fillNewGroups(){
+  var g=$('nGrade').value, m=gradeList(), gl=[];
+  for(var i=0;i<m.length;i++){ if(m[i].k===g){ gl=m[i].groups||[]; break } }
+  var h='<option value="">— اختار المجموعة —</option>';
+  for(var j=0;j<gl.length;j++) h+='<option value="'+esc(gl[j])+'">'+esc(gl[j])+'</option>';
+  h+='<option value="__new">➕ مجموعة جديدة…</option>';
+  $('nGroup').innerHTML=h;
+  $('nGroupNew').className='hide'; $('nGroupNew').value='';
+}
+$('nGrade').onchange=function(){ fillNewGroups() };
+$('nGroup').onchange=function(){ $('nGroupNew').className=($('nGroup').value==='__new')?'':'hide' };
 $('attGrade').onchange=function(){ fillGroups('attGrade','attGroup'); loadGroupList() };
 $('attGroup').onchange=function(){ loadGroupList() };
 $('gcGrade').onchange=function(){ fillGroups('gcGrade','gcGroup') };
@@ -362,6 +376,7 @@ function renderStudent(d){
     '<h2>'+esc(d.name)+'</h2>'+
     '<p class="small">'+esc(d.gradeName||d.grade)+' — '+esc(d.group||'بدون مجموعة')+' — تليفون: '+esc(d.phone||'—')+
       (d.status?'<span class="tag red">'+esc(d.status)+'</span>':'')+'</p>'+
+    '<p class="small">نظام الحصص: <b>'+esc(d.sys||'شهري')+'</b>'+(d.amount?(' — المبلغ: <b>'+d.amount+' ج</b>'):'')+'</p>'+
     '<p class="small">حضر '+d.present+' — غاب '+d.absent+' — الكود: <b>'+esc(d.code)+'</b></p>'+
     (d.planLimit?('<p class="small">الشهر ده ('+esc(d.month)+'): <b>'+d.monthCount+' من '+d.planLimit+'</b> حصة</p>'):'<p class="small">المجموعة دي من غير خطة شهرية.</p>')+
     (d.over?('<div class="warnbox">⚠️ '+esc(d.planLimit<=4?'حساب جديد':'حصة زيادة')+': الطالب عدّى '+d.planLimit+' حصص الشهر ده (وصل '+d.monthCount+')</div>'):'')+
@@ -615,10 +630,15 @@ function printCards(list){
 
 /* ---------- new student ---------- */
 $('nGo').onclick=function(){
-  var name=$('nName').value.trim(), phone=$('nPhone').value.trim(), g=$('nGrade').value, gr=$('nGroup').value.trim();
+  var name=$('nName').value.trim(), phone=$('nPhone').value.trim(), g=$('nGrade').value;
+  var grSel=$('nGroup').value, isNew=(grSel==='__new');
+  var gr=isNew?$('nGroupNew').value.trim():grSel;
+  var sys=$('nSys').value, amt=$('nAmount').value.trim();
   if(!name){ say('nMsg','اكتب اسم الطالب','err'); return }
+  if(!gr){ say('nMsg',isNew?'اكتب اسم المجموعة الجديدة':'اختار المجموعة','err'); return }
+  if(!amt||Number(amt)<=0){ say('nMsg','اكتب المبلغ اللي هيدفعه الطالب','err'); return }
   say('nMsg','بيعمل الكود...');
-  api('newstudent',{name:name,phone:phone,grade:g,group:gr},function(d){
+  api('newstudent',{name:name,phone:phone,grade:g,group:gr,sys:sys,amount:amt,newgrp:(isNew?'1':'0')},function(d){
     if(d.error){ say('nMsg',d.error,'err'); return }
     say('nMsg',d.msg,'ok');
     var u=PAGE+'?code='+encodeURIComponent(d.code);
@@ -627,7 +647,7 @@ $('nGo').onclick=function(){
       '<p class="small">كود الطالب ده بيدخل بيه صفحة الحصص. صف رقم '+esc(d.row)+'.</p>'+
       '<button class="btn alt sm" id="nPrint">اطبع كارت الطالب</button>';
     $('nPrint').onclick=function(){ printCards([{code:d.code,name:name,grade:$('nGrade').options[$('nGrade').selectedIndex].text}]) };
-    $('nName').value='';$('nPhone').value='';$('nGroup').value='';
+    $('nName').value='';$('nPhone').value='';$('nAmount').value='';fillNewGroups();
   });
 };
 
@@ -651,6 +671,7 @@ $('stGo').onclick=function(){
         for(var j=0;j<g.students.length;j++){
           var st=g.students[j];
           h+='<div class="st"><span class="nm">'+esc(st.name)+'<div class="gd">'+esc(st.phone||'')+'</div></span>'+
+             '<span class="tag">'+esc(st.sys||'شهري')+(st.amount?(' '+st.amount+' ج'):'')+'</span>'+
              (st.paid?'<span class="tag green">دفع</span>':'<span class="tag red">مدفعش</span>')+
              (st.due?('<span class="tag red">عليه '+st.due+'</span>'):'')+'</div>';
         }
