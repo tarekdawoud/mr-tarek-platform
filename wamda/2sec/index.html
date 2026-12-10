@@ -152,7 +152,7 @@ function clearSt(){try{localStorage.removeItem('wamda_student');localStorage.rem
 function whoBar(name){var el=document.getElementById('whobar');
  if(!el){el=document.createElement('div');el.id='whobar';el.dir='rtl';
   el.style.cssText='margin:10px 12px 14px;padding:10px 12px;border-radius:12px;background:#12355b;color:#fff;font:600 14px/1.6 system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:10px';
-  var a=document.querySelector('.les');if(a&&a.parentNode)a.parentNode.insertBefore(el,a);else document.body.insertBefore(el,document.body.firstChild);}
+  var m=document.querySelector('main')||document.body;m.insertBefore(el,m.firstElementChild||null);}
  el.innerHTML='<span>أهلاً '+name+' — فيديوهات صفك مفتوحة</span><button type="button" id="whoout" style="background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:8px;padding:6px 10px;font:600 12px system-ui;cursor:pointer">تغيير الكود</button>';
  var b=document.getElementById('whoout');if(b&&!b._w){b._w=1;b.onclick=function(){clearSt();location.reload();};}}
 function unlockAll(j){var m=mapIds(j,PAGE_SET);if(Object.keys(m).length){try{localStorage.setItem(ck(PAGE_SET),JSON.stringify(m));}catch(e){}try{sessionStorage.setItem(ck(PAGE_SET),JSON.stringify(m));}catch(e){}markOpen();}return m;}
