@@ -201,6 +201,46 @@ function speak(text, cb){
   if(busy){ try{ ss.cancel(); }catch(e){} setTimeout(attempt, 80); }
   else { try{ if(ss.paused) ss.resume(); }catch(e){} attempt(); }
 }
+/* ---------- صوت الكلمات من ملفاتنا (sprite) + النطق احتياطي ---------- */
+var AU={idxUrl:'audio/index.json',idx:null,loading:false,el:null,timer:0};
+function auEl(){ if(!AU.el){ AU.el=new Audio(); AU.el.preload='auto'; } return AU.el; }
+function auStop(){ clearTimeout(AU.timer); if(AU.el){ try{ AU.el.pause(); }catch(e){} } }
+function auLoad(cb){
+  if(AU.idx){ cb&&cb(); return; }
+  if(AU.loading){ setTimeout(function(){ auLoad(cb); },250); return; }
+  AU.loading=true;
+  try{
+    var x=new XMLHttpRequest(); x.open('GET',AU.idxUrl+'?v=1',true);
+    x.onload=function(){ AU.loading=false; try{ AU.idx=JSON.parse(x.responseText||'{}'); }catch(e){ AU.idx={}; } cb&&cb(); };
+    x.onerror=function(){ AU.loading=false; AU.idx={}; cb&&cb(); };
+    x.send();
+  }catch(e){ AU.loading=false; AU.idx={}; cb&&cb(); }
+}
+function auFind(word){
+  var d=AU.idx&&AU.idx.units; if(!d) return null;
+  var key=String(word||'').trim().toLowerCase();
+  for(var u in d){ if(!d.hasOwnProperty(u)) continue; var ws=d[u].words||{};
+    if(ws[key]) return {file:'audio/'+d[u].file,start:ws[key][0],dur:ws[key][1]}; }
+  return null;
+}
+function playWord(word,cb){
+  auStop();
+  auLoad(function(){
+    var hit=auFind(word);
+    if(!hit){ speak(word,cb); return; }
+    var a=auEl();
+    var go=function(){
+      try{ a.currentTime=hit.start; }catch(e){}
+      var p=null; try{ p=a.play(); }catch(e){}
+      if(p&&p.catch){ p.catch(function(){ speak(word,cb); }); }
+      clearTimeout(AU.timer);
+      AU.timer=setTimeout(function(){ try{ a.pause(); }catch(e){} if(cb) cb(); }, (hit.dur+0.28)*1000);
+    };
+    if(a.getAttribute('data-f')!==hit.file){ a.setAttribute('data-f',hit.file); a.src=hit.file; }
+    if(a.readyState>=1){ go(); }
+    else { a.onloadedmetadata=function(){ a.onloadedmetadata=null; go(); }; a.onerror=function(){ a.onerror=null; speak(word,cb); }; }
+  });
+}
 function renderListen(){
   var ws=words();
   var html='<div class="row"><button class="btn" id="playAll">اسمع كل كلمات الوحدة</button></div>';
@@ -209,11 +249,11 @@ function renderListen(){
     html+='<div class="li" id="li'+i+'"><span class="w">'+x.w+'</span><span class="a">'+x.ar+'</span><button class="sp" data-i="'+i+'">🔊</button></div>';
   });
   html+='</div>';
-  html+='<p class="note">النطق بيشتغل من صوت المتصفح. لو مفيش صوت: زوّد صوت الوسائط، أو افتح الصفحة من Chrome (متصفحات التطبيقات زي واتساب/فيسبوك ساعات بتمنع النطق).</p>';
+  html+='<p class="note">الصوت بيتشغّل من ملفات المنصة. لو ملف الكلمة مش موجود، بيتشغّل نطق المتصفح كاحتياطي.</p>';
   $('panel').innerHTML=html;
   var bs=$('panel').querySelectorAll('.sp');
   for(var i=0;i<bs.length;i++){
-    bs[i].onclick=function(){ var k=+this.getAttribute('data-i'); speak(ws[k].w); };
+    bs[i].onclick=function(){ var k=+this.getAttribute('data-i'); playWord(ws[k].w); };
   }
   $('playAll').onclick=function(){
     var i=0;
@@ -223,7 +263,7 @@ function renderListen(){
       var prev=document.querySelectorAll('.li.playing');
       for(var j=0;j<prev.length;j++) prev[j].classList.remove('playing');
       if(el){ el.classList.add('playing'); el.scrollIntoView({block:'center',behavior:'smooth'}); }
-      speak(ws[i].w, function(){ i++; setTimeout(step,350); });
+      playWord(ws[i].w, function(){ i++; setTimeout(step,350); });
     }
     step();
   };
