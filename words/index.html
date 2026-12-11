@@ -4057,56 +4057,38 @@ function ttsHint(m){
 document.addEventListener('pointerdown',function(){try{window.speechSynthesis&&window.speechSynthesis.getVoices()}catch(e){}},{once:true});
 function speak(text, cb){
   text=String(text||'');
-  var done=false; function finish(){ if(done) return; done=true; if(cb) cb(); }
-  function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
-  function base(s){
-    var t=String(s).toLowerCase().trim();
-    if(/\s/.test(t)) return null;
-    if(/ies$/.test(t)) return t.replace(/ies$/,'y');
-    if(/(ses|xes|zes|ches|shes)$/.test(t)) return t.replace(/es$/,'');
-    if(/[^s]s$/.test(t)) return t.replace(/s$/,'');
-    if(/ied$/.test(t)) return t.replace(/ied$/,'y');
-    if(/ed$/.test(t)) return t.replace(/ed$/,'');
-    if(/ing$/.test(t)) return t.replace(/ing$/,'');
-    return null;
+  var ss=window.speechSynthesis;
+  if(!ss||typeof SpeechSynthesisUtterance==='undefined'){ ttsHint('المتصفح ده مش بيدعم النطق — جرّب تفتح الصفحة من Chrome.'); if(cb) cb(); return; }
+  var done=false;
+  function finish(){ if(done) return; done=true; if(cb) cb(); }
+  _ttsTries=0;
+  function attempt(){
+    _ttsTries++;
+    var u=new SpeechSynthesisUtterance(text);
+    var _vs=(ss.getVoices()||[]);
+    var _en=_vs.filter(function(v){return /^en(-|_)/i.test(v.lang);});
+    var _pick=_en.filter(function(v){return /en(-|_)US/i.test(v.lang);})[0]||_en[0]||null;
+    u.lang=_pick?_pick.lang:'en-US'; u.rate=0.85; u.pitch=1; u.volume=1;
+    if(_pick) u.voice=_pick;
+    _ttsStarted=false; _ttsU=u;
+    u.onstart=function(){ _ttsStarted=true; ttsHint(''); };
+    u.onend=function(){ _ttsU=null; finish(); };
+    u.onerror=function(){ _ttsU=null; if(!done){ if(_ttsTries<2){ setTimeout(attempt,300); } else { ttsHint('الصوت مش شغال على المتصفح ده — جرّب تفتح الصفحة من Chrome، أو اتأكد إن صوت الوسائط مش مكتوم.'); finish(); } } };
+    try{ ss.speak(u); }catch(e){ if(_ttsTries<2){ setTimeout(attempt,300); } else { ttsHint('الصوت مش شغال على المتصفح ده.'); finish(); } return; }
+    setTimeout(function(){
+      if(!_ttsStarted&&!done){
+        try{ ss.cancel(); }catch(e){}
+        if(_ttsTries<2){ setTimeout(attempt,350); }
+        else { ttsHint('الصوت مش شغال على المتصفح ده — جرّب تفتح الصفحة من Chrome، أو اتأكد إن صوت الوسائط مش مكتوم.'); finish(); }
+      }
+    }, 2600);
   }
-  var cands=[text]; var b=base(text); if(b && b!==text.toLowerCase()) cands.push(b);
-  var urls=[];
-  cands.forEach(function(w){
-    var k=slug(w); if(!k) return;
-    urls.push('https://ssl.gstatic.com/dictionary/static/sounds/oxford/'+k+'--_us_1.mp3');
-    urls.push('https://ssl.gstatic.com/dictionary/static/sounds/oxford/'+k+'--_gb_1.mp3');
-  });
-  if(!window.__au){ window.__au=new Audio(); window.__au.preload='auto'; }
-  var a=window.__au, i=0, tok=0;
-  function tryNext(){
-    if(done) return;
-    if(i>=urls.length){ fallbackTTS(); return; }
-    var url=urls[i++]; var my=++tok;
-    a.onerror=function(){ if(my===tok) tryNext(); };
-    a.onended=function(){ if(my===tok){ ttsHint(''); finish(); } };
-    try{ a.pause(); }catch(e){}
-    a.src=url;
-    var p=a.play();
-    if(p&&p.catch){ p.catch(function(){ if(my===tok) tryNext(); }); }
-    setTimeout(function(){ if(my===tok && !done && a.currentTime<=0 && a.readyState<3){ tryNext(); } },1200);
-  }
-  tryNext();
-  function fallbackTTS(){
-    try{
-      var ss=window.speechSynthesis;
-      if(!ss||typeof SpeechSynthesisUtterance==='undefined'){ ttsHint('الصوت مش متاح على المتصفح ده — جرّب من Chrome.'); finish(); return; }
-      var vs=ss.getVoices()||[];
-      var en=vs.filter(function(v){return /^en(-|_)/i.test(v.lang);});
-      var pick=en.filter(function(v){return /en(-|_)US/i.test(v.lang);})[0]||en[0]||null;
-      var u=new SpeechSynthesisUtterance(text);
-      u.lang=pick?pick.lang:'en-US'; u.rate=0.85; u.volume=1; if(pick) u.voice=pick;
-      u.onend=finish; u.onerror=function(){ ttsHint('الصوت مش شغال — اتأكد إن صوت الوسائط مش مكتوم.'); finish(); };
-      ss.speak(u);
-      setTimeout(function(){ if(!ss.speaking&&!ss.pending) finish(); },2500);
-    }catch(e){ finish(); }
-  }
+  var busy=false; try{ busy=ss.speaking||ss.pending; }catch(e){}
+  if(busy){ try{ ss.cancel(); }catch(e){} setTimeout(attempt, 80); }
+  else { try{ if(ss.paused) ss.resume(); }catch(e){} attempt(); }
 }
+/* ---------- صوت الكلمات من ملفاتنا (sprite) + النطق احتياطي ---------- */
+var AU={idxUrl:'audio/index.json',idx:null,loading:false,el:null,timer:0};
 function auEl(){ if(!AU.el){ AU.el=new Audio(); AU.el.preload='auto'; } return AU.el; }
 function auStop(){ clearTimeout(AU.timer); if(AU.el){ try{ AU.el.pause(); }catch(e){} } }
 function auLoad(cb){
@@ -4128,6 +4110,7 @@ function auFind(word){
   return null;
 }
 function playWord(word,cb){
+  try{
   auStop();
   auLoad(function(){
     var hit=auFind(word);
@@ -4144,6 +4127,8 @@ function playWord(word,cb){
     if(a.readyState>=1){ go(); }
     else { a.onloadedmetadata=function(){ a.onloadedmetadata=null; go(); }; a.onerror=function(){ a.onerror=null; speak(word,cb); }; }
   });
+
+  }catch(e){ speak(word,cb); }
 }
 function renderListen(){
   var ws=words();
