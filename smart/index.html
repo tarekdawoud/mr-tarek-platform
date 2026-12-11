@@ -90,7 +90,7 @@ function renderList(){
     var u=units[k];app.appendChild(el('h2','uh','<span class="ar">الوحدة '+k+'</span><span class="en">'+u.t+'</span>'));
     var wrap=el('div','u');
     u.x.forEach(function(l){
-      var wordPage=(l.kind==='اسمع الكلمات'&&(l.unit>=7||l.unit<=3));
+      var wordPage=(l.kind==='اسمع الكلمات'&&(l.unit>=7||l.unit<=4));
       var wbase=(l.unit<=6?'/words/':'/azhar/words/');
       var ready=(l.qs&&l.qs.length)||wordPage;
       var a=document.createElement('a');a.className='l'+(ready?'':' soon');
