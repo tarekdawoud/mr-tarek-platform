@@ -27,7 +27,7 @@ input,select,textarea{scroll-margin-bottom:120px}
 .sheet{position:relative;width:100%;max-width:640px;margin:0 auto;background:#fff;border-radius:16px 16px 0 0;max-height:72vh;display:flex;flex-direction:column;box-shadow:0 -4px 18px #0b1b3322}
 .sheetHead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #eef2f8;color:#1d4e89;font-size:17px}
 .sheetHead button{border:0;background:none;font:inherit;font-size:20px;color:#63799a;padding:4px 8px;cursor:pointer}
-.sheetBody{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(10px + env(safe-area-inset-bottom))}
+.sheetBody{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(86px + env(safe-area-inset-bottom))}
 .seg{display:flex;gap:8px;margin:0 14px 12px}
 .segBtn{flex:1;padding:10px;font:inherit;font-size:16px;border:1px solid #c8d4e4;border-radius:10px;background:#fff;color:#465a75;cursor:pointer}
 .segBtn.on{background:#1d4e89;border-color:#1d4e89;color:#fff}
@@ -1534,11 +1534,13 @@ function timeSheetOpen(){
   GR.tDirty=0;
   sh.classList.remove('hide');
   try{ document.body.style.overflow='hidden' }catch(e){}
+  try{ var nv=document.querySelector('nav'); if(nv){ nv.style.display='none' } }catch(e){}
   clockPaint();
 }
 function timeSheetClose(){
   var sh=$('timeSheet'); if(sh){ sh.classList.add('hide') }
   try{ document.body.style.overflow='' }catch(e){}
+  try{ var nv=document.querySelector('nav'); if(nv){ nv.style.display='' } }catch(e){}
 }
 function grpSave(){
   var x=GR.cur; if(!x) return;
