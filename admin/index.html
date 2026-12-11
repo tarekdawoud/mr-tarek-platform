@@ -205,6 +205,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
       <label>المجموعة</label><select id="gcGroup"></select>
       <button class="btn alt" id="gcGo">اعرض الأكواد</button>
       <button class="btn" id="gcPrint">اطبع كروت المجموعة</button>
+      <button class="btn alt" id="gcID">اطبع كارنيهات المجموعة (A4)</button>
       <div class="msg" id="gcMsg"></div>
       <div id="gcList"></div>
     </div>
@@ -925,6 +926,54 @@ $('gcPrint').onclick=function(){
   printCards(S.gc.map(function(x){ return {code:x.code,name:x.name,grade:g.options[g.selectedIndex].text} }));
 };
 
+
+/* ---------- ID cards (85.6x54mm, 8 per A4) ---------- */
+$('gcID').onclick=function(){
+  if(!S.gc||!S.gc.length){ say('gcMsg','اعرض الأكواد الأول','err'); return }
+  var g=$('gcGrade'), gr=$('gcGroup');
+  var gname=g.options[g.selectedIndex]?g.options[g.selectedIndex].text:'';
+  var grname=gr.options[gr.selectedIndex]?gr.options[gr.selectedIndex].text:'';
+  printIDCards(S.gc.map(function(x){ return {code:x.code,name:x.name,grade:gname,group:(x.group||grname),phone:(x.phone||'')} }));
+};
+function printIDCards(list){
+  var w=window.open('','_blank');
+  if(!w){ alert('المتصفح منع فتح نافذة الطباعة'); return }
+  var css='@page{size:A4;margin:6mm}'+
+   'body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#fff}'+
+   '.sheet{display:flex;flex-wrap:wrap;gap:3mm;justify-content:center}'+
+   '.idc{width:85.6mm;height:54mm;box-sizing:border-box;border:1px dashed #9bb3cf;border-radius:3mm;padding:2.5mm;position:relative;overflow:hidden;background:#fff;page-break-inside:avoid}'+
+   '.idc .hd{display:flex;align-items:center;justify-content:space-between;border-bottom:1.2mm solid #1d4e89;padding-bottom:1mm;margin-bottom:1.5mm}'+
+   '.idc .hd .t{font-size:3mm;font-weight:bold;color:#1d4e89}'+
+   '.idc .hd .s{font-size:2.6mm;color:#5b6b80}'+
+   '.idc .bd{display:flex;gap:2mm}'+
+   '.idc .ph{width:18mm;height:23mm;border:0.4mm dashed #9bb3cf;border-radius:2mm;background:#f4f7fb;color:#9bb3cf;font-size:2.2mm;display:flex;align-items:center;justify-content:center;text-align:center;flex:0 0 18mm}'+
+   '.idc .fl{flex:1;font-size:2.8mm;line-height:1.55;color:#1b2a41}'+
+   '.idc .fl b{font-weight:bold}'+
+   '.idc .fl .lbl{color:#7b8a9d;font-size:2.3mm}'+
+   '.idc .ft{position:absolute;left:2.5mm;right:2.5mm;bottom:1.5mm;display:flex;align-items:flex-end;justify-content:space-between}'+
+   '.idc .ft img.qr{width:14mm;height:14mm}'+
+   '.idc .ft img.bc{height:7mm;width:34mm}'+
+   '.idc .ft .dm{font-size:2.2mm;color:#1d4e89;direction:ltr}'+
+   '@media print{.idc{border:0.3mm dashed #c9d6e6}}';
+  var h='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>كارنيهات الطلاب</title><style>'+css+'</style></head><body><div class="sheet">';
+  for(var i=0;i<list.length;i++){
+    var it=list[i];
+    var qr='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent('https://mrtarekdawoud.com/student/?code='+it.code);
+    var bc='https://barcode.tec-it.com/barcode.ashx?data='+encodeURIComponent(it.code)+'&code=Code128&dpi=96&imagetype=png&rotation=0&color=%231d4e89&bgcolor=%23ffffff&quiet=0';
+    h+='<div class="idc">'+
+       '<div class="hd"><span class="t">مستر طارق داود</span><span class="s">كارنيه الطالب</span><span class="s">اللغة الإنجليزية</span></div>'+
+       '<div class="bd"><div class="ph">مكان الصورة</div>'+
+       '<div class="fl"><div><span class="lbl">الاسم: </span><b>'+esc(it.name||'—')+'</b></div>'+
+       '<div><span class="lbl">الصف: </span>'+esc(it.grade||'—')+'</div>'+
+       '<div><span class="lbl">المجموعة: </span>'+esc(it.group||'—')+'</div>'+
+       '<div><span class="lbl">التليفون: </span><span dir="ltr">'+esc(it.phone||'—')+'</span></div>'+
+       '<div><span class="lbl">الكود: </span><b>'+esc(it.code||'—')+'</b></div></div></div>'+
+       '<div class="ft"><img class="qr" src="'+qr+'"><img class="bc" src="'+bc+'"><span class="dm">mrtarekdawoud.com</span></div>'+
+       '</div>';
+  }
+  h+='</div><script>setTimeout(function(){window.print()},1800)<\/script></body></html>';
+  w.document.write(h); w.document.close();
+}
 /* ---------- print cards ---------- */
 function printCards(list){
   var w=window.open('','_blank');
