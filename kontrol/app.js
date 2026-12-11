@@ -75,6 +75,7 @@ const COMPS = {
 /* ---------------- state ---------------- */
 let S = null;
 let session = null;
+let booting = true;
 let ui = { grade: null, section: null, term: 't1', subject: null, student: null, q: '', detail: false, subjGrade: null };
 
 function uid(p) { return p + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
@@ -191,17 +192,19 @@ function can(action) {
 
 async function startSession() {
   const { data: { user } } = await sb.auth.getUser();
-  if (!user) { session = null; renderLogin(); return; }
+  if (!user) { session = null; booting = false; renderLogin(); return; }
   const { data: prof } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
   if (!prof || prof.active === false) {
     await sb.auth.signOut();
     session = null;
+    booting = false;
     renderLogin('الحساب موقوف — كلّم مدير الكنترول');
     return;
   }
   session = { id: user.id, name: prof.full_name || prof.username, role: prof.role, u: prof.username };
   await pullAll();
   if (session.role === 'admin') await ensureSeed();
+  booting = false;
   route();
 }
 
@@ -326,6 +329,7 @@ const routes = {
 };
 
 function route() {
+  if (booting) return;
   if (!S) S = emptyState();
   if (!session) return renderLogin();
   const h = location.hash.replace(/^#\/?/, '') || 'home';
@@ -1109,5 +1113,5 @@ window.addEventListener('hashchange', route);
 load();
 sb.auth.getSession().then(({ data }) => {
   if (data && data.session) startSession();
-  else { session = null; renderLogin(); }
+  else { session = null; booting = false; renderLogin(); }
 });
