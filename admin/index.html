@@ -1470,7 +1470,7 @@ function loadSessions(){
 
 
 /* ================= app shell (stage 1) ================= */
-var APPVIEWS=['Lock','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More','Code'];
+var APPVIEWS=['Lock','Profile','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More','Code'];
 function show(v){
   if(v==='Scan' && !window.__homeShown){ window.__homeShown=1; v='Home' }
   for(var i=0;i<APPVIEWS.length;i++){ var e=$('v'+APPVIEWS[i]); if(e) e.className=(APPVIEWS[i]===v?'':'hide') }
