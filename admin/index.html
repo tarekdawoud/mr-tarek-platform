@@ -938,8 +938,9 @@ $('gcID').onclick=function(){
 function printIDCards(list){
   var w=window.open('','_blank');
   if(!w){ alert('المتصفح منع فتح نافذة الطباعة'); return }
-  var css='@page{size:A4;margin:6mm}'+
-   'body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#fff}'+
+  var css="@import url('https://mrtarekdawoud.com/fonts.css');"+
+   '@page{size:A4;margin:6mm}'+
+   'body{font-family:\'Hamdeen Bold\',Tahoma,Arial,sans-serif;margin:0;background:#fff}'+
    '.sheet{display:flex;flex-wrap:wrap;gap:3mm;justify-content:center}'+
    '.idc{width:85.6mm;height:54mm;box-sizing:border-box;border:1px dashed #9bb3cf;border-radius:3mm;padding:2.5mm;position:relative;overflow:hidden;background:#fff;page-break-inside:avoid}'+
    '.idc .hd{display:flex;align-items:center;justify-content:space-between;border-bottom:1.2mm solid #1d4e89;padding-bottom:1mm;margin-bottom:1.5mm}'+
@@ -953,7 +954,7 @@ function printIDCards(list){
    '.idc .ft{position:absolute;left:2.5mm;right:2.5mm;bottom:1.5mm;display:flex;align-items:flex-end;justify-content:space-between}'+
    '.idc .ft img.qr{width:14mm;height:14mm}'+
    '.idc .ft img.bc{height:7mm;width:34mm}'+
-   '.idc .ft .dm{font-size:2.2mm;color:#1d4e89;direction:ltr}'+
+   '.idc .ft .dm{font-size:2.2mm;color:#1d4e89;direction:ltr;font-family:Tahoma,Arial,sans-serif}'+'.idc .num{font-family:Tahoma,Arial,sans-serif;direction:ltr;display:inline-block}'+
    '@media print{.idc{border:0.3mm dashed #c9d6e6}}';
   var h='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>كارنيهات الطلاب</title><style>'+css+'</style></head><body><div class="sheet">';
   for(var i=0;i<list.length;i++){
