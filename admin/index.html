@@ -323,6 +323,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
       <h2>إعدادات المجموعات</h2>
       <p class="small">٤ حصص = حصة ساعتين كل أسبوع. ٨ حصص = حصتين كل أسبوع، ساعة وساعة. لو المجموعة من غير نظام، مش هيطلع أي إشعار.</p>
       <div id="grpListWrap">
+        <div class="row" style="margin-bottom:8px">
+          <select id="grpGrade"><option value="">كل الصفوف</option></select>
+          <select id="grpPick"><option value="">اختار المجموعة</option></select>
+        </div>
         <input id="grpSearch" type="text" placeholder="دوّر باسم المجموعة أو الصف">
         <div class="msg" id="grpMsg"></div>
         <div id="grpList"></div>
@@ -1434,13 +1438,31 @@ function grpLoad(){
   say('grpMsg','بيجيب المجموعات...');
   api('plans',{},function(d){
     if(d.error){ say('grpMsg',d.error,'err'); return }
-    GR.list=d.list||[]; say('grpMsg',''); grpRender();
+    GR.list=d.list||[]; say('grpMsg',''); grpFillPickers(); grpRender();
   });
 }
+function grpFillPickers(){
+  var gs=$('grpGrade'), seen={}, gh='<option value="">كل الصفوف</option>';
+  if(gs){
+    var keep=gs.value;
+    for(var i=0;i<GR.list.length;i++){ var g=GR.list[i].gradeName||''; if(g&&!seen[g]){ seen[g]=1; gh+='<option value="'+esc(g)+'">'+esc(g)+'</option>' } }
+    gs.innerHTML=gh;
+    if(keep){ gs.value=keep }
+    if(gs.value!==keep){ gs.value='' }
+  }
+  grpFillGroups();
+}
+function grpFillGroups(){
+  var ps=$('grpPick'); if(!ps){ return }
+  var g=($('grpGrade')&&$('grpGrade').value)||'', h='<option value="">اختار المجموعة</option>';
+  for(var i=0;i<GR.list.length;i++){ var x=GR.list[i]; if(g && (x.gradeName||'')!==g){ continue } h+='<option value="'+i+'">'+esc(x.group)+'</option>' }
+  ps.innerHTML=h;
+}
 function grpRender(){
-  var q=($('grpSearch').value||'').trim(), h='', n=0;
+  var q=($('grpSearch').value||'').trim(), gsel=($('grpGrade')&&$('grpGrade').value)||'', h='', n=0;
   for(var i=0;i<GR.list.length;i++){
     var x=GR.list[i];
+    if(gsel && (x.gradeName||'')!==gsel) continue;
     if(q && (x.group+' '+x.gradeName).indexOf(q)<0) continue;
     n++;
     h+='<div class="grpRow"><div style="flex:1"><div style="font-weight:700">'+esc(x.group)+'</div>'+
@@ -1554,6 +1576,8 @@ function grpBack(){ $('grpDetail').classList.add('hide'); $('grpListWrap').class
 $('grpBack').onclick=grpBack;
 $('grpSearch').oninput=grpRender;
 $('grpSearch').onkeyup=grpRender;
+$('grpGrade').onchange=function(){ grpFillGroups(); grpRender() };
+$('grpPick').onchange=function(){ var v=this.value; if(v===''||v===null){ return } grpOpen(Number(v)) };
 
 /* ---------- جدول الحصص ---------- */
 $('scGrade').onchange=function(){ fillGroups('scGrade','scGroup'); loadSessions() };
