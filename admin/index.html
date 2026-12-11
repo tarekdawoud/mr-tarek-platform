@@ -16,6 +16,10 @@ main{padding:14px;max-width:640px;margin:0 auto}
 .card h2{margin:0 0 10px;font-size:18px;color:#1d4e89}
 label{display:block;font-size:14px;color:#465a75;margin:10px 0 4px;font-weight:400}
 input,select,textarea{width:100%;padding:12px;font:inherit;font-size:16px;border:1px solid #c8d4e4;border-radius:10px;background:#fff;color:#1b2a41}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #c8d4e4;background:#fff;color:#465a75;border-radius:20px;padding:9px 13px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.chip.on{background:#1d4e89;border-color:#1d4e89;color:#fff}
+input,select,textarea{scroll-margin-bottom:120px}
 button.btn{display:block;width:100%;padding:13px;margin:10px 0 0;font:inherit;font-size:17px;font-weight:900;background:#1d4e89;color:#fff;border:0;border-radius:10px;cursor:pointer}
 button.btn.alt{background:#fff;color:#1d4e89;border:2px solid #1d4e89}
 button.btn.ok{background:#1a7f37}
@@ -554,6 +558,7 @@ function syncNow(){
 }
 window.addEventListener('online',function(){ pend_(); syncNow() });
 window.addEventListener('offline',function(){ pend_() });
+document.addEventListener('focusin',function(e){ var t=e.target; if(!t||!t.tagName){ return } var tg=t.tagName; if(tg!=='INPUT'&&tg!=='SELECT'&&tg!=='TEXTAREA'){ return } setTimeout(function(){ try{ t.scrollIntoView({block:'center'}) }catch(_){} },300) });
 
 /* ---------- login ---------- */
 function hashCode_(c){ var h=5381; c=String(c||''); for(var i=0;i<c.length;i++){ h=((h<<5)+h+c.charCodeAt(i))|0 } return 'h'+(h>>>0) }
@@ -1360,6 +1365,42 @@ $('payGo2').onclick=payLoad;
 $('payAll').onclick=function(){ payRun('all') };
 
 var GR={list:[],cur:null};
+var DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+var DAYALIAS={'السبت':['السبت','سبت'],'الأحد':['الأحد','الاحد','الحد','أحد'],'الاثنين':['الاثنين','الاتنين','الإثنين','اثنين','اتنين'],'الثلاثاء':['الثلاثاء','الثلاث','التلات','تلات'],'الأربعاء':['الأربعاء','الاربعاء','الأربع','الاربع'],'الخميس':['الخميس','خميس'],'الجمعة':['الجمعة','جمعه']};
+function ar2en(v){ return String(v==null?'':v).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}) }
+function en2ar(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}) }
+function daysParse(v){ var s=String(v==null?'':v), out=[]; for(var i=0;i<DAYS.length;i++){ var al=DAYALIAS[DAYS[i]]; for(var j=0;j<al.length;j++){ if(s.indexOf(al[j])>=0){ out.push(DAYS[i]); break } } } return out }
+function durSelectHTML(v){
+  var raw=String(v==null?'':v).trim(), n=ar2en(raw), sel='', cust='';
+  if(raw===''){ sel='' } else if(n==='2'){ sel='2' } else if(n==='4'){ sel='4' } else { sel='custom'; cust=raw }
+  var h='<select id="grDur"><option value=""'+(sel===''?' selected':'')+'>مدة الحصة</option>'+
+    '<option value="2"'+(sel==='2'?' selected':'')+'>ساعتين</option>'+
+    '<option value="4"'+(sel==='4'?' selected':'')+'>٤ ساعات</option>'+
+    '<option value="custom"'+(sel==='custom'?' selected':'')+'>خصص وقت</option></select>';
+  return {h:h,cust:cust,sel:sel};
+}
+function timeLabel(h,m){ var hh=h%12; if(hh===0){ hh=12 } return en2ar(hh)+(m?(':'+en2ar(m<10?('0'+m):(''+m))):'')+' '+(h<12?'صباحا':'مساء') }
+function timeList(){ var out=[]; for(var h=0;h<24;h++){ out.push(timeLabel(h,0)); out.push(timeLabel(h,30)) } return out }
+function timeIndex(raw){
+  var s=ar2en(raw).trim(); if(!s){ return -1 }
+  var mm=s.match(/(\d{1,2})(?:\s*[:.٫]\s*(\d{1,2}))?/); if(!mm){ return -1 }
+  var h=parseInt(mm[1],10), mi=mm[2]?parseInt(mm[2],10):0;
+  var pm=/مساء|بعد الظهر|بعد الضهر|pm/i.test(s), am=/صباح|قبل الظهر|am/i.test(s);
+  if(!pm&&!am){ if(/(^|\s)م(\s|$)/.test(s)){ pm=true } else if(/(^|\s)ص(\s|$)/.test(s)){ am=true } }
+  if(!pm&&!am&&h<=12){ return -1 }
+  if(mi!==0&&mi!==30){ return -1 }
+  if(pm&&h<12){ h+=12 } if(am&&h===12){ h=0 }
+  if(h>23){ return -1 }
+  return timeList().indexOf(timeLabel(h,mi));
+}
+function timeSelectHTML(raw){
+  raw=String(raw==null?'':raw).trim();
+  var list=timeList(), idx=timeIndex(raw);
+  var h='<option value=""'+(raw?'':' selected')+'>موعد الحصة</option>';
+  if(raw&&idx<0){ h+='<option value="'+esc(raw)+'" selected>'+esc(raw)+'</option>' }
+  for(var i=0;i<list.length;i++){ h+='<option value="'+esc(list[i])+'"'+((idx===i)?' selected':'')+'>'+esc(list[i])+'</option>' }
+  return h;
+}
 function grpLoad(){
   say('grpMsg','بيجيب المجموعات...');
   api('plans',{},function(d){
@@ -1385,24 +1426,39 @@ function grpOpen(i){
   var x=GR.list[i]; GR.cur=x;
   $('grpListWrap').classList.add('hide'); $('grpDetail').classList.remove('hide');
   say('grpMsg2','');
+  var DUR=durSelectHTML(x.dur);
+  var rawDays=String(x.days==null?'':x.days).trim(), selDays=daysParse(rawDays), DAYCHIPS='', DAYSNOTE='';
+  for(var di=0;di<DAYS.length;di++){ DAYCHIPS+='<button type="button" class="chip'+(selDays.indexOf(DAYS[di])>=0?' on':'')+'" data-d="'+DAYS[di]+'">'+DAYS[di]+'</button>' }
+  if(rawDays&&!selDays.length){ DAYSNOTE='<div class="small" style="margin-top:6px">مسجل: '+esc(rawDays)+'</div>' }
+  GR.rawDays=rawDays; GR.daysParsed=selDays.length>0;
   $('grpForm').innerHTML=
     '<label>اسم المجموعة</label><input id="grName" type="text" value="'+esc(x.group)+'">'+
     '<label>خطة الحصص</label><div class="row"><select id="grLim"><option value="0">بدون نظام</option><option value="4"'+(Number(x.limit)===4?' selected':'')+'>٤ حصص في الشهر</option><option value="8"'+(Number(x.limit)===8?' selected':'')+'>٨ حصص في الشهر</option></select>'+
-    '<input id="grDur" type="text" placeholder="مدة الحصة" value="'+esc(x.dur||'')+'"></div>'+
+    DUR.h+'</div>'+
+    '<div id="grDurWrap"'+(DUR.sel==='custom'?'':' class="hide"')+'><input id="grDurCustom" type="text" placeholder="اكتب المدة اللي عايزها (بالساعات)" value="'+esc(DUR.cust)+'"></div>'+
     '<label>الدفع</label><div class="row"><select id="grSys"><option value="شهري"'+((x.sys||'شهري')==='شهري'?' selected':'')+'>شهري</option><option value="بالحصة"'+(x.sys==='بالحصة'?' selected':'')+'>بالحصة</option></select>'+
     '<input id="grAmount" type="number" inputmode="numeric" placeholder="المبلغ" value="'+(x.amount?x.amount:'')+'"></div>'+
-    '<label>الجدول</label><div class="row"><input id="grDays" type="text" placeholder="أيام الحصص" value="'+esc(x.days||'')+'"><input id="grTime" type="text" placeholder="موعد الحصة" value="'+esc(x.time||'')+'"></div>'+
+    '<label>أيام الحصص</label><div class="chips" id="grDaysChips">'+DAYCHIPS+'</div>'+DAYSNOTE+
+    '<label>موعد الحصة</label><select id="grTime">'+timeSelectHTML(x.time)+'</select>'+
     '<label>سعر الحصة الزيادة</label><div class="row"><input id="grPrice" type="number" inputmode="decimal" placeholder="سعر الحصة الزيادة" value="'+(x.price?x.price:'')+'">'+
     '<select id="grAuto"><option value="0"'+(x.auto?'':' selected')+'>مش بتتحسب فلوس</option><option value="1"'+(x.auto?' selected':'')+'>تتسجل في المصاريف</option></select></div>'+
     '<button class="btn" id="grSave">حفظ والإرجاع للقايمة</button>'+
     '<button class="btn" id="grDel" style="background:#b3261e;margin-top:8px">حذف المجموعة</button>';
   $('grSave').onclick=grpSave; $('grDel').onclick=grpDel;
+  var chs=$('grDaysChips').querySelectorAll('.chip');
+  for(var ci=0;ci<chs.length;ci++){ chs[ci].onclick=function(){ this.classList.toggle('on') } }
+  $('grDur').onchange=function(){ var w=$('grDurWrap'); if(this.value==='custom'){ w.className=''; var e=$('grDurCustom'); try{ e.focus() }catch(_){} } else { w.className='hide' } };
 }
 function grpSave(){
   var x=GR.cur; if(!x) return;
   var newName=($('grName').value||'').trim()||x.group;
+  var durSel=$('grDur').value;
+  var durVal=(durSel==='custom')?(($('grDurCustom').value||'').trim()):durSel;
+  var picked=[], chs=$('grDaysChips').querySelectorAll('.chip.on');
+  for(var pi=0;pi<chs.length;pi++){ picked.push(chs[pi].getAttribute('data-d')) }
+  var daysVal=picked.length?picked.join(' و '):(GR.daysParsed?'':(GR.rawDays||''));
   var doSave=function(){
-    api('saveplan',{group:newName,limit:$('grLim').value,dur:$('grDur').value,price:$('grPrice').value,auto:$('grAuto').value,sys:$('grSys').value,amount:$('grAmount').value,days:$('grDays').value,time:$('grTime').value},function(r){
+    api('saveplan',{group:newName,limit:$('grLim').value,dur:durVal,price:$('grPrice').value,auto:$('grAuto').value,sys:$('grSys').value,amount:$('grAmount').value,days:daysVal,time:$('grTime').value},function(r){
       if(r.error){ say('grpMsg2',r.error,'err'); return }
       grpBack(); grpLoad(); say('grpMsg','اتحفظت إعدادات '+newName,'ok');
     });
