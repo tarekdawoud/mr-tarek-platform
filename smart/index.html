@@ -540,12 +540,17 @@ var LESSONS=[
   "qs": []
  }
 ];
+var GRADES={"3sec":"الصف الثالث الثانوي","2sec":"الصف الثاني الثانوي","1sec":"الصف الأول الثانوي","3prep":"الصف الثالث الإعدادي","2prep":"الصف الثاني الإعدادي","1prep":"الصف الأول الإعدادي"};
+var G=param('g')||'';
 var app=document.getElementById('app');
 var ST=JSON.parse(localStorage.getItem('smart_student')||'null');
 function el(t,c,h){var d=document.createElement(t);if(c)d.className=c;if(h!=null)d.innerHTML=h;return d;}
 function param(n){var m=new RegExp('[?&]'+n+'=([^&]*)').exec(location.search);return m?decodeURIComponent(m[1]):'';}
 function renderList(){
   app.innerHTML='';
+  var gname=GRADES[G];
+  if(gname&&G!=='3sec'){app.appendChild(el('div','card','<h2 style="margin-top:0">'+gname+'</h2><p style="font-weight:400;font-size:15px;color:#556;line-height:1.9">امتحانات الصف ده لسه بتتجهز — قريب إن شاء الله.<br>لو محتاج تمتحن دلوقتي، كلم المستر.</p>'));return;}
+  if(gname){app.appendChild(el('div','card','<b>'+gname+'</b>'));}
   if(ST){var w=el('div','card','مسجّل: <b>'+ST.name+'</b> <a href="#" id="out" style="float:left;color:#b3261e;text-decoration:none">خروج</a>');app.appendChild(w);
     w.querySelector('#out').onclick=function(e){e.preventDefault();localStorage.removeItem('smart_student');ST=null;renderList();};}
   var units={};
