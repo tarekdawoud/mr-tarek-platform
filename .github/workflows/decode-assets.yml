@@ -15,7 +15,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          for f in admin/*.b64 timetables/*.b64 icons/*.b64; do
+          for f in admin/*.b64 timetables/*.b64 icons/*.b64 kontrol/*.b64; do
             base64 -d "$f" > "${f%.b64}"
             echo "decoded $f"
           done
