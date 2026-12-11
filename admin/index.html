@@ -137,6 +137,14 @@ input:focus,select:focus,textarea:focus{border-color:#1d4e89;box-shadow:0 0 0 3p
 button:focus,a:focus,label:focus,.card:focus{outline:none}
 *:focus-visible{outline:2px solid rgba(29,78,137,.55);outline-offset:2px}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:#1d4e89;box-shadow:0 0 0 3px rgba(29,78,137,.28)}
+#pfTabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.pfT{flex:0 0 auto;border:1px solid #c8d4e4;background:#fff;color:#1b2a41;border-radius:20px;padding:7px 12px;font:inherit;font-size:13px;font-weight:bold}
+.pfT.on{background:#1d4e89;border-color:#1d4e89;color:#fff}
+.pfR{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eef2f7;font-size:14px}
+.pfR:last-child{border-bottom:0}
+.pfL{color:#7b8a9d}
+.pfV{font-weight:bold;text-align:left;direction:ltr}
+#stList .nm{cursor:pointer}
 </style></head><body>
 
 <header>
@@ -209,6 +217,25 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
       <div class="msg" id="gcMsg"></div>
       <div id="gcList"></div>
     </div>
+  </section>
+
+  <!-- ===== student profile ===== -->
+  <section id="vProfile" class="hide">
+    <div class="card" style="padding:10px 12px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="btn sm" id="pfBack" style="flex:0 0 64px;margin:0">&#8250; رجوع</button>
+        <div id="pfName" style="flex:1;text-align:center;font-weight:bold;font-size:15px">—</div>
+        <button class="btn sm alt" id="pfEdit" style="flex:0 0 66px;margin:0">تعديل</button>
+      </div>
+      <div id="pfTabs">
+        <button class="pfT on" data-t="data">بيانات الطالب</button>
+        <button class="pfT" data-t="grades">الدرجات</button>
+        <button class="pfT" data-t="att">الحضور</button>
+        <button class="pfT" data-t="pays">المصاريف</button>
+        <button class="pfT" data-t="notes">مذكرات</button>
+      </div>
+    </div>
+    <div id="pfBody"></div>
   </section>
 
   <!-- ===== new student ===== -->
@@ -587,7 +614,7 @@ function start(){
 
 /* ---------- views ---------- */
 function show(v){
-  ['Lock','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay'].forEach(function(k){
+  ['Lock','Profile','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay'].forEach(function(k){
     var e=$('v'+k); if(e) e.className=(k===v?'':'hide');
   });
   var nav=document.querySelectorAll('nav button');
@@ -981,6 +1008,69 @@ function printIDCards(list){
   h+='<script>setTimeout(function(){window.print()},1800)<\/script></body></html>';
   w.document.write(h); w.document.close();
 }
+
+/* ---------- ملف الطالب ---------- */
+function pfTab(t){
+  var bs=document.querySelectorAll('#pfTabs .pfT');
+  for(var i=0;i<bs.length;i++){ bs[i].className='pfT'+(bs[i].getAttribute('data-t')===t?' on':'') }
+  pfRender(t);
+}
+function pfVal(v){ v=(v===0?0:(v||'')); return (v===''||v===null||v==='—')?'—':v }
+function pfRow(lbl,val){ return '<div class="pfR"><span class="pfL">'+esc(lbl)+'</span><span class="pfV">'+esc(pfVal(val))+'</span></div>' }
+function openProfile(code){
+  if(!code) return;
+  $('pfBody').innerHTML='<div class="card"><div class="empty">بيجيب بيانات الطالب…</div></div>';
+  $('pfName').textContent='…';
+  show('Profile');
+  api('profile',{code:code},function(d){
+    if(d.error){ $('pfBody').innerHTML='<div class="card"><div class="empty">'+esc(d.error)+'</div></div>'; return }
+    S.pf=d; S.pfTab='data';
+    $('pfName').textContent=d.name||'—';
+    pfTab('data');
+  });
+}
+function pfRender(t){
+  var d=S.pf; if(!d) return;
+  var e=d.extra||{}, h='';
+  if(t==='data'){
+    h='<div class="card"><h2>بيانات الطالب</h2>'+
+      pfRow('المجموعة',d.group)+pfRow('رقم الهاتف',d.phone)+pfRow('المادة','اللغة الإنجليزية')+
+      pfRow('النوع',e.gender)+pfRow('تاريخ الميلاد',e.birth)+pfRow('نوع الدفع',e.paytype||d.sys)+
+      pfRow('المصاريف',(d.amount?d.amount+' جنيه':'—'))+pfRow('اسم المدرسة',e.school)+
+      pfRow('الديانة',e.religion)+pfRow('وظيفة الأب',e.dadjob)+pfRow('وظيفة الأم',e.momjob)+
+      pfRow('رقم هاتف الأم',e.momphone)+pfRow('الصف',d.gradeName||d.grade)+pfRow('الكود',d.code)+
+      '</div>';
+  } else if(t==='grades'){
+    var g=d.grades||[], rows='';
+    for(var i=g.length-1;i>=0;i--){ var v=String(g[i].v||''); var mm=v.match(/^\s*([0-9.]+)\s*\/\s*([0-9.]+)\s*$/);
+      if(mm) v=mm[1]+' من '+mm[2];
+      rows+='<tr><td>'+esc(g[i].l)+'</td><td>'+esc(v||'—')+'</td></tr>';
+    }
+    h='<div class="card"><h2>الدرجات</h2>'+(rows?'<table><tr><th>تاريخ الحصة / النوع</th><th>الدرجة</th></tr>'+rows+'</table>':'<div class="empty">لا يوجد درجات مسجلة</div>')+'</div>';
+  } else if(t==='att'){
+    var a=d.sessions||[], rr='';
+    for(var j=a.length-1;j>=0;j--){ if(!a[j].v) continue; rr+='<tr><td>'+esc(a[j].l)+'</td><td>'+esc(a[j].v)+'</td></tr>' }
+    h='<div class="card"><h2>الحضور</h2>'+(rr?'<table><tr><th>تاريخ العملية</th><th>الحالة</th></tr>'+rr+'</table>':'<div class="empty">لا يوجد حضور مسجل</div>')+
+      '<div class="msg ok">حاضر: '+(d.present||0)+' &middot; غائب: '+(d.absent||0)+'</div></div>';
+  } else if(t==='pays'){
+    var p=d.pays||[], pr='';
+    for(var k=p.length-1;k>=0;k--){ var x=p[k];
+      pr+='<tr><td>'+esc(x.date||x.month||'—')+'</td><td>'+esc(x.amount)+'</td><td>'+esc(x.status)+'</td><td>'+esc(x.paid)+'</td><td>'+esc(x.due)+'</td></tr>';
+    }
+    h='<div class="card"><h2>المصاريف</h2>'+(pr?'<table><tr><th>تاريخ العملية</th><th>مصاريف</th><th>الحالة</th><th>المدفوع</th><th>الباقي</th></tr>'+pr+'</table>':'<div class="empty">لا يوجد مصاريف مسجلة</div>')+'</div>';
+  } else {
+    h='<div class="card"><h2>مذكرات</h2><div class="empty" style="background:#eef3f9;border-radius:10px;padding:16px">لا يوجد تسجيل مذكرات لهذا الطالب حتى الآن</div></div>';
+  }
+  $('pfBody').innerHTML=h;
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('#pfTabs .pfT'):null;
+  if(t){ pfTab(t.getAttribute('data-t')); return }
+  var b=e.target.closest?e.target.closest('#pfBack'):null;
+  if(b){ show('Students'); stuLoad(); return }
+  var nm=e.target.closest?e.target.closest('#stList .nm'):null;
+  if(nm){ var c=nm.closest('.scard'); var btn=c?c.querySelector('button[data-code]'):null; if(btn) openProfile(btn.getAttribute('data-code')); return }
+});
 /* ---------- print cards ---------- */
 function printCards(list){
   var w=window.open('','_blank');
