@@ -1476,6 +1476,7 @@ function grpRender(){
 function grpOpen(i){
   var x=GR.list[i]; GR.cur=x;
   $('grpListWrap').classList.add('hide'); $('grpDetail').classList.remove('hide');
+  if($('grpPick')){ $('grpPick').value='' }
   say('grpMsg2','');
   var DUR=durSelectHTML(x.dur);
   var rawDays=String(x.days==null?'':x.days).trim(), selDays=daysParse(rawDays), DAYCHIPS='', DAYSNOTE='';
