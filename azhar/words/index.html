@@ -176,25 +176,41 @@ function ttsHint(m){
 document.addEventListener('pointerdown',function(){try{window.speechSynthesis&&window.speechSynthesis.getVoices()}catch(e){}},{once:true});
 function speak(text, cb){
   text=String(text||'');
-  var done=false;
-  function finish(){ if(done) return; done=true; if(cb) cb(); }
-  var url='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(text);
-  try{
-    if(!window.__au){ window.__au=new Audio(); window.__au.preload='auto'; }
-    var a=window.__au;
-    a.onended=function(){ ttsHint(''); finish(); };
-    a.onerror=function(){ if(!done){ fallbackTTS(); } };
+  var done=false; function finish(){ if(done) return; done=true; if(cb) cb(); }
+  function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+  function base(s){
+    var t=String(s).toLowerCase().trim();
+    if(/\s/.test(t)) return null;
+    if(/ies$/.test(t)) return t.replace(/ies$/,'y');
+    if(/(ses|xes|zes|ches|shes)$/.test(t)) return t.replace(/es$/,'');
+    if(/[^s]s$/.test(t)) return t.replace(/s$/,'');
+    if(/ied$/.test(t)) return t.replace(/ied$/,'y');
+    if(/ed$/.test(t)) return t.replace(/ed$/,'');
+    if(/ing$/.test(t)) return t.replace(/ing$/,'');
+    return null;
+  }
+  var cands=[text]; var b=base(text); if(b && b!==text.toLowerCase()) cands.push(b);
+  var urls=[];
+  cands.forEach(function(w){
+    var k=slug(w); if(!k) return;
+    urls.push('https://ssl.gstatic.com/dictionary/static/sounds/oxford/'+k+'--_us_1.mp3');
+    urls.push('https://ssl.gstatic.com/dictionary/static/sounds/oxford/'+k+'--_gb_1.mp3');
+  });
+  if(!window.__au){ window.__au=new Audio(); window.__au.preload='auto'; }
+  var a=window.__au, i=0, tok=0;
+  function tryNext(){
+    if(done) return;
+    if(i>=urls.length){ fallbackTTS(); return; }
+    var url=urls[i++]; var my=++tok;
+    a.onerror=function(){ if(my===tok) tryNext(); };
+    a.onended=function(){ if(my===tok){ ttsHint(''); finish(); } };
     try{ a.pause(); }catch(e){}
-    a.src=url; try{ a.currentTime=0; }catch(e){}
+    a.src=url;
     var p=a.play();
-    if(p&&p.catch){ p.catch(function(){ if(!done) fallbackTTS(); }); }
-    var t0=Date.now();
-    var wd=setInterval(function(){
-      if(done){ clearInterval(wd); return; }
-      if(a.currentTime>0||a.readyState>=3){ ttsHint(''); clearInterval(wd); return; }
-      if(Date.now()-t0>1500){ clearInterval(wd); if(!done) fallbackTTS(); }
-    },200);
-  }catch(e){ fallbackTTS(); }
+    if(p&&p.catch){ p.catch(function(){ if(my===tok) tryNext(); }); }
+    setTimeout(function(){ if(my===tok && !done && a.currentTime<=0 && a.readyState<3){ tryNext(); } },1200);
+  }
+  tryNext();
   function fallbackTTS(){
     try{
       var ss=window.speechSynthesis;
