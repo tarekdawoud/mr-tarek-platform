@@ -72,7 +72,7 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:21px;font-weight:90
   <section id="unitsView">
     <h2 class="sec">اختار الوحدة</h2>
     <div class="grid" id="unitGrid"></div>
-    <p class="note">الكلمات من جداول المفردات في كتاب تالتة ثانوي — الترم الثاني، نسخة الأزهر.</p>
+    <p class="note">الكلمات من جداول المفردات في كتاب تالتة ثانوي — الوحدات ١-٦.</p>
   </section>
 
   <section id="unitView" class="hide">
@@ -85,7 +85,7 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:21px;font-weight:90
     </div>
     <div id="panel"></div>
   </section>
-<p class="note"><a href="../../azhar/" style="color:#1d4e89">رجوع لصفحة الأزهر</a> · <a href="../../" style="color:#1d4e89">الصفحة الرئيسية</a></p>
+<p class="note"><a href="../smart/" style="color:#1d4e89">الطالب الذكي</a> · <a href="../" style="color:#1d4e89">الصفحة الرئيسية</a></p>
 </main>
 <script>
 var DATA = [
@@ -3980,6 +3980,7 @@ function unitObj(){ return DATA.filter(function(x){return x.unit===state.unit;})
 /* ---------- units ---------- */
 function renderUnits(){
   var g=$('unitGrid'); g.innerHTML='';
+  if(!DATA || !DATA.length){ var d=document.createElement('div'); d.className='note'; d.style.cssText='padding:14px;background:#fff3cd;border-radius:12px;color:#7a5b00;font-weight:700'; d.innerHTML='الصفحة محتاجة تحديث — <a href="javascript:location.reload(true)" style="color:#1d4e89">اضغط هنا للتحديث</a>'; g.appendChild(d); return; }
   DATA.forEach(function(u){
     var b=document.createElement('button'); b.className='ucard'; b.type='button';
     b.innerHTML='<b>الوحدة '+ar(u.unit)+'</b><span>'+u.title+'</span><em>'+u.titleAr+' · '+ar(u.words.length)+' كلمة</em>';
