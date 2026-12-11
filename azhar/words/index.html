@@ -347,6 +347,8 @@ $('backBtn').onclick=function(){ $('unitView').classList.add('hide'); $('unitsVi
 var tbs=document.querySelectorAll('.tb');
 for(var i=0;i<tbs.length;i++){ tbs[i].onclick=function(){ setTab(this.getAttribute('data-t')); }; }
 if(window.speechSynthesis){ window.speechSynthesis.getVoices(); }
-renderUnits();
+var _pu=(/[?&]u=([0-9]+)/.exec(location.search)||[])[1];
+if(_pu && DATA.some(function(x){return x.unit===_pu;})){ openUnit(_pu); } else { renderUnits(); }
+
 </script>
 </body></html>
