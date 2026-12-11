@@ -173,6 +173,7 @@ function ttsHint(m){
     var p=document.getElementById('panel'); if(p) p.appendChild(el); else document.body.appendChild(el); }
   el.textContent=m||'';
 }
+document.addEventListener('pointerdown',function(){try{window.speechSynthesis&&window.speechSynthesis.getVoices()}catch(e){}},{once:true});
 function speak(text, cb){
   text=String(text||'');
   var ss=window.speechSynthesis;
@@ -183,7 +184,13 @@ function speak(text, cb){
   function attempt(){
     _ttsTries++;
     var u=new SpeechSynthesisUtterance(text);
-    u.lang='en-GB'; u.rate=0.85; u.pitch=1; u.volume=1;
+    var _vs=(ss.getVoices()||[]);
+    var _en=_vs.filter(function(v){return /^en(-|_)/i.test(v.lang);});
+    var _pick=_en.filter(function(v){return /en(-|_)US/i.test(v.lang);})[0]||_en[0]||null;
+    u.lang=_pick?_pick.lang:'en-US'; u.rate=0.85; u.pitch=1; u.volume=1;
+    if(_pick) u.voice=_pick;
+    if(_vs.length && !_en.length){ ttsHint('مفيش صوت إنجليزي متاح على المتصفح ده — جرّب تفتح الصفحة من Chrome.'); finish(); return; }
+    try{ console.log('[tts] voices='+_vs.length+' picked='+(_pick?_pick.lang+' / '+_pick.name:'none')); }catch(e){}
     _ttsStarted=false; _ttsU=u;
     u.onstart=function(){ _ttsStarted=true; ttsHint(''); };
     u.onend=function(){ _ttsU=null; finish(); };
