@@ -76,9 +76,12 @@ function renderList(){
     var u=units[k];app.appendChild(el('h2','uh','<span class="ar">الوحدة '+k+'</span><span class="en">'+u.t+'</span>'));
     var wrap=el('div','u');
     u.x.forEach(function(l){
-      var ready=l.qs&&l.qs.length;
-      var a=document.createElement('a');a.className='l'+(ready?'':' soon');a.href=ready?('?l='+l.id):'#';
-      a.innerHTML='<b>'+l.kind+'</b><small>'+(ready?(l.qs.length+' أسئلة'):'قريبًا')+'</small>';
+      var wordPage=(l.kind==='اسمع الكلمات'&&l.unit>=7);
+      var ready=(l.qs&&l.qs.length)||wordPage;
+      var a=document.createElement('a');a.className='l'+(ready?'':' soon');
+      a.href=wordPage?('/azhar/words/?u='+l.unit):(ready?('?l='+l.id):'#');
+      var sub=wordPage?'قايمة الكلمات بالصوت':(l.qs&&l.qs.length?(l.qs.length+' أسئلة'):'قريبًا');
+      a.innerHTML='<b>'+l.kind+'</b><small>'+sub+'</small>';
       if(!ready)a.onclick=function(e){e.preventDefault();};
       wrap.appendChild(a);
     });
