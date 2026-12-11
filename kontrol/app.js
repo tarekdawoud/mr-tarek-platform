@@ -514,13 +514,13 @@ function viewStudent(id) {
 function pickerBar(extra, terms) {
   const grade = ui.grade || defaultGrade();
   const secs = sectionsOf(grade);
-  const sec = ui.section || (secs[0] || {}).id || '';
-  ui.grade = grade; ui.section = sec;
+  const sec = ui.section || '';
+  ui.grade = grade; ui.section = sec || null;
   return `
   <div class="card">
     <div class="grid two">
       <label class="field"><span>الصف</span><select id="pick-grade">${GRADES.map(g => `<option value="${g.id}" ${grade === g.id ? 'selected' : ''}>${g.name}</option>`).join('')}</select></label>
-      <label class="field"><span>الفصل</span><select id="pick-section">${secs.length ? secs.map(s => `<option value="${s.id}" ${sec === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('') : '<option value="">— لا توجد فصول —</option>'}</select></label>
+      <label class="field"><span>الفصل</span><select id="pick-section"><option value="" ${sec ? '' : 'selected'}>كل الفصول</option>${secs.map(s => `<option value="${s.id}" ${sec === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
     </div>
     <div class="seg" style="margin-top:10px">
       ${(terms || TERMS).map(t => `<button data-act="set-term" data-term="${t.id}" class="${ui.term === t.id ? 'on' : ''}">${t.name}</button>`).join('')}
@@ -572,7 +572,7 @@ function viewGrades() {
 function viewResults() {
   const grade = ui.grade || defaultGrade();
   const secs = sectionsOf(grade);
-  const secId = ui.section || (secs[0] || {}).id;
+  const secId = ui.section || null;
   const list = rankedStudents(grade, secId, ui.term);
   const subs = subjectsOf(grade);
   const mode = `
@@ -627,7 +627,7 @@ function statusTag(s) {
 function viewPrints() {
   const grade = ui.grade || defaultGrade();
   const secs = sectionsOf(grade);
-  const students = studentsOf(grade, ui.section || (secs[0] || {}).id);
+  const students = studentsOf(grade, ui.section || null);
   return pickerBar() + `
   <div class="tiles">
     <button class="tile" data-act="print-results"><span class="ic">⎙</span><b>شيت الدرجات</b><small>كل المواد والمجموع والنتيجة</small></button>
@@ -643,9 +643,12 @@ function viewPrints() {
 }
 
 function orgHead(title, sub) {
+  const o = S.org || {};
+  const place = [o.edara, o.region].filter(Boolean).join(' — ');
+  const line2 = [place, 'العام الدراسي ' + (o.year || '')].filter(Boolean).join(' — ');
   return `<div class="print-head">
-    <div class="l1">${esc(S.org.institute || '')}</div>
-    <div class="l2">${esc(S.org.edara || '')}${S.org.edara && S.org.region ? ' — ' : ''}${esc(S.org.region || '')} — العام الدراسي ${esc(S.org.year)}</div>
+    <div class="l1">${esc(o.institute || '')}</div>
+    <div class="l2">${esc(line2)}</div>
     <div class="l3">${esc(title)}${sub ? ' — ' + esc(sub) : ''}</div>
   </div>`;
 }
@@ -653,7 +656,7 @@ function orgHead(title, sub) {
 function printResults() {
   const grade = ui.grade || defaultGrade();
   const secs = sectionsOf(grade);
-  const secId = ui.section || (secs[0] || {}).id;
+  const secId = ui.section || null;
   const secName = (S.sections.find(s => s.id === secId) || {}).name || '';
   const subs = subjectsOf(grade);
   const list = rankedStudents(grade, secId, ui.term);
@@ -672,7 +675,7 @@ function printResults() {
       <td>${r.rank || '-'}</td>
     </tr>`).join('');
   const html = `<div class="print-sheet">
-    ${orgHead('شيت درجات ' + gradeName(grade), secName + ' — ' + termName)}
+    ${orgHead('شيت درجات ' + gradeName(grade), (secName ? secName + ' — ' : '') + termName)}
     <table class="print">
       <thead><tr><th>م</th><th>اسم الطالب</th>${subs.map(s => `<th>${esc(s.name)}</th>`).join('')}<th>المجموع</th><th>النسبة</th><th>النتيجة</th><th>الترتيب</th></tr></thead>
       <tbody>${rows || '<tr><td colspan="99">لا يوجد طلاب</td></tr>'}</tbody>
@@ -714,14 +717,14 @@ function printCert(studentId) {
 function printStats() {
   const grade = ui.grade || defaultGrade();
   const secs = sectionsOf(grade);
-  const secId = ui.section || (secs[0] || {}).id;
+  const secId = ui.section || null;
   const list = rankedStudents(grade, secId, ui.term);
   const counts = { 'ناجح': 0, 'دور ثان': 0, 'راسب': 0, 'متخلف': 0, 'لم تُدخل': 0 };
   list.forEach(r => { counts[r.status] = (counts[r.status] || 0) + 1; });
   const boys = list.filter(r => r.st.gender === 'ذكر').length;
   const blind = list.filter(r => r.st.sight === 'كفيف').length;
   const html = `<div class="print-sheet portrait">
-    ${orgHead('إحصاء نتائج ' + gradeName(grade), ((S.sections.find(s => s.id === secId) || {}).name || '') + ' — ' + ((TERMS.find(t => t.id === ui.term) || {}).name || ''))}
+    ${orgHead('إحصاء نتائج ' + gradeName(grade), ((S.sections.find(s => s.id === secId) || {}).name ? (S.sections.find(s => s.id === secId) || {}).name + ' — ' : '') + ((TERMS.find(t => t.id === ui.term) || {}).name || ''))}
     <table class="print">
       <thead><tr><th>البيان</th><th>العدد</th></tr></thead>
       <tbody>
@@ -1033,7 +1036,19 @@ async function pushMark(sid, term, subjId, vals) {
   const { error } = await sb.from('marks').upsert({
     student_id: sid, term, subject_id: subjId, vals, updated_at: new Date().toISOString()
   });
-  if (error) toast('تعذر حفظ الدرجة: ' + error.message, true);
+  if (error) { toast('تعذر حفظ الدرجة: ' + error.message, true); return; }
+  refreshRowTotal(sid, term, subjId);
+}
+
+function refreshRowTotal(sid, term, subjId) {
+  const cell = document.querySelector('input[data-act="mark"][data-sid="' + sid + '"][data-subj="' + subjId + '"][data-term="' + term + '"][data-idx="0"]');
+  if (!cell) return;
+  const tr = cell.closest('tr');
+  if (!tr) return;
+  const t = subjectTotal(sid, term, subjId);
+  const box = tr.querySelector('td.tot');
+  if (box) box.textContent = t.absent ? ABSENT : (t.total == null ? '—' : fmt(t.total, 2));
+  tr.classList.toggle('absent', t.absent);
 }
 
 document.addEventListener('change', e => {
