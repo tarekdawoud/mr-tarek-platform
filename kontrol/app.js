@@ -11,6 +11,12 @@ const TERMS = [
 ];
 const ABSENT = 'غ';
 
+/* ---------- الاتصال بقاعدة البيانات أونلاين ---------- */
+const SUPABASE_URL = 'https://kjwplewusymohcbvmibb.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_tETvGKusOimctFy7aCs1KQ_l4bZ-Dmw';
+const EMAIL_DOMAIN = '@kontrol.local';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const STAGES = [
   { id: 'p', name: 'الابتدائي' },
   { id: 'm', name: 'الإعدادي' },
@@ -100,29 +106,79 @@ function load() {
     const raw = localStorage.getItem(STORE_KEY);
     S = raw ? JSON.parse(raw) : null;
   } catch (e) { S = null; }
-  if (S && !S.version) S = null;
+  if (!S || !S.version) S = emptyState();
 }
-function save() { localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
+function save() { if (S) localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
+
+function emptyState() {
+  return {
+    version: 2,
+    org: { region: '', edara: '', institute: '', year: '2027', principal: '', control: '' },
+    settings: { passPct: 50, secondRoundMax: 2, rankScope: 'section', comps: JSON.parse(JSON.stringify(COMPS)) },
+    users: [], sections: [], subjects: [], students: [], marks: {}
+  };
+}
+
+function toast(msg, bad) {
+  const d = document.createElement('div');
+  d.textContent = msg;
+  d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:99;padding:10px 16px;border-radius:12px;font-size:14px;color:#fff;background:' + (bad ? '#b3262e' : '#1c7a4c') + ';box-shadow:0 6px 18px rgba(0,0,0,.2)';
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), bad ? 4000 : 2000);
+}
+
+async function pullAll() {
+  const { data: row } = await sb.from('settings').select('data').eq('id', 1).maybeSingle();
+  const d = (row && row.data) || {};
+  const fresh = emptyState();
+  fresh.org = Object.assign(fresh.org, d.org || {});
+  if (d.settings) {
+    fresh.settings.passPct = d.settings.passPct != null ? d.settings.passPct : fresh.settings.passPct;
+    fresh.settings.secondRoundMax = d.settings.secondRoundMax != null ? d.settings.secondRoundMax : fresh.settings.secondRoundMax;
+    fresh.settings.rankScope = d.settings.rankScope || fresh.settings.rankScope;
+    if (d.settings.comps) fresh.settings.comps = d.settings.comps;
+  }
+  const [sec, sub, stu, mk, pr] = await Promise.all([
+    sb.from('sections').select('*'),
+    sb.from('subjects').select('*'),
+    sb.from('students').select('*'),
+    sb.from('marks').select('*'),
+    sb.from('profiles').select('*')
+  ]);
+  fresh.sections = (sec.data || []).map(r => ({ id: r.id, grade: r.grade, name: r.name }));
+  fresh.subjects = (sub.data || []).map(r => ({ id: r.id, grade: r.grade, name: r.name }));
+  fresh.students = (stu.data || []).map(r => ({
+    id: r.id, name: r.name, code: r.code || '', grade: r.grade, section: r.section || '',
+    gender: r.gender || 'ذكر', sight: r.sight || 'مبصر', nationality: r.nationality || '',
+    religion: r.religion || '', status: r.status || 'مقيد', nationalId: r.national_id || '',
+    birth: r.birth || '', notes: r.notes || ''
+  }));
+  fresh.marks = {};
+  (mk.data || []).forEach(r => {
+    const a = fresh.marks[r.student_id] || (fresh.marks[r.student_id] = {});
+    const b = a[r.term] || (a[r.term] = {});
+    b[r.subject_id] = r.vals;
+  });
+  fresh.users = (pr.data || []).map(r => ({ id: r.id, u: r.username, name: r.full_name || r.username, role: r.role }));
+  S = fresh;
+  save();
+}
+
+async function saveSettings() {
+  const { error } = await sb.from('settings').update({ data: { org: S.org, settings: S.settings } }).eq('id', 1);
+  if (error) toast('تعذر حفظ الإعدادات: ' + error.message, true);
+}
+
+async function ensureSeed() {
+  if (S.subjects.length) return;
+  const rows = [];
+  GRADES.forEach(g => SUBJECTS[g.stage].forEach((nm, i) => rows.push({ grade: g.id, name: nm, ord: i })));
+  const { error } = await sb.from('subjects').insert(rows);
+  if (error) { toast('تعذر تجهيز المواد: ' + error.message, true); return; }
+  await pullAll();
+}
 
 /* ---------------- auth ---------------- */
-async function hash(txt) {
-  // crypto.subtle needs https or localhost; fall back to a plain hash when the
-  // page is opened from a file:// path so the app still works offline.
-  if (window.crypto && window.crypto.subtle) {
-    try {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-    } catch (e) { /* fall through */ }
-  }
-  let h1 = 0x811c9dc5, h2 = 0x01000193;
-  for (let i = 0; i < txt.length; i++) {
-    const c = txt.charCodeAt(i);
-    h1 = (h1 ^ c) * 16777619 >>> 0;
-    h2 = (h2 + c * (i + 7)) >>> 0;
-    h2 = (h2 ^ (h2 >>> 13)) >>> 0;
-  }
-  return 'f' + h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
-}
 const ROLE_NAMES = { admin: 'مدير الكنترول', entry: 'مدخل بيانات', viewer: 'مشاهد فقط' };
 function can(action) {
   const r = session && session.role;
@@ -131,6 +187,22 @@ function can(action) {
   if (r === 'entry') return ['students', 'grades', 'results', 'prints'].includes(action);
   if (r === 'viewer') return ['results', 'prints'].includes(action);
   return false;
+}
+
+async function startSession() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) { session = null; renderLogin(); return; }
+  const { data: prof } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+  if (!prof || prof.active === false) {
+    await sb.auth.signOut();
+    session = null;
+    renderLogin('الحساب موقوف — كلّم مدير الكنترول');
+    return;
+  }
+  session = { id: user.id, name: prof.full_name || prof.username, role: prof.role, u: prof.username };
+  await pullAll();
+  if (session.role === 'admin') await ensureSeed();
+  route();
 }
 
 /* ---------------- lookups ---------------- */
@@ -254,7 +326,7 @@ const routes = {
 };
 
 function route() {
-  if (!S || !S.users.length) return renderSetup();
+  if (!S) S = emptyState();
   if (!session) return renderLogin();
   const h = location.hash.replace(/^#\/?/, '') || 'home';
   const [name, arg] = h.split('/');
@@ -265,58 +337,28 @@ function route() {
 function go(path) { location.hash = '#/' + path; }
 
 /* ---------------- chrome ---------------- */
-function renderSetup() {
+function renderLogin(errMsg) {
   document.getElementById('app').innerHTML = `
   <div class="auth-wrap"><div class="auth-card">
     <div class="auth-logo">◈</div>
     <h1>كنترول النقل</h1>
-    <div class="sub">المعاهد الأزهرية — العام الدراسي 2027</div>
-    <div class="note">أول تشغيل: املأ بيانات المعهد واختار كلمة سر المدير.</div>
-    <label>المنطقة الأزهرية</label><input id="su-region" placeholder="مثال: الشرقية">
-    <label>الإدارة التعليمية</label><input id="su-edara" placeholder="مثال: الزقازيق">
-    <label>اسم المعهد</label><input id="su-institute" placeholder="مثال: معهد بنين الزقازيق الإعدادي الثانوي">
-    <label>كلمة سر المدير</label><input id="su-pass" type="password" placeholder="٦ حروف على الأقل">
-    <label>تأكيد كلمة السر</label><input id="su-pass2" type="password">
-    <div class="auth-err" id="su-err"></div>
-    <button class="btn block" id="su-go">ابدأ</button>
-  </div></div>`;
-  document.getElementById('su-go').onclick = async () => {
-    const p = document.getElementById('su-pass').value;
-    const p2 = document.getElementById('su-pass2').value;
-    const err = document.getElementById('su-err');
-    if (p.length < 6) { err.textContent = 'كلمة السر ٦ حروف على الأقل'; return; }
-    if (p !== p2) { err.textContent = 'كلمتا السر غير متطابقتين'; return; }
-    S = blank();
-    S.org.region = document.getElementById('su-region').value.trim();
-    S.org.edara = document.getElementById('su-edara').value.trim();
-    S.org.institute = document.getElementById('su-institute').value.trim();
-    S.users.push({ id: uid('u'), u: 'admin', name: 'مدير الكنترول', role: 'admin', hash: await hash(p) });
-    save();
-    session = { id: S.users[0].id, name: S.users[0].name, role: 'admin', u: 'admin' };
-    go('home');
-  };
-}
-
-function renderLogin() {
-  document.getElementById('app').innerHTML = `
-  <div class="auth-wrap"><div class="auth-card">
-    <div class="auth-logo">◈</div>
-    <h1>كنترول النقل</h1>
-    <div class="sub">${esc(S.org.institute || 'المعاهد الأزهرية')} — ${esc(S.org.year)}</div>
+    <div class="sub">${esc((S && S.org.institute) || 'المعاهد الأزهرية')} — ${esc((S && S.org.year) || '2027')}</div>
     <label>اسم المستخدم</label><input id="lg-u" autocomplete="username">
     <label>كلمة السر</label><input id="lg-p" type="password" autocomplete="current-password">
-    <div class="auth-err" id="lg-err"></div>
+    <div class="auth-err" id="lg-err">${esc(errMsg || '')}</div>
     <button class="btn block" id="lg-go">دخول</button>
-    <div class="note" style="text-align:center;margin-top:12px">البيانات محفوظة على هذا الجهاز فقط.</div>
+    <div class="note" style="text-align:center;margin-top:12px">البيانات محفوظة على السيرفر — كل مستخدم بصلاحيته.</div>
   </div></div>`;
   const submit = async () => {
-    const u = document.getElementById('lg-u').value.trim();
+    const u = document.getElementById('lg-u').value.trim().toLowerCase();
     const p = document.getElementById('lg-p').value;
-    const h = await hash(p);
-    const found = S.users.find(x => x.u === u && x.hash === h);
-    if (!found) { document.getElementById('lg-err').textContent = 'اسم المستخدم أو كلمة السر غير صحيحة'; return; }
-    session = { id: found.id, name: found.name, role: found.role, u: found.u };
-    go('home');
+    const err = document.getElementById('lg-err');
+    if (!u || !p) { err.textContent = 'اكتب اسم المستخدم وكلمة السر'; return; }
+    err.textContent = '...';
+    const email = u.indexOf('@') > -1 ? u : u + EMAIL_DOMAIN;
+    const { error } = await sb.auth.signInWithPassword({ email, password: p });
+    if (error) { err.textContent = 'اسم المستخدم أو كلمة السر غير صحيحة'; return; }
+    await startSession();
   };
   document.getElementById('lg-go').onclick = submit;
   document.getElementById('lg-p').onkeydown = e => { if (e.key === 'Enter') submit(); };
@@ -816,19 +858,20 @@ document.addEventListener('click', async e => {
   const t = e.target.closest('[data-act]');
   if (!t) return;
   const act = t.dataset.act;
+  const ZERO = '00000000-0000-0000-0000-000000000000';
 
   if (act === 'open-student') { ui.student = t.dataset.id; go('student/' + t.dataset.id); }
   else if (act === 'new-student') { go('student/new'); }
   else if (act === 'back') { history.back(); }
   else if (act === 'save-student') {
     const id = t.dataset.id, isNew = t.dataset.new === '1';
-    const obj = {
-      id, name: document.getElementById('f-name').value.trim(),
+    const row = {
+      name: document.getElementById('f-name').value.trim(),
       code: document.getElementById('f-code').value.trim(),
       grade: document.getElementById('f-grade').value,
-      section: document.getElementById('f-section').value,
-      nationalId: document.getElementById('f-nid').value.trim(),
-      birth: document.getElementById('f-birth').value,
+      section: document.getElementById('f-section').value || null,
+      national_id: document.getElementById('f-nid').value.trim(),
+      birth: document.getElementById('f-birth').value || null,
       gender: document.getElementById('f-gender').value,
       sight: document.getElementById('f-sight').value,
       nationality: document.getElementById('f-nat').value.trim(),
@@ -836,24 +879,33 @@ document.addEventListener('click', async e => {
       status: document.getElementById('f-status').value,
       notes: document.getElementById('f-notes').value.trim()
     };
-    if (!obj.name) { alert('اكتب اسم الطالب'); return; }
-    if (isNew) S.students.push(obj);
-    else Object.assign(S.students.find(x => x.id === id), obj);
-    save(); go('students');
+    if (!row.name) { toast('اكتب اسم الطالب', true); return; }
+    if (isNew) {
+      const { error } = await sb.from('students').insert(row);
+      if (error) { toast('تعذر الحفظ: ' + error.message, true); return; }
+    } else {
+      const { error } = await sb.from('students').update(row).eq('id', id);
+      if (error) { toast('تعذر الحفظ: ' + error.message, true); return; }
+    }
+    await pullAll();
+    toast('تم الحفظ');
+    go('students');
   }
   else if (act === 'del-student') {
     if (!confirm('حذف الطالب ودرجاته؟')) return;
-    const id = t.dataset.id;
-    S.students = S.students.filter(x => x.id !== id);
-    delete S.marks[id];
-    save(); go('students');
+    const { error } = await sb.from('students').delete().eq('id', t.dataset.id);
+    if (error) { toast('تعذر الحذف: ' + error.message, true); return; }
+    await pullAll();
+    go('students');
   }
   else if (act === 'set-term') { ui.term = t.dataset.term; route(); }
   else if (act === 'absent') {
     const row = getRow(t.dataset.sid, t.dataset.term, t.dataset.subj);
-    if (row.includes(ABSENT)) { for (let i = 0; i < row.length; i++) if (row[i] === ABSENT) row[i] = null; }
-    else { row.length = 0; row.push(ABSENT); }
-    save(); route();
+    let vals;
+    if (row.includes(ABSENT)) { vals = row.map(v => (v === ABSENT ? null : v)); }
+    else { vals = [ABSENT]; }
+    await pushMark(t.dataset.sid, t.dataset.term, t.dataset.subj, vals);
+    route();
   }
   else if (act === 'res-mode') { ui.detail = t.dataset.mode === 'subjects'; route(); }
   else if (act === 'print-results') { printResults(); }
@@ -867,79 +919,92 @@ document.addEventListener('click', async e => {
     S.org.year = document.getElementById('o-year').value.trim();
     S.org.control = document.getElementById('o-control').value.trim();
     S.org.principal = document.getElementById('o-principal').value.trim();
-    save(); route();
+    await saveSettings(); toast('تم الحفظ'); route();
   }
   else if (act === 'save-comps') {
     document.querySelectorAll('[data-act="comp-max"]').forEach(inp => {
       const st = inp.dataset.stage, i = +inp.dataset.idx;
       S.settings.comps[st][i].max = +inp.value || 0;
     });
-    save(); route();
+    await saveSettings(); toast('تم الحفظ'); route();
   }
   else if (act === 'save-rules') {
     S.settings.passPct = +document.getElementById('r-pass').value || 50;
     S.settings.secondRoundMax = +document.getElementById('r-sr').value || 0;
-    save(); route();
+    await saveSettings(); toast('تم الحفظ'); route();
   }
   else if (act === 'add-subject') {
     const gid = ui.subjGrade || defaultGrade();
     const nm = document.getElementById('subj-name').value.trim();
     if (!nm) return;
-    S.subjects.push({ id: uid('s'), grade: gid, name: nm });
-    save(); route();
+    const { error } = await sb.from('subjects').insert({ grade: gid, name: nm, ord: 0 });
+    if (error) { toast('تعذر الإضافة: ' + error.message, true); return; }
+    await pullAll(); route();
   }
   else if (act === 'del-subject') {
-    const id = t.dataset.id;
-    S.subjects = S.subjects.filter(x => x.id !== id);
-    save(); route();
+    const { error } = await sb.from('subjects').delete().eq('id', t.dataset.id);
+    if (error) { toast('تعذر الحذف: ' + error.message, true); return; }
+    await pullAll(); route();
   }
   else if (act === 'import-students') {
     const gid = document.getElementById('imp-grade').value;
-    const sid = document.getElementById('imp-section').value;
+    const sid = document.getElementById('imp-section').value || null;
     const txt = document.getElementById('imp-text').value;
     const lines = txt.split('\n').map(l => l.trim()).filter(Boolean);
-    let n = 0;
+    const rows = [];
     lines.forEach(line => {
       const parts = line.split(/[,\t;]/).map(x => x.trim());
       if (!parts[0]) return;
-      S.students.push({
-        id: uid('st'), name: parts[0], code: parts[1] || '', grade: gid, section: sid,
+      rows.push({
+        name: parts[0], code: parts[1] || '', grade: gid, section: sid,
         gender: 'ذكر', sight: 'مبصر', nationality: 'مصري', status: 'مقيد',
-        religion: '', birth: '', nationalId: parts[2] || '', health: '', notes: ''
+        national_id: parts[2] || '', notes: ''
       });
-      n++;
     });
-    save();
-    alert('تم إضافة ' + n + ' طالب');
+    if (!rows.length) return;
+    const { error } = await sb.from('students').insert(rows);
+    if (error) { toast('تعذر الاستيراد: ' + error.message, true); return; }
+    await pullAll();
+    toast('تم إضافة ' + rows.length + ' طالب');
     route();
   }
   else if (act === 'add-section') {
     const grade = document.getElementById('sec-grade').value;
     const name = document.getElementById('sec-name').value.trim();
     if (!name) return;
-    S.sections.push({ id: uid('sec'), grade, name });
-    save(); route();
+    const { error } = await sb.from('sections').insert({ grade, name });
+    if (error) { toast('تعذر الإضافة: ' + error.message, true); return; }
+    await pullAll(); route();
   }
   else if (act === 'del-section') {
     const id = t.dataset.id;
-    if (S.students.some(s => s.section === id)) { alert('فيه طلاب في الفصل ده'); return; }
-    S.sections = S.sections.filter(s => s.id !== id);
-    save(); route();
+    if (S.students.some(s => s.section === id)) { toast('فيه طلاب في الفصل ده', true); return; }
+    const { error } = await sb.from('sections').delete().eq('id', id);
+    if (error) { toast('تعذر الحذف: ' + error.message, true); return; }
+    await pullAll(); route();
   }
   else if (act === 'add-user') {
     const name = document.getElementById('u-name').value.trim();
-    const u = document.getElementById('u-user').value.trim();
+    const u = document.getElementById('u-user').value.trim().toLowerCase();
     const p = document.getElementById('u-pass').value;
     const role = document.getElementById('u-role').value;
     const err = document.getElementById('u-err');
-    if (!u || p.length < 4) { err.textContent = 'اسم الدخول وكلمة سر ٤ حروف على الأقل'; return; }
-    if (S.users.some(x => x.u === u)) { err.textContent = 'اسم الدخول مستخدم'; return; }
-    S.users.push({ id: uid('u'), u, name: name || u, role, hash: await hash(p) });
-    save(); route();
+    if (!u || p.length < 6) { err.textContent = 'اسم الدخول وكلمة سر ٦ حروف على الأقل'; return; }
+    err.textContent = '...';
+    const { data, error } = await sb.functions.invoke('admin-users', {
+      body: { action: 'create', username: u, password: p, full_name: name || u, role }
+    });
+    if (error || (data && data.error)) {
+      err.textContent = (data && data.error) || error.message || 'تعذر إنشاء المستخدم';
+      return;
+    }
+    await pullAll(); route();
   }
   else if (act === 'del-user') {
-    S.users = S.users.filter(x => x.id !== t.dataset.id);
-    save(); route();
+    if (!confirm('حذف المستخدم؟')) return;
+    const { data, error } = await sb.functions.invoke('admin-users', { body: { action: 'delete', id: t.dataset.id } });
+    if (error || (data && data.error)) { toast((data && data.error) || 'تعذر الحذف', true); return; }
+    await pullAll(); route();
   }
   else if (act === 'export') {
     const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
@@ -950,11 +1015,22 @@ document.addEventListener('click', async e => {
   }
   else if (act === 'import') { document.getElementById('imp-file').click(); }
   else if (act === 'wipe') {
-    if (!confirm('مسح كل البيانات من الجهاز؟')) return;
-    localStorage.removeItem(STORE_KEY);
-    S = null; session = null; location.hash = ''; load(); route();
+    if (!confirm('مسح كل الطلاب والدرجات من السيرفر؟')) return;
+    await sb.from('marks').delete().neq('student_id', ZERO);
+    await sb.from('students').delete().neq('id', ZERO);
+    await pullAll(); toast('تم المسح'); route();
   }
 });
+
+async function pushMark(sid, term, subjId, vals) {
+  const row = getRow(sid, term, subjId);
+  row.length = 0;
+  vals.forEach(v => row.push(v));
+  const { error } = await sb.from('marks').upsert({
+    student_id: sid, term, subject_id: subjId, vals, updated_at: new Date().toISOString()
+  });
+  if (error) toast('تعذر حفظ الدرجة: ' + error.message, true);
+}
 
 document.addEventListener('change', e => {
   const t = e.target;
@@ -976,18 +1052,31 @@ document.addEventListener('change', e => {
     const f = t.files[0];
     if (!f) return;
     const fr = new FileReader();
-    fr.onload = () => {
+    fr.onload = async () => {
       try {
         const data = JSON.parse(fr.result);
-        if (!data || !data.users) throw new Error('bad');
-        S = data; save(); session = null; location.hash = ''; route();
-      } catch (err) { alert('الملف غير صالح'); }
+        if (!data || !data.students) throw new Error('bad');
+        if (!confirm('استيراد ' + data.students.length + ' طالب؟ ده هيضيفهم للسيرفر جنب الموجود.')) return;
+        const rows = data.students.map(st => ({
+          name: st.name, code: st.code || '', grade: st.grade, section: null,
+          gender: st.gender || 'ذكر', sight: st.sight || 'مبصر',
+          nationality: st.nationality || '', religion: st.religion || '',
+          status: st.status || 'مقيد', national_id: st.nationalId || '', notes: st.notes || ''
+        }));
+        const { error } = await sb.from('students').insert(rows);
+        if (error) { toast('تعذر الاستيراد: ' + error.message, true); return; }
+        await pullAll(); toast('تم الاستيراد'); route();
+      } catch (err) { toast('الملف غير صالح', true); }
     };
     fr.readAsText(f);
   }
   else if (t.dataset && t.dataset.act === 'mark') {
     const v = t.value.trim();
-    setMark(t.dataset.sid, t.dataset.term, t.dataset.subj, +t.dataset.idx, v === '' ? null : v);
+    const idx = +t.dataset.idx;
+    const row = getRow(t.dataset.sid, t.dataset.term, t.dataset.subj).slice();
+    while (row.length <= idx) row.push(null);
+    row[idx] = v === '' ? null : v;
+    pushMark(t.dataset.sid, t.dataset.term, t.dataset.subj, row);
   }
 });
 
@@ -1018,4 +1107,7 @@ document.addEventListener('input', e => {
 /* ---------------- boot ---------------- */
 window.addEventListener('hashchange', route);
 load();
-route();
+sb.auth.getSession().then(({ data }) => {
+  if (data && data.session) startSession();
+  else { session = null; renderLogin(); }
+});
