@@ -226,6 +226,7 @@ function speak(text, cb){
     }catch(e){ finish(); }
   }
 }
+var AU={idxUrl:'audio/index.json',el:null,timer:null,idx:null,loading:false};
 function auEl(){ if(!AU.el){ AU.el=new Audio(); AU.el.preload='auto'; } return AU.el; }
 function auStop(){ clearTimeout(AU.timer); if(AU.el){ try{ AU.el.pause(); }catch(e){} } }
 function auLoad(cb){
@@ -247,6 +248,7 @@ function auFind(word){
   return null;
 }
 function playWord(word,cb){
+  try{
   auStop();
   auLoad(function(){
     var hit=auFind(word);
@@ -263,6 +265,8 @@ function playWord(word,cb){
     if(a.readyState>=1){ go(); }
     else { a.onloadedmetadata=function(){ a.onloadedmetadata=null; go(); }; a.onerror=function(){ a.onerror=null; speak(word,cb); }; }
   });
+
+  }catch(e){ speak(word,cb); }
 }
 function renderListen(){
   var ws=words();
