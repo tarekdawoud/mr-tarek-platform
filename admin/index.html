@@ -2018,7 +2018,7 @@ if($('stpChips')) $('stpChips').addEventListener('click',function(e){
 if($('stpBack')) $('stpBack').onclick=function(){ show('Home') };
 
 /* ================= طلبات التسجيل ================= */
-var RG={s:'new',rows:[]};
+var RG={s:'new',rows:[],pick:{},open:0};
 function rgPill(st){
   if(st==='تمت الموافقة') return '<span class="badge ok">اتقبل</span>';
   if(st==='مرفوض') return '<span class="badge no">مرفوض</span>';
@@ -2047,6 +2047,11 @@ function regsLoad(){
     regsRender();
   });
 }
+function regsGroups(grade){
+  var m=(S&&S.meta&&S.meta.grades)?S.meta.grades:[], out=[];
+  for(var i=0;i<m.length;i++){ if(m[i].k===grade){ out=m[i].groups||[]; break } }
+  return out;
+}
 function regsRender(){
   var f=RG.s, rows=[];
   for(var i=0;i<RG.rows.length;i++){
@@ -2060,9 +2065,22 @@ function regsRender(){
   var h='';
   for(var k=0;k<rows.length;k++){
     var x2=rows[k], st2=x2.status||'جديد', fresh=rgIsNew(st2);
+    var grp=x2.group||RG.pick[x2.row]||'';
+    var gline='<div class="mt">'+esc(x2.grade||'')+(grp?(' &middot; '+esc(grp)):'')+'</div>';
+    if(fresh){
+      if(grp){ gline+='<button type="button" data-pick="'+esc(x2.row)+'" style="margin-top:6px;background:#eef3fa;color:#465a75;border:0;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;font-family:inherit">تغيير المجموعة</button>' }
+      else { gline+='<button type="button" data-pick="'+esc(x2.row)+'" style="margin-top:6px;background:#fdecea;color:#b3261e;border:0;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:800;font-family:inherit">اختار المجموعة</button>' }
+      if(RG.open===x2.row){
+        var gl=regsGroups(x2.grade);
+        gline+='<div class="chips" style="margin-top:8px">';
+        if(!gl.length){ gline+='<span class="small" style="color:#b3261e">مفيش مجموعات للصف ده — ضيفها من «المجموعات»</span>' }
+        for(var gi=0;gi<gl.length;gi++){ gline+='<button type="button" class="chip'+(gl[gi]===grp?' on':'')+'" data-gset="'+esc(x2.row)+'" data-gval="'+esc(gl[gi])+'">'+esc(gl[gi])+'</button>' }
+        gline+='</div>';
+      }
+    }
     h+='<div class="scard"><div class="top"><div class="av">&#128100;</div><div style="flex:1">'+
       '<div class="nm">'+esc(x2.name)+'</div>'+
-      '<div class="mt">'+esc(x2.grade||'')+(x2.group?(' &middot; '+esc(x2.group)):'')+'</div>'+
+      gline+
       '<div class="mt" dir="ltr" style="text-align:right">'+esc(x2.phone||'—')+'</div>'+
       (x2.note?('<div class="mt">'+esc(x2.note)+'</div>'):'')+
       (x2.date?('<div class="mt">'+esc(x2.date)+'</div>'):'')+
@@ -2074,16 +2092,22 @@ function regsRender(){
   $('rgList').innerHTML=h;
 }
 if($('rgList')) $('rgList').addEventListener('click',function(e){
+  var pk=e.target.closest?e.target.closest('button[data-pick]'):null;
+  if(pk){ var pr=parseInt(pk.getAttribute('data-pick'),10); RG.open=(RG.open===pr?0:pr); regsRender(); return }
+  var gs=e.target.closest?e.target.closest('button[data-gset]'):null;
+  if(gs){ RG.pick[parseInt(gs.getAttribute('data-gset'),10)]=gs.getAttribute('data-gval'); RG.open=0; regsRender(); return }
   var b=e.target.closest?e.target.closest('button[data-rg]'):null; if(!b) return;
   var row=parseInt(b.getAttribute('data-row'),10), act=b.getAttribute('data-rg');
   var it=null; for(var i=0;i<RG.rows.length;i++){ if(RG.rows[i].row===row){ it=RG.rows[i]; break } }
   var nm=it?it.name:('صف '+row);
+  var grp=(it&&it.group)||RG.pick[row]||'';
+  if(act==='accept'&&!grp){ say('rgMsg','اختار المجموعة الأول','err'); RG.open=row; regsRender(); return }
   var msg=(act==='accept')
-    ? ('قبول الطالب: '+nm+'\n\nهيتضاف في: '+(it?((it.grade||'')+(it.group?(' — '+it.group):'')):'')+'\nهيتعمل له كود دخول تلقائي.\nمش هيتبعتله أي رسالة.\n\nمتأكد؟')
+    ? ('قبول الطالب: '+nm+'\n\nهيتضاف في: '+((it&&it.grade)||'')+' — '+grp+'\nهيتعمل له كود دخول تلقائي.\nمش هيتبعتله أي رسالة.\n\nمتأكد؟')
     : ('رفض الطلب: '+nm+'\n\nالطلب هيتعلّم «مرفوض» ومش هيتضاف طالب.\n\nمتأكد؟');
   if(!confirm(msg)) return;
   say('rgMsg','بينفذ…');
-  api('regset',{row:row,do:act},function(d){
+  api('regset',{row:row,do:act,group:grp},function(d){
     if(d.error){ say('rgMsg',d.error,'err'); return }
     say('rgMsg',(d.status||'اتنفذ')+(d.code?(' — الكود: '+d.code):''),'ok');
     regsLoad();
