@@ -2024,12 +2024,16 @@ function rgPill(st){
   if(st==='مرفوض') return '<span class="badge no">مرفوض</span>';
   return '<span class="badge" style="background:#eef3fa;color:#465a75">جديد</span>';
 }
+function rgIsNew(st){
+  var v=String(st==null?'':st).replace(/[\s\u200f\u200e]+/g,'');
+  return !(v==='تمت الموافقة'||v==='مرفوض');
+}
 function regsBadge(tries){
   var el=$('rgBadge'); if(!el) return;
   api('regs',{},function(d){
     if(!d||d.error){ if((tries||0)<2){ setTimeout(function(){ regsBadge((tries||0)+1) },2000) } return }
     var rs=d.rows||[], n=0;
-    for(var i=0;i<rs.length;i++){ var st=rs[i].status||'جديد'; if(st==='جديد') n++ }
+    for(var i=0;i<rs.length;i++){ if(rgIsNew(rs[i].status)) n++ }
     if(n){ el.textContent=n; el.style.display='' } else { el.textContent=''; el.style.display='none' }
   });
 }
@@ -2047,7 +2051,7 @@ function regsRender(){
   var f=RG.s, rows=[];
   for(var i=0;i<RG.rows.length;i++){
     var x=RG.rows[i], st=x.status||'جديد';
-    if(f==='new'&&st!=='جديد') continue;
+    if(f==='new'&&!rgIsNew(st)) continue;
     if(f==='ok'&&st!=='تمت الموافقة') continue;
     if(f==='no'&&st!=='مرفوض') continue;
     rows.push(x);
@@ -2055,7 +2059,7 @@ function regsRender(){
   if(!rows.length){ $('rgList').innerHTML='<div class="empty">مفيش طلبات في القسم ده</div>'; return }
   var h='';
   for(var k=0;k<rows.length;k++){
-    var x2=rows[k], st2=x2.status||'جديد', fresh=(st2==='جديد');
+    var x2=rows[k], st2=x2.status||'جديد', fresh=rgIsNew(st2);
     h+='<div class="scard"><div class="top"><div class="av">&#128100;</div><div style="flex:1">'+
       '<div class="nm">'+esc(x2.name)+'</div>'+
       '<div class="mt">'+esc(x2.grade||'')+(x2.group?(' &middot; '+esc(x2.group)):'')+'</div>'+
