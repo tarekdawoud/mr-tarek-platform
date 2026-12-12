@@ -1645,6 +1645,7 @@ function stuInit(){
   stuGroups();
 }
 function stuGroups(){
+  var _keep=$('stGroup').value;
   var g=$('stGrade').value, m=gradeList(), h='<option value="">كل المجموعات</option>', seen={};
   for(var i=0;i<m.length;i++){
     if(g && m[i].k!==g) continue;
@@ -1652,6 +1653,7 @@ function stuGroups(){
     for(var j=0;j<gg.length;j++){ if(!seen[gg[j]]){ seen[gg[j]]=1; h+='<option value="'+esc(gg[j])+'">'+esc(gg[j])+'</option>' } }
   }
   $('stGroup').innerHTML=h;
+  if(_keep){ $('stGroup').value=_keep; if($('stGroup').value!==_keep) $('stGroup').value=''; }
 }
 function stuLoad(){
   stuInit();
