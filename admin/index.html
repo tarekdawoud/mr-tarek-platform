@@ -165,7 +165,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
 .pfL{color:#7b8a9d}
 .pfV{font-weight:bold;text-align:left;direction:ltr}
 #stList .nm{cursor:pointer}
-</style></head><body>
+</style><link rel="stylesheet" href="/ui.css?v=3">
+</head><body>
 
 <header>
   <h1>لوحة مستر طارق <span class="who" id="who"></span></h1>
@@ -1052,7 +1053,8 @@ function printIDCards(list){
     }
     h+='</div>';
   }
-  h+='<script>setTimeout(function(){window.print()},1800)<\/script></body></html>';
+  h+='<script>setTimeout(function(){window.print()},1800)<\/script><script src="/ui.js?v=3" defer></script>
+</body></html>';
   w.document.write(h); w.document.close();
 }
 
