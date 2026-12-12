@@ -41,7 +41,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:24px;font-weight:90
 .lkb{width:100%;border:0;border-radius:9px;background:#0f7b57;color:#fff;padding:13px;font-size:17px;font-weight:900;font-family:inherit;cursor:pointer}
 .lkb[disabled]{opacity:.6}
 button.p.lk{background:#1d4e89}
-</style></head><body>
+</style><link rel="stylesheet" href="/ui.css?v=3">
+</head><body>
 
 <header><h1>ومضة من الوحي</h1><p>فيديوهات المنهج - فيديو لكل درس</p><p class="cr">منصة مستر طارق داود - خبير اللغة الإنجليزية وحاصل على شهادة CELTA من جامعة كامبريدج</p><p class="ph"><a href="tel:+201005445395">01005445395</a></p></header>
 <main>
@@ -171,4 +172,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePlayer
 markOpen();
 document.querySelectorAll('button.tb').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('button.tb').forEach(function(x){x.classList.remove('on');});b.classList.add('on');var v=(b.dataset.t==='v');var pv=document.getElementById('pv'),pb=document.getElementById('pb');if(pv)pv.hidden=!v;if(pb)pb.hidden=v;window.scrollTo(0,0);});});
 </script>
-</main></body></html>
+</main><script src="/ui.js?v=3" defer></script>
+</body></html>
