@@ -44,3 +44,13 @@ html[data-theme="dark"] #mtpsheet a.row .em{background:#0f1722}
 #mtpsheet a.row svg{width:20px;height:20px}
 #mtpsheet .x{width:100%;padding:12px;border:0;border-radius:12px;background:#1d4e89;color:#fff;font-family:inherit;font-weight:900;font-size:15px;cursor:pointer}
 img.mtp-ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-inline-end:.15em}
+
+@media (max-width:520px){
+  #mtpbar{height:44px;gap:4px;padding:0 6px;font-size:12px}
+  #mtpbar a,#mtpbar button{height:30px;padding:0 7px;font-size:12px;gap:0}
+  #mtpbar .mtp-hometxt,#mtpbar .mtp-cttxt{display:none}
+  #mtpbar .mtp-lang{min-width:38px;padding:0 5px}
+  #mtpbar .mtp-clock b{font-size:12px}
+  #mtpbar .mtp-clock span{font-size:9.5px}
+  body.mtp-hasbar{padding-top:44px}
+}
