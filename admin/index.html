@@ -2024,10 +2024,10 @@ function rgPill(st){
   if(st==='مرفوض') return '<span class="badge no">مرفوض</span>';
   return '<span class="badge" style="background:#eef3fa;color:#465a75">جديد</span>';
 }
-function regsBadge(){
+function regsBadge(tries){
   var el=$('rgBadge'); if(!el) return;
   api('regs',{},function(d){
-    if(!d||d.error) return;
+    if(!d||d.error){ if((tries||0)<2){ setTimeout(function(){ regsBadge((tries||0)+1) },2000) } return }
     var rs=d.rows||[], n=0;
     for(var i=0;i<rs.length;i++){ var st=rs[i].status||'جديد'; if(st==='جديد') n++ }
     if(n){ el.textContent=n; el.style.display='' } else { el.textContent=''; el.style.display='none' }
