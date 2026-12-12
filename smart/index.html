@@ -126,7 +126,7 @@ function chips(){
   var w=el('div','chips');
   GRADES.forEach(function(g){
     var b=el('button','chip'+(g[0]===G?' on':''),g[1]);
-    b.onclick=function(){G=g[0];try{history.replaceState(null,'','?g='+G);}catch(e){}renderList();};
+    b.onclick=function(){G=g[0];try{history.replaceState(null,'','?g='+G);}catch(e){}loadGrade(G,function(){renderList();});};
     w.appendChild(b);
   });
   return w;
@@ -482,13 +482,12 @@ function boot2(){
   var explicitG=!!param('g');
   if(ST&&ST.gk&&GMAP2[ST.gk]){
     if(!explicitG) G=GMAP2[ST.gk];
-    ensureDictLessons();
-    runLesson(lessonByUnit(G,un,P));
+    loadGrade(G,function(){ ensureDictLessons(); runLesson(lessonByUnit(G,un,P)); });
     return;
   }
   askCode(function(){
-    if(ST&&ST.gk&&GMAP2[ST.gk]&&!explicitG){G=GMAP2[ST.gk];ensureDictLessons();}
-    runLesson(lessonByUnit(G,un,P));
+    if(ST&&ST.gk&&GMAP2[ST.gk]&&!explicitG) G=GMAP2[ST.gk];
+    loadGrade(G,function(){ ensureDictLessons(); runLesson(lessonByUnit(G,un,P)); });
   },true);
 }
 boot();
