@@ -2025,7 +2025,7 @@ function rgPill(st){
   return '<span class="badge" style="background:#eef3fa;color:#465a75">جديد</span>';
 }
 function rgIsNew(st){
-  var v=String(st==null?'':st).replace(/[\s\u200f\u200e]+/g,'');
+  var v=String(st==null?'':st).replace(/[\u200f\u200e]/g,'').trim();
   return !(v==='تمت الموافقة'||v==='مرفوض');
 }
 function regsBadge(tries){
