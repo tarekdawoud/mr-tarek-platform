@@ -34,7 +34,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
  .shot{border:0;border-radius:0;width:100%;max-height:265mm;object-fit:contain}
  @page{size:A4 portrait;margin:8mm}
 }
-</style></head><body>
+</style><link rel="stylesheet" href="/ui.css?v=3">
+</head><body>
 <header><h1>جداول الامتحانات</h1><p>جداول امتحانات الفصل الأول ٢٠٢٦/٢٠٢٧</p></header>
 <main>
 <h2 class="sec">شهادة إتمام التعليم الأساسي — عام</h2>
@@ -228,7 +229,8 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:90
       +'<button class="x" onclick="window.close()">✕</button></div>'
       +'<img src="'+url+'" alt="">'
       +'<scr'+'ipt>window.addEventListener("load",function(){setTimeout(function(){try{window.print();}catch(e){}},450);});</scr'+'ipt>'
-      +'</body></html>';
+      +'<script src="/ui.js?v=3" defer></script>
+</body></html>';
     var w=window.open('','_blank');
     if(!w){ toast('المتصفح منع نافذة الطباعة — اسمح بالنوافذ المنبثقة وحاول تاني',7000); return; }
     try{ w.document.open(); w.document.write(html); w.document.close(); }
