@@ -1,0 +1,46 @@
+/* منصة مستر طارق داود — شريط علوي مشترك: تاريخ وساعة، لغة، وضع فاتح/غامق، تواصل */
+:root{--mtp-blue:#1d4e89;--mtp-bar:#1d4e89;--mtp-bar-ink:#fff;--mtp-bg:#f4f7fb;--mtp-ink:#1b2a41;--mtp-card:#fff;--mtp-line:#dbe4f0}
+html[data-theme="dark"]{--mtp-bg:#0f1722;--mtp-ink:#e7edf6;--mtp-card:#17202e;--mtp-line:#2a3648;--mtp-bar:#12213a}
+html[data-theme="dark"] body{background:var(--mtp-bg)!important;color:var(--mtp-ink)!important}
+html[data-theme="dark"] main,html[data-theme="dark"] .card,html[data-theme="dark"] .c,html[data-theme="dark"] .it,html[data-theme="dark"] .box,html[data-theme="dark"] details,html[data-theme="dark"] .gr summary{background:var(--mtp-card)!important;color:var(--mtp-ink)!important}
+html[data-theme="dark"] .c,html[data-theme="dark"] .it{box-shadow:0 1px 4px #0006!important}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] b,html[data-theme="dark"] strong,html[data-theme="dark"] label{color:var(--mtp-ink)!important}
+html[data-theme="dark"] p,html[data-theme="dark"] small,html[data-theme="dark"] .note,html[data-theme="dark"] .sub{color:#b9c6d8!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0e1622!important;color:#e7edf6!important;border-color:#2a3648!important}
+html[data-theme="dark"] .bk,html[data-theme="dark"] .dlbtn{border-color:#3d5f8f!important}
+html[data-theme="dark"] footer{color:#93a3b8!important}
+html[data-theme="dark"] .chips{background:transparent!important;border-color:#2a3648!important}
+html[data-theme="dark"] .chip{background:#17202e!important;color:#cfe0f7!important;border-color:#2a3648!important}
+html[data-theme="dark"] .chip.on{background:var(--mtp-blue)!important;color:#fff!important}
+html[data-theme="dark"] .tabs{background:#101a28!important}
+html[data-theme="dark"] .tab{color:#cfe0f7!important}
+html[data-theme="dark"] .tab.on{background:#1b2740!important;color:#fff!important}
+html[data-theme="dark"] .opt{background:#101a28!important;color:#e7edf6!important;border-color:#2a3648!important}
+html[data-theme="dark"] .exp{background:#2a2312!important;color:#f2e6c8!important}
+body.mtp-hasbar{padding-top:46px!important}
+#mtpbar{position:fixed;inset:0 0 auto 0;height:46px;z-index:9999;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--mtp-bar);color:var(--mtp-bar-ink);font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:13px;box-shadow:0 2px 8px #0002}
+#mtpbar .mtp-sp{flex:1}
+#mtpbar .mtp-clock{display:flex;flex-direction:column;line-height:1.15;opacity:.98}
+#mtpbar .mtp-clock b{font-size:13px;font-weight:900}
+#mtpbar .mtp-clock span{font-size:11px;opacity:.85;font-weight:400}
+#mtpbar a,#mtpbar button{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 9px;border:1px solid #ffffff44;border-radius:9px;background:#ffffff1a;color:inherit;font-family:inherit;font-weight:900;font-size:12.5px;cursor:pointer}
+#mtpbar a,#mtpbar button{text-decoration:none}
+#mtpbar a:active,#mtpbar button:active{transform:translateY(1px)}
+#mtpbar a svg,#mtpbar button svg{width:17px;height:17px;display:block}
+#mtpbar .mtp-lang{min-width:44px;justify-content:center}
+#mtpbar .mtp-ico-btn{padding:0 8px}
+#mtpsheet{position:fixed;inset:0;z-index:10000;display:none;background:#0b1220aa;font-family:'Cairo',Tahoma,Arial,sans-serif}
+#mtpsheet.on{display:flex;align-items:flex-end;justify-content:center}
+#mtpsheet .in{width:100%;max-width:560px;background:#fff;color:#1b2a41;border-radius:16px 16px 0 0;padding:16px 16px 22px;box-shadow:0 -6px 24px #0003}
+html[data-theme="dark"] #mtpsheet .in{background:#17202e;color:#e7edf6}
+#mtpsheet h3{margin:0 0 4px;font-size:19px;font-weight:900;color:#1d4e89}
+html[data-theme="dark"] #mtpsheet h3{color:#9dc0f0}
+#mtpsheet p{margin:0 0 12px;font-size:13px;color:#667}
+#mtpsheet a.row{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1.5px solid #cfdcec;border-radius:12px;text-decoration:none;color:#1b2a41;font-weight:900;font-size:15px;margin-bottom:9px}
+html[data-theme="dark"] #mtpsheet a.row{border-color:#2a3648;color:#e7edf6}
+#mtpsheet a.row small{display:block;font-weight:400;font-size:12px;color:#667}
+#mtpsheet a.row .em{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#eef4fb}
+html[data-theme="dark"] #mtpsheet a.row .em{background:#0f1722}
+#mtpsheet a.row svg{width:20px;height:20px}
+#mtpsheet .x{width:100%;padding:12px;border:0;border-radius:12px;background:#1d4e89;color:#fff;font-family:inherit;font-weight:900;font-size:15px;cursor:pointer}
+img.mtp-ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-inline-end:.15em}
