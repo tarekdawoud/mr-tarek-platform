@@ -65,7 +65,7 @@ if(m){var v=decodeURIComponent(m[1].replace(/\+/g," "));for(var i=0;i<q("sk").op
 if(TITLE){
  q("skwrap").className="hide"; q("tbox").className=""; q("ttl").textContent=TITLE;
  q("note").textContent="اكتب اسمك وإيميلك وابعت الطلب. بعد ما مستر طارق يوافق، مفتاح الإجابة هيوصلك على نفس الإيميل.";
- var bk=q("bk"); bk.href="../reviews/"; bk.textContent="الرجوع للمراجعات والنماذج";
+ var BK=qp("bk"); var bk=q("bk"); bk.href=BK||"../reviews/"; bk.textContent=BK?"الرجوع للامتحانات والمراجعات":"الرجوع للمراجعات والنماذج";
 }
 function data(){
  var nm=q("nm").value.trim(), em=q("em").value.trim(), sk=TITLE||q("sk").value;
