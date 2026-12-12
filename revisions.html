@@ -88,7 +88,7 @@ function item(it){
  if(ch.firstChild)c.appendChild(ch);
  var b=el("div","btns");
  var d=el("a",null,"تحميل"); d.href="https://drive.google.com/file/d/"+it.f+"/view"; d.target="_blank"; d.rel="noopener"; b.appendChild(d);
- if(it.key){var k=el("a","k","اطلب مفتاح الإجابة"); k.href="skills/key.html?src="+encodeURIComponent("الامتحانات والمراجعات")+"&t="+encodeURIComponent(it.t+" - "+it.g); b.appendChild(k)}
+ if(it.key){var k=el("a","k","اطلب مفتاح الإجابة"); k.href="skills/key.html?src="+encodeURIComponent("الامتحانات والمراجعات")+"&t="+encodeURIComponent(it.t+" - "+it.g)+"&bk=revisions.html"; b.appendChild(k)}
  c.appendChild(b);
  return c;
 }
