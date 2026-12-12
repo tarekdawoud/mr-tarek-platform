@@ -33,10 +33,10 @@ input{width:100%;padding:13px;font-family:inherit;font-size:18px;font-weight:700
 .wtxt{font-size:19px;font-weight:700;letter-spacing:.3px;direction:ltr;text-align:left}
 .wplay{background:#eef4fb;border:0;border-radius:9px;padding:9px 14px;font-size:18px;cursor:pointer}
 footer{text-align:center;color:#667;font-size:12px;padding:18px;font-weight:400}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid #e3ebf5;-webkit-overflow-scrolling:touch}
-.chip{white-space:nowrap;padding:8px 14px;border-radius:20px;border:1px solid #cfdcec;background:#fff;font-family:inherit;font-weight:700;font-size:14px;color:#1d4e89;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;background:transparent}
+.chip{flex:0 0 auto;white-space:nowrap;padding:8px 14px;border-radius:20px;border:1px solid #cfdcec;background:#fff;font-family:inherit;font-weight:700;font-size:14px;color:#1d4e89;cursor:pointer}
 .chip.on{background:#1d4e89;color:#fff;border-color:#1d4e89}
-.dlbtn{flex:1;text-align:center;background:#d49a1f;color:#fff;text-decoration:none;padding:11px;border-radius:9px;font-weight:900;font-size:15px}
+.dlbtn{flex:1 1 30%;}text-align:center;background:#d49a1f;color:#fff;text-decoration:none;padding:11px;border-radius:9px;font-weight:900;font-size:15px}
 .uh{margin:20px 0 10px;display:flex;flex-direction:column;gap:2px}
 .uh .ar{font-size:20px;font-weight:900;color:#1d4e89;white-space:nowrap}
 .uh .en{font-size:15px;font-weight:700;color:#4a6b96;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -49,6 +49,26 @@ footer{text-align:center;color:#667;font-size:12px;padding:18px;font-weight:400}
 <script>
 var API='https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec';
 var GMAP={'3sec':'G12','2sec':'G11','1sec':'G10','3prep':'G9','2prep':'G8','1prep':'G7'};
+var GMAP2={};Object.keys(GMAP).forEach(function(k){GMAP2[GMAP[k]]=k;});
+var NOTEBOOKS={
+  '3sec':[['الترم الأول','1uobu6QATaY86GK2xbNd_tHJELMrxp6vV'],['الترم الثاني','1TfBVisx79RenUl2pPZa_L_Udky2_2SNW'],['دفتر المراجعة','18Ezov0CGnf1sTW00QUCWs2EXAJREuxeD']],
+  '1prep':[['الترم الأول','1LUptPg22Mx2CAj7QIDdmNk8SguBPxOEQ']]
+};
+var KINDTOK={'words':'كلمات','grammar':'جرامر','homework':'واجب','test':'امتحن نفسك','dictation':'املاء','listen':'اسمع الكلمات'};
+function lgrade(l){return (l&&l.grade)||'3sec';}
+function lessonById(g,id){
+  var hits=LESSONS.filter(function(x){return x.id===id;});
+  for(var i=0;i<hits.length;i++){if(lgrade(hits[i])===g)return hits[i];}
+  return hits[0]||null;
+}
+function lessonByUnit(g,u,p){
+  var kind=KINDTOK[p]||'';
+  var hits=LESSONS.filter(function(x){return lgrade(x)===g&&String(x.unit)===String(u)&&(!kind||x.kind===kind);});
+  if(!hits.length)return null;
+  var want=(g==='3sec'?'':g+'-')+'u'+u+'-'+p;
+  for(var i=0;i<hits.length;i++){if(hits[i].id===want)return hits[i];}
+  return hits[0];
+}
 var RESULT_API='https://script.google.com/macros/s/AKfycbz9efD636YDDqkvy6A-q3ous1-XXMAPJ20Hhv7d8XxFtxt_P5tcDNpY9U9J-AITiYu0zg/exec';
 var LESSONS=[{"id": "u1-words", "unit": 1, "unitTitle": "Inside the World of Care", "kind": "كلمات", "grade": "3sec", "qs": [{"q": "The nurse used a flexible ______ to remove the coin from the child's throat.", "o": ["scope", "stitch", "chart", "shift"], "a": 0, "e": "scope = أداة مرنة للفحص/الاستخراج."}, {"q": "A construction worker, pale as a ghost, ______ his bleeding hand.", "o": ["clutched", "moaned", "swallowed", "groaned"], "a": 0, "e": "clutched = قبض بقوة على."}, {"q": "\"It rained cats and dogs\" means it rained ______.", "o": ["very heavily", "a little", "all night only", "with thunder"], "a": 0, "e": "تعبير مجازي معناه مطر شديد."}, {"q": "\"He ran in, soaked to the skin\" means he was ______.", "o": ["completely wet", "very tired", "badly injured", "late for work"], "a": 0, "e": "soaked to the skin = مبلول تمامًا."}, {"q": "\"Pale as a ghost\" describes someone who is ______.", "o": ["extremely pale from fear or illness", "very angry", "fast asleep", "deeply relaxed"], "a": 0, "e": "تشبيه للشحوب الشديد."}, {"q": "When the ER doors flew open, the team ______.", "o": ["jumped into action", "made a scene", "took a break", "lost control"], "a": 0, "e": "jump into action = يبدأ فورًا وبطاقة."}, {"q": "The toddler had ______ a coin, so he could not breathe well.", "o": ["swallowed", "stitched", "clutched", "moaned"], "a": 0, "e": "swallowed = بلع."}, {"q": "Dr. Maha prepared to ______ a deep cut on his forehead.", "o": ["stitch", "scope", "chart", "swallow"], "a": 0, "e": "stitch = يخيط جرحًا."}]}, {"id": "u1-grammar", "unit": 1, "unitTitle": "Inside the World of Care", "kind": "جرامر", "grade": "3sec", "qs": [{"q": "She ______ for many patients over the years.", "o": ["has cared", "has been caring", "is caring", "cared for ever"], "a": 0, "e": "خبرة متراكمة بلا تركيز على الاستمرار → Present Perfect."}, {"q": "Mr. Ramy ______ from surgery and still needs rest.", "o": ["has been recovering", "has recovered", "recovers", "is recovered"], "a": 0, "e": "العملية مستمرة ونتيجتها ظاهرة → Present Perfect Continuous."}, {"q": "I ______ here since 8 a.m. and nobody has come.", "o": ["have been waiting", "have waited", "wait", "am waiting"], "a": 0, "e": "since + مدة مستمرة → Present Perfect Continuous."}, {"q": "He ______ three letters so far.", "o": ["has written", "has been writing", "writes", "is writing"], "a": 0, "e": "so far + عدد منتهٍ → Present Perfect."}, {"q": "They ______ for two hours and they are still studying.", "o": ["have been studying", "have studied", "study", "studied"], "a": 0, "e": "نشاط مستمر حتى الآن."}, {"q": "Which sentence is correct?", "o": ["I have known her for ten years.", "I have been knowing her for ten years.", "I know her since ten years.", "I am knowing her since ten years."], "a": 0, "e": "know من أفعال الحالة ولا تُستخدم مع الـContinuous."}, {"q": "The baby ______ all morning — he must be tired now.", "o": ["has been crying", "has cried", "cries", "is cried"], "a": 0, "e": "استمرار النشاط حتى اللحظة."}, {"q": "\"She has worked here since 2020\" focuses on ______.", "o": ["the result / experience", "the length of the action only", "a past finished time", "future plan"], "a": 0, "e": "Present Perfect يركّز على النتيجة/الخبرة."}]}, {"id": "u1-homework", "unit": 1, "unitTitle": "Inside the World of Care", "kind": "واجب", "grade": "3sec", "qs": [{"q": "Nurse Sarah kicks off her day with ______.", "o": ["a strong cup of coffee", "a team meeting", "a long walk", "a phone call"], "a": 0, "e": "من نص الدرس الأول."}, {"q": "Her shift lasts ______ hours.", "o": ["12", "8", "10", "6"], "a": 0, "e": "12-hour shift."}, {"q": "The first thing she does at the hospital is ______.", "o": ["check patients' charts and night-shift updates", "give injections", "call the doctor", "clean the ward"], "a": 0, "e": "من النص."}, {"q": "\"Teamwork makes the dream work\" shows that Sarah ______.", "o": ["relies on her colleagues", "works alone", "dislikes her job", "wants a new job"], "a": 0, "e": "معنى العبارة في النص."}, {"q": "By evening she has ______ all her patients and documented their progress.", "o": ["checked on", "given up", "looked after for", "taken off"], "a": 0, "e": "checked on = اطمأن على."}, {"q": "Which idiom means \"to suddenly begin working or responding quickly\"?", "o": ["spring into action", "rain cats and dogs", "pale as a ghost", "soaked to the skin"], "a": 0, "e": "Idiom Tip في الدرس."}]}, {"id": "u1-test", "unit": 1, "unitTitle": "Inside the World of Care", "kind": "امتحن نفسك", "grade": "3sec", "qs": [{"q": "Choose the correct meaning: \"The ER was in full chaos.\"", "o": ["complete disorder", "perfect order", "total silence", "a small room"], "a": 0, "e": "chaos = فوضى كاملة."}, {"q": "Nurse Noura gave clear instructions ______.", "o": ["calm under pressure", "pale as a ghost", "soaked to the skin", "raining cats and dogs"], "a": 0, "e": "الوصف في النص."}, {"q": "______ you ever ______ a hospital at night?", "o": ["Have / visited", "Have / been visiting", "Did / visiting", "Are / visit"], "a": 0, "e": "سؤال Present Perfect: Have + past participle."}, {"q": "The doctor ______ the wound when the patient suddenly moved.", "o": ["was stitching", "has stitched", "stitches", "has been stitching"], "a": 0, "e": "حدث في الماضي مستمر قاطعه حدث آخر."}, {"q": "Choose the word closest in meaning to \"urgency\".", "o": ["the need to act immediately", "a type of medicine", "a hospital room", "a kind of chart"], "a": 0, "e": "urgency = إلحاح/ضرورة سرعة التصرف."}, {"q": "\"The team cleaned up and checked medical charts.\" The opposite of \"cleaned up\" is ______.", "o": ["made a mess", "tidy up", "wrapped up", "gave up"], "a": 0, "e": "عكس التنظيف."}, {"q": "He has been in the ER ______ six hours.", "o": ["for", "since", "from", "during"], "a": 0, "e": "for + مدة، since + نقطة بداية."}, {"q": "Which sentence describes an action that started in the past and is still happening?", "o": ["I have been reading this book all week.", "I read this book last week.", "I will read this book.", "I had read this book."], "a": 0, "e": "Present Perfect Continuous."}]}, {"id": "u1-dictation", "unit": 1, "unitTitle": "Inside the World of Care", "kind": "املاء", "grade": "3sec", "qs": []}, {"id": "u1-listen", "unit": 1, "unitTitle": "Inside the World of Care", "kind": "اسمع الكلمات", "grade": "3sec", "qs": [], "words": ["shift", "buzz", "administer", "attention", "victim", "chaos", "heartbreaking", "rewarding", "rollercoaster", "stitch", "forehead", "groaning", "moaned", "clutched", "swallow", "scope", "urgency", "exhausted", "sterile", "paramedic"]}, {"id": "u2-words", "unit": 2, "unitTitle": "The Power of Machines", "kind": "كلمات", "grade": "3sec", "qs": []}, {"id": "u2-grammar", "unit": 2, "unitTitle": "The Power of Machines", "kind": "جرامر", "grade": "3sec", "qs": []}, {"id": "u2-homework", "unit": 2, "unitTitle": "The Power of Machines", "kind": "واجب", "grade": "3sec", "qs": []}, {"id": "u2-test", "unit": 2, "unitTitle": "The Power of Machines", "kind": "امتحن نفسك", "grade": "3sec", "qs": []}, {"id": "u2-dictation", "unit": 2, "unitTitle": "The Power of Machines", "kind": "املاء", "grade": "3sec", "qs": []}, {"id": "u2-listen", "unit": 2, "unitTitle": "The Power of Machines", "kind": "اسمع الكلمات", "grade": "3sec", "qs": [], "words": []}, {"id": "u3-words", "unit": 3, "unitTitle": "Protect Nature, Protect Future", "kind": "كلمات", "grade": "3sec", "qs": []}, {"id": "u3-grammar", "unit": 3, "unitTitle": "Protect Nature, Protect Future", "kind": "جرامر", "grade": "3sec", "qs": []}, {"id": "u3-homework", "unit": 3, "unitTitle": "Protect Nature, Protect Future", "kind": "واجب", "grade": "3sec", "qs": []}, {"id": "u3-test", "unit": 3, "unitTitle": "Protect Nature, Protect Future", "kind": "امتحن نفسك", "grade": "3sec", "qs": []}, {"id": "u3-dictation", "unit": 3, "unitTitle": "Protect Nature, Protect Future", "kind": "املاء", "grade": "3sec", "qs": []}, {"id": "u3-listen", "unit": 3, "unitTitle": "Protect Nature, Protect Future", "kind": "اسمع الكلمات", "grade": "3sec", "qs": [], "words": []}, {"id": "u4-words", "unit": 4, "unitTitle": "Marine Life", "kind": "كلمات", "grade": "3sec", "qs": []}, {"id": "u4-grammar", "unit": 4, "unitTitle": "Marine Life", "kind": "جرامر", "grade": "3sec", "qs": []}, {"id": "u4-homework", "unit": 4, "unitTitle": "Marine Life", "kind": "واجب", "grade": "3sec", "qs": []}, {"id": "u4-test", "unit": 4, "unitTitle": "Marine Life", "kind": "امتحن نفسك", "grade": "3sec", "qs": []}, {"id": "u4-dictation", "unit": 4, "unitTitle": "Marine Life", "kind": "املاء", "grade": "3sec", "qs": []}, {"id": "u4-listen", "unit": 4, "unitTitle": "Marine Life", "kind": "اسمع الكلمات", "grade": "3sec", "qs": [], "words": []}, {"id": "u5-words", "unit": 5, "unitTitle": "From Muscles to Mindset", "kind": "كلمات", "grade": "3sec", "qs": []}, {"id": "u5-grammar", "unit": 5, "unitTitle": "From Muscles to Mindset", "kind": "جرامر", "grade": "3sec", "qs": []}, {"id": "u5-homework", "unit": 5, "unitTitle": "From Muscles to Mindset", "kind": "واجب", "grade": "3sec", "qs": []}, {"id": "u5-test", "unit": 5, "unitTitle": "From Muscles to Mindset", "kind": "امتحن نفسك", "grade": "3sec", "qs": []}, {"id": "u5-dictation", "unit": 5, "unitTitle": "From Muscles to Mindset", "kind": "املاء", "grade": "3sec", "qs": []}, {"id": "u5-listen", "unit": 5, "unitTitle": "From Muscles to Mindset", "kind": "اسمع الكلمات", "grade": "3sec", "qs": [], "words": []}, {"id": "u6-words", "unit": 6, "unitTitle": "Let's Hang Out!", "kind": "كلمات", "grade": "3sec", "qs": []}, {"id": "u6-grammar", "unit": 6, "unitTitle": "Let's Hang Out!", "kind": "جرامر", "grade": "3sec", "qs": []}, {"id": "u6-homework", "unit": 6, "unitTitle": "Let's Hang Out!", "kind": "واجب", "grade": "3sec", "qs": []}, {"id": "u6-test", "unit": 6, "unitTitle": "Let's Hang Out!", "kind": "امتحن نفسك", "grade": "3sec", "qs": []}, {"id": "u6-dictation", "unit": 6, "unitTitle": "Let's Hang Out!", "kind": "املاء", "grade": "3sec", "qs": []}, {"id": "u6-listen", "unit": 6, "unitTitle": "Let's Hang Out!", "kind": "اسمع الكلمات", "grade": "3sec", "qs": [], "words": []}, {"id": "u7-words", "unit": 7, "unitTitle": "At the Airport", "kind": "كلمات", "grade": "3sec", "qs": []}, {"id": "u7-grammar", "unit": 7, "unitTitle": "At the Airport", "kind": "جرامر", "grade": "3sec", "qs": []}, {"id": "u7-homework", "unit": 7, "unitTitle": "At the Airport", "kind": "واجب", "grade": "3sec", "qs": []}, {"id": "u7-test", "unit": 7, "unitTitle": "At the Airport", "kind": "امتحن نفسك", "grade": "3sec", "qs": []}, {"id": "u7-dictation", "unit": 7, "unitTitle": "At the Airport", "kind": "املاء", "grade": "3sec", "qs": []}, {"id": "u7-listen", "unit": 7, "unitTitle": "At the Airport", "kind": "اسمع الكلمات", "grade": "3sec", "qs": []}, {"id": "u8-words", "unit": 8, "unitTitle": "A Journey Through Time", "kind": "كلمات", "grade": "3sec", "qs": []}, {"id": "u8-grammar", "unit": 8, "unitTitle": "A Journey Through Time", "kind": "جرامر", "grade": "3sec", "qs": []}, {"id": "u8-homework", "unit": 8, "unitTitle": "A Journey Through Time", "kind": "واجب", "grade": "3sec", "qs": []}, {"id": "u8-test", "unit": 8, "unitTitle": "A Journey Through Time", "kind": "امتحن نفسك", "grade": "3sec", "qs": []}, {"id": "u8-dictation", "unit": 8, "unitTitle": "A Journey Through Time", "kind": "املاء", "grade": "3sec", "qs": []}, {"id": "u8-listen", "unit": 8, "unitTitle": "A Journey Through Time", "kind": "اسمع الكلمات", "grade": "3sec", "qs": []}, {"id": "u9-words", "unit": 9, "unitTitle": "The Universe's Mysteries", "kind": "كلمات", "grade": "3sec", "qs": []}, {"id": "u9-grammar", "unit": 9, "unitTitle": "The Universe's Mysteries", "kind": "جرامر", "grade": "3sec", "qs": []}, {"id": "u9-homework", "unit": 9, "unitTitle": "The Universe's Mysteries", "kind": "واجب", "grade": "3sec", "qs": []}, {"id": "u9-test", "unit": 9, "unitTitle": "The Universe's Mysteries", "kind": "امتحن نفسك", "grade": "3sec", "qs": []}, {"id": "u9-dictation", "unit": 9, "unitTitle": "The Universe's Mysteries", "kind": "املاء", "grade": "3sec", "qs": []}, {"id": "u9-listen", "unit": 9, "unitTitle": "The Universe's Mysteries", "kind": "اسمع الكلمات", "grade": "3sec", "qs": []}, {"id": "u10-words", "unit": 10, "unitTitle": "People's Hospitality and Kindness", "kind": "كلمات", "grade": "3sec", "qs": []}, {"id": "u10-grammar", "unit": 10, "unitTitle": "People's Hospitality and Kindness", "kind": "جرامر", "grade": "3sec", "qs": []}, {"id": "u10-homework", "unit": 10, "unitTitle": "People's Hospitality and Kindness", "kind": "واجب", "grade": "3sec", "qs": []}, {"id": "u10-test", "unit": 10, "unitTitle": "People's Hospitality and Kindness", "kind": "امتحن نفسك", "grade": "3sec", "qs": []}, {"id": "u10-dictation", "unit": 10, "unitTitle": "People's Hospitality and Kindness", "kind": "املاء", "grade": "3sec", "qs": []}, {"id": "u10-listen", "unit": 10, "unitTitle": "People's Hospitality and Kindness", "kind": "اسمع الكلمات", "grade": "3sec", "qs": []}, {"id": "u11-words", "unit": 11, "unitTitle": "Literature", "kind": "كلمات", "grade": "3sec", "qs": []}, {"id": "u11-grammar", "unit": 11, "unitTitle": "Literature", "kind": "جرامر", "grade": "3sec", "qs": []}, {"id": "u11-homework", "unit": 11, "unitTitle": "Literature", "kind": "واجب", "grade": "3sec", "qs": []}, {"id": "u11-test", "unit": 11, "unitTitle": "Literature", "kind": "امتحن نفسك", "grade": "3sec", "qs": []}, {"id": "u11-dictation", "unit": 11, "unitTitle": "Literature", "kind": "املاء", "grade": "3sec", "qs": []}, {"id": "u11-listen", "unit": 11, "unitTitle": "Literature", "kind": "اسمع الكلمات", "grade": "3sec", "qs": []}, {"id": "u12-words", "unit": 12, "unitTitle": "University Life", "kind": "كلمات", "grade": "3sec", "qs": []}, {"id": "u12-grammar", "unit": 12, "unitTitle": "University Life", "kind": "جرامر", "grade": "3sec", "qs": []}, {"id": "u12-homework", "unit": 12, "unitTitle": "University Life", "kind": "واجب", "grade": "3sec", "qs": []}, {"id": "u12-test", "unit": 12, "unitTitle": "University Life", "kind": "امتحن نفسك", "grade": "3sec", "qs": []}, {"id": "u12-dictation", "unit": 12, "unitTitle": "University Life", "kind": "املاء", "grade": "3sec", "qs": []}, {"id": "u12-listen", "unit": 12, "unitTitle": "University Life", "kind": "اسمع الكلمات", "grade": "3sec", "qs": []}];
 var GRADES=[['3sec','٣ ثانوي'],['2sec','٢ ثانوي'],['1sec','١ ثانوي'],['3prep','٣ إعدادي'],['2prep','٢ إعدادي'],['1prep','١ إعدادي']];
@@ -69,7 +89,7 @@ function ensureDictLessons(){
     if(!words.length) return;
     var uid=parseInt(u,10);
     var id=(G==='3sec')?('u'+u+'-dictation'):(G+'-u'+u+'-dictation');
-    for(var j=0;j<LESSONS.length;j++){ if(LESSONS[j].id===id) return; }
+    for(var j=0;j<LESSONS.length;j++){ if(LESSONS[j].id===id&&lgrade(LESSONS[j])===G) return; }
     var ttl='', trm=(uid<=6?'1':'2');
     for(var k=0;k<LESSONS.length;k++){
       var l=LESSONS[k];
@@ -87,7 +107,7 @@ function SMART_ADD(o){
   var L=(o&&o.lessons)||[];
   for(var i=0;i<L.length;i++){
     var l=L[i],f=-1;
-    for(var j=0;j<LESSONS.length;j++){if(LESSONS[j].id===l.id){f=j;break;}}
+    for(var j=0;j<LESSONS.length;j++){if(LESSONS[j].id===l.id&&lgrade(LESSONS[j])===lgrade(l)){f=j;break;}}
     if(f<0){LESSONS.push(l);continue;}
     var ex=LESSONS[f];
     if((!ex.qs||!ex.qs.length)&&l.qs&&l.qs.length){LESSONS[f]=l;}
@@ -122,8 +142,17 @@ function renderList(){
     tb.appendChild(b);
   });
   app.appendChild(tb);
-  if(G==='3sec'){
-    var dl=el('div','card','<b>حمّل كراستك الذكية</b><div style="display:flex;gap:8px;margin-top:8px"><a class="dlbtn" href="https://drive.google.com/uc?export=download&id=1Qvzbzw7GugNBPIJcsvEY6RLIv0P_czwh">الترم الأول</a><a class="dlbtn" href="https://drive.google.com/uc?export=download&id=1c5Veq3UlIHtKQWv2DNs2hPZYbCdKkAaA">الترم الثاني</a></div>');
+  var nb=NOTEBOOKS[G]||[];
+  if(nb.length){
+    var dl=el('div','card');
+    dl.appendChild(el('b',null,'حمّل كراستك الذكية'));
+    var row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:8px';
+    nb.forEach(function(x){
+      var a=document.createElement('a');a.className='dlbtn';
+      a.href='https://drive.google.com/file/d/'+x[1]+'/view';a.target='_blank';a.rel='noopener';
+      a.textContent=x[0];row.appendChild(a);
+    });
+    dl.appendChild(row);
     app.appendChild(dl);
   }
   if(ST){var w=el('div','card','مسجّل: <b>'+ST.name+'</b> <a href="#" id="out" style="float:left;color:#b3261e;text-decoration:none">خروج</a>');app.appendChild(w);
@@ -139,7 +168,7 @@ function renderList(){
       var dictReady=(l.kind==='املاء')&&dictWords(l).length>0;
       var ready=(l.qs&&l.qs.length)||wordPage||dictReady;
       var a=document.createElement('a');a.className='l'+(ready?'':' soon');
-      a.href=wordPage?(wbase+'?u='+l.unit):(ready?('?g='+G+'&l='+l.id):'#');
+      a.href=wordPage?(wbase+'?u='+l.unit+'&g='+G):(ready?('?g='+G+'&l='+l.id):'#');
       var sub=wordPage?'قايمة الكلمات بالصوت':(dictReady?(dictWords(l).length+' كلمة'):(l.qs&&l.qs.length?(l.qs.length+' أسئلة'):'قريبًا'));
       a.innerHTML='<b>'+l.kind+'</b><small>'+sub+'</small>';
       if(!ready)a.onclick=function(e){e.preventDefault();};
@@ -152,7 +181,7 @@ function renderList(){
     app.appendChild(el('div','card','<h2 style="margin-top:0">'+gn+'</h2><p style="font-weight:400;font-size:15px;color:#556;line-height:1.9">امتحانات الصف ده لسه بتتجهز — قريب إن شاء الله.<br>لو محتاج تمتحن دلوقتي، كلم المستر.</p>'));
   }
 }
-function askCode(cb){
+function askCode(cb,skipGrade){
   app.innerHTML='';
   var c=el('div','card','<h2 style="margin-top:0">ادخل كود الطالب</h2><p style="font-weight:400;font-size:14px;color:#667">اكتب كود الدخول بتاعك، وبعدها يفتح الامتحان.</p>');
   var inp=document.createElement('input');inp.placeholder='كود الطالب';inp.inputMode='numeric';
@@ -167,7 +196,7 @@ function askCode(cb){
       b.disabled=false;
       if(d&&!d.error){
         var want=GMAP[G], got=(d.gk||'');
-        if(want&&got&&got!==want){msg.textContent='الكود ده مش صفك.';return;}
+        if(!skipGrade&&want&&got&&got!==want){msg.textContent='الكود ده مش صفك.';return;}
         ST={code:code,name:(d.name||d.student||d.studentName||'طالب'),gk:got};localStorage.setItem('smart_student',JSON.stringify(ST));msg.textContent='';cb();
       }
       else{msg.textContent=(d&&d.error)||'الكود غير صحيح';}
@@ -254,8 +283,17 @@ function startListen(l){
     tb.appendChild(b);
   });
   app.appendChild(tb);
-  if(G==='3sec'){
-    var dl=el('div','card','<b>حمّل كراستك الذكية</b><div style="display:flex;gap:8px;margin-top:8px"><a class="dlbtn" href="https://drive.google.com/uc?export=download&id=1Qvzbzw7GugNBPIJcsvEY6RLIv0P_czwh">الترم الأول</a><a class="dlbtn" href="https://drive.google.com/uc?export=download&id=1c5Veq3UlIHtKQWv2DNs2hPZYbCdKkAaA">الترم الثاني</a></div>');
+  var nb=NOTEBOOKS[G]||[];
+  if(nb.length){
+    var dl=el('div','card');
+    dl.appendChild(el('b',null,'حمّل كراستك الذكية'));
+    var row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:8px';
+    nb.forEach(function(x){
+      var a=document.createElement('a');a.className='dlbtn';
+      a.href='https://drive.google.com/file/d/'+x[1]+'/view';a.target='_blank';a.rel='noopener';
+      a.textContent=x[0];row.appendChild(a);
+    });
+    dl.appendChild(row);
     app.appendChild(dl);
   }
     app.appendChild(el('h2','uh','<span class="ar">الوحدة '+l.unit+' · اسمع الكلمات</span><span class="en">'+l.unitTitle+'</span>'));
@@ -400,8 +438,17 @@ function soon(l){
     tb.appendChild(b);
   });
   app.appendChild(tb);
-  if(G==='3sec'){
-    var dl=el('div','card','<b>حمّل كراستك الذكية</b><div style="display:flex;gap:8px;margin-top:8px"><a class="dlbtn" href="https://drive.google.com/uc?export=download&id=1Qvzbzw7GugNBPIJcsvEY6RLIv0P_czwh">الترم الأول</a><a class="dlbtn" href="https://drive.google.com/uc?export=download&id=1c5Veq3UlIHtKQWv2DNs2hPZYbCdKkAaA">الترم الثاني</a></div>');
+  var nb=NOTEBOOKS[G]||[];
+  if(nb.length){
+    var dl=el('div','card');
+    dl.appendChild(el('b',null,'حمّل كراستك الذكية'));
+    var row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:8px';
+    nb.forEach(function(x){
+      var a=document.createElement('a');a.className='dlbtn';
+      a.href='https://drive.google.com/file/d/'+x[1]+'/view';a.target='_blank';a.rel='noopener';
+      a.textContent=x[0];row.appendChild(a);
+    });
+    dl.appendChild(row);
     app.appendChild(dl);
   }
   var gn=(GRADES.filter(function(x){return x[0]===G;})[0]||['',''])[1];
@@ -415,13 +462,7 @@ function boot(){
   if(g0&&GRADES.some(function(x){return x[0]===g0;}))G=g0;
   loadGrade(G,function(){boot2();});
 }
-function boot2(){
-  ensureDictLessons();
-  var id=param('l');
-  var U=param('u'), P=param('p');
-  if(!id && U && P) id=(G==='3sec'?'':G+'-')+'u'+String(U).replace(/[^0-9]/g,'')+'-'+P;
-  var l=id?LESSONS.filter(function(x){return x.id===id;})[0]:null;
-  if(!id){renderList();return;}
+function runLesson(l){
   var isListen=!!(l&&l.words&&l.words.length);
   var isDict=!!(l&&l.kind==='املاء'&&dictWords(l).length);
   if(!l || (!isListen && !isDict && (!l.qs || !l.qs.length))){soon(l);return;}
@@ -430,6 +471,25 @@ function boot2(){
   if(!ST){askCode(function(){ isListen?startListen(l):startQuiz(l); });return;}
   if(isListen){startListen(l);return;}
   startQuiz(l);
+}
+function boot2(){
+  ensureDictLessons();
+  var id=param('l');
+  var U=param('u'), P=param('p');
+  if(id){ runLesson(lessonById(G,id)); return; }
+  if(!(U&&P)){ renderList(); return; }
+  var un=String(U).replace(/[^0-9]/g,'');
+  var explicitG=!!param('g');
+  if(ST&&ST.gk&&GMAP2[ST.gk]){
+    if(!explicitG) G=GMAP2[ST.gk];
+    ensureDictLessons();
+    runLesson(lessonByUnit(G,un,P));
+    return;
+  }
+  askCode(function(){
+    if(ST&&ST.gk&&GMAP2[ST.gk]&&!explicitG){G=GMAP2[ST.gk];ensureDictLessons();}
+    runLesson(lessonByUnit(G,un,P));
+  },true);
 }
 boot();
 </script></body></html>
