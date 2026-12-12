@@ -1681,6 +1681,7 @@ function stuRender(d){
        '<div class="mt">'+esc(x.grade)+' &middot; '+esc(x.group||'بدون مجموعة')+'</div>'+
        '<div class="mt" dir="ltr" style="text-align:right">'+esc(x.phone||'—')+(x.code?(' &middot; '+esc(x.code)):'')+'</div></div>'+
        badge+'</div>'+
+       '<div style="margin:6px 0"><button data-act="d" data-code="'+esc(x.code)+'" data-nm="'+esc(x.name)+'" data-gr="'+esc(x.grade)+'" style="background:#fdecea;color:#b3261e;border:0;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;font-family:inherit">حذف الطالب</button></div>'+
        '<div class="sq">'+
        '<button data-act="p" data-code="'+esc(x.code)+'" class="ok">&#10003; حاضر</button>'+
        '<button data-act="a" data-code="'+esc(x.code)+'" class="no">&#10005; غائب</button>'+
@@ -1734,6 +1735,17 @@ if($('stQrBtn')) $('stQrBtn').onclick=function(){ show('Scan') };
 if($('moreBack')) $('moreBack').onclick=function(){ show('Home') };
 if($('hmLogout')) $('hmLogout').onclick=function(){ logout() };
 if($('moreLogout')) $('moreLogout').onclick=function(){ logout() };
+function stuDelete(b){
+  var code=b.getAttribute('data-code'), nm=b.getAttribute('data-nm')||'', gr=b.getAttribute('data-gr')||'';
+  var msg='حذف الطالب: '+nm+'\n\nهيتم حذف:\n- سجل الطالب من قايمة الصف\n- صفوف حضوره من شيت الحضور\n- درجاته من شيت الدرجات\n\nمش هيتم حذف:\n- دفعاته في سجل المصاريف (بتفضل للسجل)\n\nوكوده هيبقى «محذوف» ومش هيقدر يدخل المنصة.\n\nمتأكد؟';
+  if(!confirm(msg)) return;
+  var t=b.innerHTML; b.innerHTML='…';
+  api('delstudent',{code:code,name:nm,grade:gr},function(r){
+    if(r.error){ b.innerHTML=t; alert(r.error); return }
+    alert('اتحذف: '+(r.name||nm)+'\nالسجلات: '+((r.removed||[]).join('، ')||'—')+'\nدفعات محفوظة: '+(r.paymentsKept||0));
+    stuLoad();
+  });
+}
 if($('stList')) $('stList').onclick=function(e){
   var b=e.target.closest?e.target.closest('button[data-act]'):null;
   if(!b) return;
@@ -1749,6 +1761,7 @@ if($('stList')) $('stList').onclick=function(e){
     });
     return;
   }
+  if(act==='d'){ stuDelete(b); return }
   if(act==='g'){ gradeSheet(code); return }
   if(act==='m'){ paySheet(code); return }
 };
