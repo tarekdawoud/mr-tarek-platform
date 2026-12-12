@@ -88,7 +88,7 @@
       langB.textContent=t.lang;
       thB.innerHTML=(theme==='dark'?ICON.sun:ICON.moon);
       thB.setAttribute('aria-label',theme==='dark'?t.light:t.dark);
-      ctB.innerHTML=ICON.mail+'<span>'+t.contact+'</span>';
+      ctB.innerHTML=ICON.mail+'<span class="mtp-cttxt">'+t.contact+'</span>';
       var ht=document.querySelector('#mtpbar .mtp-hometxt'); if(ht)ht.textContent=(lang==='en'?'Home':'الرئيسية');
     }
     window.__mtpRelabel=function(){relabel();tick();};
