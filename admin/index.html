@@ -277,13 +277,33 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
 
   <!-- ===== stats ===== -->
   <section id="vStats" class="hide">
+    <div class="shead"><button class="icbtn" id="stpBack">&#8250;</button><div class="ttl">الأرقام</div><span style="width:42px"></span></div>
+    <div class="chips" id="stpChips">
+      <button class="chip on" data-p="7">آخر 7 أيام</button>
+      <button class="chip" data-p="30">آخر 30 يوم</button>
+      <button class="chip" data-p="m">الشهر ده</button>
+      <button class="chip" data-p="pm">الشهر اللي فات</button>
+    </div>
+    <div class="msg" id="stpMsg"></div>
+    <div id="stpOut"></div>
     <div class="card">
-      <h2>أرقام النهاردة</h2>
+      <h2>تفاصيل أكتر</h2>
       <button class="btn alt" id="stGo">حدّث شغل النهاردة</button>
       <button class="btn alt" id="stGoOld">المتأخرات والإجماليات</button>
       <div class="msg" id="stMsg"></div>
       <div id="stOut"></div>
     </div>
+  </section>
+  <section id="vRegs" class="hide">
+    <div class="shead"><button class="icbtn" id="rgBack">&#8250;</button><div class="ttl">طلبات التسجيل</div><span style="width:42px"></span></div>
+    <div class="chips" id="rgChips">
+      <button class="chip on" data-s="new">جديد</button>
+      <button class="chip" data-s="ok">اتقبل</button>
+      <button class="chip" data-s="no">مرفوض</button>
+      <button class="chip" data-s="all">الكل</button>
+    </div>
+    <div class="msg" id="rgMsg"></div>
+    <div id="rgList"></div>
   </section>
 
   <!-- ===== assistants ===== -->
@@ -437,6 +457,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
     <div class="listrow" data-go="Plan"><div class="ic">&#128193;</div><span>إعدادات المجموعات</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Sched"><div class="ic">&#128197;</div><span>جدول الحصص</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Stats"><div class="ic">&#128202;</div><span>الأرقام والمتأخرات</span><span class="ar">&#8249;</span></div>
+    <div class="listrow" data-go="Regs"><div class="ic">&#128221;</div><span>طلبات التسجيل</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Assist"><div class="ic">&#129489;&#8205;&#128188;</div><span>المساعدين</span><span class="ar">&#8249;</span></div>
     <div class="listrow" id="moreCode"><div class="ic">&#128273;</div><span>تغيير كود الأدمن</span><span class="ar">&#8249;</span></div>
     <div class="listrow" id="moreLogout"><div class="ic">&#128682;</div><span>خروج</span><span class="ar">&#8249;</span></div>
@@ -478,7 +499,7 @@ function store(){try{localStorage.setItem('hasti_admin',JSON.stringify({token:S.
 function unstore(){try{localStorage.removeItem('hasti_admin')}catch(e){}}
 
 /* ---------- أوفلاين: IndexedDB + طابور مزامنة ---------- */
-var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1};
+var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1,'statspanel':1,'regs':1};
 function uid_(){ return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
 function idb_(){
   return new Promise(function(res,rej){
@@ -1622,7 +1643,7 @@ function loadSessions(){
 
 
 /* ================= app shell (stage 1) ================= */
-var APPVIEWS=['Lock','Profile','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More','Code'];
+var APPVIEWS=['Lock','Profile','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More','Regs','Code'];
 function show(v){
   if(v==='Scan' && !window.__homeShown){ window.__homeShown=1; v='Home' }
   for(var i=0;i<APPVIEWS.length;i++){ var e=$('v'+APPVIEWS[i]); if(e) e.className=(APPVIEWS[i]===v?'':'hide') }
@@ -1713,6 +1734,8 @@ document.addEventListener('click',function(e){
   if(go==='Codes'){ show('Search'); setTimeout(function(){ var b=$('gcGo'); if(b&&b.scrollIntoView) b.scrollIntoView({block:'center'}) },120); return }
   show(go);
   if(go==='Students'){ stuLoad() }
+  if(go==='Regs'){ regsLoad() }
+  if(go==='Stats'){ stpLoad() }
   if(go==='Plan'){ try{ grpLoad() }catch(e){} }
   if(go==='Att' && $('attGroup') && $('attGroup').value){ try{ loadGroupList() }catch(e){} }
 });
@@ -1950,5 +1973,116 @@ try{
 }catch(e){ show('Lock') }
 })();
 </script>
-<script src="../scan/jsQR.min.js"></script>
+<script src="../scan/jsQR.min.js">
+/* ================= لوحة الأرقام (فترة) ================= */
+var STP={p:'7',from:'',to:''};
+function stpFmt(x){var m=x.getMonth()+1,d=x.getDate();return x.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d}
+function stpRange(p){
+  var d=new Date(), from='', to=stpFmt(d);
+  if(p==='7'){ from=stpFmt(new Date(d.getTime()-6*864e5)) }
+  else if(p==='30'){ from=stpFmt(new Date(d.getTime()-29*864e5)) }
+  else if(p==='m'){ from=stpFmt(new Date(d.getFullYear(),d.getMonth(),1)) }
+  else { from=stpFmt(new Date(d.getFullYear(),d.getMonth()-1,1)); to=stpFmt(new Date(d.getFullYear(),d.getMonth(),0)) }
+  return {from:from,to:to};
+}
+function stpKpi(v,l){ return '<div class="kpi"><b>'+esc(v)+'</b><span>'+esc(l)+'</span></div>' }
+function stpLoad(){
+  var r=stpRange(STP.p); STP.from=r.from; STP.to=r.to;
+  say('stpMsg','بحسب…');
+  api('statspanel',{from:r.from,to:r.to},function(d){
+    if(d.error){ say('stpMsg',d.error,'err'); $('stpOut').innerHTML=''; return }
+    say('stpMsg','');
+    var h='<p class="small">من '+esc(d.from)+' إلى '+esc(d.to)+'</p>'+
+      '<div class="kpis">'+stpKpi(d.students,'طالب')+stpKpi(d.groups,'مجموعة')+stpKpi(d.sessions,'حصة')+'</div>'+
+      '<div class="kpis">'+stpKpi(d.attendance,'حضور')+stpKpi(d.paid,'ج اتحصّلت')+stpKpi(d.due,'ج متأخرات')+'</div>';
+    if(d.top&&d.top.length){
+      h+='<div class="secttl">أكتر 10 حضور</div><div style="overflow-x:auto"><table><tr><th>#</th><th>الاسم</th><th>الصف</th><th>حضور</th></tr>';
+      for(var i=0;i<d.top.length;i++){ var t=d.top[i]; h+='<tr><td>'+(i+1)+'</td><td>'+esc(t.name)+'</td><td>'+esc(t.grade)+'</td><td>'+esc(t.count)+'</td></tr>' }
+      h+='</table></div>';
+    }
+    if(d.grades&&d.grades.length){
+      h+='<div class="secttl">توزيع الصفوف</div><div style="overflow-x:auto"><table><tr><th>الصف</th><th>طلاب</th><th>حضور في الفترة</th></tr>';
+      for(var j=0;j<d.grades.length;j++){ var x=d.grades[j]; h+='<tr><td>'+esc(x.name)+'</td><td>'+esc(x.students)+'</td><td>'+esc(x.attendance)+'</td></tr>' }
+      h+='</table></div>';
+    }
+    $('stpOut').innerHTML=h;
+  });
+}
+if($('stpChips')) $('stpChips').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.chip'):null; if(!b) return;
+  STP.p=b.getAttribute('data-p');
+  var all=$('stpChips').querySelectorAll('.chip');
+  for(var i=0;i<all.length;i++) all[i].className=(all[i]===b?'chip on':'chip');
+  stpLoad();
+});
+if($('stpBack')) $('stpBack').onclick=function(){ show('Home') };
+
+/* ================= طلبات التسجيل ================= */
+var RG={s:'new',rows:[]};
+function rgPill(st){
+  if(st==='تمت الموافقة') return '<span class="badge ok">اتقبل</span>';
+  if(st==='مرفوض') return '<span class="badge no">مرفوض</span>';
+  return '<span class="badge" style="background:#eef3fa;color:#465a75">جديد</span>';
+}
+function regsLoad(){
+  say('rgMsg','بجيب الطلبات…');
+  api('regs',{},function(d){
+    if(d.error){ say('rgMsg',d.error,'err'); return }
+    RG.rows=d.rows||[];
+    say('rgMsg',RG.rows.length?('عدد الطلبات: '+RG.rows.length):'مفيش طلبات لسه',RG.rows.length?'ok':'');
+    regsRender();
+  });
+}
+function regsRender(){
+  var f=RG.s, rows=[];
+  for(var i=0;i<RG.rows.length;i++){
+    var x=RG.rows[i], st=x.status||'جديد';
+    if(f==='new'&&st!=='جديد') continue;
+    if(f==='ok'&&st!=='تمت الموافقة') continue;
+    if(f==='no'&&st!=='مرفوض') continue;
+    rows.push(x);
+  }
+  if(!rows.length){ $('rgList').innerHTML='<div class="empty">مفيش طلبات في القسم ده</div>'; return }
+  var h='';
+  for(var k=0;k<rows.length;k++){
+    var x2=rows[k], st2=x2.status||'جديد', fresh=(st2==='جديد');
+    h+='<div class="scard"><div class="top"><div class="av">&#128100;</div><div style="flex:1">'+
+      '<div class="nm">'+esc(x2.name)+'</div>'+
+      '<div class="mt">'+esc(x2.grade||'')+(x2.group?(' &middot; '+esc(x2.group)):'')+'</div>'+
+      '<div class="mt" dir="ltr" style="text-align:right">'+esc(x2.phone||'—')+'</div>'+
+      (x2.note?('<div class="mt">'+esc(x2.note)+'</div>'):'')+
+      (x2.date?('<div class="mt">'+esc(x2.date)+'</div>'):'')+
+      '</div>'+rgPill(st2)+'</div>'+
+      (x2.code?('<div class="mt" dir="ltr" style="text-align:right">كود: '+esc(x2.code)+'</div>'):'')+
+      (fresh?('<div class="sq"><button data-rg="accept" data-row="'+esc(x2.row)+'" class="ok">&#10003; قبول</button><button data-rg="reject" data-row="'+esc(x2.row)+'" class="no">&#10005; رفض</button></div>'):'')+
+      '</div>';
+  }
+  $('rgList').innerHTML=h;
+}
+if($('rgList')) $('rgList').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button[data-rg]'):null; if(!b) return;
+  var row=parseInt(b.getAttribute('data-row'),10), act=b.getAttribute('data-rg');
+  var it=null; for(var i=0;i<RG.rows.length;i++){ if(RG.rows[i].row===row){ it=RG.rows[i]; break } }
+  var nm=it?it.name:('صف '+row);
+  var msg=(act==='accept')
+    ? ('قبول الطالب: '+nm+'\n\nهيتضاف في: '+(it?((it.grade||'')+(it.group?(' — '+it.group):'')):'')+'\nهيتعمل له كود دخول تلقائي.\nمش هيتبعتله أي رسالة.\n\nمتأكد؟')
+    : ('رفض الطلب: '+nm+'\n\nالطلب هيتعلّم «مرفوض» ومش هيتضاف طالب.\n\nمتأكد؟');
+  if(!confirm(msg)) return;
+  say('rgMsg','بينفذ…');
+  api('regset',{row:row,do:act},function(d){
+    if(d.error){ say('rgMsg',d.error,'err'); return }
+    say('rgMsg',(d.status||'اتنفذ')+(d.code?(' — الكود: '+d.code):''),'ok');
+    regsLoad();
+  });
+});
+if($('rgChips')) $('rgChips').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.chip'):null; if(!b) return;
+  RG.s=b.getAttribute('data-s');
+  var all=$('rgChips').querySelectorAll('.chip');
+  for(var i=0;i<all.length;i++) all[i].className=(all[i]===b?'chip on':'chip');
+  regsRender();
+});
+if($('rgBack')) $('rgBack').onclick=function(){ show('Home') };
+
+</script>
 </body></html>
