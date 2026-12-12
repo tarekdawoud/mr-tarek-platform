@@ -415,6 +415,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
       <div class="tile c5" data-go="Plan"><div class="ic">&#128193;</div><span>المجموعات</span></div>
       <div class="tile c6" data-go="Sched"><div class="ic">&#128197;</div><span>جدول الحصص</span></div>
       <div class="tile c2" data-go="Stats"><div class="ic">&#128202;</div><span>الأرقام</span></div>
+      <div class="tile c5" data-go="Regs" style="position:relative"><span id="rgBadge" style="display:none;position:absolute;top:6px;left:8px;background:#c62828;color:#fff;border-radius:20px;min-width:22px;padding:2px 7px;font-size:13px;font-weight:900;line-height:18px;text-align:center;box-shadow:0 2px 6px #0003"></span><div class="ic">&#128221;</div><span>طلبات التسجيل</span></div>
       <div class="tile c3" data-go="New"><div class="ic">&#10133;</div><span>طالب جديد</span></div>
       <div class="tile c4" data-go="Codes"><div class="ic">&#128273;</div><span>أكواد المجموعة</span></div>
     </div>
@@ -1652,6 +1653,7 @@ function show(v){
   for(var j=0;j<btns.length;j++){ btns[j].className=(btns[j].getAttribute('data-v')===v?'on':'') }
   if(nav) nav.style.display=(v==='Lock')?'none':'flex';
   if(v!=='Scan'){ try{ stopCam() }catch(e){} }
+  if(v==='Home'){ try{ regsBadge() }catch(e){} }
   if(v==='More'){ var mc=$('moreCode'); if(mc) mc.style.display=(S&&S.role==='admin')?'':'none' }
   window.scrollTo(0,0);
 }
@@ -1734,7 +1736,7 @@ document.addEventListener('click',function(e){
   if(go==='Codes'){ show('Search'); setTimeout(function(){ var b=$('gcGo'); if(b&&b.scrollIntoView) b.scrollIntoView({block:'center'}) },120); return }
   show(go);
   if(go==='Students'){ stuLoad() }
-  if(go==='Regs'){ regsLoad() }
+  if(go==='Regs'){ RG.s='new'; var _rc=$('rgChips')?$('rgChips').querySelectorAll('.chip'):[]; for(var _ri=0;_ri<_rc.length;_ri++){ _rc[_ri].className=(_rc[_ri].getAttribute('data-s')==='new'?'chip on':'chip') } regsLoad() }
   if(go==='Stats'){ stpLoad() }
   if(go==='Plan'){ try{ grpLoad() }catch(e){} }
   if(go==='Att' && $('attGroup') && $('attGroup').value){ try{ loadGroupList() }catch(e){} }
@@ -2022,7 +2024,17 @@ function rgPill(st){
   if(st==='مرفوض') return '<span class="badge no">مرفوض</span>';
   return '<span class="badge" style="background:#eef3fa;color:#465a75">جديد</span>';
 }
+function regsBadge(){
+  var el=$('rgBadge'); if(!el) return;
+  api('regs',{},function(d){
+    if(!d||d.error) return;
+    var rs=d.rows||[], n=0;
+    for(var i=0;i<rs.length;i++){ var st=rs[i].status||'جديد'; if(st==='جديد') n++ }
+    if(n){ el.textContent=n; el.style.display='' } else { el.textContent=''; el.style.display='none' }
+  });
+}
 function regsLoad(){
+  try{ regsBadge() }catch(e){}
   say('rgMsg','بجيب الطلبات…');
   api('regs',{},function(d){
     if(d.error){ say('rgMsg',d.error,'err'); return }
