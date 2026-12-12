@@ -814,7 +814,15 @@ function viewSettings() {
       <label class="field"><span>الصف</span><select id="sec-grade">${GRADES.map(g => `<option value="${g.id}">${g.name}</option>`).join('')}</select></label>
       <label class="field"><span>اسم الفصل</span><input id="sec-name" placeholder="مثال: ١/١ أو أ"></label>
     </div>
-    ${admin ? '<button class="btn" style="margin-top:10px" data-act="add-section">إضافة فصل</button>' : ''}
+    ${admin ? `<div class="row" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn sm ghost" data-act="quick-section" data-name="أ">أ</button>
+      <button class="btn sm ghost" data-act="quick-section" data-name="ب">ب</button>
+      <button class="btn sm ghost" data-act="quick-section" data-name="ج">ج</button>
+      <button class="btn sm ghost" data-act="quick-section" data-name="أدبي">أدبي</button>
+      <button class="btn sm ghost" data-act="quick-section" data-name="علمي">علمي</button>
+      <button class="btn sm ghost" data-act="quick-section" data-name="بكالوريا">بكالوريا</button>
+    </div>
+    <button class="btn" style="margin-top:10px" data-act="add-section">إضافة فصل</button>` : ''}
     <div class="list" style="margin-top:10px">${secList || '<div class="empty">مفيش فصول</div>'}</div>
   </div>`;
 }
@@ -974,6 +982,14 @@ document.addEventListener('click', async e => {
     await pullAll();
     toast('تم إضافة ' + rows.length + ' طالب');
     route();
+  }
+  else if (act === 'quick-section') {
+    const grade = document.getElementById('sec-grade').value;
+    const name = t.dataset.name;
+    if (S.sections.some(x => x.grade === grade && x.name === name)) { toast('الفصل موجود بالفعل'); return; }
+    const { error } = await sb.from('sections').insert({ grade, name });
+    if (error) { toast('تعذر الإضافة: ' + error.message, true); return; }
+    await pullAll(); route();
   }
   else if (act === 'add-section') {
     const grade = document.getElementById('sec-grade').value;
