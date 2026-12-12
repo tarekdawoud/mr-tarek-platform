@@ -1971,9 +1971,7 @@ try{
   if(saved&&saved.token){ S.token=saved.token; S.name=saved.name; S.role=saved.role; start() }
   else show('Lock');
 }catch(e){ show('Lock') }
-})();
-</script>
-<script src="../scan/jsQR.min.js">
+
 /* ================= لوحة الأرقام (فترة) ================= */
 var STP={p:'7',from:'',to:''};
 function stpFmt(x){var m=x.getMonth()+1,d=x.getDate();return x.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d}
@@ -2084,5 +2082,7 @@ if($('rgChips')) $('rgChips').addEventListener('click',function(e){
 });
 if($('rgBack')) $('rgBack').onclick=function(){ show('Home') };
 
+})();
 </script>
+<script src="../scan/jsQR.min.js"></script>
 </body></html>
