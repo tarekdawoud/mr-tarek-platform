@@ -307,6 +307,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
     <div id="rgList"></div>
   </section>
 
+  <!-- ===== exam results ===== -->
+  <section id="vExams" class="hide">
+    <div class="shead"><button class="icbtn" id="exBack">&#8250;</button><div class="ttl">نتائج الامتحانات</div><span style="width:42px"></span></div>
+    <div class="msg" id="exMsg"></div>
+    <div id="exList"><div class="empty">بيجيب النتائج…</div></div>
+  </section>
+
   <!-- ===== assistants ===== -->
   <section id="vAssist" class="hide">
     <div class="card">
@@ -416,6 +423,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
       <div class="tile c5" data-go="Plan"><div class="ic">&#128193;</div><span>المجموعات</span></div>
       <div class="tile c6" data-go="Sched"><div class="ic">&#128197;</div><span>جدول الحصص</span></div>
       <div class="tile c2" data-go="Stats"><div class="ic">&#128202;</div><span>الأرقام</span></div>
+      <div class="tile c4" data-go="Exams"><div class="ic">&#128203;</div><span>الامتحانات</span></div>
       <div class="tile c5" data-go="Regs" style="position:relative"><span id="rgBadge" style="display:none;position:absolute;top:6px;left:8px;background:#c62828;color:#fff;border-radius:20px;min-width:22px;padding:2px 7px;font-size:13px;font-weight:900;line-height:18px;text-align:center;box-shadow:0 2px 6px #0003"></span><div class="ic">&#128221;</div><span>طلبات التسجيل</span></div>
       <div class="tile c3" data-go="New"><div class="ic">&#10133;</div><span>طالب جديد</span></div>
       <div class="tile c4" data-go="Codes"><div class="ic">&#128273;</div><span>أكواد المجموعة</span></div>
@@ -459,6 +467,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
     <div class="listrow" data-go="Plan"><div class="ic">&#128193;</div><span>إعدادات المجموعات</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Sched"><div class="ic">&#128197;</div><span>جدول الحصص</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Stats"><div class="ic">&#128202;</div><span>الأرقام والمتأخرات</span><span class="ar">&#8249;</span></div>
+    <div class="listrow" data-go="Exams"><div class="ic">&#128203;</div><span>نتائج الامتحانات</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Regs"><div class="ic">&#128221;</div><span>طلبات التسجيل</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Assist"><div class="ic">&#129489;&#8205;&#128188;</div><span>المساعدين</span><span class="ar">&#8249;</span></div>
     <div class="listrow" id="moreCode"><div class="ic">&#128273;</div><span>تغيير كود الأدمن</span><span class="ar">&#8249;</span></div>
@@ -501,7 +510,7 @@ function store(){try{localStorage.setItem('hasti_admin',JSON.stringify({token:S.
 function unstore(){try{localStorage.removeItem('hasti_admin')}catch(e){}}
 
 /* ---------- أوفلاين: IndexedDB + طابور مزامنة ---------- */
-var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1,'statspanel':1,'regs':1};
+var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1,'statspanel':1,'regs':1,'examresults':1};
 function uid_(){ return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
 function idb_(){
   return new Promise(function(res,rej){
@@ -1645,7 +1654,7 @@ function loadSessions(){
 
 
 /* ================= app shell (stage 1) ================= */
-var APPVIEWS=['Lock','Profile','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More','Regs','Code'];
+var APPVIEWS=['Lock','Profile','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More','Regs','Code','Exams'];
 function show(v){
   if(v==='Scan' && !window.__homeShown){ window.__homeShown=1; v='Home' }
   for(var i=0;i<APPVIEWS.length;i++){ var e=$('v'+APPVIEWS[i]); if(e) e.className=(APPVIEWS[i]===v?'':'hide') }
@@ -1739,6 +1748,7 @@ document.addEventListener('click',function(e){
   if(go==='Students'){ stuLoad() }
   if(go==='Regs'){ RG.s='new'; var _rc=$('rgChips')?$('rgChips').querySelectorAll('.chip'):[]; for(var _ri=0;_ri<_rc.length;_ri++){ _rc[_ri].className=(_rc[_ri].getAttribute('data-s')==='new'?'chip on':'chip') } regsLoad() }
   if(go==='Stats'){ stpLoad() }
+  if(go==='Exams'){ loadExams() }
   if(go==='Plan'){ try{ grpLoad() }catch(e){} }
   if(go==='Att' && $('attGroup') && $('attGroup').value){ try{ loadGroupList() }catch(e){} }
 });
@@ -1759,6 +1769,7 @@ if($('stQ')){ $('stQ').onkeydown=function(e){ if(e.key==='Enter') stuLoad() }; $
 if($('stBack')) $('stBack').onclick=function(){ show('Home') };
 if($('stQrBtn')) $('stQrBtn').onclick=function(){ show('Scan') };
 if($('moreBack')) $('moreBack').onclick=function(){ show('Home') };
+if($('exBack')) $('exBack').onclick=function(){ show('Home') };
 if($('hmLogout')) $('hmLogout').onclick=function(){ logout() };
 if($('moreLogout')) $('moreLogout').onclick=function(){ logout() };
 function stuDelete(b){
@@ -2038,6 +2049,87 @@ function regsBadge(tries){
     if(n){ el.textContent=n; el.style.display='' } else { el.textContent=''; el.style.display='none' }
   });
 }
+/* ---------- exam results ---------- */
+var EX_SEC_NAMES={q1:'الحوار',q2:'اختيارات',q3:'تصحيح',q4:'قراءة',q5:'الوحي',q6:'كتابة',q7:'ترجمة'};
+function exDur_(s){ var n=parseFloat(String(s||'').replace(/[^\d.\-]/g,'')); if(isNaN(n)||n<0) return '—'; var m=Math.floor(n/60), ss=Math.round(n%60); return m+' دقيقة'+(ss?' '+ss+' ث':''); }
+function loadExams(){
+  $('exList').innerHTML='<div class="empty">بيجيب النتائج…</div>'; say('exMsg','');
+  api('examresults',{},function(r){
+    if(!r||r.error){ $('exList').innerHTML=''; say('exMsg',r&&r.error?r.error:'مشكلة في النت، جرّب تاني','err'); return; }
+    var L=r.list||[]; S.exams=L;
+    if(!L.length){ $('exList').innerHTML='<div class="empty">لسه مفيش محاولات مسجلة.</div>'; return; }
+    var h='';
+    for(var i=0;i<L.length;i++){
+      var x=L[i];
+      var tot=(x.total===''||x.total==null)?'—':x.total;
+      h+='<div class="scard" data-row="'+x.row+'">'
+        +'<div class="top"><div class="av">&#128203;</div><div style="flex:1">'
+        +'<div class="nm">'+esc(x.name)+'</div>'
+        +'<div class="mt">'+esc(x.grade)+' · '+esc(x.group)+'</div>'
+        +'<div class="mt">'+esc(x.start||x.submit||'')+'</div>'
+        +'<div class="mt">آلي: <b>'+esc(String(x.auto))+' / ١٥</b> · المجموع: <b>'+esc(String(tot))+' / ٢٠</b></div>'
+        +'<div class="mt">الخروج: '+esc(String(x.sw))+' مرات · المدة: '+exDur_(x.dur)+(x.late==='نعم'?' · متأخر':'')+(x.status&&x.status!=='submitted'?' · لسه مخلصش':'')+'</div>'
+        +'</div></div>'
+        +'<div class="sq"><button class="exDet" style="background:#eef3fa;color:#1d4e89;border:0;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;font-family:inherit">التفاصيل والتصحيح</button></div>'
+        +'<div class="exBody hide"></div>'
+        +'</div>';
+    }
+    $('exList').innerHTML=h;
+  });
+}
+function exFind_(row){ var L=S.exams||[]; for(var i=0;i<L.length;i++){ if(String(L[i].row)===String(row)) return L[i]; } return null; }
+function exRenderDet_(card,x){
+  var body=card.querySelector('.exBody');
+  var h='<div style="margin-top:8px">';
+  var keys=['q1','q2','q3','q4','q5','q6','q7'];
+  var parts=[];
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i], s=x.secs&&x.secs[k];
+    if(k==='q6'||k==='q7'){ parts.push(EX_SEC_NAMES[k]+': '+((x.pending===''||x.pending==null)?'بانتظار التصحيح':esc(String(x.pending))+' / ٥')); continue; }
+    if(s) parts.push(EX_SEC_NAMES[k]+': '+s.got+'/'+s.max);
+  }
+  h+='<div class="mt">'+parts.join(' · ')+'</div>';
+  if(x.w) h+='<div class="mt"><b>الكتابة:</b><div style="white-space:pre-wrap;background:#f4f7fb;border-radius:8px;padding:8px;margin-top:4px">'+esc(x.w)+'</div></div>';
+  if(x.ta) h+='<div class="mt"><b>ترجمة (عربي):</b><div style="white-space:pre-wrap;background:#f4f7fb;border-radius:8px;padding:8px;margin-top:4px">'+esc(x.ta)+'</div></div>';
+  if(x.tb) h+='<div class="mt"><b>ترجمة (إنجليزي):</b><div style="white-space:pre-wrap;background:#f4f7fb;border-radius:8px;padding:8px;margin-top:4px">'+esc(x.tb)+'</div></div>';
+  if(!x.w&&!x.ta&&!x.tb) h+='<div class="mt">مفيش إجابات كتابة أو ترجمة.</div>';
+  if(x.status==='submitted'){
+    h+='<div class="mt" style="margin-top:10px"><label>درجة الانتظار (كتابة + ترجمة) من ٠ لـ ٥</label>'
+      +'<div style="display:flex;gap:8px;margin-top:6px"><input class="exPend" type="number" min="0" max="5" step="0.5" value="'+esc(String((x.pending===''||x.pending==null)?'':x.pending))+'" style="flex:1">'
+      +'<button class="exSave" style="background:#1d4e89;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:800;font-family:inherit">احفظ الدرجة</button></div></div>'
+      +'<div class="msg exSaveMsg"></div>';
+  }
+  h+='</div>';
+  body.innerHTML=h;
+}
+if($('exList')) $('exList').addEventListener('click',function(e){
+  var d=e.target.closest?e.target.closest('.exDet'):null;
+  if(d){
+    var card=d.closest('.scard'); if(!card) return;
+    var x=exFind_(card.getAttribute('data-row')); if(!x) return;
+    var body=card.querySelector('.exBody');
+    if(body.classList.contains('hide')){ exRenderDet_(card,x); body.classList.remove('hide'); d.textContent='إخفاء التفاصيل'; }
+    else { body.classList.add('hide'); d.textContent='التفاصيل والتصحيح'; }
+    return;
+  }
+  var sv=e.target.closest?e.target.closest('.exSave'):null;
+  if(sv){
+    var card2=sv.closest('.scard'); if(!card2) return;
+    var x2=exFind_(card2.getAttribute('data-row')); if(!x2) return;
+    var inp=card2.querySelector('.exPend'); if(!inp) return;
+    var val=parseFloat(inp.value);
+    var msgEl=card2.querySelector('.exSaveMsg');
+    if(isNaN(val)||val<0||val>5){ if(msgEl){ msgEl.textContent='الدرجة لازم تكون من ٠ لـ ٥'; msgEl.className='msg exSaveMsg err'; } return; }
+    sv.disabled=true; sv.textContent='بيحفظ…';
+    api('examgrade',{row:x2.row,pending:val},function(r){
+      sv.disabled=false; sv.textContent='احفظ الدرجة';
+      if(!r||r.error){ if(msgEl){ msgEl.textContent=(r&&r.error)?r.error:'مشكلة في النت، جرّب تاني'; msgEl.className='msg exSaveMsg err'; } return; }
+      if(msgEl){ msgEl.textContent='اتحفظت — المجموع بقى '+r.total+' / ٢٠'; msgEl.className='msg exSaveMsg'; }
+      loadExams();
+    });
+  }
+});
+
 function regsLoad(){
   try{ regsBadge() }catch(e){}
   say('rgMsg','بجيب الطلبات…');
