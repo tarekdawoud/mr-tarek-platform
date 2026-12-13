@@ -310,8 +310,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
   <!-- ===== exam results ===== -->
   <section id="vExams" class="hide">
     <div class="shead"><button class="icbtn" id="exBack">&#8250;</button><div class="ttl">نتائج الامتحانات</div><span style="width:42px"></span></div>
+    <div style="margin:10px 0"><button class="btn alt" id="exGoSettings">&#9881; إعدادات الامتحان</button></div>
     <div class="msg" id="exMsg"></div>
     <div id="exList"><div class="empty">بيجيب النتائج…</div></div>
+  </section>
+
+  <!-- ===== exam settings ===== -->
+  <section id="vExamSettings" class="hide">
+    <div class="shead"><button class="icbtn" id="exsBack">&#8250;</button><div class="ttl">إعدادات الامتحان</div><span style="width:42px"></span></div>
+    <div class="msg" id="exsMsg"></div>
+    <div id="exsList"><div class="empty">بيجيب الإعدادات…</div></div>
   </section>
 
   <!-- ===== assistants ===== -->
@@ -510,7 +518,7 @@ function store(){try{localStorage.setItem('hasti_admin',JSON.stringify({token:S.
 function unstore(){try{localStorage.removeItem('hasti_admin')}catch(e){}}
 
 /* ---------- أوفلاين: IndexedDB + طابور مزامنة ---------- */
-var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1,'statspanel':1,'regs':1,'examresults':1};
+var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1,'statspanel':1,'regs':1,'examresults':1,'examsettings':1};
 function uid_(){ return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
 function idb_(){
   return new Promise(function(res,rej){
@@ -1654,7 +1662,7 @@ function loadSessions(){
 
 
 /* ================= app shell (stage 1) ================= */
-var APPVIEWS=['Lock','Profile','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More','Regs','Code','Exams'];
+var APPVIEWS=['Lock','Profile','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More','Regs','Code','Exams','ExamSettings'];
 function show(v){
   if(v==='Scan' && !window.__homeShown){ window.__homeShown=1; v='Home' }
   for(var i=0;i<APPVIEWS.length;i++){ var e=$('v'+APPVIEWS[i]); if(e) e.className=(APPVIEWS[i]===v?'':'hide') }
@@ -1749,6 +1757,7 @@ document.addEventListener('click',function(e){
   if(go==='Regs'){ RG.s='new'; var _rc=$('rgChips')?$('rgChips').querySelectorAll('.chip'):[]; for(var _ri=0;_ri<_rc.length;_ri++){ _rc[_ri].className=(_rc[_ri].getAttribute('data-s')==='new'?'chip on':'chip') } regsLoad() }
   if(go==='Stats'){ stpLoad() }
   if(go==='Exams'){ loadExams() }
+  if(go==='ExamSettings'){ loadExamSettings() }
   if(go==='Plan'){ try{ grpLoad() }catch(e){} }
   if(go==='Att' && $('attGroup') && $('attGroup').value){ try{ loadGroupList() }catch(e){} }
 });
@@ -1770,6 +1779,8 @@ if($('stBack')) $('stBack').onclick=function(){ show('Home') };
 if($('stQrBtn')) $('stQrBtn').onclick=function(){ show('Scan') };
 if($('moreBack')) $('moreBack').onclick=function(){ show('Home') };
 if($('exBack')) $('exBack').onclick=function(){ show('Home') };
+if($('exsBack')) $('exsBack').onclick=function(){ show('Exams'); loadExams() };
+if($('exGoSettings')) $('exGoSettings').onclick=function(){ show('ExamSettings'); loadExamSettings() };
 if($('hmLogout')) $('hmLogout').onclick=function(){ logout() };
 if($('moreLogout')) $('moreLogout').onclick=function(){ logout() };
 function stuDelete(b){
@@ -2051,8 +2062,30 @@ function regsBadge(tries){
 }
 /* ---------- exam results ---------- */
 var EX_SEC_NAMES={q1:'الحوار',q2:'اختيارات',q3:'تصحيح',q4:'قراءة',q5:'الوحي',q6:'كتابة',q7:'ترجمة'};
+function exDevTxt_(d){
+  if(!d) return null;
+  var o=null;
+  try{ o=JSON.parse(d); }catch(e){}
+  if(!o||typeof o!=='object') return {sum:'—',raw:String(d||'')};
+  var ua=String(o.ua||'');
+  var os='—', m=ua.match(/Android\s+([\d.]+)/);
+  if(m) os='أندرويد '+m[1];
+  else if(/iPhone|iPad/.test(ua)) os='آيفون / آيباد';
+  else if(/Windows NT/.test(ua)) os='ويندوز';
+  else if(/Mac OS X/.test(ua)) os='ماك';
+  else if(/Linux/.test(ua)) os='لينكس';
+  var br='—';
+  if(/SamsungBrowser/.test(ua)) br='Samsung Internet';
+  else if(/Edg\//.test(ua)) br='Edge';
+  else if(/Firefox\//.test(ua)) br='Firefox';
+  else if(/Chrome\//.test(ua)) br='Chrome';
+  else if(/Safari\//.test(ua)) br='Safari';
+  var sum=os+' · '+br+(o.screen?' · الشاشة: '+o.screen:'');
+  return {sum:sum,raw:ua};
+}
 function exDur_(s){ var n=parseFloat(String(s||'').replace(/[^\d.\-]/g,'')); if(isNaN(n)||n<0) return '—'; var m=Math.floor(n/60), ss=Math.round(n%60); return m+' دقيقة'+(ss?' '+ss+' ث':''); }
 function loadExams(){
+  var gs=$('exGoSettings'); if(gs) gs.style.display=(S.role==='admin')?'':'none';
   $('exList').innerHTML='<div class="empty">بيجيب النتائج…</div>'; say('exMsg','');
   api('examresults',{},function(r){
     if(!r||r.error){ $('exList').innerHTML=''; say('exMsg',r&&r.error?r.error:'مشكلة في النت، جرّب تاني','err'); return; }
@@ -2065,10 +2098,11 @@ function loadExams(){
       h+='<div class="scard" data-row="'+x.row+'">'
         +'<div class="top"><div class="av">&#128203;</div><div style="flex:1">'
         +'<div class="nm">'+esc(x.name)+'</div>'
+        +'<div class="mt">الكود: '+esc(String(x.code||'—'))+'</div>'
         +'<div class="mt">'+esc(x.grade)+' · '+esc(x.group)+'</div>'
         +'<div class="mt">'+esc(x.start||x.submit||'')+'</div>'
         +'<div class="mt">آلي: <b>'+esc(String(x.auto))+' / ١٥</b> · المجموع: <b>'+esc(String(tot))+' / ٢٠</b></div>'
-        +'<div class="mt">الخروج: '+esc(String(x.sw))+' مرات · المدة: '+exDur_(x.dur)+(x.late==='نعم'?' · متأخر':'')+(x.status&&x.status!=='submitted'?' · لسه مخلصش':'')+'</div>'
+        +'<div class="mt">الخروج: '+esc(String(x.sw))+' مرات · المدة: '+exDur_(x.dur)+(x.late==='نعم'?' · متأخر':'')+(x.status==='started'?' · لسه مخلصش':'')+(x.status==='ملغي'?' · <span style="color:#999">ملغي</span>':'')+'</div>'
         +'</div></div>'
         +'<div class="sq"><button class="exDet" style="background:#eef3fa;color:#1d4e89;border:0;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;font-family:inherit">التفاصيل والتصحيح</button></div>'
         +'<div class="exBody hide"></div>'
@@ -2089,6 +2123,30 @@ function exRenderDet_(card,x){
     if(s) parts.push(EX_SEC_NAMES[k]+': '+s.got+'/'+s.max);
   }
   h+='<div class="mt">'+parts.join(' · ')+'</div>';
+  h+='<div class="mt" style="margin-top:8px"><b>بيانات الطالب</b></div>'
+    +'<div class="mt">الكود: '+esc(String(x.code||'—'))+' · '+esc(x.grade)+' · '+esc(x.group)+'</div>'
+    +'<div class="mt">وقت البدء: '+esc(x.start||'—')+(x.submit?' · وقت التسليم: '+esc(x.submit):'')+'</div>'
+    +'<div class="mt">المدة: '+exDur_(x.dur)+' · الخروج: '+esc(String(x.sw))+' مرات'+(x.late==='نعم'?' · متأخر':'')+(x.exam?' · الامتحان: '+esc(x.exam):'')+'</div>';
+  var dv=exDevTxt_(x.device);
+  h+='<div class="mt" style="margin-top:8px"><b>الجهاز:</b> '+(dv?esc(dv.sum):'—')+'</div>';
+  if(dv&&dv.raw) h+='<div style="font-size:11px;color:#888;word-break:break-all;direction:ltr;text-align:left">'+esc(dv.raw)+'</div>';
+  var det=x.det||[];
+  if(det.length&&x.answers){
+    h+='<div class="mt" style="margin-top:8px"><b>إجابات الطالب</b></div>';
+    for(var ai=0;ai<det.length;ai++){
+      var it=det[ai], id=String(it.id||'');
+      var lm=id.match(/^q(\d+)[gi](\d+)$/);
+      var lbl=lm?('Q'+lm[1]+' - '+lm[2]):id;
+      var raw=x.answers[id];
+      var rawTxt=(raw==null||String(raw).trim()==='')?'—':String(raw);
+      var got=Number(it.marks||0), mx=Number(it.max||0);
+      var bad=got===0;
+      h+='<div style="display:flex;gap:6px;align-items:baseline;padding:5px 6px;border-radius:8px;margin-top:4px;'+(bad?'background:#fdecec':'background:#f4f7fb')+'">'
+        +'<span style="font-weight:800;white-space:nowrap">'+esc(lbl)+'</span>'
+        +'<span style="flex:1;word-break:break-word">'+esc(rawTxt)+'</span>'
+        +'<span style="white-space:nowrap;font-weight:800;'+(bad?'color:#b91c1c':'')+'">'+got+'/'+mx+'</span></div>';
+    }
+  }
   if(x.w) h+='<div class="mt"><b>الكتابة:</b><div style="white-space:pre-wrap;background:#f4f7fb;border-radius:8px;padding:8px;margin-top:4px">'+esc(x.w)+'</div></div>';
   if(x.ta) h+='<div class="mt"><b>ترجمة (عربي):</b><div style="white-space:pre-wrap;background:#f4f7fb;border-radius:8px;padding:8px;margin-top:4px">'+esc(x.ta)+'</div></div>';
   if(x.tb) h+='<div class="mt"><b>ترجمة (إنجليزي):</b><div style="white-space:pre-wrap;background:#f4f7fb;border-radius:8px;padding:8px;margin-top:4px">'+esc(x.tb)+'</div></div>';
@@ -2098,6 +2156,10 @@ function exRenderDet_(card,x){
       +'<div style="display:flex;gap:8px;margin-top:6px"><input class="exPend" type="number" min="0" max="5" step="0.5" value="'+esc(String((x.pending===''||x.pending==null)?'':x.pending))+'" style="flex:1">'
       +'<button class="exSave" style="background:#1d4e89;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:800;font-family:inherit">احفظ الدرجة</button></div></div>'
       +'<div class="msg exSaveMsg"></div>';
+  }
+  if(x.status==='submitted'||x.status==='started'){
+    h+='<div class="mt" style="margin-top:10px"><button class="exReset" style="background:#fff;color:#b91c1c;border:1px solid #b91c1c;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:800;font-family:inherit">افتح الامتحان تاني</button></div>'
+      +'<div class="msg exResetMsg"></div>';
   }
   h+='</div>';
   body.innerHTML=h;
@@ -2127,6 +2189,172 @@ if($('exList')) $('exList').addEventListener('click',function(e){
       if(msgEl){ msgEl.textContent='اتحفظت — المجموع بقى '+r.total+' / ٢٠'; msgEl.className='msg exSaveMsg'; }
       loadExams();
     });
+  }
+  var rs=e.target.closest?e.target.closest('.exReset'):null;
+  if(rs){
+    var card3=rs.closest('.scard'); if(!card3) return;
+    var x3=exFind_(card3.getAttribute('data-row')); if(!x3) return;
+    var msgEl3=card3.querySelector('.exResetMsg');
+    if(!confirm('هتتلغي محاولة '+x3.name+' دي، والطالب يقدر يفتح الامتحان تاني من الأول. المحاولة الملغية هتفضل ظاهرة في القايمة. متأكد؟')) return;
+    rs.disabled=true; rs.textContent='بيفتح…';
+    api('examreset',{row:x3.row},function(r){
+      rs.disabled=false; rs.textContent='افتح الامتحان تاني';
+      if(!r||r.error){ if(msgEl3){ msgEl3.textContent=(r&&r.error)?r.error:'مشكلة في النت، جرّب تاني'; msgEl3.className='msg exResetMsg err'; } return; }
+      if(r.queued){ if(msgEl3){ msgEl3.textContent='اتسجل على الجهاز، هيتزامن أول ما النت يرجع'; msgEl3.className='msg exResetMsg'; } return; }
+      if(msgEl3){ msgEl3.textContent='اتلغت المحاولة — الطالب يقدر يفتح الامتحان تاني'; msgEl3.className='msg exResetMsg'; }
+      loadExams();
+    });
+  }
+});
+
+/* ---------- exam settings ---------- */
+function loadExamSettings(){
+  $('exsList').innerHTML='<div class="empty">بيجيب الإعدادات…</div>'; say('exsMsg','');
+  api('examsettings',{},function(r){
+    if(!r||r.error){ $('exsList').innerHTML=''; say('exsMsg',r&&r.error?r.error:'مشكلة في النت، جرّب تاني','err'); return; }
+    var rows=r.rows||[], exams=r.exams||[];
+    var exRow={};
+    for(var i=0;i<rows.length;i++){ if(rows[i].type==='امتحان') exRow[rows[i].id]=rows[i]; }
+    var h='';
+    if(!exams.length){
+      h+='<div class="empty">لسه مفيش امتحانات مسجلة — أول ما طالب يدخل امتحان هيظهر هنا.</div>';
+    }
+    for(var e=0;e<exams.length;e++){
+      var exId=exams[e], xr=exRow[exId]||null;
+      h+='<div class="scard" data-exam="'+esc(exId)+'">'
+        +'<div class="top"><div class="av">&#9881;</div><div style="flex:1">'
+        +'<div class="nm" dir="ltr" style="text-align:right">'+esc(exId)+'</div>'
+        +'<div class="mt">الوقت بالدقائق — فاضي = الافتراضي (٩٠ دقيقة)</div>'
+        +'</div></div>'
+        +'<div style="margin-top:8px">'
+        +'<label>الوقت (دقيقة)</label><input class="exsMins" type="number" min="1" inputmode="numeric" placeholder="الافتراضي: ٩٠" value="'+esc(xr?xr.mins:'')+'">'
+        +'<label>أقصى خروج من الصفحة</label><input class="exsSw" type="number" min="0" inputmode="numeric" placeholder="الافتراضي: ٥" value="'+esc(xr?xr.maxsw:'')+'">'
+        +'<label>يفتح من</label><input class="exsFrom" type="datetime-local" value="'+esc(xr?xr.from:'')+'">'
+        +'<label>يغلق في</label><input class="exsTo" type="datetime-local" value="'+esc(xr?xr.to:'')+'">'
+        +'<label>مفتوح</label><select class="exsOpen"><option value="نعم"'+((!xr||xr.open!=='لا')?' selected':'')+'>نعم — مفتوح</option><option value="لا"'+((xr&&xr.open==='لا')?' selected':'')+'>لا — مغلق</option></select>'
+        +'<div style="display:flex;gap:8px;margin-top:8px"><button class="exsSave" style="flex:1;background:#1d4e89;color:#fff;border:0;border-radius:10px;padding:10px;font-size:14px;font-weight:800;font-family:inherit">احفظ إعدادات الامتحان</button></div>'
+        +'<div class="msg exsSaveMsg"></div>'
+        +'</div></div>';
+    }
+    h+='<div style="margin-top:14px"><b>تجاوزات الطلاب</b><div class="small">وقت إضافي لطالب معيّن، أو إيقاف الامتحان عنه.</div></div>';
+    var stu=[];
+    for(var si=0;si<rows.length;si++){ if(rows[si].type==='طالب') stu.push(rows[si]); }
+    if(!stu.length) h+='<div class="empty">مفيش تجاوزات لطلاب.</div>';
+    for(var k=0;k<stu.length;k++){
+      var sr=stu[k];
+      h+='<div class="scard" data-srow="'+sr.row+'">'
+        +'<div class="top"><div class="av">&#128100;</div><div style="flex:1">'
+        +'<div class="nm" dir="ltr" style="text-align:right">'+esc(sr.id)+'</div>'
+        +'</div></div>'
+        +'<label>وقت إضافي (دقيقة)</label><input class="exsExtra" type="number" min="0" inputmode="numeric" placeholder="٠" value="'+esc(sr.extra)+'">'
+        +'<label>مفتوح</label><select class="exsOpen"><option value="نعم"'+(sr.open!=='لا'?' selected':'')+'>نعم — يقدر يدخل</option><option value="لا"'+(sr.open==='لا'?' selected':'')+'>لا — موقوف</option></select>'
+        +'<div style="display:flex;gap:8px;margin-top:8px"><button class="exsStuSave" style="flex:1;background:#1d4e89;color:#fff;border:0;border-radius:10px;padding:10px;font-size:14px;font-weight:800;font-family:inherit">احفظ</button>'
+        +'<button class="exsStuDel" style="background:#fff;color:#b91c1c;border:1px solid #b91c1c;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:800;font-family:inherit">حذف</button></div>'
+        +'<div class="msg exsStuMsg"></div>'
+        +'</div>';
+    }
+    h+='<div class="scard" style="margin-top:14px"><div class="top"><div class="av">+</div><div style="flex:1"><div class="nm">إعدادات امتحان جديد</div></div></div>'
+      +'<div class="small">لو الامتحان لسه مظهرش فوق (مفيش محاولات مسجلة ليه لسه)، ضيفه هنا بمعرّفه — مثال: 2sec-azhar-u1u2-model3</div>'
+      +'<label>معرّف الامتحان</label><input id="exsNewExamId" type="text" dir="ltr" style="text-align:right" placeholder="مثال: 2sec-azhar-u1u2-model3">'
+      +'<label>الوقت (دقيقة)</label><input id="exsNewExamMins" type="number" min="1" inputmode="numeric" placeholder="مثال: ٩٠">'
+      +'<label>أقصى خروج من الصفحة</label><input id="exsNewExamSw" type="number" min="0" inputmode="numeric" placeholder="الافتراضي: ٥">'
+      +'<label>مفتوح</label><select id="exsNewExamOpen"><option value="نعم">نعم — مفتوح</option><option value="لا">لا — مغلق</option></select>'
+      +'<div style="display:flex;gap:8px;margin-top:8px"><button id="exsAddExam" style="flex:1;background:#1d4e89;color:#fff;border:0;border-radius:10px;padding:10px;font-size:14px;font-weight:800;font-family:inherit">ضيف إعدادات الامتحان</button></div>'
+      +'<div class="msg" id="exsAddExamMsg"></div></div>';
+    h+='<div class="scard" style="margin-top:14px"><div class="top"><div class="av">+</div><div style="flex:1"><div class="nm">تجاوز جديد لطالب</div></div></div>'
+      +'<label>كود الطالب</label><input id="exsNewCode" type="text" inputmode="numeric" placeholder="الكود ٨ أرقام">'
+      +'<label>وقت إضافي (دقيقة)</label><input id="exsNewExtra" type="number" min="0" inputmode="numeric" placeholder="٠" value="">'
+      +'<label>مفتوح</label><select id="exsNewOpen"><option value="نعم">نعم — يقدر يدخل</option><option value="لا">لا — موقوف</option></select>'
+      +'<div style="display:flex;gap:8px;margin-top:8px"><button id="exsAddStu" style="flex:1;background:#1d4e89;color:#fff;border:0;border-radius:10px;padding:10px;font-size:14px;font-weight:800;font-family:inherit">ضيف التجاوز</button></div>'
+      +'<div class="msg" id="exsAddMsg"></div></div>';
+    $('exsList').innerHTML=h;
+  });
+}
+if($('exsList')) $('exsList').addEventListener('click',function(e){
+  var sv=e.target.closest?e.target.closest('.exsSave'):null;
+  if(sv){
+    var card=sv.closest('.scard'); if(!card) return;
+    var exId=card.getAttribute('data-exam'); if(!exId) return;
+    var mins=card.querySelector('.exsMins').value.trim();
+    var sw=card.querySelector('.exsSw').value.trim();
+    var fr=card.querySelector('.exsFrom').value;
+    var to=card.querySelector('.exsTo').value;
+    var op=card.querySelector('.exsOpen').value;
+    var msgEl=card.querySelector('.exsSaveMsg');
+    var mv=parseFloat(mins);
+    if(mins===''||isNaN(mv)||mv<=0){ if(msgEl){ msgEl.textContent='اكتب وقت الامتحان بالدقائق (رقم أكبر من صفر)'; msgEl.className='msg exsSaveMsg err'; } return; }
+    sv.disabled=true; sv.textContent='بيحفظ…';
+    api('examsavesettings',{type:'امتحان',id:exId,mins:mins,maxsw:sw,from:fr,to:to,open:op},function(r){
+      sv.disabled=false; sv.textContent='احفظ إعدادات الامتحان';
+      if(!r||r.error){ if(msgEl){ msgEl.textContent=(r&&r.error)?r.error:'مشكلة في النت، جرّب تاني'; msgEl.className='msg exsSaveMsg err'; } return; }
+      if(r.queued){ if(msgEl){ msgEl.textContent='اتسجل على الجهاز، هيتزامن أول ما النت يرجع'; msgEl.className='msg exsSaveMsg'; } return; }
+      if(msgEl){ msgEl.textContent='اتحفظت إعدادات الامتحان'; msgEl.className='msg exsSaveMsg'; }
+      loadExamSettings();
+    });
+    return;
+  }
+  var ss=e.target.closest?e.target.closest('.exsStuSave'):null;
+  if(ss){
+    var card2=ss.closest('.scard'); if(!card2) return;
+    var nm2=card2.querySelector('.nm'); if(!nm2) return;
+    var code2=nm2.textContent.trim();
+    var ex2=card2.querySelector('.exsExtra').value.trim();
+    var op2=card2.querySelector('.exsOpen').value;
+    var msgEl2=card2.querySelector('.exsStuMsg');
+    ss.disabled=true; ss.textContent='بيحفظ…';
+    api('examsavesettings',{type:'طالب',id:code2,extra:ex2,open:op2},function(r){
+      ss.disabled=false; ss.textContent='احفظ';
+      if(!r||r.error){ if(msgEl2){ msgEl2.textContent=(r&&r.error)?r.error:'مشكلة في النت، جرّب تاني'; msgEl2.className='msg exsStuMsg err'; } return; }
+      if(r.queued){ if(msgEl2){ msgEl2.textContent='اتسجل على الجهاز، هيتزامن أول ما النت يرجع'; msgEl2.className='msg exsStuMsg'; } return; }
+      if(msgEl2){ msgEl2.textContent='اتحفظ التجاوز'; msgEl2.className='msg exsStuMsg'; }
+      loadExamSettings();
+    });
+    return;
+  }
+  var dl=e.target.closest?e.target.closest('.exsStuDel'):null;
+  if(dl){
+    var card3=dl.closest('.scard'); if(!card3) return;
+    var srow=parseInt(card3.getAttribute('data-srow'),10); if(!srow) return;
+    if(!confirm('هتحذف تجاوز الطالب ده؟ الامتحان هيرجع يشتغل عليه بالإعدادات العادية.')) return;
+    dl.disabled=true;
+    api('examdelsettings',{row:srow},function(r){
+      dl.disabled=false;
+      if(!r||r.error){ say('exsMsg',(r&&r.error)?r.error:'مشكلة في النت، جرّب تاني','err'); return; }
+      say('exsMsg','اتحذف التجاوز','ok');
+      loadExamSettings();
+    });
+    return;
+  }
+  if(e.target.closest?e.target.closest('#exsAddExam'):null){
+    var exId=$('exsNewExamId').value.trim();
+    var exMins=$('exsNewExamMins').value.trim();
+    var exSw=$('exsNewExamSw').value.trim();
+    var exOp=$('exsNewExamOpen').value;
+    if(!exId){ say('exsAddExamMsg','اكتب معرّف الامتحان','err'); return; }
+    var exMv=parseFloat(exMins);
+    if(exMins===''||isNaN(exMv)||exMv<=0){ say('exsAddExamMsg','اكتب وقت الامتحان بالدقائق (رقم أكبر من صفر)','err'); return; }
+    var b2=$('exsAddExam'); b2.disabled=true; b2.textContent='بيضيف…';
+    api('examsavesettings',{type:'امتحان',id:exId,mins:exMins,maxsw:exSw,open:exOp},function(r){
+      b2.disabled=false; b2.textContent='ضيف إعدادات الامتحان';
+      if(!r||r.error){ say('exsAddExamMsg',(r&&r.error)?r.error:'مشكلة في النت، جرّب تاني','err'); return; }
+      say('exsAddExamMsg','اتضافت إعدادات الامتحان','ok');
+      loadExamSettings();
+    });
+    return;
+  }
+  if(e.target.closest?e.target.closest('#exsAddStu'):null){
+    var code=$('exsNewCode').value.trim();
+    var ex=$('exsNewExtra').value.trim();
+    var op=$('exsNewOpen').value;
+    if(!code){ say('exsAddMsg','اكتب كود الطالب','err'); return; }
+    var b=$('exsAddStu'); b.disabled=true; b.textContent='بيضيف…';
+    api('examsavesettings',{type:'طالب',id:code,extra:ex,open:op},function(r){
+      b.disabled=false; b.textContent='ضيف التجاوز';
+      if(!r||r.error){ say('exsAddMsg',(r&&r.error)?r.error:'مشكلة في النت، جرّب تاني','err'); return; }
+      say('exsAddMsg','اتضاف التجاوز','ok');
+      loadExamSettings();
+    });
+    return;
   }
 });
 
