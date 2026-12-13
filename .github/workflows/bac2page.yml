@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - bac2page.b64
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
