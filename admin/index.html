@@ -2195,7 +2195,13 @@ if($('exList')) $('exList').addEventListener('click',function(e){
     var card3=rs.closest('.scard'); if(!card3) return;
     var x3=exFind_(card3.getAttribute('data-row')); if(!x3) return;
     var msgEl3=card3.querySelector('.exResetMsg');
-    if(!confirm('هتتلغي محاولة '+x3.name+' دي، والطالب يقدر يفتح الامتحان تاني من الأول. المحاولة الملغية هتفضل ظاهرة في القايمة. متأكد؟')) return;
+    if(!rs.getAttribute('data-armed')){
+      rs.setAttribute('data-armed','1'); rs.textContent='متأكد؟ اضغط تاني للإلغاء';
+      if(msgEl3){ msgEl3.textContent='هتتلغي محاولة '+x3.name+'، والطالب يقدر يفتح الامتحان تاني من الأول. المحاولة الملغية هتفضل ظاهرة في القايمة.'; msgEl3.className='msg exResetMsg'; }
+      setTimeout(function(){ if(rs.isConnected){ rs.removeAttribute('data-armed'); rs.textContent='افتح الامتحان تاني'; } },6000);
+      return;
+    }
+    rs.removeAttribute('data-armed');
     rs.disabled=true; rs.textContent='بيفتح…';
     api('examreset',{row:x3.row},function(r){
       rs.disabled=false; rs.textContent='افتح الامتحان تاني';
@@ -2315,7 +2321,12 @@ if($('exsList')) $('exsList').addEventListener('click',function(e){
   if(dl){
     var card3=dl.closest('.scard'); if(!card3) return;
     var srow=parseInt(card3.getAttribute('data-srow'),10); if(!srow) return;
-    if(!confirm('هتحذف تجاوز الطالب ده؟ الامتحان هيرجع يشتغل عليه بالإعدادات العادية.')) return;
+    if(!dl.getAttribute('data-armed')){
+      dl.setAttribute('data-armed','1'); dl.textContent='متأكد؟ اضغط تاني للحذف';
+      setTimeout(function(){ if(dl.isConnected){ dl.removeAttribute('data-armed'); dl.textContent='حذف'; } },6000);
+      return;
+    }
+    dl.removeAttribute('data-armed');
     dl.disabled=true;
     api('examdelsettings',{row:srow},function(r){
       dl.disabled=false;
