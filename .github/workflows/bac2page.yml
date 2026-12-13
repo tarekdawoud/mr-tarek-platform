@@ -15,8 +15,9 @@ jobs:
         run: |
           mkdir -p exams/bac2-unit4
           base64 -d bac2page.b64 > exams/bac2-unit4/index.html
+          if [ -f prep3page.b64 ]; then base64 -d prep3page.b64 > exams/3prep-u1u2/index.html; fi
           git config user.name "instinct-bot"
           git config user.email "tarekdawoud2005@gmail.com"
-          git add exams/bac2-unit4/index.html
-          git commit -m "write bac2 exam page from base64" || echo "no changes"
+          git add exams/bac2-unit4/index.html exams/3prep-u1u2/index.html
+          git commit -m "write exam pages from base64" || echo "no changes"
           git push
