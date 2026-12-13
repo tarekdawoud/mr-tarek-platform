@@ -1,0 +1,21 @@
+name: write bac2 exam page
+on:
+  push:
+    paths:
+      - bac2page.b64
+permissions:
+  contents: write
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: decode and commit
+        run: |
+          mkdir -p exams/bac2-unit4
+          base64 -d bac2page.b64 > exams/bac2-unit4/index.html
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add exams/bac2-unit4/index.html
+          git commit -m "write bac2 exam page from base64" || echo "no changes"
+          git push
