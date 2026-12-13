@@ -1,0 +1,22 @@
+name: write sec1 exam page
+on:
+  push:
+    paths:
+      - sec1page.b64
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: decode and commit
+        run: |
+          mkdir -p exams/sec1-u1u2
+          base64 -d sec1page.b64 > exams/sec1-u1u2/index.html
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add exams/sec1-u1u2/index.html
+          git commit -m "write sec1 exam page from base64" || echo "no changes"
+          git push
