@@ -23,6 +23,7 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:21px;font-weight:90
 .ucard span{display:block;font-size:15px;color:#33475f;direction:ltr;text-align:right}
 .ucard em{display:block;font-style:normal;font-size:13px;color:#7b8aa3;margin-top:6px}
 .back{background:#fff;border:2px solid #cfdcee;color:#1d4e89;border-radius:9px;padding:8px 14px;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;margin-bottom:4px}
+.usel{display:block;width:100%;background:#fff;border:2px solid #cfdcee;color:#1d4e89;border-radius:10px;padding:12px 10px;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;margin-bottom:10px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 14px}
 .tb{background:#fff;border:2px solid #cfdcee;color:#1d4e89;border-radius:10px;padding:12px 4px;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer}
 .tb.on{background:#1d4e89;border-color:#1d4e89;color:#fff}
@@ -72,12 +73,14 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:21px;font-weight:90
 <main>
   <section id="unitsView">
     <h2 class="sec">اختار الوحدة</h2>
+    <select id="unitSel" class="usel" aria-label="اختار الوحدة"><option value="">— اختار الوحدة من القائمة —</option></select>
     <div class="grid" id="unitGrid"></div>
     <p class="note">الكلمات من جداول المفردات في كتاب تالتة ثانوي — الوحدات ١-٦.</p>
   </section>
 
   <section id="unitView" class="hide">
     <button class="back" id="backBtn">→ كل الوحدات</button>
+    <select id="unitSel2" class="usel" aria-label="غيّر الوحدة"></select>
     <h2 class="sec" id="uTitle"></h2>
     <div class="tabs">
       <button class="tb on" data-t="save">احفظ الكلمات</button>
@@ -3989,9 +3992,25 @@ function renderUnits(){
     g.appendChild(b);
   });
 }
+function fillUnitSel(){
+  ['unitSel','unitSel2'].forEach(function(id){
+    var s=$(id); if(!s) return;
+    var cur=(id==='unitSel2'&&state.unit)?state.unit:'';
+    s.innerHTML='<option value="">— اختار الوحدة من القائمة —</option>';
+    DATA.forEach(function(u){
+      var o=document.createElement('option');
+      o.value=u.unit;
+      o.textContent='الوحدة '+ar(u.unit)+' — '+u.title+' ('+u.titleAr+')';
+      s.appendChild(o);
+    });
+    s.value=cur;
+  });
+}
 function openUnit(n){
   state.unit=n; state.i=0; state.flipped=false; state.known={}; state.review={}; state.quiz=null;
   $('unitsView').classList.add('hide'); $('unitView').classList.remove('hide');
+  fillUnitSel();
+  try{ history.replaceState(null,'','?u='+n); }catch(e){}
   var u=unitObj();
   $('uTitle').innerHTML='الوحدة '+ar(u.unit)+'<span style="display:block;direction:ltr;font-size:19px;margin-top:5px;font-family:Cairo,Tahoma,Arial,sans-serif;font-weight:900;word-spacing:normal">'+u.title+'</span><span style="display:block;font-size:15px;color:#33475f;margin-top:3px">'+u.titleAr+'</span>';
   setTab('save'); window.scrollTo({top:0,behavior:'smooth'});
@@ -4253,12 +4272,15 @@ function renderScore(){
 }
 
 /* ---------- init ---------- */
-$('backBtn').onclick=function(){ $('unitView').classList.add('hide'); $('unitsView').classList.remove('hide'); window.scrollTo({top:0,behavior:'smooth'}); };
+$('backBtn').onclick=function(){ $('unitView').classList.add('hide'); $('unitsView').classList.remove('hide'); renderUnits(); fillUnitSel(); window.scrollTo({top:0,behavior:'smooth'}); };
 var tbs=document.querySelectorAll('.tb');
 for(var i=0;i<tbs.length;i++){ tbs[i].onclick=function(){ setTab(this.getAttribute('data-t')); }; }
 if(window.speechSynthesis){ window.speechSynthesis.getVoices(); }
 var _pu=(/[?&]u=([0-9]+)/.exec(location.search)||[])[1];
-if(_pu && DATA.some(function(x){return x.unit===_pu;})){ openUnit(_pu); } else { renderUnits(); }
+renderUnits(); fillUnitSel();
+$('unitSel').onchange=function(){ if(this.value) openUnit(this.value); };
+$('unitSel2').onchange=function(){ if(this.value) openUnit(this.value); };
+if(_pu && DATA.some(function(x){return x.unit===_pu;})){ openUnit(_pu); }
 
 </script>
 <script src="/ui.js?v=3" defer></script>
