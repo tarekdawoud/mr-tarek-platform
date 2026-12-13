@@ -141,6 +141,13 @@
       if(!el.getAttribute('data-ar'))el.setAttribute('data-ar',el.textContent);
       el.textContent=(lang==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');
     }
+    var alts=document.querySelectorAll('[data-en-alt]');
+    for(var k=0;k<alts.length;k++){
+      var im=alts[k];
+      if(!im.getAttribute('data-ar-alt'))im.setAttribute('data-ar-alt',im.getAttribute('alt')||'');
+      im.setAttribute('alt',(lang==='en')?im.getAttribute('data-en-alt'):im.getAttribute('data-ar-alt'));
+    }
+    if(window.__mtpGradeLabels)window.__mtpGradeLabels();
     var walk=document.querySelectorAll('a.bk,button,.chip,.tab,.btns a,.dlbtn,#gp h3,#gp .rq,#gp .na');
     for(var j=0;j<walk.length;j++){
       var n=walk[j];
