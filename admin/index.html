@@ -2214,6 +2214,10 @@ if($('exList')) $('exList').addEventListener('click',function(e){
 });
 
 /* ---------- exam settings ---------- */
+var KNOWN_EXAMS_=[
+  {id:'2sec-azhar-u1u2-model3',label:'٢ ثانوي أزهر — الوحدتين ١+٢ — نموذج ٣'},
+  {id:'3prep-u1u2-model1',label:'٣ إعدادي — الوحدتين ١+٢ — نموذج ١'}
+];
 function loadExamSettings(){
   $('exsList').innerHTML='<div class="empty">بيجيب الإعدادات…</div>'; say('exsMsg','');
   api('examsettings',{},function(r){
@@ -2259,9 +2263,16 @@ function loadExamSettings(){
         +'<div class="msg exsStuMsg"></div>'
         +'</div>';
     }
+    var knownLbl={};
+    for(var ki=0;ki<KNOWN_EXAMS_.length;ki++) knownLbl[KNOWN_EXAMS_[ki].id]=KNOWN_EXAMS_[ki].label;
+    var optHtml='<option value="">— اختار الامتحان —</option>';
+    for(var oi=0;oi<exams.length;oi++){ var xid=exams[oi]; optHtml+='<option value="'+esc(xid)+'">'+esc(knownLbl[xid]||xid)+'</option>'; }
+    for(var kj=0;kj<KNOWN_EXAMS_.length;kj++){ if(exams.indexOf(KNOWN_EXAMS_[kj].id)<0) optHtml+='<option value="'+esc(KNOWN_EXAMS_[kj].id)+'">'+esc(KNOWN_EXAMS_[kj].label)+'</option>'; }
+    optHtml+='<option value="__manual">✎ اكتب معرّف يدويًا…</option>';
     h+='<div class="scard" style="margin-top:14px"><div class="top"><div class="av">+</div><div style="flex:1"><div class="nm">إعدادات امتحان جديد</div></div></div>'
-      +'<div class="small">لو الامتحان لسه مظهرش فوق (مفيش محاولات مسجلة ليه لسه)، ضيفه هنا بمعرّفه — مثال: 2sec-azhar-u1u2-model3</div>'
-      +'<label>معرّف الامتحان</label><input id="exsNewExamId" type="text" dir="ltr" style="text-align:right" placeholder="مثال: 2sec-azhar-u1u2-model3">'
+      +'<div class="small">لو الامتحان لسه مظهرش فوق (مفيش محاولات مسجلة ليه لسه)، اختاره من القايمة وضيف إعداداته.</div>'
+      +'<label>الامتحان</label><select id="exsNewExamId">'+optHtml+'</select>'
+      +'<input id="exsNewExamIdManual" type="text" dir="ltr" style="text-align:right;display:none;margin-top:8px" placeholder="مثال: 2sec-azhar-u1u2-model3">'
       +'<label>الوقت (دقيقة)</label><input id="exsNewExamMins" type="number" min="1" inputmode="numeric" placeholder="مثال: ٩٠">'
       +'<label>أقصى خروج من الصفحة</label><input id="exsNewExamSw" type="number" min="0" inputmode="numeric" placeholder="الافتراضي: ٥">'
       +'<label>مفتوح</label><select id="exsNewExamOpen"><option value="نعم">نعم — مفتوح</option><option value="لا">لا — مغلق</option></select>'
@@ -2337,11 +2348,15 @@ if($('exsList')) $('exsList').addEventListener('click',function(e){
     return;
   }
   if(e.target.closest?e.target.closest('#exsAddExam'):null){
-    var exId=$('exsNewExamId').value.trim();
+    var exSel=$('exsNewExamId'), exId='';
+    if(exSel){
+      if(exSel.value==='__manual'){ var exMan=$('exsNewExamIdManual'); exId=exMan?exMan.value.trim():''; }
+      else { exId=exSel.value.trim(); }
+    }
     var exMins=$('exsNewExamMins').value.trim();
     var exSw=$('exsNewExamSw').value.trim();
     var exOp=$('exsNewExamOpen').value;
-    if(!exId){ say('exsAddExamMsg','اكتب معرّف الامتحان','err'); return; }
+    if(!exId){ say('exsAddExamMsg','اختار الامتحان من القايمة أو اكتب معرّفه','err'); return; }
     var exMv=parseFloat(exMins);
     if(exMins===''||isNaN(exMv)||exMv<=0){ say('exsAddExamMsg','اكتب وقت الامتحان بالدقائق (رقم أكبر من صفر)','err'); return; }
     var b2=$('exsAddExam'); b2.disabled=true; b2.textContent='بيضيف…';
@@ -2367,6 +2382,12 @@ if($('exsList')) $('exsList').addEventListener('click',function(e){
     });
     return;
   }
+});
+
+if($('exsList')) $('exsList').addEventListener('change',function(e){
+  var s=e.target.closest?e.target.closest('#exsNewExamId'):null;
+  if(!s) return;
+  var m=$('exsNewExamIdManual'); if(m) m.style.display=(s.value==='__manual')?'':'none';
 });
 
 function regsLoad(){
