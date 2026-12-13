@@ -9,7 +9,8 @@
     'الرجوع للصفحة الرئيسية':'Back to home','الرجوع للمراحل':'Back to stages','الرجوع':'Back',
     'تحميل':'Download','اطلب مفتاح الإجابة':'Request answer key','ملفات':'files','ملف':'file',
     'المراجعات':'Revisions','الامتحانات':'Exams','ابحث باسم المراجعة أو المصدر':'Search by name or source',
-    'الامتحانات والمراجعات':'Exams & Revisions','مراجعات ونماذج امتحانات لكل صف':'Revisions and exam models for every grade'
+    'الامتحانات والمراجعات':'Exams & Revisions','مراجعات ونماذج امتحانات لكل صف':'Revisions and exam models for every grade',
+    'اطلب الملف':'Request file','لا توجد ملفات':'No files here','ملفات الصف':'Grade files','إجابات':'Answers','اختبارات':'Exams','شرح':'Explanations','مراجعات':'Revisions','واجبات':'Homework'
   };
   function svg(inner){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">'+inner+'</svg>');}
   var IC={
@@ -98,7 +99,7 @@
     bar.appendChild(clk);
     var sp=document.createElement('div');sp.className='mtp-sp';bar.appendChild(sp);
     var langB=document.createElement('button');langB.className='mtp-lang';langB.type='button';
-    langB.onclick=function(){lang=(lang==='ar')?'en':'ar';localStorage.setItem('mtp_lang',lang);apply();relabel();tick();};
+    langB.onclick=function(){lang=(lang==='ar')?'en':'ar';localStorage.setItem('mtp_lang',lang);apply();applyLangToPage();relabel();tick();};
     var thB=document.createElement('button');thB.className='mtp-ico-btn';thB.type='button';
     thB.onclick=function(){theme=(theme==='dark')?'light':'dark';localStorage.setItem('mtp_theme',theme);apply();relabel();};
     var ctB=document.createElement('button');ctB.type='button';ctB.className='mtp-ct';
@@ -140,7 +141,7 @@
       if(!el.getAttribute('data-ar'))el.setAttribute('data-ar',el.textContent);
       el.textContent=(lang==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');
     }
-    var walk=document.querySelectorAll('a.bk,button,.chip,.tab,.btns a,.dlbtn');
+    var walk=document.querySelectorAll('a.bk,button,.chip,.tab,.btns a,.dlbtn,#gp h3,#gp .rq,#gp .na');
     for(var j=0;j<walk.length;j++){
       var n=walk[j];
       if(n.children.length)continue;
@@ -150,6 +151,7 @@
       if(en)n.textContent=(lang==='en')?en:ar;
     }
   }
+  window.__mtpApplyLang=applyLangToPage;
   function upgradeIcons(){
     var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false), hits=[], n;
     while((n=tw.nextNode())){var v=n.nodeValue.trim();if(v&&IC[v]&&n.parentNode&&n.parentNode.tagName!=='SCRIPT'&&n.parentNode.tagName!=='STYLE')hits.push(n);}
