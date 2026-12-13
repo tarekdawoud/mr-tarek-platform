@@ -132,7 +132,8 @@ $('startBtn').onclick = function(){
   if (API_URL.indexOf('PASTE_EXEC_URL') >= 0) { say('loginMsg', 'صفحة الامتحان لم تُربط بعد — راجع المعلم', 'err'); return; }
   say('loginMsg', 'جارٍ التحقق من الكود...', '');
   $('startBtn').disabled = true;
-  apiGet('action=start&code=' + encodeURIComponent(code)).then(function(d){
+  var dev = JSON.stringify({ua: navigator.userAgent, platform: navigator.platform || '', screen: (screen.width + 'x' + screen.height), lang: navigator.language || '', tz: -new Date().getTimezoneOffset()/60});
+  apiGet('action=start&code=' + encodeURIComponent(code) + '&device=' + encodeURIComponent(dev)).then(function(d){
     $('startBtn').disabled = false;
     if (!d || d.ok === false) { say('loginMsg', (d && d.error) || 'حصل خطأ، جرّب تاني', 'err'); return; }
     S.token = d.token; S.name = d.name || '';
