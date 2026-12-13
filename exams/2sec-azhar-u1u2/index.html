@@ -219,10 +219,12 @@ function renderSection(){
     h += '</div>';
   }
   sec.items.forEach(function(it){
+    if (sec.type === 'dialogue') return; // الحوار مرسوم فوق في sec.lines — لا ترسم حقول مكررة تمسح الإجابات
     h += renderItem(sec, it);
   });
   $('qBox').innerHTML = h;
   $('nextBtn').textContent = (S.i === S.sections.length - 1) ? 'تسلّم الامتحان ✓' : 'التالي ←';
+  $('nextBtn').style.background = '';
   bindItems(sec);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -267,15 +269,28 @@ function collectCurrent(){
   });
 }
 
+/* تأكيد التسليم بخطوتين داخل الصفحة (بدل confirm() — لا يعمل في WebView ولا في المتصفح الآلي) */
+var SUBMIT_ARM_MS = 60000, submitArmedAt = 0;
 $('nextBtn').onclick = function(){
   collectCurrent();
   if (S.i < S.sections.length - 1) {
     S.i++;
     renderSection();
-  } else {
-    if (!confirm('متأكد إنك عايز تسلّم الامتحان؟ مش هتقدر ترجع تعدّل بعد التسليم.')) return;
-    submitExam(false);
+    return;
   }
+  var now = Date.now();
+  if (!submitArmedAt || (now - submitArmedAt) > SUBMIT_ARM_MS) {
+    submitArmedAt = now;
+    var b = $('nextBtn');
+    b.textContent = 'اضغط تاني للتأكيد ✓';
+    b.style.background = '#b91c1c';
+    var w = $('switchWarn');
+    w.textContent = 'متأكد إنك عايز تسلّم؟ مش هتقدر ترجع تعدّل بعد التسليم — اضغط زرار التسليم تاني للتأكيد.';
+    w.classList.remove('hide');
+    return;
+  }
+  submitArmedAt = 0;
+  submitExam(false);
 };
 
 /* ---------- التسليم ---------- */
