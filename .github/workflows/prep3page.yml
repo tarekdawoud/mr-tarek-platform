@@ -1,0 +1,18 @@
+name: write 3prep exam page
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: decode and commit
+        run: |
+          base64 -d prep3page.b64 > exams/3prep-u1u2/index.html
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add exams/3prep-u1u2/index.html
+          git commit -m "repoint 3prep exam page to fixed deployment" || echo "no changes"
+          git push
