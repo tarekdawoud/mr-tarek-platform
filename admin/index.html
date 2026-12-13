@@ -2196,15 +2196,15 @@ if($('exList')) $('exList').addEventListener('click',function(e){
     var x3=exFind_(card3.getAttribute('data-row')); if(!x3) return;
     var msgEl3=card3.querySelector('.exResetMsg');
     if(!rs.getAttribute('data-armed')){
-      rs.setAttribute('data-armed','1'); rs.textContent='متأكد؟ اضغط تاني للإلغاء';
+      rs.setAttribute('data-armed','1'); rs.textContent='متأكد؟ اضغط تاني للإلغاء'; rs.style.background='#b91c1c'; rs.style.color='#fff';
       if(msgEl3){ msgEl3.textContent='هتتلغي محاولة '+x3.name+'، والطالب يقدر يفتح الامتحان تاني من الأول. المحاولة الملغية هتفضل ظاهرة في القايمة.'; msgEl3.className='msg exResetMsg'; }
-      setTimeout(function(){ if(rs.isConnected){ rs.removeAttribute('data-armed'); rs.textContent='افتح الامتحان تاني'; } },6000);
+      setTimeout(function(){ if(rs.isConnected){ rs.removeAttribute('data-armed'); rs.textContent='افتح الامتحان تاني'; rs.style.background=''; rs.style.color=''; } },60000);
       return;
     }
-    rs.removeAttribute('data-armed');
+    rs.removeAttribute('data-armed'); rs.style.background=''; rs.style.color='';
     rs.disabled=true; rs.textContent='بيفتح…';
     api('examreset',{row:x3.row},function(r){
-      rs.disabled=false; rs.textContent='افتح الامتحان تاني';
+      rs.disabled=false; rs.textContent='افتح الامتحان تاني'; rs.style.background=''; rs.style.color='';
       if(!r||r.error){ if(msgEl3){ msgEl3.textContent=(r&&r.error)?r.error:'مشكلة في النت، جرّب تاني'; msgEl3.className='msg exResetMsg err'; } return; }
       if(r.queued){ if(msgEl3){ msgEl3.textContent='اتسجل على الجهاز، هيتزامن أول ما النت يرجع'; msgEl3.className='msg exResetMsg'; } return; }
       if(msgEl3){ msgEl3.textContent='اتلغت المحاولة — الطالب يقدر يفتح الامتحان تاني'; msgEl3.className='msg exResetMsg'; }
@@ -2322,11 +2322,11 @@ if($('exsList')) $('exsList').addEventListener('click',function(e){
     var card3=dl.closest('.scard'); if(!card3) return;
     var srow=parseInt(card3.getAttribute('data-srow'),10); if(!srow) return;
     if(!dl.getAttribute('data-armed')){
-      dl.setAttribute('data-armed','1'); dl.textContent='متأكد؟ اضغط تاني للحذف';
-      setTimeout(function(){ if(dl.isConnected){ dl.removeAttribute('data-armed'); dl.textContent='حذف'; } },6000);
+      dl.setAttribute('data-armed','1'); dl.textContent='متأكد؟ اضغط تاني للحذف'; dl.style.background='#b91c1c'; dl.style.color='#fff';
+      setTimeout(function(){ if(dl.isConnected){ dl.removeAttribute('data-armed'); dl.textContent='حذف'; dl.style.background=''; dl.style.color=''; } },60000);
       return;
     }
-    dl.removeAttribute('data-armed');
+    dl.removeAttribute('data-armed'); dl.style.background=''; dl.style.color='';
     dl.disabled=true;
     api('examdelsettings',{row:srow},function(r){
       dl.disabled=false;
