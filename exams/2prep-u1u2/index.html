@@ -78,7 +78,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
 
   <!-- ======= الامتحان ======= -->
   <section id="examView" class="hide">
-    <div class="timerbar"><span id="progLbl">سؤال ١ من ٧</span><span class="t" id="timerLbl">120:00</span></div>
+    <div class="timerbar"><span id="progLbl">الأسئلة ١–١٠ من ٨٠</span><span class="t" id="timerLbl">60:00</span></div>
     <div class="warn hide" id="switchWarn"></div>
     <h2 class="sec" id="secTitle"></h2>
     <div class="card" id="qBox"></div>
@@ -198,7 +198,9 @@ function onSwitch(){
 /* ---------- عرض الأسئلة (سؤال واحد على الشاشة) ---------- */
 function renderSection(){
   var sec = S.sections[S.i];
-  $('progLbl').textContent = 'سؤال ' + ar(S.i + 1) + ' من ' + ar(S.sections.length);
+  var _before = 0, _total = 0;
+  S.sections.forEach(function(_s, _k){ _total += _s.items.length; if (_k < S.i) _before += _s.items.length; });
+  $('progLbl').textContent = 'الأسئلة ' + ar(_before + 1) + '–' + ar(_before + S.sections[S.i].items.length) + ' من ' + ar(_total);
   $('secTitle').textContent = 'السؤال ' + (sec.n ? ar(sec.n) : ar(S.i + 1)) + ' — ' + sec.title + '  (' + ar(sec.marks) + ' درجات)';
   var h = '';
   if (sec.intro) h += '<p style="margin-top:0;line-height:1.8">' + esc(sec.intro) + '</p>';
