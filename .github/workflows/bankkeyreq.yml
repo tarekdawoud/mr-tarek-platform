@@ -1,0 +1,21 @@
+name: bank sec1 u34 key request
+on:
+  push:
+    paths:
+      - '.github/workflows/bankkeyreq.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix
+        run: |
+          echo 'Ck9MRCA9ICc8YSBocmVmPSJodHRwczovL2RyaXZlLmdvb2dsZS5jb20vZmlsZS9kLzFDSnZJNUlaOWFUbGZDSURGVUtiekF1SmJSQkVwSXVwMS92aWV3IiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+2YXZgdiq2KfYrSDYp9mE2KXYrNin2KjYqSAo2YTZhNmF2K/Ysdiz2YrZhik8L2E+JwpORVcgPSAnPGEgaHJlZj0iLi4vc2tpbGxzL2tleS5odG1sP3Q9JUQ5JTg1JUQ5JTgxJUQ4JUFBJUQ4JUE3JUQ4JUFEJTIwJUQ5JTg1JUQ4JUIxJUQ4JUE3JUQ4JUFDJUQ4JUI5JUQ4JUE5JTIwJUQ4JUE3JUQ5JTg0JUQ5JTg4JUQ4JUFEJUQ4JUFGJUQ4JUE3JUQ4JUFBJTIwJUQ5JUEzJTJCJUQ5JUE0JTIwJUUyJTgwJTk0JTIwJUQ4JUE3JUQ5JTg0JUQ4JUI1JUQ5JTgxJTIwJUQ4JUE3JUQ5JTg0JUQ4JUEzJUQ5JTg4JUQ5JTg0JTIwJUQ4JUE3JUQ5JTg0JUQ4JUFCJUQ4JUE3JUQ5JTg2JUQ5JTg4JUQ5JThBJTIwJUUyJTgwJTk0JTIwJUQ4JUI5JUQ4JUE3JUQ5JTg1JnNyYz0lRDglQTglRDklODYlRDklODMlMjAlRDglQTclRDklODQlRDglQTMlRDglQjMlRDglQTYlRDklODQlRDglQTkiPtmF2YHYqtin2K0g2KfZhNil2KzYp9io2Kk8L2E+JwpwID0gJ2JhbmsvaW5kZXguaHRtbCcKcyA9IG9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmlmIE9MRCBub3QgaW4gczoKICAgIGlmIE5FVyBpbiBzOgogICAgICAgIHByaW50KCdhbHJlYWR5IGRvbmUnKTsgcmFpc2UgU3lzdGVtRXhpdCgwKQogICAgcmFpc2UgU3lzdGVtRXhpdCgnYW5jaG9yIG1pc3NpbmcnKQpzID0gcy5yZXBsYWNlKE9MRCwgTkVXLCAxKQpvcGVuKHAsICd3JywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUocykKcHJpbnQoJ2tleSBsaW5rIHN3aXRjaGVkIHRvIHJlcXVlc3QgZm9ybScpCg==' | base64 -d > /tmp/k.py
+          python3 /tmp/k.py
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          git commit -m "bank: key button uses request form for 1st secondary units 3+4" || echo "no changes"
+          git push
