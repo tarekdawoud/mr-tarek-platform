@@ -2192,12 +2192,17 @@ function exRenderDet_(card,x){
   h+='</div>';
   body.innerHTML=h;
 }
+function exLabel_(id){
+  var v=String(id||''), m=v.match(/^3prep-u([0-9]+)u([0-9]+)-model([0-9]+)$/);
+  if(m) return v+' — ٣ إعدادي · وحدة '+m[1]+'-'+m[2]+' · نموذج '+m[3];
+  return v;
+}
 function exReport_(){
   var L=S.exams||[], box=$('exRep'); if(!box) return;
   if(!L.length){ box.innerHTML='<div class="empty">لسه مفيش محاولات مسجلة.</div>'; box.classList.remove('hide'); return; }
   var by={}, order=[];
   for(var i=0;i<L.length;i++){
-    var x=L[i], k=x.ex||'من غير امتحان محدد';
+    var x=L[i], k=x.exam||x.ex||'من غير امتحان محدد';
     if(!by[k]){ by[k]={rows:[],max:exMax_(x)}; order.push(k); }
     if(!by[k].max) by[k].max=exMax_(x);
     by[k].rows.push(x);
@@ -2217,7 +2222,7 @@ function exReport_(){
     for(var d=0;d<done.length;d++){ var v=Number(exTot_(done[d]))||0; sum+=v; if(hi===null||v>hi) hi=v; if(lo===null||v<lo) lo=v; }
     var avg=done.length?Math.round(sum*100/done.length)/100:null;
     h+='<div class="card" style="margin:10px 0">'
-      +'<div class="nm" style="font-size:15px">'+esc(exId)+'</div>'
+      +'<div class="nm" style="font-size:15px">'+esc(exLabel_(exId))+'</div>'
       +'<div class="mt">الدرجة النهائية: <b>'+esc(String(mx||'—'))+'</b> · سلّموا: <b>'+done.length+'</b> · لسه شغالين: '+pend.length+' · ملغي: '+canc.length+'</div>'
       +(done.length?('<div class="mt">المتوسط: <b>'+avg+'</b> · أعلى: <b>'+hi+'</b> · أقل: <b>'+lo+'</b></div>'):'')
       +'<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="width:100%;min-width:520px;border-collapse:collapse;margin-top:8px;font-size:13px">'
