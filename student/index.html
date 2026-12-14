@@ -36,6 +36,15 @@ a{color:#12355b}
 .exm a{display:inline-block;margin-top:8px;background:#12355b;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px}
 .grp{margin-bottom:12px}
 .grp .gt{font-weight:bold;color:#12355b;font-size:14px;margin-bottom:2px}
+.pill{display:inline-block;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:bold}
+.pill.ok{background:#e2f4e5;color:#1b8a3a}
+.pill.warn{background:#fdf3dc;color:#8a5b00}
+.pill.bad{background:#fde8e6;color:#b71c1c}
+.pill.mut{background:#eef1f6;color:#5b6b85}
+a.btn{display:inline-block;margin-top:8px;background:#1b8a3a;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:bold}
+.score{font-size:15px}
+.score b{color:#12355b}
+.qlink{display:block;text-decoration:none;background:#eaf1fb;color:#12355b;border-radius:10px;padding:12px;font-weight:bold;margin-bottom:8px}
 .hide{display:none}
 </style><link rel="stylesheet" href="/ui.css?v=3">
 </head><body>
@@ -56,11 +65,13 @@ a{color:#12355b}
       <div class="chips" id="chips"></div>
       <a href="https://tarekdawoud.github.io/mr-tarek-parents/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px;padding:13px;font-size:17px;background:#1b4d7f;color:#fff;border-radius:10px;font-weight:bold">تطبيق متابعة أولياء الأمور</a>
     </div>
+    <div id="qlinks" class="card hide"><h2>🔗 روابط سريعة</h2><div id="qlinksBody"></div></div>
     <nav class="tabs" id="tabs">
       <button class="tab on" data-p="att">🗓️ الحضور</button>
       <button class="tab" data-p="abs">🚫 الغياب</button>
       <button class="tab" data-p="rep">📊 التقرير</button>
       <button class="tab" data-p="exm">📝 الامتحانات</button>
+      <button class="tab" data-p="eex">⚡ الإلكترونية</button>
       <button class="tab" data-p="hw">📚 الواجبات</button>
       <button class="tab" data-p="fil">📁 الملفات</button>
     </nav>
@@ -69,6 +80,7 @@ a{color:#12355b}
       <div class="pane" id="p-abs"></div>
       <div class="pane" id="p-rep"></div>
       <div class="pane" id="p-exm"></div>
+      <div class="pane" id="p-eex"></div>
       <div class="pane" id="p-hw"></div>
       <div class="pane" id="p-fil"></div>
     </div>
@@ -85,7 +97,7 @@ function api1(code,cb){
   function fin(d){ if(done) return; done=true; try{ delete window[name] }catch(e){ window[name]=null } if(sc.parentNode) sc.parentNode.removeChild(sc); cb(d) }
   window[name]=function(d){ fin(d||{error:'مفيش رد من السيرفر'}) };
   sc.onerror=function(){ fin(null) };
-  sc.src=API+'?api=1&id='+encodeURIComponent('st'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(code)+'&callback='+name;
+  sc.src=API+'?api=1&act=studentdash&id='+encodeURIComponent('st'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(code)+'&callback='+name;
   document.body.appendChild(sc);
   setTimeout(function(){ fin(null) },45000);
 }
@@ -129,6 +141,14 @@ function show(d){
   if(d.att.absent) ch.push('<span class="chip">غياب: '+esc(d.att.absent)+'</span>');
   if(d.grades.rating) ch.push('<span class="chip">التقدير: '+esc(d.grades.rating)+'</span>');
   document.getElementById('chips').innerHTML=ch.join('');
+  var ql=d.links||[];
+  if(ql.length){
+    var qh='';
+    for(var li=0;li<ql.length;li++) qh+='<a class="qlink" href="'+esc(ql[li].u)+'" target="_blank">'+esc(ql[li].t)+' ←</a>';
+    qh+='<a class="qlink" href="/" style="background:#fdf3dc;color:#8a5b00">↩ الصفحة الرئيسية</a>';
+    document.getElementById('qlinksBody').innerHTML=qh;
+    document.getElementById('qlinks').classList.remove('hide');
+  }
   var p=[], a=[];
   for(var i=0;i<d.att.sessions.length;i++){
     var s=d.att.sessions[i];
@@ -155,6 +175,52 @@ function show(d){
     e+='<div class="exm"><div class="t">'+esc(x.t||'امتحان')+'</div>'+(x.n?'<div class="small">'+esc(x.n)+'</div>':'')+(x.u?'<a href="'+esc(x.u)+'" target="_blank">افتح الامتحان</a>':'<div class="small">اللينك هيوصلك من المستر</div>')+'</div>';
   }
   document.getElementById('p-exm').innerHTML='<div class="card"><h2>الامتحانات المطلوبة منك</h2>'+(e||'<div class="empty">مفيش امتحانات مطلوبة حالياً</div>')+'</div>';
+  /* الامتحانات الإلكترونية: المتاحة لصفك + نتائج محاولاتك */
+  var ex2='';
+  var oe=d.openExams||[];
+  if(oe.length){
+    ex2+='<div class="card"><h2>الامتحانات الإلكترونية المتاحة</h2>';
+    for(var ei=0;ei<oe.length;ei++){
+      var o=oe[ei];
+      ex2+='<div class="exm"><div class="t">'+esc(o.title)+'</div>';
+      var meta=[];
+      if(o.mins!=null) meta.push('الوقت: '+esc(o.mins)+' دقيقة');
+      if(o.maxsw!=null) meta.push('الخروج المسموح: '+esc(o.maxsw));
+      if(o.from||o.to){ var win='متاح '; if(o.from) win+='من '+String(o.from).replace('T',' '); if(o.to) win+=' لحد '+String(o.to).replace('T',' '); meta.push(win); }
+      if(meta.length) ex2+='<div class="small">'+meta.join(' • ')+'</div>';
+      if(o.canStart){ ex2+='<a class="btn" href="'+esc(o.url)+'" target="_blank">ابدأ الامتحان ←</a>'; }
+      else if(o.attempt==='submitted'){ ex2+='<div style="margin-top:8px"><span class="pill ok">تم التسليم ✓</span></div>'; }
+      else if(o.attempt==='started'){ ex2+='<div style="margin-top:8px"><span class="pill warn">بدأت محاولة ولم تُسلَّم — تواصل مع المستر لإعادة فتحها</span></div>'; }
+      else if(!o.open){ ex2+='<div style="margin-top:8px"><span class="pill mut">مغلق حالياً</span></div>'; }
+      ex2+='</div>';
+    }
+    ex2+='</div>';
+  }
+  var er=d.eresults||[];
+  ex2+='<div class="card"><h2>نتائجك في الامتحانات الإلكترونية</h2>';
+  if(!er.length){ ex2+='<div class="empty">لسه مفيش محاولات مسجلة</div>'; }
+  for(var ri=0;ri<er.length;ri++){
+    var r=er[ri];
+    var st=r.status==='submitted'?'<span class="pill ok">تم التسليم</span>':(r.status==='started'?'<span class="pill warn">جارية — لم تُسلَّم</span>':(r.status==='ملغي'?'<span class="pill bad">ملغاة</span>':'<span class="pill mut">'+esc(r.status)+'</span>'));
+    ex2+='<div class="exm"><div class="t">'+esc(r.title||r.exam)+'</div>';
+    ex2+='<div style="margin:4px 0">'+st+'</div>';
+    var sc2=[];
+    if(r.auto!==''&&r.auto!=null) sc2.push('الآلي: <b>'+esc(r.auto)+'</b>');
+    if(r.total!==''&&r.total!=null) sc2.push('المجموع: <b>'+esc(r.total)+'</b>');
+    else if(r.status==='submitted') sc2.push('المجموع: بانتظار تصحيح الكتابة');
+    if(sc2.length) ex2+='<div class="score">'+sc2.join(' • ')+'</div>';
+    var dt=r.submit||r.start;
+    if(dt) ex2+='<div class="small">'+esc(dt)+'</div>';
+    var secKeys=Object.keys(r.secs||{}).sort();
+    if(secKeys.length){
+      var secTxt=[];
+      for(var si=0;si<secKeys.length;si++){ var sq=r.secs[secKeys[si]]; secTxt.push(esc(secKeys[si].toUpperCase())+' '+esc(sq.got)+'/'+esc(sq.max)); }
+      ex2+='<div class="small" style="margin-top:4px">'+secTxt.join(' • ')+'</div>';
+    }
+    ex2+='</div>';
+  }
+  ex2+='</div>';
+  document.getElementById('p-eex').innerHTML=ex2;
   var w='';
   for(var q=0;q<d.hw.length;q++){
     var h=d.hw[q];
