@@ -2214,7 +2214,7 @@ function exReport_(){
     }
     done.sort(function(a,b){ return (Number(b.total)||0)-(Number(a.total)||0) });
     var sum=0, hi=null, lo=null;
-    for(var d=0;d<done.length;d++){ var v=Number(done[d].total)||0; sum+=v; if(hi===null||v>hi) hi=v; if(lo===null||v<lo) lo=v; }
+    for(var d=0;d<done.length;d++){ var v=Number(exTot_(done[d]))||0; sum+=v; if(hi===null||v>hi) hi=v; if(lo===null||v<lo) lo=v; }
     var avg=done.length?Math.round(sum*100/done.length)/100:null;
     h+='<div class="card" style="margin:10px 0">'
       +'<div class="nm" style="font-size:15px">'+esc(exId)+'</div>'
