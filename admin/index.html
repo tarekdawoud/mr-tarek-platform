@@ -165,6 +165,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
 .pfL{color:#7b8a9d}
 .pfV{font-weight:bold;text-align:left;direction:ltr}
 #stList .nm{cursor:pointer}
+.frac{margin:6px 0 4px;font-size:30px;font-weight:900;color:#1d4e89;line-height:1.1}
+.frac b{font-size:34px}
+.frac .pc{font-size:15px;color:#0f7b57;font-weight:800;background:#e8f6ef;border-radius:20px;padding:2px 10px;margin-right:6px}
 </style><link rel="stylesheet" href="/ui.css?v=3">
 </head><body>
 
@@ -310,8 +313,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
   <!-- ===== exam results ===== -->
   <section id="vExams" class="hide">
     <div class="shead"><button class="icbtn" id="exBack">&#8250;</button><div class="ttl">نتائج الامتحانات</div><span style="width:42px"></span></div>
-    <div style="margin:10px 0"><button class="btn alt" id="exGoSettings">&#9881; إعدادات الامتحان</button></div>
+    <div style="margin:10px 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" id="exGoSettings">&#9881; إعدادات الامتحان</button><button class="btn alt" id="exGoReport">&#128202; تقرير الامتحانات</button></div>
     <div class="msg" id="exMsg"></div>
+    <div id="exRep" class="hide"></div>
     <div id="exList"><div class="empty">بيجيب النتائج…</div></div>
   </section>
 
@@ -508,7 +512,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
 
 <script>
 (function(){
-var API='https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec';
+var API='https://script.google.com/macros/s/AKfycbyHoAlk7g6wHxHkSyVE21bxjIE1tL0xh-dNs1X_Cyz-lFQhlewe-IgzFI0m8wYKSzPHBw/exec';
 var PAGE='https://tarekdawoud.github.io/mr-tarek-hasti-student/';
 var S={token:'',name:'',role:'',meta:null,cur:null,groupCodes:[]};
 var $=function(id){return document.getElementById(id)};
@@ -2084,6 +2088,18 @@ function exDevTxt_(d){
   return {sum:sum,raw:ua};
 }
 function exDur_(s){ var n=parseFloat(String(s||'').replace(/[^\d.\-]/g,'')); if(isNaN(n)||n<0) return '—'; var m=Math.floor(n/60), ss=Math.round(n%60); return m+' دقيقة'+(ss?' '+ss+' ث':''); }
+var EX_MAX={'3prep-u1u2-model1':30,'sec1-u1u2-model1':25,'bac2-unit4-model1':25,'2sec-azhar-u1u2-model3':20};
+function exMax_(x){
+  var mx=0;
+  if(x&&x.secs){ for(var k in x.secs){ if(Object.prototype.hasOwnProperty.call(x.secs,k)) mx+=Number(x.secs[k].max||0); } }
+  if(!mx&&x&&EX_MAX[x.ex]) mx=EX_MAX[x.ex];
+  return mx||0;
+}
+function exPct_(tot,mx){
+  var t=parseFloat(String(tot==null?'':tot).replace(/[^0-9.\-]/g,''));
+  if(!mx||isNaN(t)) return null;
+  return Math.round(t*100/mx);
+}
 function loadExams(){
   var gs=$('exGoSettings'); if(gs) gs.style.display=(S.role==='admin')?'':'none';
   $('exList').innerHTML='<div class="empty">بيجيب النتائج…</div>'; say('exMsg','');
@@ -2095,16 +2111,19 @@ function loadExams(){
     for(var i=0;i<L.length;i++){
       var x=L[i];
       var tot=(x.total===''||x.total==null)?'—':x.total;
+      var mx=exMax_(x), pct=exPct_(x.total,mx);
       h+='<div class="scard" data-row="'+x.row+'">'
         +'<div class="top"><div class="av">&#128203;</div><div style="flex:1">'
         +'<div class="nm">'+esc(x.name)+'</div>'
         +'<div class="mt">الكود: '+esc(String(x.code||'—'))+'</div>'
         +'<div class="mt">'+esc(x.grade)+' · '+esc(x.group)+'</div>'
         +'<div class="mt">'+esc(x.start||x.submit||'')+'</div>'
-        +'<div class="mt">آلي: <b>'+esc(String(x.auto))+' / ١٥</b> · المجموع: <b>'+esc(String(tot))+' / ٢٠</b></div>'
+        +'<div class="frac"><b>'+esc(String(tot))+'</b> / '+esc(String(mx||'—'))+(pct==null?'':' <span class="pc">'+pct+'٪</span>')+'</div>'
+        +'<div class="mt">آلي: '+esc(String(x.auto))+(mx?' / '+esc(String(mx)):'')+((x.pending&&Number(x.pending)>0)?' · انتظار تصحيح: '+esc(String(x.pending)):'')+'</div>'
         +'<div class="mt">الخروج: '+esc(String(x.sw))+' مرات · المدة: '+exDur_(x.dur)+(x.late==='نعم'?' · متأخر':'')+(x.status==='started'?' · لسه مخلصش':'')+(x.status==='ملغي'?' · <span style="color:#999">ملغي</span>':'')+'</div>'
         +'</div></div>'
-        +'<div class="sq"><button class="exDet" style="background:#eef3fa;color:#1d4e89;border:0;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;font-family:inherit">التفاصيل والتصحيح</button></div>'
+        +'<div class="sq"><button class="exDet" style="background:#eef3fa;color:#1d4e89;border:0;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;font-family:inherit">التفاصيل والتصحيح</button>'
+        +'<button class="exDel" style="background:#fdecea;color:#b3261e;border:0;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;font-family:inherit;margin-top:6px">حذف من النتائج</button></div>'
         +'<div class="exBody hide"></div>'
         +'</div>';
     }
@@ -2164,6 +2183,54 @@ function exRenderDet_(card,x){
   h+='</div>';
   body.innerHTML=h;
 }
+function exReport_(){
+  var L=S.exams||[], box=$('exRep'); if(!box) return;
+  if(!L.length){ box.innerHTML='<div class="empty">لسه مفيش محاولات مسجلة.</div>'; box.classList.remove('hide'); return; }
+  var by={}, order=[];
+  for(var i=0;i<L.length;i++){
+    var x=L[i], k=x.ex||'—';
+    if(!by[k]){ by[k]={rows:[],max:exMax_(x)}; order.push(k); }
+    if(!by[k].max) by[k].max=exMax_(x);
+    by[k].rows.push(x);
+  }
+  var h='';
+  for(var q=0;q<order.length;q++){
+    var exId=order[q], g=by[exId], rows=g.rows.slice(), mx=g.max||0;
+    var done=[], pend=[], canc=[];
+    for(var r=0;r<rows.length;r++){
+      var st=rows[r].status;
+      if(st==='submitted') done.push(rows[r]);
+      else if(st==='started') pend.push(rows[r]);
+      else canc.push(rows[r]);
+    }
+    done.sort(function(a,b){ return (Number(b.total)||0)-(Number(a.total)||0) });
+    var sum=0, hi=null, lo=null;
+    for(var d=0;d<done.length;d++){ var v=Number(done[d].total)||0; sum+=v; if(hi===null||v>hi) hi=v; if(lo===null||v<lo) lo=v; }
+    var avg=done.length?Math.round(sum*100/done.length)/100:null;
+    h+='<div class="card" style="margin:10px 0">'
+      +'<div class="nm" style="font-size:15px">'+esc(exId)+'</div>'
+      +'<div class="mt">الدرجة النهائية: <b>'+esc(String(mx||'—'))+'</b> · سلّموا: <b>'+done.length+'</b> · لسه شغالين: '+pend.length+' · ملغي: '+canc.length+'</div>'
+      +(done.length?('<div class="mt">المتوسط: <b>'+avg+'</b> · أعلى: <b>'+hi+'</b> · أقل: <b>'+lo+'</b></div>'):'')
+      +'<table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px">'
+      +'<tr style="color:#1d4e89"><th style="text-align:right;padding:6px">#</th><th style="text-align:right;padding:6px">الطالب</th><th style="text-align:right;padding:6px">الكود</th><th style="text-align:right;padding:6px">الدرجة</th><th style="text-align:right;padding:6px">النسبة</th><th style="text-align:right;padding:6px">المدة</th><th style="text-align:right;padding:6px">الحالة</th></tr>';
+    var all=done.concat(pend).concat(canc);
+    for(var z=0;z<all.length;z++){
+      var y=all[z], pc=exPct_(y.total,mx);
+      var stat=(y.status==='submitted'?'سلّم':(y.status==='started'?'لسه شغال':'ملغي'));
+      h+='<tr style="border-top:1px solid #eef2f7"><td style="padding:6px">'+(z+1)+'</td><td style="padding:6px">'+esc(y.name)+'</td><td style="padding:6px">'+esc(String(y.code||''))+'</td>'
+        +'<td style="padding:6px"><b>'+esc(String(y.total===''?'—':y.total))+' / '+esc(String(mx||'—'))+'</b></td>'
+        +'<td style="padding:6px">'+(pc==null?'—':pc+'٪')+'</td><td style="padding:6px">'+exDur_(y.dur)+'</td><td style="padding:6px">'+stat+'</td></tr>';
+    }
+    h+='</table></div>';
+  }
+  box.innerHTML=h;
+  box.classList.remove('hide');
+}
+if($('exGoReport')) $('exGoReport').addEventListener('click',function(){
+  var b=$('exRep');
+  if(b&&!b.classList.contains('hide')){ b.classList.add('hide'); return; }
+  loadExams(); setTimeout(exReport_,500);
+});
 if($('exList')) $('exList').addEventListener('click',function(e){
   var d=e.target.closest?e.target.closest('.exDet'):null;
   if(d){
@@ -2172,6 +2239,19 @@ if($('exList')) $('exList').addEventListener('click',function(e){
     var body=card.querySelector('.exBody');
     if(body.classList.contains('hide')){ exRenderDet_(card,x); body.classList.remove('hide'); d.textContent='إخفاء التفاصيل'; }
     else { body.classList.add('hide'); d.textContent='التفاصيل والتصحيح'; }
+    return;
+  }
+  var dl=e.target.closest?e.target.closest('.exDel'):null;
+  if(dl){
+    var cardD=dl.closest('.scard'); if(!cardD) return;
+    var xD=exFind_(cardD.getAttribute('data-row')); if(!xD) return;
+    if(!xD._arm || (Date.now()-xD._arm)>15000){ xD._arm=Date.now(); dl.textContent='اضغط تاني للتأكيد'; return; }
+    xD._arm=0; dl.disabled=true; dl.textContent='بيحذف…';
+    api('examdelete',{row:xD.row,code:xD.code},function(r){
+      if(!r||r.error){ dl.disabled=false; dl.textContent='حذف من النتائج'; say('exMsg',(r&&r.error)?r.error:'مشكلة في النت، جرّب تاني','err'); return; }
+      say('exMsg','اتحذفت نتيجة '+(r.name||'')+' — الشيت الأساسي زي ما هو');
+      loadExams();
+    });
     return;
   }
   var sv=e.target.closest?e.target.closest('.exSave'):null;
