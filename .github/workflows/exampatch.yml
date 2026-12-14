@@ -1,0 +1,19 @@
+name: patch 2nd prep exam progress label
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch exam page
+        run: |
+          echo 'IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KaW1wb3J0IGlvCnAgPSAnZXhhbXMvMnByZXAtdTF1Mi9pbmRleC5odG1sJwpzID0gaW8ub3BlbihwLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKbzEgPSB1JzxzcGFuIGlkPSJwcm9nTGJsIj5cdTA2MzNcdTA2MjRcdTA2MjdcdTA2NDQgXHUwNjYxIFx1MDY0NVx1MDY0NiBcdTA2Njc8L3NwYW4+PHNwYW4gY2xhc3M9InQiIGlkPSJ0aW1lckxibCI+MTIwOjAwPC9zcGFuPicKbjEgPSB1JzxzcGFuIGlkPSJwcm9nTGJsIj5cdTA2MjdcdTA2NDRcdTA2MjNcdTA2MzNcdTA2MjZcdTA2NDRcdTA2MjkgXHUwNjYxXHUyMDEzXHUwNjYxXHUwNjYwIFx1MDY0NVx1MDY0NiBcdTA2NjhcdTA2NjA8L3NwYW4+PHNwYW4gY2xhc3M9InQiIGlkPSJ0aW1lckxibCI+NjA6MDA8L3NwYW4+JwppZiBvMSBpbiBzOgogICAgcyA9IHMucmVwbGFjZShvMSwgbjEsIDEpCm8yID0gdSIgICQoJ3Byb2dMYmwnKS50ZXh0Q29udGVudCA9ICdcdTA2MzNcdTA2MjRcdTA2MjdcdTA2NDQgJyArIGFyKFMuaSArIDEpICsgJyBcdTA2NDVcdTA2NDYgJyArIGFyKFMuc2VjdGlvbnMubGVuZ3RoKTsiCm4yID0gKHUiICB2YXIgX2JlZm9yZSA9IDAsIF90b3RhbCA9IDA7XG4iCiAgICAgIHUiICBTLnNlY3Rpb25zLmZvckVhY2goZnVuY3Rpb24oX3MsIF9rKXsgX3RvdGFsICs9IF9zLml0ZW1zLmxlbmd0aDsgaWYgKF9rIDwgUy5pKSBfYmVmb3JlICs9IF9zLml0ZW1zLmxlbmd0aDsgfSk7XG4iCiAgICAgIHUiICAkKCdwcm9nTGJsJykudGV4dENvbnRlbnQgPSAnXHUwNjI3XHUwNjQ0XHUwNjIzXHUwNjMzXHUwNjI2XHUwNjQ0XHUwNjI5ICcgKyBhcihfYmVmb3JlICsgMSkgKyAnXHUyMDEzJyArIGFyKF9iZWZvcmUgKyBTLnNlY3Rpb25zW1MuaV0uaXRlbXMubGVuZ3RoKSArICcgXHUwNjQ1XHUwNjQ2ICcgKyBhcihfdG90YWwpOyIpCmlmIG8yIGluIHM6CiAgICBzID0gcy5yZXBsYWNlKG8yLCBuMiwgMSkKaW8ub3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnByaW50KCdwYXRjaGVkJywgbGVuKHMpLCAnX2JlZm9yZScgaW4gcykK' | base64 -d > /tmp/ep.py
+          python3 /tmp/ep.py
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add exams/2prep-u1u2/index.html
+          git commit -m "exam page: show question range (الأسئلة ١–١٠ من ٨٠) and 60:00 placeholder" || echo "no changes"
+          git push
