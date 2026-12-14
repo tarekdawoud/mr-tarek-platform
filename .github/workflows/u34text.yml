@@ -1,0 +1,21 @@
+name: u3u4 exam text 100
+on:
+  push:
+    paths:
+      - '.github/workflows/u34text.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix text
+        run: |
+          echo 'CmltcG9ydCBpbwpkZWYgZml4KHBhdGgsIHBhaXJzKToKICAgIHMgPSBvcGVuKHBhdGgsIGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQogICAgZm9yIGEsIGIgaW4gcGFpcnM6CiAgICAgICAgaWYgYiBpbiBzOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGlmIGEgbm90IGluIHM6CiAgICAgICAgICAgIHJhaXNlIFN5c3RlbUV4aXQoJ2FuY2hvciBtaXNzaW5nIGluICVzOiAlcicgJSAocGF0aCwgYSkpCiAgICAgICAgcyA9IHMucmVwbGFjZShhLCBiKQogICAgb3BlbihwYXRoLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCiAgICBwcmludCgndXBkYXRlZCcsIHBhdGgpCgpmb3IgcCBpbiAoJ2V4YW1zLzNwcmVwLXUzdTQvaW5kZXguaHRtbCcsICdleGFtcy9zZWMxLXUzdTQvaW5kZXguaHRtbCcpOgogICAgZml4KHAsIFsKICAgICAgICAoJ9in2YTYstmF2YY6PC9iPiDZptmgINiv2YLZitmC2KkgKNiz2KfYudipKSDigJQg2YrYqNiv2KMg2KfZhNi52K/Zkdin2K8g2YHZiNixINin2YTYr9iu2YjZhC4nLCAn2KfZhNiy2YXZhjo8L2I+INmp2aAg2K/ZgtmK2YLYqSDigJQg2YrYqNiv2KMg2KfZhNi52K/Zkdin2K8g2YHZiNixINin2YTYr9iu2YjZhC4nKSwKICAgICAgICAoJ9in2YTYr9ix2KzYqTo8L2I+INmm2aAg2K/Ysdis2KknLCAn2KfZhNiv2LHYrNipOjwvYj4g2aHZoNmgINiv2LHYrNipJyksCiAgICAgICAgKCdpZD0idGltZXJMYmwiPjYwOjAwJywgJ2lkPSJ0aW1lckxibCI+OTA6MDAnKSwKICAgIF0pCgpmaXgoJ2luZGV4Lmh0bWwnLCBbCiAgICAoJ9iq2LXYrdmK2K0g2LDYp9iq2Yog2YHZiNix2Yogwrcg2abZoCDYr9mC2YrZgtipIMK3INmm2aAg2LPYpNin2YQgwrcg2YXYrdin2YjZhNipINmI2KfYrdiv2Kkg2KjYp9mE2YPZiNivINin2YTYtNiu2LXZiicsCiAgICAgJ9iq2LXYrdmK2K0g2LDYp9iq2Yog2YHZiNix2Yogwrcg2anZoCDYr9mC2YrZgtipIMK3INmh2aDZoCDYs9ik2KfZhCDCtyDZhdit2KfZiNmE2Kkg2YjYp9it2K/YqSDYqNin2YTZg9mI2K8g2KfZhNi02K7YtdmKJyksCl0pCg==' | base64 -d > /tmp/f.py
+          python3 /tmp/f.py
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          git commit -m "u3u4 exams: 100 questions, 100 marks, 90 minutes (text)" || echo "no changes"
+          git push
