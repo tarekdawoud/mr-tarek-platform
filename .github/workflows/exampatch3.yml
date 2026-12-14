@@ -1,0 +1,19 @@
+name: patch 2nd prep exam section header
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch exam page
+        run: |
+          echo 'IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KaW1wb3J0IGlvCnAgPSAnZXhhbXMvMnByZXAtdTF1Mi9pbmRleC5odG1sJwpzID0gaW8ub3BlbihwLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKb2xkID0gdSIkKCdzZWNUaXRsZScpLnRleHRDb250ZW50ID0gJ1x1MDYyN1x1MDY0NFx1MDYyY1x1MDYzMlx1MDYyMSAnICsgKHNlYy5uID8gYXIoc2VjLm4pIDogYXIoUy5pICsgMSkpICsgJyBcdTIwMTQgJyArIHNlYy50aXRsZSArICcgICgnICsgYXIoc2VjLm1hcmtzKSArICcgXHUwNjJmXHUwNjMxXHUwNjJjXHUwNjI3XHUwNjJhKSc7IgpuZXcgPSB1IiQoJ3NlY1RpdGxlJykudGV4dENvbnRlbnQgPSBzZWMudGl0bGUgKyAnICAoJyArIGFyKHNlYy5tYXJrcykgKyAnIFx1MDYyZlx1MDYzMVx1MDYyY1x1MDYyN1x1MDYyYSknOyIKaWYgb2xkIGluIHM6CiAgICBzID0gcy5yZXBsYWNlKG9sZCwgbmV3LCAxKQppby5vcGVuKHAsICd3JywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUocykKcHJpbnQoJ2RvbmUnLCBuZXcgaW4gcykK' | base64 -d > /tmp/ep3.py
+          python3 /tmp/ep3.py
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add exams/2prep-u1u2/index.html
+          git commit -m "exam page: section header shows the group title only" || echo "no changes"
+          git push
