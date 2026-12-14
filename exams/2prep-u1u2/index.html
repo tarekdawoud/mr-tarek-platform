@@ -201,7 +201,7 @@ function renderSection(){
   var _before = 0, _total = 0;
   S.sections.forEach(function(_s, _k){ _total += _s.items.length; if (_k < S.i) _before += _s.items.length; });
   $('progLbl').textContent = 'الأسئلة ' + ar(_before + 1) + '–' + ar(_before + S.sections[S.i].items.length) + ' من ' + ar(_total);
-  $('secTitle').textContent = 'الجزء ' + (sec.n ? ar(sec.n) : ar(S.i + 1)) + ' — ' + sec.title + '  (' + ar(sec.marks) + ' درجات)';
+  $('secTitle').textContent = sec.title + '  (' + ar(sec.marks) + ' درجات)';
   var h = '';
   if (sec.intro) h += '<p style="margin-top:0;line-height:1.8">' + esc(sec.intro) + '</p>';
   if (sec.passage) h += '<div class="passage">' + esc(sec.passage) + '</div>';
