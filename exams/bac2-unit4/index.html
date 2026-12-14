@@ -67,7 +67,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
       <div class="msg" id="loginMsg"></div>
       <div class="rules">
         <b>الزمن:</b> ٦٠ دقيقة (ساعة) — يبدأ العدّاد فور الدخول.<br>
-        <b>الدرجة:</b> ٢٥ درجة — ٢٠ تصحيح آلي فوري، و٥ درجات (الكتابة) بانتظار تصحيح المعلم.<br>
+        <b>الدرجة:</b> ٢٥ درجة — تصحيح آلي فوري بالكامل (اختيار من متعدد).<br>
         <b>محاولة واحدة فقط</b> لكل طالب — لا يمكن إعادة الامتحان.<br>
         <b>سؤال واحد على الشاشة</b> ومن غير رجوع للأسئلة السابقة.<br>
         <b>الخروج من الصفحة أو تبديل التطبيق</b> يُحسب — بعد ٥ مرات يُسلَّم الامتحان تلقائيا.<br>
@@ -90,7 +90,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
   <section id="resultView" class="hide">
     <h2 class="sec">تم تسليم الامتحان</h2>
     <div class="card">
-      <div class="score"><span id="scoreNum">–</span><small>من ٢٠ (التصحيح الآلي)</small></div>
+      <div class="score"><span id="scoreNum">–</span><small>من ٢٥</small></div>
       <div class="msg ok" id="resMsg"></div>
       <table class="res" id="resTable"></table>
       <p class="note">باقي ٥ درجات (الكتابة) بانتظار تصحيح المعلم، وتُضاف لدرجتك بعد التصحيح.<br>الإجابات النموذجية لا تظهر قبل إغلاق الامتحان لجميع الطلاب.</p>
@@ -104,7 +104,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
 // ضع هنا رابط /exec الخاص بمشروع الامتحان بعد نشره (Apps Script → Deploy → Web app)
 // مثال: var API_URL = 'https://script.google.com/macros/s/<YOUR_DEPLOYMENT_ID>/exec';
 // ============================================================
-var API_URL = 'https://script.google.com/macros/s/AKfycbzOiy5WierUiDQMNih7VV8UF-FFRj_-JA0YMrSDmJA8dlA82AaG92Zm3ZAw6Q8EM0bEUA/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbztUMSRIETQ1DAcndTxpFOg9hjzQUOlSndOrAom5NAtf1_UkxteVWS6finC8rYNBB9V4g/exec';
 
 var MAX_SWITCHES = 5;
 var TIME_LIMIT_MIN = 120;
