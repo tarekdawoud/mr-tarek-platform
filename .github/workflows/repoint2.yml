@@ -1,0 +1,19 @@
+name: repoint pages allmcq
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch pages
+        run: |
+          echo 'UEFHRVMgPSBbKCdleGFtcy8zcHJlcC11MXUyL2luZGV4Lmh0bWwnLCAnQUtmeWNieVo1a1ludHlHTlRNb01GQnhkSmYtSGdFZXVzRzN6ZEdLbnhOYTN4dzh1ejdicnFpMmxUQkxKdzBuUmxYbXBGb25OSEEnLCAnQUtmeWNieTVzRTdLd3hueWVoZjcza0laZVRYTUxVTkhiV3h5aF96VU1BeWZaeFNIOEJLTHI0TGtOcXFlanJlZGtPUUhJdW1obUEnKSwgKCdleGFtcy9zZWMxLXUxdTIvaW5kZXguaHRtbCcsICdBS2Z5Y2J5X0RySm9KTi1FVXpKUWFZTU1xTVp5WC14VmhuSTFKQ2dqME5hWE1udGFKRmplcXgyQ1Nrd2NFY1FFcWRfcVVlWWMnLCAnQUtmeWNieXZhSXdiWXVIWDZXcUhtekdJUW83VVJCZkQzU0VWVW5QRFN5N09BeXgxcWFfeThqMTBodGVoNjU0eWRFY0ZzMHZVJyksICgnZXhhbXMvYmFjMi11bml0NC9pbmRleC5odG1sJywgJ0FLZnljYnp0VU1TUklFVFExREFjbmRUeHBGT2c5aGp6UVVPbFNuZE9yQW9tNU5BdGYxX1VreHRlVldTNmZpbkM4cllOQkI5VjRnJywgJ0FLZnljYnl0MEhhd21ic0FLVzdxS2p0bFRYMjd4bVBlaXpvODQ0blNYT01CN2s1Y3ZsdmxCaFlxdW1NMThURTZxbFZPaXJIeHlRJyksICgnZXhhbXMvMnNlYy1hemhhci11MXUyL2luZGV4Lmh0bWwnLCAnQUtmeWNieXZ6M05EUy1MTGIwR3lnX2Z4V09uT3UxdHpVMmoxREl4UjcxclBmZFQwbk9WQkpieG1UMEc4WE1HZkZYYU0wYnFfWFEnLCAnQUtmeWNieG5mNFpRaDJBY2NReWRCcEZwTl81WXk4OTVkTUpkbThZWnI3OFNVQWZLUkVXRmNGdnpqZ0g2WGRrY0ZMLW5feElaaVEnKV0KZm9yIHBhdGgsIG9sZCwgbmV3IGluIFBBR0VTOgogICAgcyA9IG9wZW4ocGF0aCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCiAgICBpZiBvbGQgbm90IGluIHM6CiAgICAgICAgcHJpbnQoJ1NLSVAnLCBwYXRoKTsgY29udGludWUKICAgIHMgPSBzLnJlcGxhY2Uob2xkLCBuZXcpCiAgICBvcGVuKHBhdGgsICd3JywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUocykKICAgIHByaW50KCdyZXBvaW50ZWQnLCBwYXRoKQo=' | base64 -d > /tmp/p3.py
+          python3 /tmp/p3.py
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add exams
+          git commit -m "repoint exam pages to all-mcq deployments" || echo "no changes"
+          git push
