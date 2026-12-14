@@ -2089,6 +2089,15 @@ function exDevTxt_(d){
 }
 function exDur_(s){ var n=parseFloat(String(s||'').replace(/[^\d.\-]/g,'')); if(isNaN(n)||n<0) return '—'; var m=Math.floor(n/60), ss=Math.round(n%60); return m+' دقيقة'+(ss?' '+ss+' ث':''); }
 var EX_MAX={'3prep-u1u2-model1':30,'sec1-u1u2-model1':25,'bac2-unit4-model1':25,'2sec-azhar-u1u2-model3':20};
+function exTot_(x){
+  var a=Number(String(x.auto==null?'':x.auto).replace(/[^0-9.\-]/g,''));
+  var p=Number(String(x.pending==null?'':x.pending).replace(/[^0-9.\-]/g,''));
+  if(isNaN(a)) a=0;
+  if(isNaN(p)) p=0;
+  if(!a && !p) return '—';
+  var t=a+p;
+  return String(Math.round(t*100)/100);
+}
 function exMax_(x){
   var mx=0;
   if(x&&x.secs){ for(var k in x.secs){ if(Object.prototype.hasOwnProperty.call(x.secs,k)) mx+=Number(x.secs[k].max||0); } }
@@ -2110,8 +2119,8 @@ function loadExams(){
     var h='';
     for(var i=0;i<L.length;i++){
       var x=L[i];
-      var tot=(x.total===''||x.total==null)?'—':x.total;
-      var mx=exMax_(x), pct=exPct_(x.total,mx);
+      var tot=exTot_(x);
+      var mx=exMax_(x), pct=exPct_(tot,mx);
       h+='<div class="scard" data-row="'+x.row+'">'
         +'<div class="top"><div class="av">&#128203;</div><div style="flex:1">'
         +'<div class="nm">'+esc(x.name)+'</div>'
@@ -2215,10 +2224,10 @@ function exReport_(){
       +'<tr style="color:#1d4e89"><th style="text-align:right;padding:6px">#</th><th style="text-align:right;padding:6px">الطالب</th><th style="text-align:right;padding:6px">الكود</th><th style="text-align:right;padding:6px">الدرجة</th><th style="text-align:right;padding:6px">النسبة</th><th style="text-align:right;padding:6px">المدة</th><th style="text-align:right;padding:6px">الحالة</th></tr>';
     var all=done.concat(pend).concat(canc);
     for(var z=0;z<all.length;z++){
-      var y=all[z], pc=exPct_(y.total,mx);
+      var y=all[z], yt=exTot_(y), pc=exPct_(yt,mx);
       var stat=(y.status==='submitted'?'سلّم':(y.status==='started'?'لسه شغال':'ملغي'));
       h+='<tr style="border-top:1px solid #eef2f7"><td style="padding:6px">'+(z+1)+'</td><td style="padding:6px">'+esc(y.name)+'</td><td style="padding:6px">'+esc(String(y.code||''))+'</td>'
-        +'<td style="padding:6px"><b>'+esc(String(y.total===''?'—':y.total))+' / '+esc(String(mx||'—'))+'</b></td>'
+        +'<td style="padding:6px"><b>'+esc(String(yt))+' / '+esc(String(mx||'—'))+'</b></td>'
         +'<td style="padding:6px">'+(pc==null?'—':pc+'٪')+'</td><td style="padding:6px">'+exDur_(y.dur)+'</td><td style="padding:6px">'+stat+'</td></tr>';
     }
     h+='</table></div>';
