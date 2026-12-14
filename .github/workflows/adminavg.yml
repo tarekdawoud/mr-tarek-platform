@@ -1,0 +1,19 @@
+name: admin avg fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        run: |
+          echo 'aW1wb3J0IHN5cwpwPSdhZG1pbi9pbmRleC5odG1sJwpzPW9wZW4ocCxlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKaWYgJ3ZhciB2PU51bWJlcihleFRvdF8oZG9uZVtkXSkpJyBpbiBzOgogICAgcHJpbnQoJ2FscmVhZHknKTsgc3lzLmV4aXQoMCkKb2xkID0gIiAgICBmb3IodmFyIGQ9MDtkPGRvbmUubGVuZ3RoO2QrKyl7IHZhciB2PU51bWJlcihkb25lW2RdLnRvdGFsKXx8MDsgc3VtKz12OyBpZihoaT09PW51bGx8fHY+aGkpIGhpPXY7IGlmKGxvPT09bnVsbHx8djxsbykgbG89djsgfSIKbmV3ID0gIiAgICBmb3IodmFyIGQ9MDtkPGRvbmUubGVuZ3RoO2QrKyl7IHZhciB2PU51bWJlcihleFRvdF8oZG9uZVtkXSkpfHwwOyBzdW0rPXY7IGlmKGhpPT09bnVsbHx8dj5oaSkgaGk9djsgaWYobG89PT1udWxsfHx2PGxvKSBsbz12OyB9IgppZiBzLmNvdW50KG9sZCkhPTE6IHJhaXNlIFN5c3RlbUV4aXQoJ2FuY2hvciBjb3VudCAlZCcgJSBzLmNvdW50KG9sZCkpCnM9cy5yZXBsYWNlKG9sZCxuZXcpCm9wZW4ocCwndycsZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUocykKcHJpbnQoJ2F2ZyBmaXhlZCcpCg==' | base64 -d > /tmp/ap3.py
+          python3 /tmp/ap3.py
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add admin/index.html
+          git commit -m "admin report: average uses computed totals" || echo "no changes"
+          git push
