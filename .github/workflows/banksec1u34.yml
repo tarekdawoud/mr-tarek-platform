@@ -1,0 +1,21 @@
+name: bank sec1 u34 links
+on:
+  push:
+    paths:
+      - '.github/workflows/banksec1u34.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix
+        run: |
+          echo 'Ck9MRF9JRCA9ICIxdFU1WGVCVUhfSXV2WU4wcmJjZGFCWlNpWk5fQVJCd1kiCk5FV19TSEVFVCA9ICIxc1owRFVCdUpYVzBORENUaWhRVGYyUHlrUS1aM21HYnQiCk5FV19LRVkgPSAiMUNKdkk1SVo5YVRsZkNJREZVS2J6QXVKYlJCRXBJdXAxIgpwID0gJ2JhbmsvaW5kZXguaHRtbCcKcyA9IG9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmlmIE5FV19TSEVFVCBpbiBzIGFuZCBORVdfS0VZIGluIHM6CiAgICBwcmludCgnYWxyZWFkeSB1cGRhdGVkJyk7IHJhaXNlIFN5c3RlbUV4aXQoMCkKaWYgcy5jb3VudChPTERfSUQpICE9IDE6CiAgICByYWlzZSBTeXN0ZW1FeGl0KCdvbGQgaWQgY291bnQgJWQnICUgcy5jb3VudChPTERfSUQpKQpvbGRfY2FyZCA9ICgnPGRpdiBjbGFzcz0iYyI+PGgzPtin2YTZiNit2K/Yp9iqINmjK9mkPC9oMz48ZGl2IGNsYXNzPSJidG5zIj4nCiAgICAgICAgICAgICc8YSBocmVmPSJodHRwczovL2RyaXZlLmdvb2dsZS5jb20vZmlsZS9kLycgKyBPTERfSUQgKyAnL3ZpZXciIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vb3BlbmVyIj7Yqtit2YXZitmEINin2YTYtNmK2Ko8L2E+JwogICAgICAgICAgICAnPHNwYW4gY2xhc3M9ImtleWxvY2siPtmF2KrYp9itINmE2YTZhdiv2LHYs9mK2YYg2YHZgti3PC9zcGFuPjwvZGl2PjwvZGl2PicpCm5ld19jYXJkID0gKCc8ZGl2IGNsYXNzPSJjIj48aDM+2KfZhNmI2K3Yr9in2Kog2aMr2aQ8L2gzPjxkaXYgY2xhc3M9ImJ0bnMiPicKICAgICAgICAgICAgJzxhIGhyZWY9Imh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS9maWxlL2QvJyArIE5FV19TSEVFVCArICcvdmlldyIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIiPtiq2K3ZhdmK2YQg2KfZhNi02YrYqjwvYT4nCiAgICAgICAgICAgICc8YSBocmVmPSJodHRwczovL2RyaXZlLmdvb2dsZS5jb20vZmlsZS9kLycgKyBORVdfS0VZICsgJy92aWV3IiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+2YXZgdiq2KfYrSDYp9mE2KXYrNin2KjYqSAo2YTZhNmF2K/Ysdiz2YrZhik8L2E+JwogICAgICAgICAgICAnPC9kaXY+PC9kaXY+JykKaWYgcy5jb3VudChvbGRfY2FyZCkgIT0gMToKICAgIHJhaXNlIFN5c3RlbUV4aXQoJ2NhcmQgbWFya3VwIGNvdW50ICVkJyAlIHMuY291bnQob2xkX2NhcmQpKQpzID0gcy5yZXBsYWNlKG9sZF9jYXJkLCBuZXdfY2FyZCkKb3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnByaW50KCdiYW5rIGNhcmQgdXBkYXRlZCcpCg==' | base64 -d > /tmp/b.py
+          python3 /tmp/b.py
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          git commit -m "bank: 1st secondary units 3+4 sheet and key links" || echo "no changes"
+          git push
