@@ -497,23 +497,33 @@
         <h2 data-en="Online exams">الامتحانات الإلكترونية</h2>
         <p data-en="Online exams with instant self-marking — sign in with your code, answer, and see your score right away.">امتحانات إلكترونية بتصحيح ذاتي فوري — ادخل بكودك، جاوب، واعرف درجتك فورًا.</p>
       </div>
-      <div class="grid">
-        <a class="card reveal" href="https://mrtarekdawoud.com/exams/2sec-azhar-u1u2/">
+      <div class="exam-filter reveal">
+        <label for="examGrade" data-en="Choose your grade">اختر صفك</label>
+        <select id="examGrade">
+          <option value="all" data-en="All exams">كل الامتحانات</option>
+          <option value="prep3" data-en="3rd Preparatory">٣ إعدادي</option>
+          <option value="sec1" data-en="1st Secondary">أولى ثانوي</option>
+          <option value="sec2azhar" data-en="2nd Secondary Azhar">٢ ثانوي أزهر</option>
+          <option value="bac2" data-en="2nd Secondary Baccalaureate">٢ بكالوريا</option>
+        </select>
+      </div>
+      <div class="grid" id="examGrid">
+        <a class="card reveal" data-grade="sec2azhar" href="https://mrtarekdawoud.com/exams/2sec-azhar-u1u2/">
           <span class="ic c3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
           <b data-en="2nd Secondary Azhar — Units 1 &amp; 2 — Model 3">٢ ثانوي أزهر — الوحدتين ١+٢ — نموذج ٣</b><span data-en="Instant self-marking · 90 minutes · one attempt with your personal code">تصحيح ذاتي فوري · ٩٠ دقيقة · محاولة واحدة بالكود الشخصي</span>
           <span class="go" data-en="Start the exam →">ابدأ الامتحان ←</span>
         </a>
-        <a class="card reveal" href="https://mrtarekdawoud.com/exams/3prep-u1u2/">
+        <a class="card reveal" data-grade="prep3" href="https://mrtarekdawoud.com/exams/3prep-u1u2/">
           <span class="ic c2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
           <b data-en="3rd Preparatory — Units 1 &amp; 2 — Model 1">٣ إعدادي — الوحدتين ١+٢ — نموذج ١</b><span data-en="Instant self-marking · 60 minutes · one attempt with your personal code">تصحيح ذاتي فوري · ٦٠ دقيقة · محاولة واحدة بالكود الشخصي</span>
           <span class="go" data-en="Start the exam →">ابدأ الامتحان ←</span>
         </a>
-        <a class="card reveal" href="https://mrtarekdawoud.com/exams/bac2-unit4/">
+        <a class="card reveal" data-grade="bac2" href="https://mrtarekdawoud.com/exams/bac2-unit4/">
           <span class="ic c4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
           <b data-en="2nd Secondary Baccalaureate — Unit 4 — Model 1">٢ بكالوريا — الوحدة ٤ — نموذج ١</b><span data-en="Instant self-marking · 60 minutes · one attempt with your personal code">تصحيح ذاتي فوري · ٦٠ دقيقة · محاولة واحدة بالكود الشخصي</span>
           <span class="go" data-en="Start the exam →">ابدأ الامتحان ←</span>
         </a>
-        <a class="card reveal" href="https://mrtarekdawoud.com/exams/sec1-u1u2/">
+        <a class="card reveal" data-grade="sec1" href="https://mrtarekdawoud.com/exams/sec1-u1u2/">
           <span class="ic c1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
           <b data-en="1st Secondary — Units 1 &amp; 2 — Model 1">أولى ثانوي — الوحدتين ١+٢ — نموذج ١</b><span data-en="Instant self-marking · 60 minutes · one attempt with your personal code">تصحيح ذاتي فوري · ٦٠ دقيقة · محاولة واحدة بالكود الشخصي</span>
           <span class="go" data-en="Start the exam →">ابدأ الامتحان ←</span>
@@ -787,5 +797,28 @@
 
 <script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
 <script src="/ui.js?v=5" defer></script>
+<style>
+.exam-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 14px;box-shadow:0 4px 14px #1d4e8922}
+.exam-filter label{font-weight:900;color:#1d4e89;font-size:17px}
+.exam-filter select{flex:1;min-width:180px;font-family:inherit;font-weight:700;font-size:17px;color:#1d4e89;background:#f4f7fb;border:2px solid #cfdcee;border-radius:10px;padding:10px 12px;cursor:pointer}
+a.card.hide-exam{display:none!important}
+</style>
+<script>
+(function(){
+  var sel = document.getElementById('examGrade');
+  if (!sel) return;
+  var grid = document.getElementById('examGrid');
+  var cards = Array.prototype.slice.call((grid || document).querySelectorAll('a.card[data-grade]'));
+  function apply(){
+    var g = sel.value;
+    cards.forEach(function(c){
+      var show = (g === 'all' || c.getAttribute('data-grade') === g);
+      if (show) { c.classList.remove('hide-exam'); } else { c.classList.add('hide-exam'); }
+    });
+  }
+  sel.addEventListener('change', apply);
+  apply();
+})();
+</script>
 </body>
 </html>
