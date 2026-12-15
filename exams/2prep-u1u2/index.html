@@ -71,6 +71,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
         <b>محاولة واحدة فقط</b> لكل طالب — لا يمكن إعادة الامتحان.<br>
         <b>الأسئلة متدرجة من السهل للصعب</b> — مجموعة أسئلة على كل شاشة، ومن غير رجوع للشاشة السابقة.<br>
         <b>الخروج من الصفحة أو تبديل التطبيق</b> يُحسب — بعد ٥ مرات يُسلَّم الامتحان تلقائيا.<br>
+        <b>🚪 خروج وحفظ:</b> تقدر تخرج وتحفظ إجاباتك والوقت المتبقي ٣ مرات، وتدخل تاني بنفس الكود وتكمل من نفس المكان.<br>
         <b>المراجعة على الكلمات والجرامر</b> — الوحدتان ١+٢، المنهج العام (Unit 1: Gen Alpha — Unit 2: My Digital Footprint)
       </div>
     </div>
@@ -83,7 +84,9 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
     <h2 class="sec" id="secTitle"></h2>
     <div class="card" id="qBox"></div>
     <button class="btn" id="nextBtn">التالي ←</button>
-    <p class="note">لا تغلق الصفحة ولا تخرج من التطبيق أثناء الامتحان — إجاباتك تُحفظ عند التسليم فقط.</p>
+    <button class="btn ghost" id="pauseBtn">🚪 خروج وحفظ</button>
+    <p class="note" id="pauseInfo"></p>
+    <p class="note">إجاباتك تُحفظ عند التسليم، أو لما تدوس «🚪 خروج وحفظ» — الخروج من غير حفظ يُحسب تبديل.</p>
   </section>
 
   <!-- ======= النتيجة ======= -->
@@ -110,8 +113,10 @@ var EXAM_KEY = '2prep-u1u2-model1';
 var MAX_SWITCHES = 5;
 var TIME_LIMIT_MIN = 60;
 
+var MAX_PAUSES = 3;
 var S = { token: null, name: '', sections: [], i: 0, answers: {}, switches: 0,
-          endAt: 0, timerInt: null, submitted: false, startedAt: 0 };
+          endAt: 0, timerInt: null, submitted: false, startedAt: 0,
+          pausesUsed: 0, pausesLeft: MAX_PAUSES, pausing: false, antiCheatArmed: false };
 
 function $(id){ return document.getElementById(id); }
 function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
@@ -142,11 +147,31 @@ $('startBtn').onclick = function(){
     S.timeLimit = d.timeLimitMin || TIME_LIMIT_MIN;
     S.maxSwitches = d.maxSwitches || MAX_SWITCHES;
     S.startedAt = Date.now();
-    S.endAt = Date.now() + S.timeLimit * 60000;
+    S.pausesUsed = d.pausesUsed || 0;
+    S.pausesLeft = (typeof d.pausesLeft === 'number') ? d.pausesLeft : MAX_PAUSES;
+    S.switches = d.switchesUsed || 0;
+    if (d.resume) {
+      S.answers = d.answers || {};
+      S.i = d.secIdx || 0;
+      if (S.i < 0) S.i = 0;
+      if (S.i >= S.sections.length) S.i = S.sections.length - 1;
+      var rem = (typeof d.remainingSec === 'number') ? d.remainingSec : S.timeLimit * 60;
+      S.endAt = Date.now() + Math.max(0, rem) * 1000;
+    } else {
+      S.answers = {};
+      S.i = 0;
+      S.endAt = Date.now() + S.timeLimit * 60000;
+    }
     $('loginView').classList.add('hide');
     $('examView').classList.remove('hide');
-    S.i = 0;
+    if (d.resume) {
+      var minsLeft = Math.max(1, Math.ceil((S.endAt - Date.now()) / 60000));
+      var w0 = $('switchWarn');
+      w0.textContent = 'كمّلت من حيث وقفت — متبقي ' + ar(minsLeft) + ' دقيقة. استخدمت ' + ar(S.pausesUsed) + ' من ' + ar(MAX_PAUSES) + ' مرات خروج وحفظ.';
+      w0.classList.remove('hide');
+    }
     renderSection();
+    updatePauseUI();
     startTimer();
     armAntiCheat();
   }).catch(function(){
@@ -158,6 +183,7 @@ $('codeInp').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('
 
 /* ---------- المؤقّت ---------- */
 function startTimer(){
+  if (S.timerInt) clearInterval(S.timerInt);
   function tick(){
     var left = S.endAt - Date.now();
     if (left <= 0) { $('timerLbl').textContent = '00:00'; submitExam(true); return; }
@@ -173,6 +199,8 @@ function startTimer(){
 
 /* ---------- منع الغش (تنبيه + عدّ + تسليم تلقائي) ---------- */
 function armAntiCheat(){
+  if (S.antiCheatArmed) return;
+  S.antiCheatArmed = true;
   document.addEventListener('visibilitychange', function(){
     if (document.hidden) onSwitch();
   });
@@ -183,7 +211,7 @@ function armAntiCheat(){
   $('examView').addEventListener('selectstart', function(e){ e.preventDefault(); });
 }
 function onSwitch(){
-  if (S.submitted || $('examView').classList.contains('hide')) return;
+  if (S.submitted || S.pausing || $('examView').classList.contains('hide')) return;
   S.switches++;
   var w = $('switchWarn');
   w.classList.remove('hide');
@@ -296,6 +324,84 @@ $('nextBtn').onclick = function(){
   submitExam(false);
 };
 
+/* ---------- خروج وحفظ (إيقاف مؤقت — ٣ مرات) ---------- */
+var PAUSE_ARM_MS = 60000, pauseArmedAt = 0;
+function remainingSec(){
+  return Math.max(0, Math.round((S.endAt - Date.now()) / 1000));
+}
+function updatePauseUI(){
+  var b = $('pauseBtn'), info = $('pauseInfo');
+  if (!b) return;
+  if (S.pausesLeft <= 0) {
+    b.classList.add('hide');
+    info.textContent = 'خلصت مرات الخروج والحفظ (٣ مرات) — كمّل الامتحان للآخر.';
+  } else {
+    b.classList.remove('hide');
+    info.textContent = '🚪 خروج وحفظ متاح: ' + ar(S.pausesLeft) + ' من ' + ar(MAX_PAUSES) + ' مرات — استخدمت ' + ar(S.pausesUsed) + '.';
+  }
+}
+$('pauseBtn').onclick = function(){
+  if (S.submitted) return;
+  var now = Date.now();
+  if (!pauseArmedAt || (now - pauseArmedAt) > PAUSE_ARM_MS) {
+    pauseArmedAt = now;
+    var b = $('pauseBtn');
+    b.textContent = 'اضغط تاني للتأكيد — هتخرج ويتحفظ مكانك ووقتك ✓';
+    b.style.background = '#b91c1c';
+    b.style.color = '#fff';
+    var w = $('switchWarn');
+    w.textContent = 'هتخرج من الامتحان ويتحفظ اللي جاوبته والوقت المتبقي — ادخل تاني بنفس الكود عشان تكمل. اضغط زرار «خروج وحفظ» تاني للتأكيد.';
+    w.classList.remove('hide');
+    return;
+  }
+  pauseArmedAt = 0;
+  pauseExam();
+};
+function pauseExam(){
+  if (S.submitted) return;
+  S.pausing = true; // الخروج ده مقصود — ميتحسبش تبديل
+  collectCurrent();
+  if (S.timerInt) clearInterval(S.timerInt);
+  var b = $('pauseBtn');
+  b.disabled = true;
+  b.textContent = 'جارٍ الحفظ...';
+  var rem = remainingSec();
+  apiPost({ action: 'pause', token: S.token, answers: S.answers, switches: S.switches, remainingSec: rem, secIdx: S.i })
+    .then(function(d){
+      if (S.submitted) { S.pausing = false; return; } // المؤقّت سلّم أثناء الحفظ — التسليم هو اللي يمشي
+      S.pausing = false;
+      b.disabled = false;
+      b.textContent = '🚪 خروج وحفظ';
+      b.style.background = '';
+      b.style.color = '';
+      if (!d || d.ok === false) {
+        var w = $('switchWarn');
+        w.textContent = (d && d.error) || 'مقدرناش نحفظ — جرّب تاني.';
+        w.classList.remove('hide');
+        startTimer(); // الحفظ فشل — كمّل الامتحان عادي
+        return;
+      }
+      S.pausesUsed = d.pausesUsed;
+      S.pausesLeft = d.pausesLeft;
+      $('examView').classList.add('hide');
+      $('loginView').classList.remove('hide');
+      $('codeInp').value = '';
+      var mins = Math.max(1, Math.ceil(rem / 60));
+      say('loginMsg', 'تم حفظ إجاباتك ومكانك — متبقي ' + ar(mins) + ' دقيقة. ادخل بنفس الكود تاني عشان تكمل. (متبقي لك ' + ar(d.pausesLeft) + ' من ' + ar(MAX_PAUSES) + ' مرات خروج وحفظ)', 'ok');
+      updatePauseUI();
+    }).catch(function(){
+      S.pausing = false;
+      b.disabled = false;
+      b.textContent = '🚪 خروج وحفظ';
+      b.style.background = '';
+      b.style.color = '';
+      var w2 = $('switchWarn');
+      w2.textContent = 'مشكلة في النت — متحفظش. كمّل الامتحان عادي وجرّب تاني.';
+      w2.classList.remove('hide');
+      startTimer();
+    });
+}
+
 /* ---------- التسليم ---------- */
 function submitExam(auto){
   if (S.submitted) return;
@@ -306,7 +412,7 @@ function submitExam(auto){
   btn.disabled = true;
   btn.textContent = 'جارٍ التسليم...';
   var durationSec = Math.round((Date.now() - S.startedAt) / 1000);
-  apiPost({ action: 'submit', token: S.token, answers: S.answers, switches: S.switches, durationSec: durationSec })
+  apiPost({ action: 'submit', token: S.token, answers: S.answers, switches: S.switches, durationSec: durationSec, remainingSec: remainingSec() })
     .then(function(d){
       showResult(d, auto);
     }).catch(function(){
