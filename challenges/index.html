@@ -131,6 +131,33 @@ a{color:var(--gold)}
 .hd{font-weight:900;font-size:17px;margin-bottom:12px}
 .banner{background:linear-gradient(135deg,#0f766e,#14b8a6);border-radius:16px;padding:12px 14px;font-weight:900;font-size:14px;margin-bottom:12px;color:#fff}
 .linkbox{width:100%;box-sizing:border-box;font-family:inherit;font-size:13px;font-weight:700;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
+
+/* ---- new: login / profile / heroes / daily / speed / duel / cert / toast ---- */
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#151c47;border:1px solid var(--gold);color:var(--ink);font-weight:800;font-size:14px;padding:12px 18px;border-radius:999px;z-index:90;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#profileChip{cursor:pointer}
+.prow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.pbar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0 4px}
+.pbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,201,74,.12)}
+.rewardchip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;border:1px solid var(--teal);border-radius:999px;padding:5px 12px;background:rgba(53,208,186,.14);color:var(--teal)}
+.heroes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}
+.hero{background:rgba(255,201,74,.08);border:1px solid rgba(255,201,74,.35);border-radius:14px;padding:10px 6px;text-align:center}
+.hero div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.certbox{background:#fdf8ea;color:#1a1440;border-radius:18px;padding:26px 20px;text-align:center;border:3px solid var(--gold)}
+.certbox h2{margin:4px 0;color:#8a6d00}
+.certbox .cname{font-size:28px;font-weight:900;margin:10px 0}
+.certbox .cach{font-size:16px;font-weight:700;line-height:1.7}
+.skipbtn{margin-top:4px}
+.duelwin{border-color:var(--green)!important;background:rgba(46,224,138,.12)}
+.btn.armed{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+@media print{
+  body *{visibility:hidden}
+  #certBox,#certBox *{visibility:visible}
+  #certBox{position:fixed;inset:0;margin:0;max-width:none;border-radius:0}
+  #certSheet{position:static;background:none;display:block!important;padding:0}
+}
 </style>
 <link rel="stylesheet" href="/ui.css?v=3">
 </head>
@@ -143,6 +170,8 @@ a{color:var(--gold)}
       <div class="sub" id="gradeSub">اختار الصف</div>
     </div>
     <div class="spacer"></div>
+    <span class="chip" id="profileChip" style="display:none;cursor:pointer"></span>
+    <button class="chip" id="loginTop" style="cursor:pointer">دخول بالكود</button>
     <button class="iconbtn" id="snd" aria-label="الصوت">🔊</button>
     <button class="iconbtn" id="help" aria-label="مساعدة">؟</button>
   </div>
@@ -154,6 +183,26 @@ a{color:var(--gold)}
       <div style="font-size:20px;font-weight:900;margin-top:8px">جاهز نتحدى النهاردة؟</div>
       <div class="small" style="margin-top:6px" id="homeInfo"></div>
       <div class="grades" id="grades"></div>
+    </div>
+    <div class="card" id="loginCard" style="margin-top:12px;text-align:center">
+      <div style="font-weight:900;font-size:15px">دخول بالكود 🔑</div>
+      <div class="small" style="margin:6px 0 10px">سجّل بالكود بتاعك عشان نقطك وسلسلتك وشاراتك تتسجّل، وتقدر تلعب تحدي ثنائي.</div>
+      <div style="display:flex;gap:8px">
+        <input id="loginCode" inputmode="numeric" maxlength="8" placeholder="الكود (٨ أرقام)" autocomplete="off" style="flex:1;font-family:inherit;font-size:17px;font-weight:800;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);text-align:center;letter-spacing:3px">
+        <button class="btn" id="loginBtn" style="width:auto;min-height:52px;padding:13px 20px">دخول</button>
+      </div>
+    </div>
+    <div class="card" id="profileCard" style="display:none;margin-top:12px;text-align:center">
+      <div class="prow"><span style="font-size:22px">👤</span><b id="meName" style="font-size:18px"></b><span class="chip" id="meLevel"></span><span class="chip" id="meStreak"></span></div>
+      <div style="margin-top:8px"><span style="font-size:14px;color:var(--ink2);font-weight:700">نقاطك: </span><b id="mePoints" style="font-size:20px;color:var(--gold)"></b></div>
+      <div class="pbar"><i id="meProg" style="width:0%"></i></div>
+      <div class="small" id="meNext"></div>
+      <div class="badges" id="meBadges"></div>
+      <div class="badges" id="meRewards"></div>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
+        <button class="btn ghost" id="logoutBtn" style="width:auto;min-height:44px;padding:10px 18px;font-size:14px">خروج</button>
+        <button class="btn dark" id="meBoardBtn" style="width:auto;min-height:44px;padding:10px 18px;font-size:14px">لوحة الصدارة</button>
+      </div>
     </div>
     <div class="modes">
       <button class="mode" data-go="wheel">
@@ -179,6 +228,18 @@ a{color:var(--gold)}
       <button class="mode" data-go="hw">
         <div class="em" style="color:var(--violet)">🏠</div>
         <div><b>تحدي للبيت</b><span>لينك للمجموعة يلعبوه في أي وقت، ونتايجهم توصلك</span></div>
+      </button>
+      <button class="mode" data-go="daily">
+        <div class="em" style="color:var(--pink)">🔥</div>
+        <div><b>تحدي اليوم</b><span>١٠ أسئلة كل يوم، وحافظ على سلسلتك — سجّل بالكود عشان نقطك تتسجّل</span></div>
+      </button>
+      <button class="mode" data-go="duel">
+        <div class="em" style="color:var(--gold)">⚔️</div>
+        <div><b>تحدي ثنائي</b><span>تحدَّ زميلك في نفس الصف: كل واحد يلعب ١٠ أسئلة، والفايز ياخد +٣٠ نقطة</span></div>
+      </button>
+      <button class="mode" data-go="speed">
+        <div class="em" style="color:var(--teal)">⏱️</div>
+        <div><b>جولة سرعة</b><span>١٠ أسئلة في ١٨٠ ثانية بس — كل ثانية بتفرق</span></div>
       </button>
     </div>
     <div class="grow"></div>
@@ -334,15 +395,18 @@ a{color:var(--gold)}
         <div class="bar grow"><i id="onBar" style="width:100%"></i></div>
         <div class="tnum" id="onNum">20</div>
       </div>
-      <div class="qmeta"><span class="chip" id="onQn">سؤال ١ / ١٠</span><span class="chip" id="onScore">٠</span></div>
+      <div class="qmeta"><span class="chip" id="onQn">سؤال ١ / ١٠</span><span class="chip" id="onScore">٠</span><span class="chip" id="onReward" style="display:none">×2</span></div>
       <div class="qtext" id="onQ"></div>
       <div class="opts" id="onOpts"></div>
+      <button class="btn ghost skipbtn" id="onSkip" style="display:none">تخطي السؤال ⏭️</button>
     </div>
     <div id="on-end" style="display:none">
       <div class="card center">
         <div style="font-size:40px" id="onEmoji">🎉</div>
         <div class="scorebig" id="onFinal">٠</div>
         <div class="small" id="onSub"></div>
+        <div class="small" id="onPoints" style="margin-top:8px"></div>
+        <div class="badges" id="onBadges"></div>
       </div>
       <div class="card" id="onReviewCard" style="display:none;margin-top:12px">
         <div class="hd">مراجعة الأخطاء</div>
@@ -352,9 +416,145 @@ a{color:var(--gold)}
       </div>
       <div class="small center" id="onSentNote" style="margin-top:10px"></div>
       <div style="margin-top:14px;display:grid;gap:10px">
+        <button class="btn teal" id="onCert" style="display:none">🎓 شهادتك</button>
         <button class="btn teal" id="onSend">ابعت نتيجتك للمستر على واتساب</button>
         <button class="btn ghost" id="onCopy">انسخ النتيجة</button>
         <button class="btn dark" id="onAgain">العب تاني</button>
+        <button class="btn ghost" data-go="home">الرئيسية</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- DAILY CHALLENGE -->
+  <section class="view" id="v-daily">
+    <div id="dy-start">
+      <div class="card center">
+        <div style="font-size:40px">🔥</div>
+        <div style="font-size:19px;font-weight:900;margin-top:6px">تحدي اليوم</div>
+        <div class="small" style="margin-top:6px" id="dyInfo">١٠ أسئلة · ٢٠ ثانية للسؤال · سجّل بالكود عشان نقطك وسلسلتك تتسجّل</div>
+        <div class="prow" style="margin-top:10px"><span class="chip" id="dyGrade"></span><span class="chip" id="dyStreak"></span><span class="chip" id="dyDate"></span></div>
+        <div id="dyDoneBox" style="display:none;margin-top:12px">
+          <div style="font-size:18px;font-weight:900;color:var(--green)">خلّصت تحدي النهاردة ✓</div>
+          <div class="small" id="dyDoneSub" style="margin-top:6px"></div>
+        </div>
+        <div style="margin-top:14px"><button class="btn" id="dyStart">ابدأ تحدي النهاردة</button></div>
+        <div class="small" id="dyAnonNote" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <div id="dy-play" style="display:none" class="qwrap">
+      <div class="timerow">
+        <div class="bar grow"><i id="dyBar" style="width:100%"></i></div>
+        <div class="tnum" id="dyNum">20</div>
+      </div>
+      <div class="qmeta"><span class="chip" id="dyQn">سؤال ١ / ١٠</span><span class="chip" id="dyScore">٠</span><span class="chip" id="dyReward" style="display:none">×2</span></div>
+      <div class="qtext" id="dyQ"></div>
+      <div class="opts" id="dyOpts"></div>
+      <button class="btn ghost skipbtn" id="dySkip" style="display:none">تخطي السؤال ⏭️</button>
+    </div>
+    <div id="dy-end" style="display:none">
+      <div class="card center">
+        <div style="font-size:40px" id="dyEmoji">🎉</div>
+        <div class="scorebig" id="dyFinal">٠</div>
+        <div class="small" id="dySub"></div>
+        <div class="small" id="dyPoints" style="margin-top:8px"></div>
+        <div class="badges" id="dyBadges"></div>
+      </div>
+      <div style="margin-top:14px;display:grid;gap:10px">
+        <button class="btn teal" id="dyCert" style="display:none">🎓 شهادتك</button>
+        <button class="btn dark" id="dyAgain">العب تاني (تدريب)</button>
+        <button class="btn ghost" data-go="home">الرئيسية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DUEL -->
+  <section class="view" id="v-duel">
+    <div id="du-login" style="display:none">
+      <div class="card center">
+        <div style="font-size:40px">⚔️</div>
+        <div style="font-size:18px;font-weight:900;margin-top:6px">تحدي ثنائي محتاج دخول بالكود</div>
+        <div class="small" style="margin-top:6px">سجّل بالكود الأول من الصفحة الرئيسية عشان تقدر تتحدى زمايلك.</div>
+        <div style="margin-top:14px"><button class="btn" data-go="home">روح للصفحة الرئيسية</button></div>
+      </div>
+    </div>
+    <div id="du-list">
+      <div class="card">
+        <div class="hd">تحدي جديد</div>
+        <div class="field"><label>اختار زميل من نفس الصف</label><select id="duOpp"></select></div>
+        <button class="btn" id="duCreate">ابعت التحدي ⚔️</button>
+        <div class="small" style="margin-top:8px">هتلعب ١٠ أسئلة دلوقتي، وزميلك يلعب نفس الأسئلة بعدين. الفايز ياخد +٣٠ نقطة.</div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="hd">تحديات مستنياك</div>
+        <div class="list" id="duPending"><div class="small">مفيش تحديات مستنياك دلوقتي.</div></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="hd">نتايجك</div>
+        <div class="list" id="duRecent"><div class="small">لسه مفيش تحديات ثنائية.</div></div>
+      </div>
+    </div>
+    <div id="du-play" style="display:none" class="qwrap">
+      <div class="timerow">
+        <div class="bar grow"><i id="duBar" style="width:100%"></i></div>
+        <div class="tnum" id="duNum">20</div>
+      </div>
+      <div class="qmeta"><span class="chip" id="duQn">سؤال ١ / ١٠</span><span class="chip" id="duScore">٠</span><span class="chip" id="duOppName"></span><span class="chip" id="duReward" style="display:none">×2</span></div>
+      <div class="qtext" id="duQ"></div>
+      <div class="opts" id="duOpts"></div>
+      <button class="btn ghost skipbtn" id="duSkip" style="display:none">تخطي السؤال ⏭️</button>
+    </div>
+    <div id="du-end" style="display:none">
+      <div class="card center">
+        <div style="font-size:44px" id="duEmoji">⚔️</div>
+        <div style="font-size:22px;font-weight:900;margin:6px 0" id="duResult"></div>
+        <div class="small" id="duSub"></div>
+        <div class="small" id="duPoints" style="margin-top:8px"></div>
+        <div class="badges" id="duBadges"></div>
+      </div>
+      <div style="margin-top:14px;display:grid;gap:10px">
+        <button class="btn teal" id="duCert" style="display:none">🎓 شهادتك</button>
+        <button class="btn" id="duBack">رجوع للتحديات الثنائية</button>
+        <button class="btn ghost" data-go="home">الرئيسية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEED ROUND -->
+  <section class="view" id="v-speed">
+    <div id="sp-start">
+      <div class="card">
+        <div style="font-weight:900;font-size:16px">جولة سرعة ⏱️</div>
+        <div class="small" style="margin:6px 0 14px">١٠ أسئلة في ١٨٠ ثانية للجولة كلها. لو الوقت خلص، اللي جاوبته بس هو اللي بيتحسب.</div>
+        <div class="row2">
+          <div class="field"><label>الصف</label><select id="spGrade"></select></div>
+          <div class="field"><label>القسم</label><select id="spCat"></select></div>
+        </div>
+        <div class="prow" style="justify-content:flex-start;margin-bottom:12px"><span class="chip" id="spReward" style="display:none">×2 نقاط مضاعفة للجولة دي</span></div>
+        <button class="btn" id="spStart">ابدأ جولة السرعة</button>
+        <div class="small" id="spAnonNote" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <div id="sp-play" style="display:none" class="qwrap">
+      <div class="timerow">
+        <div class="bar grow"><i id="spBar" style="width:100%"></i></div>
+        <div class="tnum" id="spNum">180</div>
+      </div>
+      <div class="qmeta"><span class="chip" id="spQn">سؤال ١ / ١٠</span><span class="chip" id="spScore">٠</span></div>
+      <div class="qtext" id="spQ"></div>
+      <div class="opts" id="spOpts"></div>
+      <button class="btn ghost skipbtn" id="spSkip" style="display:none">تخطي السؤال ⏭️</button>
+    </div>
+    <div id="sp-end" style="display:none">
+      <div class="card center">
+        <div style="font-size:40px" id="spEmoji">⏱️</div>
+        <div class="scorebig" id="spFinal">٠</div>
+        <div class="small" id="spSub"></div>
+        <div class="small" id="spPoints" style="margin-top:8px"></div>
+        <div class="badges" id="spBadges"></div>
+      </div>
+      <div style="margin-top:14px;display:grid;gap:10px">
+        <button class="btn dark" id="spAgain">جولة تانية</button>
         <button class="btn ghost" data-go="home">الرئيسية</button>
       </div>
     </div>
@@ -364,6 +564,7 @@ a{color:var(--gold)}
   <section class="view" id="v-board">
     <div class="card">
       <div class="hd">لوحة الصدارة</div>
+      <div id="bdHeroes"></div>
       <div class="field"><label>الصف</label><select id="bdGrade"></select></div>
       <div class="small" id="bdWeek" style="margin-bottom:8px"></div>
       <div class="list" id="bdList"></div>
@@ -403,6 +604,23 @@ a{color:var(--gold)}
   </section>
 </div>
 
+<div id="toast" role="status"></div>
+<div class="sheet" id="certSheet">
+  <div class="box">
+    <div id="certBox" class="certbox">
+      <div style="font-size:44px">🎓</div>
+      <h2>شهادة تقدير</h2>
+      <div class="small" style="color:#5a4a1a;font-weight:700">منصة مستر طارق داود</div>
+      <div class="cname" id="certName">—</div>
+      <div class="cach" id="certAch">—</div>
+      <div class="small" style="margin-top:12px;color:#5a4a1a;font-weight:700" id="certDate"></div>
+    </div>
+    <div style="display:grid;gap:10px;margin-top:14px">
+      <button class="btn" id="certPrint">اطبع الشهادة 🖨️</button>
+      <button class="btn ghost" id="certClose">تمام</button>
+    </div>
+  </div>
+</div>
 <canvas id="confetti"></canvas>
 <div class="sheet" id="sheet">
   <div class="box">
@@ -414,6 +632,9 @@ a{color:var(--gold)}
       <li><b>تحدي الفريقين:</b> فريق أ ضد فريق ب، الأسئلة بالتبادل والدرجات قدام الفصل. اختار الصف والوحدة قبل ما تبدأ.</li>
       <li><b>لوحة الصدارة:</b> أحسن نتيجة لكل طالب في الأسبوع، لكل صف لوحده. الأسبوع بيبدأ السبت.</li>
       <li><b>تحدي للبيت:</b> اعمل لينك وابعته للمجموعة، والطلبة يلعبوا في أي وقت، ونتايجهم تجيلك.</li>
+      <li><b>تحدي اليوم:</b> ١٠ أسئلة كل يوم. سجّل بالكود عشان نقطك وسلسلتك تتسجّل.</li>
+      <li><b>تحدي ثنائي:</b> تحدَّ زميلك من نفس الصف، والفايز ياخد +٣٠ نقطة.</li>
+      <li><b>جولة سرعة:</b> ١٠ أسئلة في ١٨٠ ثانية للجولة كلها.</li>
       <li>اختار صفك من الصفحة الرئيسية. الأسئلة من بنك أسئلة المستر لكل صف، وبعضها صح أم غلط.</li>
       <li>الصعوبة (سهل / متوسط / صعب) تصنيف تقريبي من طول السؤال ونوعه، مش من بنك الأسئلة نفسه.</li>
     </ul>
@@ -502,6 +723,9 @@ function go(v){
   if(view==='screen' && v!=='screen') resetScreen();
   if(view==='online' && v!=='online') resetOnline();
   if(view==='tt' && v!=='tt') resetTT();
+  if(view==='daily' && v!=='daily') resetDaily();
+  if(view==='speed' && v!=='speed') resetSpeed();
+  if(view==='duel' && v!=='duel') resetDuel();
   view=v; $$('.view').forEach(s=>s.classList.remove('on'));
   const el=$('#v-'+v); if(el) el.classList.add('on');
   $('#back').style.display = v==='home'?'none':'grid';
@@ -509,6 +733,10 @@ function go(v){
   if(v==='screen') $('#back').style.display='none';
   if(v!=='screen'&&v!=='wheel'&&v!=='online') stopScreenTimer();
   if(v==='board'){ $('#bdGrade').value=GRADE; loadBoard(); }
+  if(v==='daily') openDaily();
+  if(v==='duel') loadDuel();
+  if(v==='speed'){ resetSpeed(); if(ME&&ME.firstName) $('#spAnonNote').textContent=''; else $('#spAnonNote').textContent='سجّل بالكود عشان نقطك تتسجّل — أو العب دلوقتي من غير تسجيل.'; $('#spReward').style.display=hasReward('double')?'inline-flex':'none'; }
+  if(v==='online' && ME && ME.firstName && !$('#onName').value.trim()) $('#onName').value=ME.firstName;
 }
 $('#back').onclick=()=>{ stopScreenTimer(); go('home'); };
 function resetScreen(){ stopScreenTimer(); $('#sc-play').style.display='none'; $('#sc-end').style.display='none'; $('#sc-setup').style.display='block'; sc=null; }
@@ -606,7 +834,7 @@ function showWheelQ(cat,q){
     b.onclick=()=>{
       if(box.dataset.done) return; box.dataset.done='1';
       $$('.opt',box).forEach((o,j)=>{ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
-      if(i===q.a){ sfx.correct(); floatText('صح ✅','var(--green)'); confetti(40); } else { sfx.wrong(); floatText('الإجابة الصح '+LETTERS[q.a],'var(--red)'); }
+      if(i===q.a){ sfx.correct(); floatText('صح ✅','var(--green)'); confetti(40); onWheelCorrect(); } else { sfx.wrong(); floatText('الإجابة الصح '+LETTERS[q.a],'var(--red)'); }
       $('#wqNext').style.display='grid';
     };
     box.appendChild(b);
@@ -638,7 +866,7 @@ $('#startScreen').onclick=()=>{
   const n=+$('#nTeams').value, count=+$('#nQ').value, secs=+$('#nT').value;
   const names=$$('#teamNames input').map((inp,i)=>inp.value.trim()||TEAM_NAMES[i]);
   const pool=shuffle(poolFor($('#scGrade').value,$('#scCat').value,$('#scDiff').value));
-  if(!pool.length){ alert('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  if(!pool.length){ showToast('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
   const qs=pool.slice(0,Math.min(count,pool.length));
   sc={teams:names.map((nm,i)=>({name:nm,score:0,color:TEAM_COLORS[i]})),qs,i:0,turn:0,secs,phase:'ask',answered:false};
   $('#sc-setup').style.display='none'; $('#sc-end').style.display='none'; $('#sc-play').style.display='flex';
@@ -727,17 +955,21 @@ $('#scAgain').onclick=()=>{ $('#sc-end').style.display='none'; $('#sc-setup').st
 let on=null, onTimer=null;
 $('#onName').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#onStart').click(); });
 $('#onStart').onclick=()=>{
+  if(ME&&ME.firstName&&!$('#onName').value.trim()) $('#onName').value=ME.firstName;
   const nm=$('#onName').value.trim();
   if(nm.length<2){ $('#onName').focus(); $('#onName').style.borderColor='var(--red)'; return; }
   ac();
   const g=$('#onGrade').value||GRADE;
-  const pool=shuffle(poolFor(g,$('#onCat').value,$('#onDiff').value));
-  if(!pool.length){ alert('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  let pool=shuffle(poolFor(g,$('#onCat').value,$('#onDiff').value));
+  if(!pool.length){ showToast('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  ROUND_REWARD=null;
+  if(hasReward('easy')){ const ez=pool.filter(function(q){return difficulty(q)==='easy';}); if(ez.length>=5){ pool=ez; ROUND_REWARD='easy'; } }
+  if(!ROUND_REWARD&&hasReward('double')) ROUND_REWARD='double';
   const n=Math.min(+$('#onN').value||10,pool.length);
   startOnline(nm,pool.slice(0,n),g);
 };
 function startOnline(name,qs,g){
-  on={name:name,qs:qs,i:0,score:0,right:0,ans:[],grade:g||GRADE,hw:HW?HW.id:''};
+  on={name:name,qs:qs,i:0,score:0,right:0,ans:[],grade:g||GRADE,hw:HW?HW.id:'',skipped:0,skipUsed:false};
   $('#on-start').style.display='none'; $('#on-end').style.display='none'; $('#on-play').style.display='flex';
   $('#onReviewCard').style.display='none'; $('#onSentNote').textContent='';
   $('#back').style.display='grid';
@@ -747,6 +979,8 @@ function onLoad(){
   const q=on.qs[on.i]; on.q=q; on.locked=false;
   $('#onQn').textContent=`سؤال ${AR(on.i+1)} / ${AR(on.qs.length)}`;
   $('#onScore').textContent=on.score+' نقطة';
+  $('#onReward').style.display=(ROUND_REWARD==='double')?'inline-flex':'none';
+  $('#onSkip').style.display=(hasReward('skip')&&!on.skipUsed)?'block':'none';
   $('#onQ').textContent=q.q;
   const box=$('#onOpts'); box.innerHTML='';
   q.o.forEach((txt,i)=>{
@@ -768,6 +1002,7 @@ function startOnTimer(){
     if(left<=0){ clearInterval(onTimer); onAnswer(-1); }
   },80);
 }
+$('#onSkip').onclick=()=>{ if(!on||on.locked||on.skipUsed) return; on.skipUsed=true; on.skipped=(on.skipped||0)+1; ROUND_REWARD='skip'; $('#onSkip').style.display='none'; onAnswer(-1); };
 function onAnswer(i){
   if(on.locked) return; on.locked=true; clearInterval(onTimer);
   const q=on.q, box=$('#onOpts');
@@ -819,12 +1054,30 @@ $('#onRedo').onclick=()=>{
   startOnline(on.name, shuffle(on.mistakes).slice(0,10), on.grade);
 };
 function submitResult(o){
-  if(!SYNC_URL) return;
+  if(!API_URL) return;
   const note=$('#onSentNote');
+  const body={action:'submit',grade:o.grade,name:o.name,score:o.score,right:o.right,total:o.qs.length,mode:o.hw?'hw':'online',hw:o.hw||''};
+  if(ME&&ME.code) body.code=ME.code;
+  if(ROUND_REWARD) body.rewardUsed=ROUND_REWARD;
+  if(o.skipped) body.skipped=o.skipped;
+  ROUND_REWARD=null;
+  const prevLevel=ME?ME.level:null;
   try{
-    fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({action:'submit',grade:o.grade,name:o.name,score:o.score,right:o.right,total:o.qs.length,mode:o.hw?'hw':'online',hw:o.hw||''})})
-      .then(r=>r.json()).then(d=>{ if(d&&d.ok) note.textContent=o.hw?'النتيجة وصلت للمستر ✓':'النتيجة اتسجلت في لوحة الصدارة ✓'; })
+    fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(body)})
+      .then(r=>r.json()).then(d=>{
+        if(d&&d.ok){
+          note.textContent=o.hw?'النتيجة وصلت للمستر ✓':'النتيجة اتسجلت في لوحة الصدارة ✓';
+          if(d.points!=null){ const p=$('#onPoints'); if(p) p.textContent='نقاطك: '+AR(d.points)+' نقطة'; }
+          showBadges(d.badges,'onBadges');
+          if(prevLevel!=null&&d.level!=null&&d.level>prevLevel){
+            LAST_CERT_ACH='وصل لمستوى '+(d.levelName||'جديد');
+            const cb=$('#onCert'); if(cb) cb.style.display='block';
+            showToast('مبروك! وصلت لمستوى '+(d.levelName||'جديد')+' 🎉');
+          }
+          refreshMe();
+        }
+      })
       .catch(()=>{});
   }catch(e){}
 }
@@ -870,8 +1123,478 @@ addEventListener('keydown',e=>{
   if(e.code==='Space'&&view==='wheel'&&document.activeElement.tagName!=='INPUT'){ e.preventDefault(); spinWheel(); }
 });
 
+
+/* ================= new: toast / API / login / profile / rewards / cert ================= */
+const CODE_KEY='hasti_ch_code';
+let ME=null, REWARDS=[], ROUND_REWARD=null, LAST_CERT_ACH='';
+let toastTimer=null;
+function showToast(msg){
+  const t=$('#toast'); if(!t) return;
+  t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),3000);
+}
+function postApi(body){
+  if(!API_URL) return Promise.reject(new Error('no api'));
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(r=>r.json());
+}
+function getCode(){ try{ return localStorage.getItem(CODE_KEY)||''; }catch(e){ return ''; } }
+function hasReward(kind){ return REWARDS.some(function(r){ return r.kind===kind && r.granted!==false; }); }
+function rewardLabel(kind){ const r=REWARDS.find(function(x){ return x.kind===kind; }); return r?r.label:kind; }
+function speedBonus(t){ return Math.round(5*Math.max(0,20-Math.min(20,t||0))/20); } // 0..5, faster = more
+function showBadges(badges, elId){
+  if(!badges||!badges.length) return;
+  const box=elId?$('#'+elId):null;
+  if(box){ box.innerHTML=''; badges.forEach(function(b){ const s=document.createElement('span'); s.className='badge'; s.textContent=(b.icon||'🏅')+' '+b.label; box.appendChild(s); }); }
+  confetti(100); sfx.win();
+  showToast('شارة جديدة: '+badges.map(function(b){ return b.label; }).join('، ')+' 🏅');
+}
+function renderProfile(){
+  const chip=$('#profileChip'), loginBtn=$('#loginTop');
+  const logged=!!(ME&&ME.code);
+  $('#loginCard').style.display=logged?'none':'block';
+  $('#profileCard').style.display=logged?'block':'none';
+  if(loginBtn) loginBtn.style.display=logged?'none':'inline-flex';
+  if(!logged){ if(chip) chip.style.display='none'; return; }
+  if(chip){ chip.style.display='inline-flex'; chip.textContent='👤 '+(ME.firstName||ME.name||'')+' · '+(ME.levelName||'')+' · '+AR(ME.points||0)+' نقطة'+(ME.streak?' · 🔥'+AR(ME.streak):''); }
+  $('#meName').textContent=ME.firstName||ME.name||'';
+  $('#meLevel').textContent=ME.levelName||'';
+  $('#meStreak').textContent=ME.streak?'🔥 '+AR(ME.streak)+' يوم':'';
+  $('#mePoints').textContent=AR(ME.points||0);
+  const prog=(ME.progress!=null)?ME.progress:0;
+  $('#meProg').style.width=Math.round(Math.min(1,Math.max(0,prog))*100)+'%';
+  $('#meNext').textContent=(ME.nextLevelName&&ME.nextAt!=null)?('المستوى اللي جاي: '+ME.nextLevelName+' عند '+AR(ME.nextAt)+' نقطة'):((ME.levelName||'')+' · '+(ME.points||0)+' نقطة');
+  const bb=$('#meBadges'); bb.innerHTML='';
+  (ME.badges||[]).forEach(function(b){ const s=document.createElement('span'); s.className='badge'; s.textContent=(b.icon||'🏅')+' '+b.label; bb.appendChild(s); });
+  const rr=$('#meRewards'); rr.innerHTML='';
+  REWARDS.forEach(function(r){ const s=document.createElement('span'); s.className='rewardchip'; s.textContent='🎁 '+r.label; rr.appendChild(s); });
+}
+function refreshMe(){
+  if(!ME||!ME.code||!API_URL) return Promise.resolve(null);
+  return jsonp(API_URL+'?action=me&code='+encodeURIComponent(ME.code)).then(function(d){
+    if(!d||!d.ok) return null;
+    const code=ME.code;
+    ME=Object.assign({},ME,d,{code:code});
+    REWARDS=(d.rewards||[]).filter(function(r){ return r.granted!==false; });
+    renderProfile();
+    return d;
+  }).catch(function(){ return null; });
+}
+function doLogin(code, silent){
+  code=(code||'').trim();
+  if(!/^\d{8}$/.test(code)){ if(!silent) showToast('الكود ٨ أرقام'); return Promise.resolve(false); }
+  if(!API_URL){ if(!silent) showToast('سجّل بالكود الأول — الخدمة لسه محتاجة تفعيل'); return Promise.resolve(false); }
+  return jsonp(API_URL+'?action=login&code='+encodeURIComponent(code)).then(function(d){
+    if(!d||!d.ok) throw new Error((d&&d.error)||'bad');
+    ME=Object.assign({},d,{code:code});
+    try{ localStorage.setItem(CODE_KEY,code); }catch(e){}
+    renderProfile(); refreshMe();
+    if(!silent) showToast('أهلاً '+(ME.firstName||ME.name||'')+' 👋');
+    return true;
+  }).catch(function(){ if(!silent) showToast('الكود مش صحيح — جرّب تاني'); return false; });
+}
+function doLogout(){
+  ME=null; REWARDS=[]; ROUND_REWARD=null;
+  try{ localStorage.removeItem(CODE_KEY); }catch(e){}
+  renderProfile(); showToast('خرجت من حسابك');
+}
+$('#loginBtn').onclick=()=>{ sfx.click(); doLogin($('#loginCode').value); };
+$('#loginCode').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin($('#loginCode').value); });
+$('#loginTop').onclick=()=>{ go('home'); setTimeout(()=>{ const i=$('#loginCode'); if(i) i.focus(); },80); };
+$('#profileChip').onclick=()=>{ go('home'); };
+$('#logoutBtn').onclick=()=>{ doLogout(); };
+$('#meBoardBtn').onclick=()=>{ sfx.click(); go('board'); };
+$('#onCert').onclick=()=>{ openCert(LAST_CERT_ACH||'إنجاز في التحديات'); };
+
+/* ---------- certificate ---------- */
+function openCert(ach){
+  $('#certName').textContent=(ME&&(ME.firstName||ME.name))||(on&&on.name)||'البطل';
+  $('#certAch').textContent=ach;
+  try{ $('#certDate').textContent=new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}); }
+  catch(e){ $('#certDate').textContent=''; }
+  $('#certSheet').classList.add('on');
+}
+$('#certClose').onclick=()=>{ $('#certSheet').classList.remove('on'); };
+$('#certPrint').onclick=()=>{ window.print(); };
+
+/* ---------- wheel rewards ---------- */
+function onWheelCorrect(){
+  if(!ME||!ME.code){ showToast('سجّل بالكود عشان تكسب مكافآت العجلة'); return; }
+  if(!API_URL) return;
+  postApi({action:'wheelReward',code:ME.code,grade:GRADE,correct:true}).then(function(d){
+    if(d&&d.ok&&d.reward){
+      confetti(80); floatText('🎁 مكافأة: '+d.reward.label,'var(--gold)');
+      showToast('🎁 مكافأة: '+d.reward.label);
+      if(d.reward.kind) REWARDS.push({kind:d.reward.kind,label:d.reward.label,granted:true});
+      refreshMe();
+    }
+  }).catch(function(){});
+}
+
+/* ---------- leaderboard heroes ---------- */
+function loadHeroes(g){
+  const box=$('#bdHeroes'); if(!box) return; box.innerHTML='';
+  if(!API_URL) return;
+  // NOTE: ?action=heroes is also the data source for a future homepage "أبطال الأسبوع" section.
+  jsonp(API_URL+'?action=heroes').then(function(d){
+    if(!d||!d.ok||!d.heroes) return;
+    const list=d.heroes[g]||[];
+    if(!list.length) return;
+    const medals=['🥇','🥈','🥉'];
+    const title=document.createElement('div'); title.className='hd'; title.style.marginTop='4px'; title.textContent='أبطال الأسبوع';
+    box.appendChild(title);
+    const strip=document.createElement('div'); strip.className='heroes';
+    list.slice(0,3).forEach(function(h,i){
+      const el=document.createElement('div'); el.className='hero';
+      el.innerHTML='<div style="font-size:28px">'+medals[i]+'</div><div style="font-weight:900">'+esc(h.name)+'</div><div class="small">'+AR(h.score)+' نقطة'+(h.level!=null?' · مستوى '+AR(h.level):'')+'</div>';
+      strip.appendChild(el);
+    });
+    box.appendChild(strip);
+  }).catch(function(){});
+}
+
+/* ================= DAILY CHALLENGE ================= */
+let dy=null, dyTimer=null;
+function resetDaily(){ clearInterval(dyTimer); dyTimer=null; dy=null; const p=$('#dy-play'),e=$('#dy-end'),s=$('#dy-start'); if(p)p.style.display='none'; if(e)e.style.display='none'; if(s)s.style.display='block'; }
+function openDaily(){
+  resetDaily();
+  const g=(ME&&ME.grade)?ME.grade:GRADE;
+  $('#dyGrade').textContent=BANK[g].name;
+  $('#dyStreak').textContent=(ME&&ME.streak)?('🔥 '+AR(ME.streak)+' يوم'):'';
+  $('#dyDate').textContent='';
+  $('#dyDoneBox').style.display='none';
+  $('#dyStart').style.display='block';
+  $('#dyAnonNote').textContent=(ME&&ME.code)?'':'سجّل بالكود عشان نقطك وسلسلتك تتسجّل';
+  if(!API_URL){ dy={grade:g,date:'',indices:shuffle(BANK[g].qs.map(function(_,i){return i;})).slice(0,10),done:false,streak:0}; return; }
+  let url=API_URL+'?action=daily&grade='+encodeURIComponent(g);
+  if(ME&&ME.code) url+='&code='+encodeURIComponent(ME.code);
+  jsonp(url).then(function(d){
+    if(!d||!d.ok||!d.indices) throw new Error('bad');
+    dy={grade:g,date:d.date||'',indices:d.indices,done:!!d.done,streak:d.streak||0};
+    $('#dyDate').textContent=d.date||'';
+    if(d.streak) $('#dyStreak').textContent='🔥 '+AR(d.streak)+' يوم';
+    if(d.done){ $('#dyDoneBox').style.display='block'; $('#dyDoneSub').textContent='سلسلتك: '+AR(d.streak||0)+' يوم — تعالى بكرة لتحدي جديد.'; $('#dyStart').textContent='العب تاني (تدريب — مش بيتسجّل)'; }
+  }).catch(function(){
+    dy={grade:g,date:'',indices:shuffle(BANK[g].qs.map(function(_,i){return i;})).slice(0,10),done:false,streak:0};
+  });
+}
+$('#dyStart').onclick=()=>{
+  if(!dy) return;
+  ac(); ROUND_REWARD=null;
+  if(hasReward('easy')) ROUND_REWARD='easy';
+  else if(hasReward('double')) ROUND_REWARD='double';
+  const g=dy.grade;
+  const qs=dy.indices.map(function(i){ return {bank:i,q:BANK[g].qs[i]}; }).filter(function(x){ return !!x.q; });
+  let use=qs;
+  if(ROUND_REWARD==='easy'){ const ez=qs.filter(function(x){ return difficulty(x.q)==='easy'; }); if(ez.length>=5) use=ez; else ROUND_REWARD=null; }
+  dy={grade:g,date:dy.date,indices:dy.indices,done:dy.done,streak:dy.streak,qs:use.slice(0,10),i:0,score:0,right:0,answers:[],skipUsed:false,skipped:0,t0:Date.now()};
+  $('#dy-start').style.display='none'; $('#dy-end').style.display='none'; $('#dy-play').style.display='flex';
+  $('#dyBadges').innerHTML=''; $('#dyPoints').textContent='';
+  $('#dyCert').style.display='none';
+  dyLoad();
+};
+function dyLoad(){
+  const x=dy.qs[dy.i]; dy.q=x; dy.locked=false; dy.qStart=performance.now();
+  $('#dyQn').textContent='سؤال '+AR(dy.i+1)+' / '+AR(dy.qs.length);
+  $('#dyScore').textContent=dy.score+' نقطة';
+  $('#dyReward').style.display=(ROUND_REWARD==='double')?'inline-flex':'none';
+  $('#dySkip').style.display=(hasReward('skip')&&!dy.skipUsed)?'block':'none';
+  $('#dyQ').textContent=x.q.q;
+  const box=$('#dyOpts'); box.innerHTML='';
+  x.q.o.forEach(function(txt,i){
+    const b=document.createElement('button'); b.className='opt';
+    b.innerHTML='<span class="k">'+LETTERS[i]+'</span><span>'+esc(txt)+'</span>';
+    b.onclick=function(){ dyAnswer(i); };
+    box.appendChild(b);
+  });
+  clearInterval(dyTimer);
+  let left=20000; const total=20000, t0=performance.now();
+  $('#dyBar').style.width='100%'; $('#dyNum').textContent='٢٠';
+  dyTimer=setInterval(function(){
+    left=total-(performance.now()-t0);
+    $('#dyBar').style.width=Math.max(0,left/total*100)+'%';
+    $('#dyNum').textContent=AR(Math.ceil(Math.max(0,left)/1000));
+    if(left<=0){ clearInterval(dyTimer); dyAnswer(-1); }
+  },80);
+}
+$('#dySkip').onclick=()=>{ if(!dy||dy.locked||dy.skipUsed) return; dy.skipUsed=true; dy.skipped=(dy.skipped||0)+1; ROUND_REWARD='skip'; $('#dySkip').style.display='none'; dyAnswer(-1); };
+function dyAnswer(i){
+  if(!dy||dy.locked) return; dy.locked=true; clearInterval(dyTimer);
+  const q=dy.q.q, box=$('#dyOpts');
+  const t=Math.min(20,Math.max(0,(performance.now()-dy.qStart)/1000));
+  dy.answers.push({i:dy.q.bank,c:i,t:Math.round(t*10)/10});
+  $$('.opt',box).forEach(function(o,j){ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
+  if(i===q.a){ const pts=10+speedBonus(t); dy.score+=pts; dy.right++; sfx.correct(); floatText('+'+pts,'var(--green)'); }
+  else { sfx.wrong(); floatText(i===-1?'الوقت خلص ⏰':'غلط','var(--red)'); }
+  $('#dyScore').textContent=dy.score+' نقطة';
+  setTimeout(function(){ if(!dy) return; dy.i++; if(dy.i>=dy.qs.length) dyEnd(); else dyLoad(); },1100);
+}
+function dyEnd(){
+  if(!dy) return;
+  clearInterval(dyTimer);
+  $('#dy-play').style.display='none'; $('#dy-end').style.display='block';
+  $('#dyFinal').textContent=dy.score;
+  $('#dyEmoji').textContent=dy.right/dy.qs.length>=.9?'🏆':dy.right/dy.qs.length>=.7?'🎉':dy.right/dy.qs.length>=.5?'👏':'💪';
+  $('#dySub').textContent=AR(dy.right)+' من '+AR(dy.qs.length)+' صح';
+  const dur=Math.round((Date.now()-dy.t0)/1000);
+  if(!ME||!ME.code||!API_URL){
+    $('#dyPoints').textContent='سجّل بالكود عشان نقطك وسلسلتك تتسجّل';
+    if(dy.right/dy.qs.length>=.7){ sfx.win(); confetti(100); }
+    return;
+  }
+  if(dy.done){ $('#dyPoints').textContent='دي جولة تدريب — خلّصت تحدي النهاردة قبل كده.'; return; }
+  const body={action:'dailySubmit',code:ME.code,grade:dy.grade,date:dy.date,answers:dy.answers,durationSec:dur};
+  if(ROUND_REWARD) body.rewardUsed=ROUND_REWARD;
+  const used=ROUND_REWARD; ROUND_REWARD=null;
+  const prevLevel=ME.level;
+  postApi(body).then(function(d){
+    if(!d||!d.ok) throw new Error('bad');
+    $('#dyPoints').textContent='نقاطك: '+AR(d.points)+' نقطة · السلسلة: 🔥 '+AR(d.streak)+' يوم';
+    showBadges(d.badges,'dyBadges');
+    if(d.right!=null) $('#dySub').textContent=AR(d.right)+' من '+AR(d.total)+' صح';
+    LAST_CERT_ACH=(prevLevel!=null&&d.level!=null&&d.level>prevLevel)?('أكمل تحدي اليوم ووصل لمستوى '+(d.levelName||'جديد')):'أكمل تحدي اليوم';
+    $('#dyCert').style.display='block';
+    if(d.streak||(d.badges&&d.badges.length)){ sfx.win(); confetti(120); }
+    refreshMe();
+  }).catch(function(){ $('#dyPoints').textContent='النتيجة متحفظتش — جرّب تاني بعد شوية.'; });
+}
+$('#dyCert').onclick=()=>{ openCert('أكمل تحدي اليوم'); };
+$('#dyAgain').onclick=()=>{ sfx.click(); openDaily(); };
+
+/* ================= SPEED ROUND ================= */
+let sp=null, spTimer=null;
+function resetSpeed(){ clearInterval(spTimer); spTimer=null; sp=null; const p=$('#sp-play'),e=$('#sp-end'),s=$('#sp-start'); if(p)p.style.display='none'; if(e)e.style.display='none'; if(s)s.style.display='block'; }
+$('#spGrade').onchange=function(){ fillCats('#spGrade','#spCat'); };
+$('#spStart').onclick=()=>{
+  ac(); ROUND_REWARD=null;
+  const g=$('#spGrade').value||GRADE, cat=$('#spCat').value;
+  let pool=shuffle(poolFor(g,cat,'all'));
+  if(!pool.length){ showToast('مفيش أسئلة في الاختيار ده. غيّر القسم.'); return; }
+  if(hasReward('easy')){ const ez=pool.filter(function(q){ return difficulty(q)==='easy'; }); if(ez.length>=5){ pool=ez; ROUND_REWARD='easy'; } }
+  if(!ROUND_REWARD&&hasReward('double')) ROUND_REWARD='double';
+  const qs=pool.slice(0,10);
+  sp={grade:g,qs:qs,i:0,score:0,right:0,answers:[],skipUsed:false,skipped:0,left:180,t0:Date.now(),qStart:performance.now()};
+  $('#sp-start').style.display='none'; $('#sp-end').style.display='none'; $('#sp-play').style.display='flex';
+  $('#spBadges').innerHTML=''; $('#spPoints').textContent='';
+  $('#spAnonNote').textContent='';
+  spLoad(); startSpTimer();
+};
+function startSpTimer(){
+  clearInterval(spTimer);
+  spTimer=setInterval(function(){
+    sp.left=Math.max(0,180-Math.floor((Date.now()-sp.t0)/1000));
+    $('#spBar').style.width=(sp.left/180*100)+'%';
+    $('#spNum').textContent=AR(sp.left);
+    if(sp.left<=0){ clearInterval(spTimer); spFinish(true); }
+  },200);
+}
+function spLoad(){
+  const q=sp.qs[sp.i]; sp.q=q; sp.locked=false; sp.qStart=performance.now();
+  $('#spQn').textContent='سؤال '+AR(sp.i+1)+' / '+AR(sp.qs.length);
+  $('#spScore').textContent=sp.score+' نقطة';
+  $('#spSkip').style.display=(hasReward('skip')&&!sp.skipUsed)?'block':'none';
+  $('#spQ').textContent=q.q;
+  const box=$('#spOpts'); box.innerHTML='';
+  q.o.forEach(function(txt,i){
+    const b=document.createElement('button'); b.className='opt';
+    b.innerHTML='<span class="k">'+LETTERS[i]+'</span><span>'+esc(txt)+'</span>';
+    b.onclick=function(){ spAnswer(i); };
+    box.appendChild(b);
+  });
+}
+$('#spSkip').onclick=()=>{ if(!sp||sp.locked||sp.skipUsed) return; sp.skipUsed=true; sp.skipped=(sp.skipped||0)+1; ROUND_REWARD='skip'; $('#spSkip').style.display='none'; spAnswer(-1); };
+function spAnswer(i){
+  if(!sp||sp.locked) return; sp.locked=true;
+  const q=sp.q, box=$('#spOpts');
+  const t=Math.min(20,Math.max(0,(performance.now()-sp.qStart)/1000));
+  const bankIdx=BANK[sp.grade].qs.indexOf(q);
+  sp.answers.push({i:bankIdx,c:i,t:Math.round(t*10)/10});
+  $$('.opt',box).forEach(function(o,j){ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
+  if(i===q.a){ const pts=10+speedBonus(t); sp.score+=pts; sp.right++; sfx.correct(); floatText('+'+pts,'var(--green)'); }
+  else { sfx.wrong(); floatText(i===-1?'الوقت خلص ⏰':'غلط','var(--red)'); }
+  $('#spScore').textContent=sp.score+' نقطة';
+  setTimeout(function(){ if(!sp) return; sp.i++; if(sp.i>=sp.qs.length) spFinish(false); else spLoad(); },700);
+}
+function spFinish(timedOut){
+  if(!sp) return;
+  clearInterval(spTimer);
+  // unanswered questions count as skipped
+  for(let k=sp.answers.length;k<sp.qs.length;k++){ const q=sp.qs[k]; sp.answers.push({i:BANK[sp.grade].qs.indexOf(q),c:-1,t:0}); }
+  $('#sp-play').style.display='none'; $('#sp-end').style.display='block';
+  $('#spFinal').textContent=sp.score;
+  $('#spEmoji').textContent=timedOut?'⏰':(sp.right/sp.qs.length>=.7?'🏆':'⏱️');
+  $('#spSub').textContent=AR(sp.right)+' من '+AR(sp.qs.length)+' صح'+(timedOut?' · الوقت خلص':'')+' · في '+AR(Math.round((Date.now()-sp.t0)/1000))+' ثانية';
+  const dur=Math.round((Date.now()-sp.t0)/1000);
+  const cur=sp; sp=null;
+  if(!ME||!ME.code||!API_URL){
+    $('#spPoints').textContent='سجّل بالكود عشان نقطك تتسجّل';
+    if(cur.right/cur.qs.length>=.7){ sfx.win(); confetti(100); }
+    return;
+  }
+  const body={action:'speedSubmit',code:ME.code,grade:cur.grade,answers:cur.answers,durationSec:dur};
+  if(ROUND_REWARD) body.rewardUsed=ROUND_REWARD;
+  ROUND_REWARD=null;
+  postApi(body).then(function(d){
+    if(!d||!d.ok) throw new Error('bad');
+    $('#spPoints').textContent='نقاطك: '+AR(d.points)+' نقطة';
+    showBadges(d.badges,'spBadges');
+    refreshMe();
+  }).catch(function(){ $('#spPoints').textContent='النتيجة متحفظتش — جرّب تاني بعد شوية.'; });
+}
+$('#spAgain').onclick=()=>{ sfx.click(); resetSpeed(); };
+
+/* ================= DUEL ================= */
+let du=null, duTimer=null, DUEL_LIST=[];
+function resetDuel(){ clearInterval(duTimer); duTimer=null; du=null; const p=$('#du-play'),e=$('#du-end'),l=$('#du-list'); if(p)p.style.display='none'; if(e)e.style.display='none'; if(l)l.style.display='block'; }
+function loadDuel(){
+  resetDuel();
+  if(!ME||!ME.code){ $('#du-login').style.display='block'; $('#du-list').style.display='none'; return; }
+  $('#du-login').style.display='none'; $('#du-list').style.display='block';
+  const sel=$('#duOpp'); sel.innerHTML='<option value="">بيتحمّل…</option>';
+  if(!API_URL){ sel.innerHTML='<option value="">سجّل بالكود الأول — الخدمة لسه محتاجة تفعيل</option>'; return; }
+  jsonp(API_URL+'?action=classmates&code='+encodeURIComponent(ME.code)).then(function(d){
+    sel.innerHTML='';
+    const list=(d&&d.ok&&d.list)||[];
+    if(!list.length){ const o=document.createElement('option'); o.value=''; o.textContent='مفيش زمايل في نفس الصف'; sel.appendChild(o); return; }
+    list.forEach(function(c){ const o=document.createElement('option'); o.value=c.id; o.textContent=c.name; sel.appendChild(o); });
+  }).catch(function(){ sel.innerHTML='<option value="">مش قادر أجيب الزمايل دلوقتي</option>'; });
+  jsonp(API_URL+'?action=duelList&code='+encodeURIComponent(ME.code)).then(function(d){
+    if(!d||!d.ok) return;
+    DUEL_LIST=(d.pending||[]).concat(d.recent||[]);
+    renderDuelLists(d.pending||[], d.recent||[]);
+  }).catch(function(){});
+}
+function renderDuelLists(pending, recent){
+  const pb=$('#duPending'); pb.innerHTML='';
+  const playable=pending.filter(function(x){ return x.canPlay; });
+  const waiting=pending.filter(function(x){ return !x.canPlay; });
+  if(!pending.length){ pb.innerHTML='<div class="small">مفيش تحديات مستنياك دلوقتي.</div>'; }
+  playable.forEach(function(x){
+    const d2=document.createElement('div'); d2.className='li';
+    d2.innerHTML='<span>'+esc(x.oppName||'خصم')+'</span><span class="small" style="margin-inline-start:6px">بعتلك تحدي</span>';
+    const b=document.createElement('button'); b.className='btn teal'; b.style.cssText='width:auto;min-height:40px;padding:8px 14px;font-size:14px'; b.textContent='العب دلوقتي';
+    b.onclick=function(){ playPendingDuel(x); };
+    d2.appendChild(b); pb.appendChild(d2);
+  });
+  waiting.forEach(function(x){
+    const d2=document.createElement('div'); d2.className='li';
+    d2.innerHTML='<span>'+esc(x.oppName||'خصم')+'</span><span class="small" style="margin-inline-start:6px">مستني الخصم يلعب ⏳</span>';
+    const b=document.createElement('button'); b.className='btn ghost'; b.style.cssText='width:auto;min-height:40px;padding:8px 14px;font-size:14px'; b.textContent='إلغاء';
+    b.onclick=function(){ cancelDuel(x.id,b); };
+    d2.appendChild(b); pb.appendChild(d2);
+  });
+  const rb=$('#duRecent'); rb.innerHTML='';
+  if(!recent.length){ rb.innerHTML='<div class="small">لسه مفيش تحديات ثنائية.</div>'; return; }
+  recent.forEach(function(x){
+    const d2=document.createElement('div'); d2.className='li'+(x.winner==='me'?' duelwin':'');
+    const res=x.winner==='me'?'كسبت 🏆':(x.winner==='opp'?'خسرت':'تعادل');
+    d2.innerHTML='<span>'+esc(x.oppName||'خصم')+'</span><span class="small" style="margin-inline-start:6px">'+AR(x.myScore||0)+' - '+AR(x.oppScore||0)+'</span><span class="v">'+res+'</span>';
+    rb.appendChild(d2);
+  });
+}
+function cancelDuel(id, btn){
+  if(!btn.dataset.armed){ btn.dataset.armed='1'; btn.classList.add('armed'); btn.textContent='اضغط تاني للتأكيد'; setTimeout(function(){ delete btn.dataset.armed; btn.classList.remove('armed'); btn.textContent='إلغاء'; },60000); return; }
+  postApi({action:'duelCancel',code:ME.code,duelId:id}).then(function(d){ if(d&&d.ok){ showToast('التحدي اتلغى'); loadDuel(); } }).catch(function(){ showToast('مقدرتش ألغي التحدي'); });
+}
+$('#duCreate').onclick=()=>{
+  if(!ME||!ME.code||!API_URL){ showToast('سجّل بالكود الأول'); return; }
+  const opp=$('#duOpp').value;
+  if(!opp){ showToast('اختار زميل الأول'); return; }
+  const btn=$('#duCreate'); btn.disabled=true;
+  postApi({action:'duelCreate',code:ME.code,opponentId:opp,grade:ME.grade||GRADE}).then(function(d){
+    btn.disabled=false;
+    if(!d||!d.ok||!d.duel) throw new Error((d&&d.error)||'bad');
+    startDuel(d.duel.id, d.duel.indices, d.duel.oppName||'', d.duel.grade||ME.grade||GRADE);
+  }).catch(function(){ btn.disabled=false; showToast('مقدرتش أبعت التحدي — جرّب تاني'); });
+};
+function playPendingDuel(x){
+  // duelList items are expected to carry the shared question indices (same 10 for both players).
+  const idx=x.indices||x.qs||null;
+  if(!idx||!idx.length){ showToast('التحدي ده لسه مجهزش — جرّب تاني بعد شوية'); return; }
+  startDuel(x.id, idx, x.oppName||'', x.grade||ME.grade||GRADE);
+}
+function startDuel(duelId, indices, oppName, grade){
+  ac(); ROUND_REWARD=null;
+  if(hasReward('easy')) ROUND_REWARD='easy';
+  else if(hasReward('double')) ROUND_REWARD='double';
+  const qs=indices.map(function(i){ return {bank:i,q:BANK[grade].qs[i]}; }).filter(function(x){ return !!x.q; });
+  if(qs.length<5){ showToast('أسئلة التحدي مش كاملة — جرّب تاني'); return; }
+  let use=qs;
+  if(ROUND_REWARD==='easy'){ const ez=qs.filter(function(x){ return difficulty(x.q)==='easy'; }); if(ez.length>=5) use=ez; else ROUND_REWARD=null; }
+  du={duelId:duelId,grade:grade,oppName:oppName,qs:use.slice(0,10),i:0,score:0,right:0,answers:[],skipUsed:false,skipped:0,t0:Date.now()};
+  $('#du-list').style.display='none'; $('#du-end').style.display='none'; $('#du-play').style.display='flex';
+  $('#duOppName').textContent='ضد '+oppName;
+  $('#duBadges').innerHTML=''; $('#duPoints').textContent=''; $('#duCert').style.display='none';
+  duLoad();
+}
+function duLoad(){
+  const x=du.qs[du.i]; du.q=x; du.locked=false; du.qStart=performance.now();
+  $('#duQn').textContent='سؤال '+AR(du.i+1)+' / '+AR(du.qs.length);
+  $('#duScore').textContent=du.score+' نقطة';
+  $('#duReward').style.display=(ROUND_REWARD==='double')?'inline-flex':'none';
+  $('#duSkip').style.display=(hasReward('skip')&&!du.skipUsed)?'block':'none';
+  $('#duQ').textContent=x.q.q;
+  const box=$('#duOpts'); box.innerHTML='';
+  x.q.o.forEach(function(txt,i){
+    const b=document.createElement('button'); b.className='opt';
+    b.innerHTML='<span class="k">'+LETTERS[i]+'</span><span>'+esc(txt)+'</span>';
+    b.onclick=function(){ duAnswer(i); };
+    box.appendChild(b);
+  });
+  clearInterval(duTimer);
+  let left=20000; const total=20000, t0=performance.now();
+  $('#duBar').style.width='100%'; $('#duNum').textContent='٢٠';
+  duTimer=setInterval(function(){
+    left=total-(performance.now()-t0);
+    $('#duBar').style.width=Math.max(0,left/total*100)+'%';
+    $('#duNum').textContent=AR(Math.ceil(Math.max(0,left)/1000));
+    if(left<=0){ clearInterval(duTimer); duAnswer(-1); }
+  },80);
+}
+$('#duSkip').onclick=()=>{ if(!du||du.locked||du.skipUsed) return; du.skipUsed=true; du.skipped=(du.skipped||0)+1; ROUND_REWARD='skip'; $('#duSkip').style.display='none'; duAnswer(-1); };
+function duAnswer(i){
+  if(!du||du.locked) return; du.locked=true; clearInterval(duTimer);
+  const q=du.q.q, box=$('#duOpts');
+  const t=Math.min(20,Math.max(0,(performance.now()-du.qStart)/1000));
+  du.answers.push({i:du.q.bank,c:i,t:Math.round(t*10)/10});
+  $$('.opt',box).forEach(function(o,j){ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
+  if(i===q.a){ const pts=10+speedBonus(t); du.score+=pts; du.right++; sfx.correct(); floatText('+'+pts,'var(--green)'); }
+  else { sfx.wrong(); floatText(i===-1?'الوقت خلص ⏰':'غلط','var(--red)'); }
+  $('#duScore').textContent=du.score+' نقطة';
+  setTimeout(function(){ if(!du) return; du.i++; if(du.i>=du.qs.length) duEnd(); else duLoad(); },1100);
+}
+function duEnd(){
+  if(!du) return;
+  clearInterval(duTimer);
+  $('#du-play').style.display='none'; $('#du-end').style.display='block';
+  const dur=Math.round((Date.now()-du.t0)/1000);
+  const cur=du;
+  $('#duResult').textContent='استنى الخصم يلعب ⏳';
+  $('#duSub').textContent='جبت '+AR(cur.right)+' من '+AR(cur.qs.length)+' صح · '+AR(cur.score)+' نقطة';
+  if(!ME||!ME.code||!API_URL){ $('#duSub').textContent+=' — سجّل بالكود عشان النتيجة تتسجّل'; return; }
+  const body={action:'duelSubmit',code:ME.code,duelId:cur.duelId,answers:cur.answers,durationSec:dur};
+  if(ROUND_REWARD) body.rewardUsed=ROUND_REWARD;
+  ROUND_REWARD=null;
+  postApi(body).then(function(d){
+    if(!d||!d.ok) throw new Error('bad');
+    if(d.status==='done'||d.winner){
+      $('#duResult').textContent=d.winner==='me'?'كسبت التحدي! 🏆':(d.winner==='opp'?'خسرت التحدي':'تعادل!');
+      $('#duEmoji').textContent=d.winner==='me'?'🏆':(d.winner==='opp'?'💪':'🤝');
+      $('#duSub').textContent='إنت '+AR(d.myScore)+' — '+esc(cur.oppName)+' '+AR(d.oppScore);
+      if(d.winner==='me'){ confetti(160); sfx.win(); LAST_CERT_ACH='فاز في تحدي ثنائي ضد '+cur.oppName; $('#duCert').style.display='block'; }
+    } else {
+      $('#duResult').textContent='استنى الخصم يلعب ⏳';
+      $('#duSub').textContent='نتيجتك: '+AR(d.myScore)+' نقطة — أول ما '+esc(cur.oppName)+' يلعب هتعرف مين الفايز';
+    }
+    if(d.points!=null) $('#duPoints').textContent='نقاطك: '+AR(d.points)+' نقطة';
+    showBadges(d.badges,'duBadges');
+    refreshMe();
+  }).catch(function(){ $('#duSub').textContent='النتيجة متحفظتش — جرّب تاني بعد شوية.'; });
+}
+$('#duCert').onclick=()=>{ openCert(LAST_CERT_ACH||'فاز في تحدي ثنائي'); };
+$('#duBack').onclick=()=>{ sfx.click(); loadDuel(); };
+
 /* ================= helpers: difficulty, pools, selectors ================= */
-const SYNC_URL='https://script.google.com/macros/s/AKfycbxbxjtQL_hpCFV6PD_3eG2SZQZICTJe16GM1jMj7obaPLw9ElJvqVWoO3KI3-fcKjs/exec';
+const API_URL='https://script.google.com/macros/s/AKfycbyWLacipJ-W4koSidv1WsewIMHX4--yS4sjIKU4e3j2D9jOHR_FCzqXoe8pdGPZv39g/exec'; // ← PASTE the new Apps Script /exec URL here at deploy time. When empty: login-gated features show 'سجّل بالكود الأول' / board shows the existing 'محتاجة تفعيل' fallback; anonymous play keeps working.
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function difficulty(q){
   if(q.o.length===2) return 'easy';
@@ -928,7 +1651,7 @@ function resetTT(){
 function ttStart(){
   const g=$('#ttGrade').value, cat=$('#ttCat').value, diff=$('#ttDiff').value, n=+$('#ttN').value;
   const pool=shuffle(poolFor(g,cat,diff));
-  if(pool.length<4){ alert('مفيش أسئلة كفاية في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  if(pool.length<4){ showToast('مفيش أسئلة كفاية في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
   const total=Math.min(n*2,pool.length);
   tt={a:$('#ttA').value.trim()||'فريق أ', b:$('#ttB').value.trim()||'فريق ب', sa:0, sb:0, qs:pool.slice(0,total), i:0, answered:false};
   $('#tt-setup').style.display='none'; $('#tt-end').style.display='none'; $('#tt-play').style.display='flex';
@@ -1014,8 +1737,8 @@ function loadBoard(){
   const g=$('#bdGrade').value||GRADE, list=$('#bdList');
   list.innerHTML='<div class="small">بيتحمّل…</div>';
   $('#bdWeek').textContent=''; $('#bdNote').textContent='';
-  if(!SYNC_URL){ list.innerHTML='<div class="small">لوحة الصدارة محتاجة تفعيل.</div>'; return; }
-  jsonp(SYNC_URL+'?action=board&grade='+encodeURIComponent(g)).then(function(d){
+  if(!API_URL){ list.innerHTML='<div class="small">لوحة الصدارة محتاجة تفعيل.</div>'; return; }
+  jsonp(API_URL+'?action=board&grade='+encodeURIComponent(g)).then(function(d){
     if(!d||!d.ok||!d.board) throw new Error('bad');
     const b=d.board;
     $('#bdWeek').textContent='أسبوع السبت '+fmtWeek(b.week);
@@ -1032,6 +1755,7 @@ function loadBoard(){
   }).catch(function(){
     list.innerHTML='<div class="small">لوحة الصدارة مش متاحة دلوقتي. جرّب تاني بعد شوية.</div>';
   });
+  loadHeroes(g);
 }
 
 /* ================= homework ================= */
@@ -1060,7 +1784,7 @@ $('#hwRes').onclick=function(){
   if(!HW){ return; }
   const box=$('#hwResBox');
   box.innerHTML='<div class="small">بيتحمّل…</div>';
-  jsonp(SYNC_URL+'?action=hw&id='+encodeURIComponent(HW.id)).then(function(d){
+  jsonp(API_URL+'?action=hw&id='+encodeURIComponent(HW.id)).then(function(d){
     if(!d||!d.ok||!d.hw) throw new Error('bad');
     const rows=d.hw.rows||[];
     if(!rows.length){ box.innerHTML='<div class="small">لسه محدش حل الواجب ده.</div>'; return; }
@@ -1113,6 +1837,11 @@ function initHw(){
   setupSelectors('hw',GRADE);
   fillGrades('#bdGrade',GRADE);
   $('#bdGrade').onchange=loadBoard;
+  fillGrades('#spGrade',GRADE);
+  fillCats('#spGrade','#spCat');
+  renderProfile();
+  const savedCode=getCode();
+  if(savedCode) doLogin(savedCode,true);
   initHw();
 })();
 </script>
