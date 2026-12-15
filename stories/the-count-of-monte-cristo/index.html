@@ -61,7 +61,7 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
 
 <main>
   <div class="pbox">
-    <video id="v" controls playsinline preload="metadata" poster="poster.jpg" src="ep1.mp4" title="The Count of Monte Cristo"></video>
+    <video id="v" controls playsinline preload="metadata" poster="https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/poster.jpg" src="https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep1.mp4" title="The Count of Monte Cristo"></video>
   </div>
   <div class="now"><span class="lab">بتتفرج على</span><span id="now">الحلقة ١ — الوصول إلى مارسيليا</span></div>
 
@@ -75,24 +75,24 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
 
 <script>
 var EPS=[
-  {n:1,ar:'الوصول إلى مارسيليا',en:'Arrival in Marseille',src:'ep1.mp4',dur:'5:23'},
-  {n:2,ar:'المؤامرة',en:'The Conspiracy',src:'ep2.mp4',dur:'5:23'},
-  {n:3,ar:'الخيانة والقبض',en:'Betrayal and Arrest',src:'ep3.mp4',dur:'5:14'},
-  {n:4,ar:'سجن شاتو ديف',en:'The Chateau d\'If',src:'ep4.mp4',dur:'5:14'},
-  {n:5,ar:'بارقة أمل',en:'A Glimmer of Hope',src:'ep5.mp4',dur:'5:23'},
-  {n:6,ar:'سرّ الكنز',en:'The Secret of the Treasure',src:'ep6.mp4',dur:'5:46'},
-  {n:7,ar:'الهروب إلى الحرية',en:'Escape to Freedom',src:'ep7.mp4',dur:'5:52'},
-  {n:8,ar:'جزيرة مونت كريستو',en:'The Island of Monte Cristo',src:'ep8.mp4',dur:'5:38'},
-  {n:9,ar:'هوية جديدة',en:'A New Identity',src:'ep9.mp4',dur:'6:06'},
-  {n:10,ar:'العدالة والانتقام',en:'Justice and Revenge',src:'ep10.mp4',dur:'5:02'},
-  {n:11,ar:'سقوط المذنبين',en:'The Fall of the Guilty',src:'ep11.mp4',dur:'5:05'},
-  {n:12,ar:'فجر جديد',en:'A New Dawn',src:'ep12.mp4',dur:'4:56'}
+  {n:1,ar:'الوصول إلى مارسيليا',en:'Arrival in Marseille',src:'https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep1.mp4',dur:'5:23'},
+  {n:2,ar:'المؤامرة',en:'The Conspiracy',src:'https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep2.mp4',dur:'5:23'},
+  {n:3,ar:'الخيانة والقبض',en:'Betrayal and Arrest',src:'https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep3.mp4',dur:'5:14'},
+  {n:4,ar:'سجن شاتو ديف',en:'The Chateau d\'If',src:'https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep4.mp4',dur:'5:14'},
+  {n:5,ar:'بارقة أمل',en:'A Glimmer of Hope',src:'https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep5.mp4',dur:'5:23'},
+  {n:6,ar:'سرّ الكنز',en:'The Secret of the Treasure',src:'https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep6.mp4',dur:'5:46'},
+  {n:7,ar:'الهروب إلى الحرية',en:'Escape to Freedom',src:'https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep7.mp4',dur:'5:52'},
+  {n:8,ar:'جزيرة مونت كريستو',en:'The Island of Monte Cristo',src:'https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep8.mp4',dur:'5:38'},
+  {n:9,ar:'هوية جديدة',en:'A New Identity',src:'https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep9.mp4',dur:'6:06'},
+  {n:10,ar:'العدالة والانتقام',en:'Justice and Revenge',src:'https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep10.mp4',dur:'5:02'},
+  {n:11,ar:'سقوط المذنبين',en:'The Fall of the Guilty',src:'https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep11.mp4',dur:'5:05'},
+  {n:12,ar:'فجر جديد',en:'A New Dawn',src:'https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/ep12.mp4',dur:'4:56'}
 ];
 function ar(n){var d='٠١٢٣٤٥٦٧٨٩',s='';while(n>0){s=d[n%10]+s;n=Math.floor(n/10);}return s||'٠';}
 var v=document.getElementById('v'),nowEl=document.getElementById('now'),box=document.getElementById('eps'),cur=0;
 function show(i,play){
   var e=EPS[i];if(!e)return;cur=i;
-  v.poster='poster.jpg';v.src=e.src;
+  v.poster='https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/poster.jpg';v.src=e.src;
   if(play){var p=v.play();if(p&&p.catch)p.catch(function(){});}
   nowEl.textContent='الحلقة '+ar(e.n)+' — '+e.ar;
   var bs=box.querySelectorAll('.ep');

@@ -61,7 +61,7 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
 
 <main>
   <div class="pbox">
-    <video id="v" controls playsinline preload="metadata" poster="poster.jpg" src="ep1.mp4" title="The Old Man and the Sea"></video>
+    <video id="v" controls playsinline preload="metadata" poster="https://media.mrtarekdawoud.com/stories/the-old-man-and-the-sea/poster.jpg" src="https://media.mrtarekdawoud.com/stories/the-old-man-and-the-sea/ep1.mp4" title="The Old Man and the Sea"></video>
   </div>
   <div class="now"><span class="lab">بتتفرج على</span><span id="now">الحلقة ١ — ٨٤ يوم من غير سمكة</span></div>
 
@@ -75,18 +75,18 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
 
 <script>
 var EPS=[
-  {n:1,ar:'٨٤ يوم من غير سمكة',en:'Eighty-four Days Without a Fish',src:'ep1.mp4',dur:'3:38'},
-  {n:2,ar:'فجر اليوم ٨٥',en:'The Dawn of Day Eighty-five',src:'ep2.mp4',dur:'3:04'},
-  {n:3,ar:'شدّة على الخيط',en:'A Strain on the Line',src:'ep3.mp4',dur:'3:05'},
-  {n:4,ar:'مين هيصمد؟',en:'Who Will Hold Out?',src:'ep4.mp4',dur:'3:19'},
-  {n:5,ar:'المارلين يطلع للسطح',en:'The Marlin Rises to the Surface',src:'ep5.mp4',dur:'3:21'},
-  {n:6,ar:'القروش على أثر المارلين',en:'The Sharks Follow the Marlin',src:'ep6.mp4',dur:'3:14'}
+  {n:1,ar:'٨٤ يوم من غير سمكة',en:'Eighty-four Days Without a Fish',src:'https://media.mrtarekdawoud.com/stories/the-old-man-and-the-sea/ep1.mp4',dur:'3:38'},
+  {n:2,ar:'فجر اليوم ٨٥',en:'The Dawn of Day Eighty-five',src:'https://media.mrtarekdawoud.com/stories/the-old-man-and-the-sea/ep2.mp4',dur:'3:04'},
+  {n:3,ar:'شدّة على الخيط',en:'A Strain on the Line',src:'https://media.mrtarekdawoud.com/stories/the-old-man-and-the-sea/ep3.mp4',dur:'3:05'},
+  {n:4,ar:'مين هيصمد؟',en:'Who Will Hold Out?',src:'https://media.mrtarekdawoud.com/stories/the-old-man-and-the-sea/ep4.mp4',dur:'3:19'},
+  {n:5,ar:'المارلين يطلع للسطح',en:'The Marlin Rises to the Surface',src:'https://media.mrtarekdawoud.com/stories/the-old-man-and-the-sea/ep5.mp4',dur:'3:21'},
+  {n:6,ar:'القروش على أثر المارلين',en:'The Sharks Follow the Marlin',src:'https://media.mrtarekdawoud.com/stories/the-old-man-and-the-sea/ep6.mp4',dur:'3:14'}
 ];
 function ar(n){var d='٠١٢٣٤٥٦٧٨٩',s='';while(n>0){s=d[n%10]+s;n=Math.floor(n/10);}return s||'٠';}
 var v=document.getElementById('v'),nowEl=document.getElementById('now'),box=document.getElementById('eps'),cur=0;
 function show(i,play){
   var e=EPS[i];if(!e)return;cur=i;
-  v.poster='poster.jpg';v.src=e.src;
+  v.poster='https://media.mrtarekdawoud.com/stories/the-old-man-and-the-sea/poster.jpg';v.src=e.src;
   if(play){var p=v.play();if(p&&p.catch)p.catch(function(){});}
   nowEl.textContent='الحلقة '+ar(e.n)+' — '+e.ar;
   var bs=box.querySelectorAll('.ep');

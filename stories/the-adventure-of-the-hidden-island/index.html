@@ -61,7 +61,7 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
 
 <main>
   <div class="pbox">
-    <video id="v" controls playsinline preload="metadata" poster="poster.jpg" src="ep1.mp4" title="The Adventure of the Hidden Island"></video>
+    <video id="v" controls playsinline preload="metadata" poster="https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/poster.jpg" src="https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/ep1.mp4" title="The Adventure of the Hidden Island"></video>
   </div>
   <div class="now"><span class="lab">بتتفرج على</span><span id="now">الحلقة ١ — مختلفون لكن متّصلون</span></div>
 
@@ -75,15 +75,15 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
 
 <script>
 var EPS=[
-  {n:1,ar:'مختلفون لكن متّصلون',en:'Different, but Connected',src:'ep1.mp4',dur:'5:36'},
-  {n:2,ar:'الحرية والصداقة',en:'Freedom and Friendship',src:'ep2.mp4',dur:'5:31'},
-  {n:3,ar:'العمل الجماعي',en:'Teamwork',src:'ep3.mp4',dur:'5:26'}
+  {n:1,ar:'مختلفون لكن متّصلون',en:'Different, but Connected',src:'https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/ep1.mp4',dur:'5:36'},
+  {n:2,ar:'الحرية والصداقة',en:'Freedom and Friendship',src:'https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/ep2.mp4',dur:'5:31'},
+  {n:3,ar:'العمل الجماعي',en:'Teamwork',src:'https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/ep3.mp4',dur:'5:26'}
 ];
 function ar(n){var d='٠١٢٣٤٥٦٧٨٩',s='';while(n>0){s=d[n%10]+s;n=Math.floor(n/10);}return s||'٠';}
 var v=document.getElementById('v'),nowEl=document.getElementById('now'),box=document.getElementById('eps'),cur=0;
 function show(i,play){
   var e=EPS[i];if(!e)return;cur=i;
-  v.poster='poster.jpg';v.src=e.src;
+  v.poster='https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/poster.jpg';v.src=e.src;
   if(play){var p=v.play();if(p&&p.catch)p.catch(function(){});}
   nowEl.textContent='الحلقة '+ar(e.n)+' — '+e.ar;
   var bs=box.querySelectorAll('.ep');
