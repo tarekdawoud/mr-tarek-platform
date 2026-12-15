@@ -10,7 +10,12 @@
     'تحميل':'Download','اطلب مفتاح الإجابة':'Request answer key','ملفات':'files','ملف':'file',
     'المراجعات':'Revisions','الامتحانات':'Exams','ابحث باسم المراجعة أو المصدر':'Search by name or source',
     'الامتحانات والمراجعات':'Exams & Revisions','مراجعات ونماذج امتحانات لكل صف':'Revisions and exam models for every grade',
-    'اطلب الملف':'Request file','لا توجد ملفات':'No files here','ملفات الصف':'Grade files','إجابات':'Answers','اختبارات':'Exams','شرح':'Explanations','مراجعات':'Revisions','واجبات':'Homework'
+    'اطلب الملف':'Request file','لا توجد ملفات':'No files here','ملفات الصف':'Grade files','إجابات':'Answers','اختبارات':'Exams','شرح':'Explanations','مراجعات':'Revisions','واجبات':'Homework',
+    'الرجوع لصفحة الامتحانات السابقة':'Back to previous exams','الرجوع للمراجعات والنماذج':'Back to revisions & models',
+    'الرجوع لصفحة المهارات':'Back to skills','الرجوع لقسم الأزهر':'Back to Azhar section',
+    'ابدأ الامتحان':'Start the exam','دخول الامتحان':'Enter the exam','إرسال التسجيل':'Submit registration',
+    'دخول':'Log in','خروج':'Log out','رجوع للمنصة':'Back to platform',
+    'ابحث باسم المراجعة أو المصدر أو الصف':'Search by revision, source or grade'
   };
   function svg(inner){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">'+inner+'</svg>');}
   var IC={
@@ -146,6 +151,22 @@
       var im=alts[k];
       if(!im.getAttribute('data-ar-alt'))im.setAttribute('data-ar-alt',im.getAttribute('alt')||'');
       im.setAttribute('alt',(lang==='en')?im.getAttribute('data-en-alt'):im.getAttribute('data-ar-alt'));
+    }
+    var phs=document.querySelectorAll('[data-en-ph]');
+    for(var p=0;p<phs.length;p++){
+      var pe=phs[p];
+      if(!pe.getAttribute('data-ar-ph'))pe.setAttribute('data-ar-ph',pe.getAttribute('placeholder')||'');
+      pe.setAttribute('placeholder',(lang==='en')?pe.getAttribute('data-en-ph'):pe.getAttribute('data-ar-ph'));
+    }
+    var ips=document.querySelectorAll('input[placeholder],textarea[placeholder]');
+    for(var q=0;q<ips.length;q++){
+      var ip=ips[q];
+      if(ip.hasAttribute('data-en-ph'))continue;
+      var cur=ip.getAttribute('placeholder')||'';
+      var ar0=ip.getAttribute('data-ar-ph')||cur;
+      if(!ip.getAttribute('data-ar-ph'))ip.setAttribute('data-ar-ph',ar0);
+      var en0=DICT[ar0];
+      if(en0)ip.setAttribute('placeholder',(lang==='en')?en0:ar0);
     }
     if(window.__mtpGradeLabels)window.__mtpGradeLabels();
     var walk=document.querySelectorAll('a.bk,button,.chip,.tab,.btns a,.dlbtn,#gp h3,#gp .rq,#gp .na');
