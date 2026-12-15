@@ -31,6 +31,8 @@ window.RV={
   var b=RV.el("div","btns"), dm=RV.demo()&&it.dm;
   if(it.f&&it.f!=="#"&&!dm){var a=RV.el("a",null,"تحميل");a.href=it.f;a.target="_blank";a.rel="noopener";b.appendChild(a)}
   else b.appendChild(RV.el("span","dis","تحميل"));
+  if(it.ppt&&!dm){var pp=RV.el("a","ppt","تحميل باوربوينت (بالإجابات)");pp.href=it.ppt;pp.target="_blank";pp.rel="noopener";pp.style.background="#7a3fa0";b.appendChild(pp)}
+  if(it.view&&!dm){var vw=RV.el("a","vw","اعرض في المتصفح");vw.href="show.html?f="+encodeURIComponent(it.view)+"&t="+encodeURIComponent(it.t+(it.g?" - "+it.g:""));vw.style.background="#0b6ea8";b.appendChild(vw)}
   if(it.key){if(dm)b.appendChild(RV.el("span","dis","اطلب مفتاح الإجابة"));
    else{var k=RV.el("a","k","اطلب مفتاح الإجابة");k.href=RV.keyHref(it);b.appendChild(k)}}
   c.appendChild(b);
