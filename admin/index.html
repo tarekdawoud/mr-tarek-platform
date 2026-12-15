@@ -2150,7 +2150,7 @@ function loadExams(){
         +'<div class="mt">'+esc(x.start||x.submit||'')+'</div>'
         +'<div class="frac"><b>'+esc(String(tot))+'</b> / '+esc(String(mx||'—'))+(pct==null?'':' <span class="pc">'+pct+'٪</span>')+'</div>'
         +'<div class="mt">آلي: '+esc(String(x.auto))+(mx?' / '+esc(String(mx)):'')+((x.pending&&Number(x.pending)>0)?' · انتظار تصحيح: '+esc(String(x.pending)):'')+'</div>'
-        +'<div class="mt">الخروج: '+esc(String(x.sw))+' مرات · المدة: '+exDur_(x.dur)+(x.late==='نعم'?' · متأخر':'')+(x.status==='started'?' · لسه مخلصش':'')+(x.status==='ملغي'?' · <span style="color:#999">ملغي</span>':'')+'</div>'
+        +'<div class="mt">الخروج: '+esc(String(x.sw))+' مرات · المدة: '+exDur_(x.dur)+(x.late==='نعم'?' · متأخر':'')+(x.status==='started'?' · لسه مخلصش':'')+(x.status==='متوقف'?' · <span style="color:#b45309">متوقف مؤقتًا</span>':'')+(x.status==='ملغي'?' · <span style="color:#999">ملغي</span>':'')+(x.pauses&&Number(x.pauses)>0?' · إيقاف مؤقت: '+esc(String(x.pauses))+' / ٣':'')+'</div>'
         +'</div></div>'
         +'<div class="sq"><button class="exDet" style="background:#eef3fa;color:#1d4e89;border:0;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;font-family:inherit">التفاصيل والتصحيح</button>'
         +'<button class="exDel" style="background:#fdecea;color:#b3261e;border:0;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;font-family:inherit;margin-top:6px">حذف من النتائج</button></div>'
@@ -2206,7 +2206,7 @@ function exRenderDet_(card,x){
       +'<button class="exSave" style="background:#1d4e89;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:800;font-family:inherit">احفظ الدرجة</button></div></div>'
       +'<div class="msg exSaveMsg"></div>';
   }
-  if(x.status==='submitted'||x.status==='started'){
+  if(x.status==='submitted'||x.status==='started'||x.status==='متوقف'){
     h+='<div class="mt" style="margin-top:10px"><button class="exReset" style="background:#fff;color:#b91c1c;border:1px solid #b91c1c;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:800;font-family:inherit">افتح الامتحان تاني</button></div>'
       +'<div class="msg exResetMsg"></div>';
   }
@@ -2231,11 +2231,12 @@ function exReport_(){
   var h='';
   for(var q=0;q<order.length;q++){
     var exId=order[q], g=by[exId], rows=g.rows.slice(), mx=g.max||0;
-    var done=[], pend=[], canc=[];
+    var done=[], pend=[], paus=[], canc=[];
     for(var r=0;r<rows.length;r++){
       var st=rows[r].status;
       if(st==='submitted') done.push(rows[r]);
       else if(st==='started') pend.push(rows[r]);
+      else if(st==='متوقف') paus.push(rows[r]);
       else canc.push(rows[r]);
     }
     done.sort(function(a,b){ return (Number(b.total)||0)-(Number(a.total)||0) });
@@ -2244,14 +2245,14 @@ function exReport_(){
     var avg=done.length?Math.round(sum*100/done.length)/100:null;
     h+='<div class="card" style="margin:10px 0">'
       +'<div class="nm" style="font-size:15px">'+esc(exLabel_(exId))+'</div>'
-      +'<div class="mt">الدرجة النهائية: <b>'+esc(String(mx||'—'))+'</b> · سلّموا: <b>'+done.length+'</b> · لسه شغالين: '+pend.length+' · ملغي: '+canc.length+'</div>'
+      +'<div class="mt">الدرجة النهائية: <b>'+esc(String(mx||'—'))+'</b> · سلّموا: <b>'+done.length+'</b> · لسه شغالين: '+pend.length+' · متوقف مؤقتًا: '+paus.length+' · ملغي: '+canc.length+'</div>'
       +(done.length?('<div class="mt">المتوسط: <b>'+avg+'</b> · أعلى: <b>'+hi+'</b> · أقل: <b>'+lo+'</b></div>'):'')
       +'<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="width:100%;min-width:520px;border-collapse:collapse;margin-top:8px;font-size:13px">'
       +'<tr style="color:#1d4e89"><th style="text-align:right;padding:6px">#</th><th style="text-align:right;padding:6px">الطالب</th><th style="text-align:right;padding:6px">الكود</th><th style="text-align:right;padding:6px">الدرجة</th><th style="text-align:right;padding:6px">النسبة</th><th style="text-align:right;padding:6px">المدة</th><th style="text-align:right;padding:6px">الحالة</th></tr>';
-    var all=done.concat(pend).concat(canc);
+    var all=done.concat(pend).concat(paus).concat(canc);
     for(var z=0;z<all.length;z++){
       var y=all[z], yt=exTot_(y), pc=exPct_(yt,mx);
-      var stat=(y.status==='submitted'?'سلّم':(y.status==='started'?'لسه شغال':'ملغي'));
+      var stat=(y.status==='submitted'?'سلّم':(y.status==='started'?'لسه شغال':(y.status==='متوقف'?'متوقف مؤقتًا':'ملغي')));
       h+='<tr style="border-top:1px solid #eef2f7"><td style="padding:6px">'+(z+1)+'</td><td style="padding:6px">'+esc(y.name)+'</td><td style="padding:6px">'+esc(String(y.code||''))+'</td>'
         +'<td style="padding:6px"><b>'+esc(String(yt))+' / '+esc(String(mx||'—'))+'</b></td>'
         +'<td style="padding:6px">'+(pc==null?'—':pc+'٪')+'</td><td style="padding:6px;white-space:nowrap">'+exDur_(y.dur)+'</td><td style="padding:6px;white-space:nowrap">'+stat+'</td></tr>';
