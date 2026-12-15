@@ -319,6 +319,23 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
     <div id="exList"><div class="empty">بيجيب النتائج…</div></div>
   </section>
 
+  <!-- ===== homework submissions ===== -->
+  <section id="vHwSubs" class="hide">
+    <div class="shead"><button class="icbtn" id="hwBack">&#8250;</button><div class="ttl">تسليم الواجبات</div><span style="width:42px"></span></div>
+    <div class="frow3">
+      <select id="hwGrade"></select>
+      <select id="hwGroup"></select>
+      <select id="hwStatus">
+        <option value="">كل الحالات</option>
+        <option value="submitted">بانتظار التصحيح</option>
+        <option value="graded">تم التصحيح</option>
+      </select>
+    </div>
+    <div class="countrow"><span id="hwCount"></span></div>
+    <div class="msg" id="hwMsg"></div>
+    <div id="hwList"><div class="empty">بيجيب التسليمات…</div></div>
+  </section>
+
   <!-- ===== exam settings ===== -->
   <section id="vExamSettings" class="hide">
     <div class="shead"><button class="icbtn" id="exsBack">&#8250;</button><div class="ttl">إعدادات الامتحان</div><span style="width:42px"></span></div>
@@ -436,6 +453,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
       <div class="tile c6" data-go="Sched"><div class="ic">&#128197;</div><span>جدول الحصص</span></div>
       <div class="tile c2" data-go="Stats"><div class="ic">&#128202;</div><span>الأرقام</span></div>
       <div class="tile c4" data-go="Exams"><div class="ic">&#128203;</div><span>الامتحانات</span></div>
+      <div class="tile c6" data-go="HwSubs"><div class="ic">&#128218;</div><span>تسليم الواجبات</span></div>
       <div class="tile c5" data-go="Regs" style="position:relative"><span id="rgBadge" style="display:none;position:absolute;top:6px;left:8px;background:#c62828;color:#fff;border-radius:20px;min-width:22px;padding:2px 7px;font-size:13px;font-weight:900;line-height:18px;text-align:center;box-shadow:0 2px 6px #0003"></span><div class="ic">&#128221;</div><span>طلبات التسجيل</span></div>
       <div class="tile c3" data-go="New"><div class="ic">&#10133;</div><span>طالب جديد</span></div>
       <div class="tile c4" data-go="Codes"><div class="ic">&#128273;</div><span>أكواد المجموعة</span></div>
@@ -480,6 +498,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
     <div class="listrow" data-go="Sched"><div class="ic">&#128197;</div><span>جدول الحصص</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Stats"><div class="ic">&#128202;</div><span>الأرقام والمتأخرات</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Exams"><div class="ic">&#128203;</div><span>نتائج الامتحانات</span><span class="ar">&#8249;</span></div>
+    <div class="listrow" data-go="HwSubs"><div class="ic">&#128218;</div><span>تسليم الواجبات</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Regs"><div class="ic">&#128221;</div><span>طلبات التسجيل</span><span class="ar">&#8249;</span></div>
     <div class="listrow" data-go="Assist"><div class="ic">&#129489;&#8205;&#128188;</div><span>المساعدين</span><span class="ar">&#8249;</span></div>
     <div class="listrow" id="moreCode"><div class="ic">&#128273;</div><span>تغيير كود الأدمن</span><span class="ar">&#8249;</span></div>
@@ -522,7 +541,7 @@ function store(){try{localStorage.setItem('hasti_admin',JSON.stringify({token:S.
 function unstore(){try{localStorage.removeItem('hasti_admin')}catch(e){}}
 
 /* ---------- أوفلاين: IndexedDB + طابور مزامنة ---------- */
-var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1,'statspanel':1,'regs':1,'examresults':1,'examsettings':1};
+var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1,'statspanel':1,'regs':1,'examresults':1,'examsettings':1,'hwsubs':1};
 function uid_(){ return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
 function idb_(){
   return new Promise(function(res,rej){
@@ -1666,7 +1685,7 @@ function loadSessions(){
 
 
 /* ================= app shell (stage 1) ================= */
-var APPVIEWS=['Lock','Profile','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More','Regs','Code','Exams','ExamSettings'];
+var APPVIEWS=['Lock','Profile','Scan','Att','Search','New','Stats','Assist','Plan','Sched','Stu','Pay','Home','Students','More','Regs','Code','Exams','ExamSettings','HwSubs'];
 function show(v){
   if(v==='Scan' && !window.__homeShown){ window.__homeShown=1; v='Home' }
   for(var i=0;i<APPVIEWS.length;i++){ var e=$('v'+APPVIEWS[i]); if(e) e.className=(APPVIEWS[i]===v?'':'hide') }
@@ -1762,6 +1781,7 @@ document.addEventListener('click',function(e){
   if(go==='Stats'){ stpLoad() }
   if(go==='Exams'){ loadExams() }
   if(go==='ExamSettings'){ loadExamSettings() }
+  if(go==='HwSubs'){ loadHwSubs() }
   if(go==='Plan'){ try{ grpLoad() }catch(e){} }
   if(go==='Att' && $('attGroup') && $('attGroup').value){ try{ loadGroupList() }catch(e){} }
 });
@@ -1784,6 +1804,7 @@ if($('stQrBtn')) $('stQrBtn').onclick=function(){ show('Scan') };
 if($('moreBack')) $('moreBack').onclick=function(){ show('Home') };
 if($('exBack')) $('exBack').onclick=function(){ show('Home') };
 if($('exsBack')) $('exsBack').onclick=function(){ show('Exams'); loadExams() };
+if($('hwBack')) $('hwBack').onclick=function(){ show('Home') };
 if($('exGoSettings')) $('exGoSettings').onclick=function(){ show('ExamSettings'); loadExamSettings() };
 if($('hmLogout')) $('hmLogout').onclick=function(){ logout() };
 if($('moreLogout')) $('moreLogout').onclick=function(){ logout() };
@@ -2306,6 +2327,126 @@ if($('exList')) $('exList').addEventListener('click',function(e){
     });
   }
 });
+
+/* ---------- homework submissions ---------- */
+function hwInit(){
+  var sel=$('hwGrade'); if(!sel) return;
+  if(!sel.options.length){
+    var g=gradeList(), h='<option value="">كل الصفوف</option>';
+    for(var i=0;i<g.length;i++) h+='<option value="'+esc(g[i].k)+'">'+esc(g[i].t)+'</option>';
+    sel.innerHTML=h;
+  }
+  hwGroups();
+}
+function hwGroups(){
+  var _keep=$('hwGroup').value;
+  var g=$('hwGrade').value, m=gradeList(), h='<option value="">كل المجموعات</option>', seen={};
+  for(var i=0;i<m.length;i++){
+    if(g && m[i].k!==g) continue;
+    var gg=m[i].groups||[];
+    for(var j=0;j<gg.length;j++){ if(!seen[gg[j]]){ seen[gg[j]]=1; h+='<option value="'+esc(gg[j])+'">'+esc(gg[j])+'</option>' } }
+  }
+  $('hwGroup').innerHTML=h;
+  if(_keep){ $('hwGroup').value=_keep; if($('hwGroup').value!==_keep) $('hwGroup').value=''; }
+}
+function loadHwSubs(){
+  hwInit();
+  $('hwList').innerHTML='<div class="empty">بيجيب التسليمات…</div>'; say('hwMsg','');
+  api('hwsubs',{},function(r){
+    if(!r||r.error){ $('hwList').innerHTML=''; say('hwMsg',r&&r.error?r.error:'مشكلة في النت، جرّب تاني','err'); return; }
+    var L=r.list||[]; S.hwsubs=L;
+    hwRenderList();
+  });
+}
+function hwFiltered_(){
+  var L=S.hwsubs||[], g=$('hwGrade').value, gr=$('hwGroup').value, st=$('hwStatus').value, out=[];
+  for(var i=0;i<L.length;i++){
+    var x=L[i];
+    if(g&&x.grade!==g) continue;
+    if(gr&&x.group!==gr) continue;
+    if(st&&x.status!==st) continue;
+    out.push(x);
+  }
+  return out;
+}
+function hwRenderList(){
+  var L=hwFiltered_();
+  var pend=0; for(var k=0;k<(S.hwsubs||[]).length;k++){ if(S.hwsubs[k].status==='submitted') pend++; }
+  $('hwCount').textContent='التسليمات: '+L.length+(pend?' · بانتظار التصحيح: '+pend:'');
+  if(!L.length){ $('hwList').innerHTML='<div class="empty">مفيش تسليمات مطابقة.</div>'; return; }
+  var h='';
+  for(var i=0;i<L.length;i++){
+    var x=L[i];
+    var pill=x.status==='graded'?'<span class="badge ok">تم التصحيح ✓</span>':'<span style="display:inline-block;border-radius:20px;padding:4px 9px;font-size:11.5px;font-weight:900;background:#fdf3dc;color:#8a5b00">بانتظار التصحيح</span>';
+    h+='<div class="scard" data-row="'+x.row+'">'
+      +'<div class="top"><div class="av">&#128218;</div><div style="flex:1">'
+      +'<div class="nm">'+esc(x.name)+'</div>'
+      +'<div class="mt">الكود: '+esc(String(x.code||'—'))+'</div>'
+      +'<div class="mt">'+esc(x.grade)+' · '+esc(x.group)+'</div>'
+      +'<div class="mt">'+esc(x.title)+'</div>'
+      +'<div class="mt">'+esc(x.date||'')+'</div>'
+      +'<div class="mt">'+pill+(x.status==='graded'?' · الدرجة: <b>'+esc(String(x.grade2))+' / ١٠</b>':'')+'</div>'
+      +'</div></div>'
+      +'<div class="sq"><button class="hwDet" style="background:#eef3fa;color:#1d4e89;border:0;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;font-family:inherit">التفاصيل والتصحيح</button></div>'
+      +'<div class="hwBody hide"></div>'
+      +'</div>';
+  }
+  $('hwList').innerHTML=h;
+}
+function hwFind_(row){ var L=S.hwsubs||[]; for(var i=0;i<L.length;i++){ if(String(L[i].row)===String(row)) return L[i]; } return null; }
+function hwRenderDet_(card,x){
+  var body=card.querySelector('.hwBody');
+  var h='<div style="margin-top:8px">';
+  h+='<div class="mt"><b>الواجب:</b> '+esc(x.title)+'</div>';
+  if(x.text) h+='<div class="mt"><b>إجابة الطالب:</b><div style="white-space:pre-wrap;background:#f4f7fb;border-radius:8px;padding:8px;margin-top:4px">'+esc(x.text)+'</div></div>';
+  if(x.photo) h+='<div class="mt" style="margin-top:8px"><a href="'+esc(x.photo)+'" target="_blank" style="display:inline-block;background:#1d4e89;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px;font-weight:800">📷 افتح صورة الواجب</a></div>';
+  if(!x.text&&!x.photo) h+='<div class="mt">مفيش إجابة نصية ولا صورة.</div>';
+  if(x.status==='graded'){
+    h+='<div class="mt" style="margin-top:8px">الدرجة: <b>'+esc(String(x.grade2))+' / ١٠</b>'+(x.by?' · صححها: '+esc(x.by):'')+(x.gdate?' · '+esc(x.gdate):'')+'</div>';
+    if(x.fb) h+='<div class="mt">ملاحظاتك: '+esc(x.fb)+'</div>';
+  }else{
+    h+='<div class="mt" style="margin-top:10px"><label>الدرجة من ٠ لـ ١٠ (بنص درجة)</label>'
+      +'<div style="display:flex;gap:8px;margin-top:6px"><input class="hwGradeIn" type="number" min="0" max="10" step="0.5" style="flex:1"></div></div>'
+      +'<div class="mt" style="margin-top:8px"><label>ملاحظات للطالب (اختياري)</label>'
+      +'<textarea class="hwFb" rows="2" style="width:100%;margin-top:6px"></textarea></div>'
+      +'<div style="margin-top:8px"><button class="hwSave" style="background:#1d4e89;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:800;font-family:inherit">احفظ التصحيح</button></div>'
+      +'<div class="msg hwSaveMsg"></div>';
+  }
+  h+='</div>';
+  body.innerHTML=h;
+}
+if($('hwList')) $('hwList').addEventListener('click',function(e){
+  var d=e.target.closest?e.target.closest('.hwDet'):null;
+  if(d){
+    var card=d.closest('.scard'); if(!card) return;
+    var x=hwFind_(card.getAttribute('data-row')); if(!x) return;
+    var body=card.querySelector('.hwBody');
+    if(body.classList.contains('hide')){ hwRenderDet_(card,x); body.classList.remove('hide'); d.textContent='إخفاء التفاصيل'; }
+    else { body.classList.add('hide'); d.textContent='التفاصيل والتصحيح'; }
+    return;
+  }
+  var sv=e.target.closest?e.target.closest('.hwSave'):null;
+  if(sv){
+    var card2=sv.closest('.scard'); if(!card2) return;
+    var x2=hwFind_(card2.getAttribute('data-row')); if(!x2) return;
+    var inp=card2.querySelector('.hwGradeIn'); if(!inp) return;
+    var val=parseFloat(inp.value);
+    var fbEl=card2.querySelector('.hwFb');
+    var msgEl=card2.querySelector('.hwSaveMsg');
+    if(isNaN(val)||val<0||val>10){ if(msgEl){ msgEl.textContent='الدرجة لازم تكون من ٠ لـ ١٠'; msgEl.className='msg hwSaveMsg err'; } return; }
+    if(Math.round(val*2)!==val*2){ if(msgEl){ msgEl.textContent='الدرجة لازم تكون بزيادات نص درجة (٠.٥)'; msgEl.className='msg hwSaveMsg err'; } return; }
+    sv.disabled=true; sv.textContent='بيحفظ…';
+    api('hwgrade',{row:x2.row,grade:val,fb:fbEl?fbEl.value:''},function(r){
+      sv.disabled=false; sv.textContent='احفظ التصحيح';
+      if(!r||r.error){ if(msgEl){ msgEl.textContent=(r&&r.error)?r.error:'مشكلة في النت، جرّب تاني'; msgEl.className='msg hwSaveMsg err'; } return; }
+      if(msgEl){ msgEl.textContent='اتحفظ التصحيح — الدرجة '+r.grade+' / ١٠'; msgEl.className='msg hwSaveMsg'; }
+      loadHwSubs();
+    });
+  }
+});
+if($('hwGrade')) $('hwGrade').onchange=function(){ hwGroups(); hwRenderList(); };
+if($('hwGroup')) $('hwGroup').onchange=function(){ hwRenderList(); };
+if($('hwStatus')) $('hwStatus').onchange=function(){ hwRenderList(); };
 
 /* ---------- exam settings ---------- */
 var KNOWN_EXAMS_=[
