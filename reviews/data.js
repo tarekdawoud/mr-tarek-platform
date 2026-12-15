@@ -46,5 +46,6 @@ window.RV_ITEMS=[
 {"st":"ابتدائي","g":"الصف السادس الابتدائي","ty":"مراجعة","t":"٦ ابتدائي - بنك أسئلة Grammar (٤٨٢ سؤال - بالإجابات) - مستر أحمد رمضان","src":"م. أحمد رمضان","f":"#","key":1},
 {"st":"إعدادي","g":"الصف الثالث الإعدادي","ty":"نموذج امتحان","t":"نماذج استرشادية ٣ إعدادي — ١١ نموذج (ترم أول ٢٠٢٧)","src":"مستر طارق","f":"https://media.mrtarekdawoud.com/files/models/3prep-t1-2027.pdf","ppt":"https://media.mrtarekdawoud.com/files/models/3prep-t1-2027.pptx","view":"https://media.mrtarekdawoud.com/files/models/3prep-t1-2027-slides.pdf","key":1},
 {"st":"إعدادي","g":"الصف الثالث الإعدادي","ty":"مراجعة","t":"مراجعة الوحدات ١-٢ — ٣ إعدادي (كلمات وجرامر وتدريبات وقطعة)","src":"مستر طارق","f":"https://media.mrtarekdawoud.com/files/reviews/3prep-rev-u1u2.pdf","key":1},
-{"st":"إعدادي","g":"الصف الثالث الإعدادي","ty":"مراجعة","t":"مراجعة الوحدات ٣-٤ — ٣ إعدادي (كلمات وجرامر وتدريبات وقطعة)","src":"مستر طارق","f":"https://media.mrtarekdawoud.com/files/reviews/3prep-rev-u3u4-2027.pdf","key":1}
+{"st":"إعدادي","g":"الصف الثالث الإعدادي","ty":"مراجعة","t":"مراجعة الوحدات ٣-٤ — ٣ إعدادي (كلمات وجرامر وتدريبات وقطعة)","src":"مستر طارق","f":"https://media.mrtarekdawoud.com/files/reviews/3prep-rev-u3u4-2027.pdf","key":1},
+{"st":"إعدادي","g":"الصف الثالث الإعدادي","ty":"تقييمات","t":"تقييمات الوزارة — ٣ إعدادي إنجليزي (أداءات وتقييمات ترم أول ٢٠٢٧)","src":"وزارة التربية والتعليم","f":"https://media.mrtarekdawoud.com/files/assessments/3prep-english-t1-2027.pdf","key":0}
 ];
