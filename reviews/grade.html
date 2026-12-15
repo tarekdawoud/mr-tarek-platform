@@ -9,8 +9,8 @@
 </head><body>
 <header><h1 id="h1">مراجعات ونماذج العام</h1><p id="sub">الترم الأول ٢٠٢٦-٢٠٢٧</p></header>
 <main>
-<div id="demoNote" class="note demo hide">معاينة بشكل تجريبي: الأسماء والمصادر اللي في الصفحة دي أمثلة للشكل بس، مفيش ملفات حقيقية.</div>
-<p class="note perm">الملفات بتتحمل على طول من المنصة. مفتاح الإجابة بيتبعت بعد الموافقة — دوس على «اطلب مفتاح الإجابة».</p>
+<div id="demoNote" class="note demo hide" data-en="Demo preview: the names and sources on this page are examples only — no real files.">معاينة بشكل تجريبي: الأسماء والمصادر اللي في الصفحة دي أمثلة للشكل بس، مفيش ملفات حقيقية.</div>
+<p class="note perm" data-en="Files download straight from the platform. The answer key is sent after approval — tap “Request answer key”.">الملفات بتتحمل على طول من المنصة. مفتاح الإجابة بيتبعت بعد الموافقة — دوس على «اطلب مفتاح الإجابة».</p>
 <input id="q" class="q" type="search" placeholder="ابحث باسم المراجعة أو المصدر">
 <div id="body"></div>
 <a class="bk" id="bk" href="./">الرجوع للمراحل</a>
@@ -20,11 +20,15 @@
 (function(){
  if(RV.demo())document.getElementById("demoNote").className="note demo";
  var st=RV.qp("s"), g=RV.qp("g");
- document.getElementById("h1").textContent=g||"مراجعات ونماذج العام";
- document.getElementById("sub").textContent="الترم الأول ٢٠٢٦-٢٠٢٧ · "+st;
- document.title=g+" | مراجعات ونماذج العام";
- document.getElementById("bk").href="stage.html?s="+encodeURIComponent(st);
- document.getElementById("bk").textContent="الرجوع لصفوف "+st;
+ function paintHead(){
+  var h1=document.getElementById("h1"), sub=document.getElementById("sub"), bk=document.getElementById("bk");
+  h1.textContent=RV.t(g)||(RV.isEn()?"Revisions & Exam Models":"مراجعات ونماذج العام");
+  sub.textContent=(RV.isEn()?"First term 2026–2027 · ":"الترم الأول ٢٠٢٦-٢٠٢٧ · ")+RV.t(st);
+  document.title=(RV.t(g)||(RV.isEn()?"Revisions & Exam Models":"مراجعات ونماذج العام"))+" | "+(RV.isEn()?"Revisions & Exam Models":"مراجعات ونماذج العام");
+  bk.href="stage.html?s="+encodeURIComponent(st);
+  bk.textContent=RV.isEn()?("Back to "+RV.t(st)+" grades"):("الرجوع لصفوف "+st);
+ }
+ paintHead();
  var all=RV.items().filter(function(it){return it.st===st&&it.g===g});
  var body=document.getElementById("body"), inp=document.getElementById("q");
  function render(){
@@ -35,16 +39,17 @@
    var list=all.filter(function(it){return it.ty===ty&&(!v||RV.norm([it.t,it.src,it.g,it.ty].join(" ")).indexOf(v)>=0)});
    if(v&&!list.length)return;
    var sec=RV.el("div","sec");
-   var h=RV.el("h2",null,ty); sec.appendChild(h);
-   sec.appendChild(RV.el("div","count",list.length?list.length+(list.length===1?" ملف":" ملفات"):""));
-   if(!list.length)sec.appendChild(RV.empty("لسه مفيش "+ty+" للصف ده. بنحدّثها أول بأول."));
+   var h=RV.el("h2",null,RV.t(ty)); sec.appendChild(h);
+   sec.appendChild(RV.el("div","count",list.length?list.length+" "+(RV.isEn()?(list.length===1?"file":"files"):(list.length===1?"ملف":"ملفات")):""));
+   if(!list.length)sec.appendChild(RV.empty(RV.isEn()?("No "+RV.t(ty)+" for this grade yet. We update them regularly."):"لسه مفيش "+ty+" للصف ده. بنحدّثها أول بأول."));
    else list.forEach(function(it){sec.appendChild(RV.itemRow(it))});
    body.appendChild(sec); shown+=list.length;
   });
   if(v&&!shown)body.appendChild(RV.empty("مفيش نتائج مطابقة. جرّب كلمة تانية."));
+  if(window.__mtpApplyLang)window.__mtpApplyLang();
  }
  inp.oninput=render; render();
-})();
-</script>
-<script src="/ui.js?v=3" defer></script>
+ window.addEventListener('mtp-lang',function(){paintHead();render();});
+})();</script>
+<script src="/ui.js?v=6" defer></script>
 </body></html>

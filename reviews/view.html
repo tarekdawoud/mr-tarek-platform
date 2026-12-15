@@ -10,9 +10,9 @@
 .tip{font-size:14px;color:#667;margin:8px 0 10px}
 </style><link rel="stylesheet" href="/ui.css?v=3">
 </head><body>
-<header><h1 id="h1">عرض الملف</h1><p id="sub">الترم الأول ٢٠٢٦-٢٠٢٧</p></header>
+<header><h1 id="h1" data-en="View file">عرض الملف</h1><p id="sub" data-en="First term 2026–2027">الترم الأول ٢٠٢٦-٢٠٢٧</p></header>
 <main>
-<p class="note perm">الملف بيتعرض هنا جوه المنصة. مفتاح الإجابة بيتبعت بعد الموافقة — دوس على «اطلب مفتاح الإجابة».</p>
+<p class="note perm" data-en="This file is shown here inside the platform. The answer key is sent after approval — tap “Request answer key”.">الملف بيتعرض هنا جوه المنصة. مفتاح الإجابة بيتبعت بعد الموافقة — دوس على «اطلب مفتاح الإجابة».</p>
 <div id="box"></div>
 <a class="bk" id="bk" href="./">الرجوع للمراجعات والنماذج</a>
 </main>
@@ -20,20 +20,26 @@
 <script>
 (function(){
  var id=RV.qp("id"), t=RV.qp("t"), g=RV.qp("g");
- if(t) document.getElementById("h1").textContent=t;
- if(g) document.getElementById("sub").textContent=g+" · الترم الأول ٢٠٢٦-٢٠٢٧";
- document.title=(t||"عرض الملف")+" | منصة مستر طارق داود";
+ function paintHead(){
+  if(t) document.getElementById("h1").textContent=t;
+  if(g) document.getElementById("sub").textContent=RV.t(g)+" · "+(RV.isEn()?"First term 2026–2027":"الترم الأول ٢٠٢٦-٢٠٢٧");
+  document.title=(t||(RV.isEn()?"View file":"عرض الملف"))+" | "+(RV.isEn()?"Mr. Tarek Dawoud Platform":"منصة مستر طارق داود");
+  var tip=document.getElementById("tip"); if(tip)tip.textContent=RV.t("لو الملف مش ظاهر، جرّب تفتحه من زرار «تحميل» أو حدّث الصفحة.");
+  var dl=document.getElementById("dl"); if(dl)dl.textContent=RV.t("تحميل الملف");
+ }
+ paintHead();
+ window.addEventListener('mtp-lang',function(){paintHead();if(window.__mtpApplyLang)window.__mtpApplyLang();});
  var box=document.getElementById("box");
  if(!id){ box.appendChild(RV.empty("مفيش ملف مفتوح. ارجع واختار ملف من القسم.")); return }
  var f=document.createElement("iframe"); f.className="frame"; f.setAttribute("allow","autoplay");
  f.src="https://drive.google.com/file/d/"+encodeURIComponent(id)+"/preview";
  box.appendChild(f);
- box.appendChild(RV.el("div","tip","لو الملف مش ظاهر، جرّب تفتحه من زرار «تحميل» أو حدّث الصفحة."));
- var a=document.createElement("a"); a.className="bk"; a.style.marginTop="10px";
- a.textContent="تحميل الملف"; a.target="_blank"; a.rel="noopener";
+ var tip=RV.el("div","tip",RV.t("لو الملف مش ظاهر، جرّب تفتحه من زرار «تحميل» أو حدّث الصفحة.")); tip.id="tip";
+ box.appendChild(tip);
+ var a=document.createElement("a"); a.className="bk"; a.style.marginTop="10px"; a.id="dl";
+ a.textContent=RV.t("تحميل الملف"); a.target="_blank"; a.rel="noopener";
  a.href="https://drive.google.com/uc?export=download&id="+encodeURIComponent(id);
  box.appendChild(a);
-})();
-</script>
-<script src="/ui.js?v=3" defer></script>
+})();</script>
+<script src="/ui.js?v=6" defer></script>
 </body></html>

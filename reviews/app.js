@@ -1,6 +1,25 @@
 /* مراجعات ونماذج العام - مشترك */
 (function(){
 window.RV={
+ /* English labels for stage/grade/type names and fixed UI strings.
+    File titles and sources stay Arabic (real file names). */
+ EN:{"ابتدائي":"Primary","إعدادي":"Preparatory","ثانوي":"Secondary","بكالوريا":"Baccalaureate","عام":"General",
+ "الصف الرابع الابتدائي":"4th Primary","الصف الخامس الابتدائي":"5th Primary","الصف السادس الابتدائي":"6th Primary",
+ "الصف الأول الإعدادي":"1st Preparatory","الصف الثاني الإعدادي":"2nd Preparatory","الصف الثالث الإعدادي":"3rd Preparatory",
+ "الصف الأول الثانوي":"1st Secondary","الصف الثاني الثانوي":"2nd Secondary","الصف الثالث الثانوي":"3rd Secondary",
+ "١ بكالوريا":"Baccalaureate 1","٢ بكالوريا":"Baccalaureate 2","كل الصفوف":"All grades",
+ "مراجعة":"Revision","نموذج امتحان":"Exam model","تقييمات":"Assessments",
+ "تحميل":"Download","اطلب مفتاح الإجابة":"Request answer key",
+ "تحميل باوربوينت (بالإجابات)":"Download PowerPoint (with answers)","اعرض في المتصفح":"View in browser",
+ "تحميل الملف":"Download the file",
+ "لسه مفيش ملفات هنا. بنحدّثها أول بأول.":"No files here yet. We update them regularly.",
+ "مفيش نتائج مطابقة. جرّب كلمة تانية.":"No matching results. Try another word.",
+ "مفيش نتائج مطابقة في المرحلة دي. جرّب كلمة تانية.":"No matching results in this stage. Try another word.",
+ "مفيش ملف مفتوح. ارجع واختار ملف من القسم.":"No file is open. Go back and pick a file from the section.",
+ "لو الملف مش ظاهر، جرّب تفتحه من زرار «تحميل» أو حدّث الصفحة.":"If the file does not show, try opening it with the “Download” button or refresh the page.",
+ "اختار المرحلة الأول من صفحة المراجعات.":"Choose a stage first from the revisions page."},
+ isEn:function(){try{return localStorage.getItem('mtp_lang')==='en'}catch(e){return false}},
+ t:function(s){return (RV.isEn()&&RV.EN[s])?RV.EN[s]:s},
  stages:[
   {s:"ابتدائي",grades:["الصف الرابع الابتدائي","الصف الخامس الابتدائي","الصف السادس الابتدائي"]},
   {s:"إعدادي",grades:["الصف الأول الإعدادي","الصف الثاني الإعدادي","الصف الثالث الإعدادي"]},
@@ -25,20 +44,20 @@ window.RV={
   c.appendChild(RV.el("div","itt",it.t));
   var meta=RV.el("div","itm");
   if(it.src)meta.appendChild(RV.el("span","chip",it.src));
-  if(it.g)meta.appendChild(RV.el("span","chip g",it.g));
-  if(it.ty)meta.appendChild(RV.el("span","chip ty",it.ty));
+  if(it.g)meta.appendChild(RV.el("span","chip g",RV.t(it.g)));
+  if(it.ty)meta.appendChild(RV.el("span","chip ty",RV.t(it.ty)));
   c.appendChild(meta);
   var b=RV.el("div","btns"), dm=RV.demo()&&it.dm;
-  if(it.f&&it.f!=="#"&&!dm){var a=RV.el("a",null,"تحميل");a.href=it.f;a.target="_blank";a.rel="noopener";b.appendChild(a)}
-  else b.appendChild(RV.el("span","dis","تحميل"));
-  if(it.ppt&&!dm){var pp=RV.el("a","ppt","تحميل باوربوينت (بالإجابات)");pp.href=it.ppt;pp.target="_blank";pp.rel="noopener";pp.style.background="#7a3fa0";b.appendChild(pp)}
-  if(it.view&&!dm){var vw=RV.el("a","vw","اعرض في المتصفح");vw.href="show.html?f="+encodeURIComponent(it.view)+"&t="+encodeURIComponent(it.t+(it.g?" - "+it.g:""));vw.style.background="#0b6ea8";b.appendChild(vw)}
-  if(it.key){if(dm)b.appendChild(RV.el("span","dis","اطلب مفتاح الإجابة"));
-   else{var k=RV.el("a","k","اطلب مفتاح الإجابة");k.href=RV.keyHref(it);b.appendChild(k)}}
+  if(it.f&&it.f!=="#"&&!dm){var a=RV.el("a",null,RV.t("تحميل"));a.href=it.f;a.target="_blank";a.rel="noopener";b.appendChild(a)}
+  else b.appendChild(RV.el("span","dis",RV.t("تحميل")));
+  if(it.ppt&&!dm){var pp=RV.el("a","ppt",RV.t("تحميل باوربوينت (بالإجابات)"));pp.href=it.ppt;pp.target="_blank";pp.rel="noopener";pp.style.background="#7a3fa0";b.appendChild(pp)}
+  if(it.view&&!dm){var vw=RV.el("a","vw",RV.t("اعرض في المتصفح"));vw.href="show.html?f="+encodeURIComponent(it.view)+"&t="+encodeURIComponent(it.t+(it.g?" - "+it.g:""));vw.style.background="#0b6ea8";b.appendChild(vw)}
+  if(it.key){if(dm)b.appendChild(RV.el("span","dis",RV.t("اطلب مفتاح الإجابة")));
+   else{var k=RV.el("a","k",RV.t("اطلب مفتاح الإجابة"));k.href=RV.keyHref(it);b.appendChild(k)}}
   c.appendChild(b);
   return c;
  },
- empty:function(txt){return RV.el("div","empty",txt||"لسه مفيش ملفات هنا. بنحدّثها أول بأول.")},
+ empty:function(txt){return RV.el("div","empty",RV.t(txt||"لسه مفيش ملفات هنا. بنحدّثها أول بأول."))},
  DEMO:[
   {st:"ابتدائي",g:"الصف السادس الابتدائي",ty:"مراجعة",t:"مراجعة معاصر - الترم الأول",src:"معاصر",f:"#",key:0,dm:1},
   {st:"إعدادي",g:"الصف الثالث الإعدادي",ty:"مراجعة",t:"مراجعة أضواء - الترم الأول",src:"أضواء",f:"#",key:1,dm:1},

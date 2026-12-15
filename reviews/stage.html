@@ -9,12 +9,12 @@
 </head><body>
 <header><h1 id="h1">مراجعات ونماذج العام</h1><p id="sub">الترم الأول ٢٠٢٦-٢٠٢٧</p></header>
 <main>
-<div id="demoNote" class="note demo hide">معاينة بشكل تجريبي: الأسماء والمصادر اللي في الصفحة دي أمثلة للشكل بس، مفيش ملفات حقيقية.</div>
-<p class="note perm">الملفات بتتحمل على طول من المنصة. مفتاح الإجابة بيتبعت بعد الموافقة — دوس على «اطلب مفتاح الإجابة».</p>
+<div id="demoNote" class="note demo hide" data-en="Demo preview: the names and sources on this page are examples only — no real files.">معاينة بشكل تجريبي: الأسماء والمصادر اللي في الصفحة دي أمثلة للشكل بس، مفيش ملفات حقيقية.</div>
+<p class="note perm" data-en="Files download straight from the platform. The answer key is sent after approval — tap “Request answer key”.">الملفات بتتحمل على طول من المنصة. مفتاح الإجابة بيتبعت بعد الموافقة — دوس على «اطلب مفتاح الإجابة».</p>
 <input id="q" class="q" type="search" placeholder="ابحث باسم المراجعة أو المصدر أو الصف">
 <div id="res" class="hide"></div>
 <div id="hub">
-<h2>اختار الصف</h2>
+<h2 data-en="Choose a grade">اختار الصف</h2>
 <div class="grid" id="grades"></div>
 </div>
 <a class="bk" href="./">الرجوع للمراحل</a>
@@ -25,38 +25,45 @@
  if(RV.demo())document.getElementById("demoNote").className="note demo";
  var st=RV.qp("s"), S=null;
  RV.stages.forEach(function(x){if(x.s===st)S=x});
- if(!S){
-  document.getElementById("h1").textContent="اختار المرحلة";
-  document.getElementById("sub").textContent="الترم الأول ٢٠٢٦-٢٠٢٧";
-  document.getElementById("hub").appendChild(RV.empty("اختار المرحلة الأول من صفحة المراجعات."));
-  document.getElementById("q").className="q hide";
-  return;
- }
- document.getElementById("h1").textContent="مراجعات "+S.s;
- document.getElementById("sub").textContent="الترم الأول ٢٠٢٦-٢٠٢٧ · "+S.s;
- document.title="مراجعات "+S.s+" | منصة مستر طارق داود";
- var all=RV.items().filter(function(it){return it.st===S.s});
+ var all=S?RV.items().filter(function(it){return it.st===S.s}):[];
  var box=document.getElementById("grades");
- S.grades.forEach(function(g){
-  var gi=all.filter(function(it){return it.g===g});
-  var a=RV.el("a","c"); a.href="grade.html?s="+encodeURIComponent(S.s)+"&g="+encodeURIComponent(g);
-  a.appendChild(RV.el("h3",null,g));
-  a.appendChild(RV.el("small",null,gi.length?gi.length+" ملف":  "لسه مفيش ملفات"));
-  box.appendChild(a);
- });
+ function paint(){
+  var h1=document.getElementById("h1"), sub=document.getElementById("sub");
+  if(!S){
+   h1.textContent=RV.isEn()?"Choose a stage":"اختار المرحلة";
+   sub.textContent=RV.isEn()?"First term 2026–2027":"الترم الأول ٢٠٢٦-٢٠٢٧";
+   document.title=(RV.isEn()?"Choose a stage":"اختار المرحلة")+" | "+(RV.isEn()?"Mr. Tarek Dawoud Platform":"منصة مستر طارق داود");
+   document.getElementById("hub").appendChild(RV.empty("اختار المرحلة الأول من صفحة المراجعات."));
+   document.getElementById("q").className="q hide";
+   return;
+  }
+  h1.textContent=RV.isEn()?("Revisions — "+RV.t(S.s)):("مراجعات "+S.s);
+  sub.textContent=(RV.isEn()?"First term 2026–2027 · ":"الترم الأول ٢٠٢٦-٢٠٢٧ · ")+RV.t(S.s);
+  document.title=(RV.isEn()?("Revisions — "+RV.t(S.s)):("مراجعات "+S.s))+" | "+(RV.isEn()?"Mr. Tarek Dawoud Platform":"منصة مستر طارق داود");
+  while(box.firstChild)box.removeChild(box.firstChild);
+  S.grades.forEach(function(g){
+   var gi=all.filter(function(it){return it.g===g});
+   var a=RV.el("a","c"); a.href="grade.html?s="+encodeURIComponent(S.s)+"&g="+encodeURIComponent(g);
+   a.appendChild(RV.el("h3",null,RV.t(g)));
+   a.appendChild(RV.el("small",null,gi.length?gi.length+" "+(RV.isEn()?(gi.length===1?"file":"files"):(gi.length===1?"ملف":"ملفات")):(RV.isEn()?"No files yet":"لسه مفيش ملفات")));
+   box.appendChild(a);
+  });
+ }
+ paint();
  var inp=document.getElementById("q"), res=document.getElementById("res"), hub=document.getElementById("hub");
  function render(){
   var v=RV.norm(inp.value);
   while(res.firstChild)res.removeChild(res.firstChild);
   if(!v){res.className="hide";hub.className="";return}
   hub.className="hide";res.className="";
-  var hits=all.filter(function(it){return RV.norm([it.t,it.src,it.g,it.ty].join(" ")).indexOf(v)>=0});
-  res.appendChild(RV.el("div","count",hits.length?hits.length+" نتيجة":""));
-  if(!hits.length){res.appendChild(RV.el("div","empty","مفيش نتائج مطابقة في المرحلة دي. جرّب كلمة تانية."));return}
+  var hits=all.filter(function(it){return RV.norm([it.t,it.src,it.g,it.st,it.ty].join(" ")).indexOf(v)>=0});
+  res.appendChild(RV.el("div","count",hits.length?hits.length+(RV.isEn()?" results":" نتيجة"):""));
+  if(!hits.length){res.appendChild(RV.el("div","empty",RV.t("مفيش نتائج مطابقة في المرحلة دي. جرّب كلمة تانية.")));return}
   hits.slice(0,100).forEach(function(it){res.appendChild(RV.itemRow(it))});
+  if(window.__mtpApplyLang)window.__mtpApplyLang();
  }
  inp.oninput=render; render();
-})();
-</script>
-<script src="/ui.js?v=3" defer></script>
+ window.addEventListener('mtp-lang',function(){paint();render();});
+})();</script>
+<script src="/ui.js?v=6" defer></script>
 </body></html>
