@@ -73,7 +73,7 @@ function showContent(d){
   document.getElementById('content').classList.remove('hide');
   document.getElementById('who').classList.remove('hide');
   document.getElementById('nm').textContent=d.name||'';
-  document.getElementById('gr').textContent=d.grade||'';
+  document.getElementById('gr').textContent=d.disp||d.grade||'';
 }
 function go(){
   var el=document.getElementById('err'); el.textContent='';
@@ -83,9 +83,10 @@ function go(){
   api1(c,function(d){
     if(!d){el.textContent='مفيش رد — اتأكد من النت وجرّب تاني';return;}
     if(d.error){el.textContent=d.error;return;}
-    if(!isG12(d.grade)){el.textContent='القسم ده لطلاب ٣ ثانوي بس — الكود ده للصف '+(d.grade||'؟');return;}
-    try{sessionStorage.setItem(KEY,JSON.stringify({code:c,name:d.name,grade:d.grade}));}catch(e){}
-    el.textContent=''; showContent(d);
+    var gk=d.gk||d.grade;
+    if(!isG12(gk)){el.textContent='القسم ده لطلاب ٣ ثانوي بس — الكود ده للصف '+(d.grade||'؟');return;}
+    try{sessionStorage.setItem(KEY,JSON.stringify({code:c,name:d.name,grade:gk,disp:d.grade}));}catch(e){}
+    el.textContent=''; showContent({name:d.name,grade:gk,disp:d.grade});
   });
 }
 function logout(){try{sessionStorage.removeItem(KEY);}catch(e){} location.reload();}
