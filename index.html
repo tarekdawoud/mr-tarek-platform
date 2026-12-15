@@ -393,7 +393,7 @@
     <div class="login-card">
       <div>
         <h2 data-en="Student login">دخول الطالب</h2>
-        <p data-en="Enter your personal code (8 digits) and we will copy it on your device and open your student page — paste the code there. Your data is visible only to you and is not stored on this page.">اكتب كودك الشخصي (٨ أرقام) وهننسخه على جهازك ونفتح لك صفحة الطالب، الصق الكود هناك. بياناتك تظهر لك أنت فقط ولا تُخزَّن على هذه الصفحة.</p>
+        <p data-en="Enter your personal code (8 digits) and we will open your student page and log you in right away. Your data is visible only to you and is not stored on this page.">اكتب كودك الشخصي (٨ أرقام) وهنفتح لك صفحة الطالب وندخلك على طول. بياناتك تظهر لك أنت فقط ولا تُخزَّن على هذه الصفحة.</p>
       </div>
       <form class="login-form" id="loginForm" novalidate>
         <label class="sr" for="code" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-en="Personal code">الكود الشخصي</label>
@@ -446,7 +446,7 @@
         <p data-en="All your study tools in one place: your lessons and grades, your daily training, your exams and revisions.">كل أدواتك الدراسية في مكان واحد: حصتك ودرجاتك، تدريبك اليومي، وامتحاناتك ومراجعاتك.</p>
       </div>
       <div class="grid">
-        <a class="card reveal" href="https://script.google.com/macros/s/AKfycbxH4emiDd-k8zdmdq7wKqOYCJpqrVjsTEbVCZ1jnkhyXCZEPsTzraL-o-ab08HMpaBJIg/exec" target="_blank" rel="noopener">
+        <a class="card reveal" href="/student/" target="_blank" rel="noopener">
           <span class="ic c1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
           <b data-en="My Lesson">حصتي</b><span data-en="Attendance, grades and files with your personal code">الحضور والدرجات والملفات بالكود الشخصي</span>
           <span class="go" data-en="Open My Lesson →">افتح حصتي ←</span>
@@ -779,7 +779,7 @@
   var form=document.getElementById('loginForm');
   var input=document.getElementById('code');
   var msg=document.getElementById('loginMsg');
-  var STUDENT_PAGE='https://script.google.com/macros/s/AKfycbxH4emiDd-k8zdmdq7wKqOYCJpqrVjsTEbVCZ1jnkhyXCZEPsTzraL-o-ab08HMpaBJIg/exec';
+  var STUDENT_PAGE='https://mrtarekdawoud.com/student/';
   input.addEventListener('input',function(){
     input.value=input.value.replace(/[^0-9]/g,'').slice(0,8);
     msg.className='login-msg';msg.textContent='';
@@ -795,8 +795,8 @@
     }
     function openPage(){
       msg.className='login-msg ok';
-      msg.textContent=(document.documentElement.lang==='en')?'Done! We copied the code, and we will open the student page — paste the code there.':'تمام! نسخنا الكود، وهنفتح صفحة الطالب — الصق الكود هناك.';
-      window.open(STUDENT_PAGE,'_blank','noopener');
+      msg.textContent=(document.documentElement.lang==='en')?'Done! Opening your student page — you will be logged in right away.':'تمام! هنفتح صفحة الطالب وندخلك على طول.';
+      window.open(STUDENT_PAGE+'?code='+encodeURIComponent(code),'_blank','noopener');
     }
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(code).then(openPage,openPage);
