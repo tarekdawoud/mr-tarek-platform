@@ -35,17 +35,11 @@ a.f .sz{float:left;font-size:13px;color:#667}
 </head><body>
 <header><h1>امتحانات سابقة ونماذج أزهر</h1><p>نماذج أزهر الاسترشادية وامتحانات الأعوام السابقة</p></header>
 <main>
-<div id="gate" class="gate">
-  <h2>🔐 دخول بالكود — طلاب ٣ ثانوي فقط</h2>
-  <p>القسم ده لطلاب ٣ ثانوي — دخّل كودك الشخصي عشان تشوف الملفات.</p>
-  <div class="row"><input id="code" inputmode="numeric" autocomplete="off" placeholder="الكود — ٨ أرقام"><button onclick="go()">دخول</button></div>
-  <p id="err" class="err"></p>
-</div>
-<div id="who" class="who hide">أهلاً <b id="nm"></b> • <span id="gr"></span> — <a href="#" onclick="logout();return false">خروج</a></div>
-<div id="content" class="hide">
+
+<div id="content">
 
 <div class="grid">
-<a class="c" style="display:block;text-decoration:none" href="prev/"><h3>امتحانات سابقة للأزهر</h3><small>نماذج وامتحانات سابقة — الابتدائي والإعدادي والثانوي الأزهري — 546 ملف</small></a>
+<a class="c" style="display:block;text-decoration:none" href="prev/"><h3>نماذج امتحانات وبوكليت جميع المراحل</h3><small>نماذج وبوكليت — الابتدائي والإعدادي والثانوي الأزهري — 546 ملف</small></a>
 <a class="c" style="display:block;text-decoration:none" href="baccalaureate/"><h3>الصف الأول الثانوي الأزهري (نماذج البكالوريا الأزهرية 2027)</h3><small>نماذج استرشادية: تاريخ، علوم، رياضيات، إنجليزي وباقي المواد — 104 ملف</small></a>
 <a class="c" style="display:block;text-decoration:none" href="booklet/"><h3>بوكليت الأزهر — جميع المواد</h3><small>نماذج الامتحانات التجريبية (البوكليت) — سنوات سابقة 2017–2026 — 283 ملف</small></a>
 </div>
@@ -53,50 +47,6 @@ a.f .sz{float:left;font-size:13px;color:#667}
 
 </div>
 </main>
-
-<script>
-var API='https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec';
-var KEY='azharExamsAuth';
-function isG12(g){g=String(g||'');return g==='G12'||g==='G12A'||g==='بكالوريا';}
-function api1(code,cb){
-  var name='hs'+Math.floor(Math.random()*1e9);
-  var sc=document.createElement('script'); var done=false;
-  function fin(d){ if(done) return; done=true; try{ delete window[name] }catch(e){ window[name]=null } if(sc.parentNode) sc.parentNode.removeChild(sc); cb(d) }
-  window[name]=function(d){ fin(d||{error:'مفيش رد من السيرفر'}) };
-  sc.onerror=function(){ fin(null) };
-  sc.src=API+'?api=1&act=studentdash&id='+encodeURIComponent('st'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(code)+'&callback='+name;
-  document.body.appendChild(sc);
-  setTimeout(function(){ fin(null) },45000);
-}
-function showContent(d){
-  document.getElementById('gate').classList.add('hide');
-  document.getElementById('content').classList.remove('hide');
-  document.getElementById('who').classList.remove('hide');
-  document.getElementById('nm').textContent=d.name||'';
-  document.getElementById('gr').textContent=d.disp||d.grade||'';
-}
-function go(){
-  var el=document.getElementById('err'); el.textContent='';
-  var c=document.getElementById('code').value.replace(/\s/g,'');
-  if(!c){el.textContent='اكتب الكود';return;}
-  el.textContent='بنجيب بياناتك...';
-  api1(c,function(d){
-    if(!d){el.textContent='مفيش رد — اتأكد من النت وجرّب تاني';return;}
-    if(d.error){el.textContent=d.error;return;}
-    var gk=d.gk||d.grade;
-    if(!isG12(gk)){el.textContent='القسم ده لطلاب ٣ ثانوي بس — الكود ده للصف '+(d.grade||'؟');return;}
-    try{sessionStorage.setItem(KEY,JSON.stringify({code:c,name:d.name,grade:gk,disp:d.grade}));}catch(e){}
-    el.textContent=''; showContent({name:d.name,grade:gk,disp:d.grade});
-  });
-}
-function logout(){try{sessionStorage.removeItem(KEY);}catch(e){} location.reload();}
-(function(){
-  try{var s=JSON.parse(sessionStorage.getItem(KEY)||'null'); if(s&&isG12(s.grade)){showContent(s);return;}}catch(e){}
-  var qm=(location.search||'').match(/[?&]code=([^&]+)/);
-  if(qm){var qc='';try{qc=decodeURIComponent(qm[1]);}catch(e){qc=qm[1];} qc=qc.replace(/\s/g,''); if(qc){document.getElementById('code').value=qc; go();}}
-})();
-document.getElementById('code').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
-</script>
 
 <script src="/ui.js?v=3" defer></script>
 </body></html>
