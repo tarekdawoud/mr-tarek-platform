@@ -45,6 +45,10 @@ a.btn{display:inline-block;margin-top:8px;background:#1b8a3a;color:#fff;text-dec
 .score{font-size:15px}
 .score b{color:#12355b}
 .qlink{display:block;text-decoration:none;background:#eaf1fb;color:#12355b;border-radius:10px;padding:12px;font-weight:bold;margin-bottom:8px}
+textarea{width:100%;padding:10px;font-size:15px;border:1px solid #c3ccda;border-radius:10px;background:#f8fafd;font-family:inherit;resize:vertical}
+input[type=file]{width:100%;padding:8px 0;font-size:14px}
+.hwform{margin-top:10px;border-top:1px dashed #dbe2ee;padding-top:10px}
+.hwform label{display:block;font-size:13px;color:#5b6b85;margin:8px 0 4px}
 .hide{display:none}
 </style><link rel="stylesheet" href="/ui.css?v=3">
 </head><body>
@@ -89,6 +93,13 @@ a.btn{display:inline-block;margin-top:8px;background:#1b8a3a;color:#fff;text-dec
 </div>
 <script>
 var D=null;
+var MYCODE='';
+function hwPost(body,cb){
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+    .then(function(r){ return r.json(); })
+    .then(function(d){ cb(d); })
+    .catch(function(){ cb(null); });
+}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var API='https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec';
 function api1(code,cb){
@@ -105,6 +116,7 @@ function go(){
   var el=document.getElementById('err'); el.textContent='';
   var c=document.getElementById('code').value.replace(/\s/g,'');
   if(!c){el.textContent='اكتب الكود';return}
+  MYCODE=c;
   el.textContent='بنجيب بياناتك...';
   api1(c,function(d){
     if(!d){ el.textContent='مفيش رد — اتأكد من النت وجرّب تاني'; return }
@@ -221,12 +233,7 @@ function show(d){
   }
   ex2+='</div>';
   document.getElementById('p-eex').innerHTML=ex2;
-  var w='';
-  for(var q=0;q<d.hw.length;q++){
-    var h=d.hw[q];
-    w+='<div class="exm"><div class="t">'+esc(h.t)+'</div>'+(h.d?'<div class="small">موعد التسليم: '+esc(h.d)+'</div>':'')+(h.n?'<div class="small">'+esc(h.n)+'</div>':'')+'</div>';
-  }
-  document.getElementById('p-hw').innerHTML='<div class="card"><h2>الواجبات</h2>'+(w||'<div class="empty">مفيش واجبات</div>')+'</div>';
+  renderHw();
   var f='', lastF=null;
   for(var n=0;n<d.files.length;n++){
     var fl=d.files[n];
@@ -238,5 +245,83 @@ function show(d){
   var tabs=document.querySelectorAll('.tab');
   for(var z=0;z<tabs.length;z++) tabs[z].addEventListener('click',function(){pick(this.getAttribute('data-p'),this)});
 }
+/* الواجبات: عرض الحالة + نموذج التسليم (نص و/أو صورة) */
+function renderHw(){
+  var d=D; if(!d) return;
+  var w='';
+  for(var q=0;q<d.hw.length;q++){
+    var h=d.hw[q];
+    w+='<div class="exm"><div class="t">'+esc(h.t)+'</div>'
+      +(h.d?'<div class="small">موعد التسليم: '+esc(h.d)+'</div>':'')
+      +(h.n?'<div class="small">'+esc(h.n)+'</div>':'');
+    if(h.st==='graded'){
+      w+='<div style="margin-top:8px"><span class="pill ok">تم التصحيح ✓</span></div>'
+        +'<div class="score" style="margin-top:6px">الدرجة: <b>'+esc(h.g)+' / ١٠</b></div>'
+        +(h.fb?'<div class="small" style="margin-top:4px">ملاحظات المستر: '+esc(h.fb)+'</div>':'')
+        +(h.sd?'<div class="small">تاريخ التسليم: '+esc(h.sd)+'</div>':'')
+        +'<div class="small" style="margin-top:6px">اتصحح — لو عايز تعديل كلّم المستر.</div>';
+    }else if(h.st==='submitted'){
+      w+='<div style="margin-top:8px"><span class="pill warn">تم التسليم ✓</span></div>'
+        +(h.sd?'<div class="small">تاريخ التسليم: '+esc(h.sd)+'</div>':'')
+        +'<div style="margin-top:8px"><button class="main" style="background:#1b8a3a" onclick="hwToggle('+q+')">عدّل التسليم</button></div>';
+    }else{
+      w+='<div style="margin-top:8px"><span class="pill mut">لم يُسلَّم</span></div>'
+        +'<div style="margin-top:8px"><button class="main" style="background:#1b8a3a" onclick="hwToggle('+q+')">سلّم الواجب</button></div>';
+    }
+    w+='<div class="hwform hide" id="hwform'+q+'">'
+      +'<label>اكتب إجابتك (اختياري لو هترفع صورة):</label>'
+      +'<textarea id="hwtext'+q+'" rows="4" placeholder="اكتب إجابتك هنا...">'+esc(h.pt||'')+'</textarea>'
+      +'<label>أو صوّر الواجب (صورة JPG/PNG لحد ٥ ميجا):</label>'
+      +'<input type="file" id="hwfile'+q+'" accept="image/jpeg,image/png,image/webp">'
+      +'<button class="main" style="background:#1b8a3a" id="hwbtn'+q+'" onclick="hwSend('+q+')">سلّم الواجب</button>'
+      +'<div class="err" id="hwmsg'+q+'"></div>'
+      +'<div class="small">لو سلمت قبل كده ولسه متصححش، التسليم الجديد هيبدّل القديم. بعد التصحيح مينفعش تعدّل.</div>'
+      +'</div></div>';
+  }
+  document.getElementById('p-hw').innerHTML='<div class="card"><h2>الواجبات</h2>'+(w||'<div class="empty">مفيش واجبات</div>')+'</div>';
+}
+function hwToggle(i){
+  var f=document.getElementById('hwform'+i); if(!f) return;
+  f.classList.toggle('hide');
+  if(!f.classList.contains('hide')){ var t=document.getElementById('hwtext'+i); if(t) t.focus(); }
+}
+function hwSend(i){
+  var h=D.hw[i]; if(!h) return;
+  var msg=document.getElementById('hwmsg'+i), btn=document.getElementById('hwbtn'+i);
+  var txt=document.getElementById('hwtext'+i).value.replace(/^\s+|\s+$/g,'');
+  var file=document.getElementById('hwfile'+i).files[0];
+  msg.textContent='';
+  if(file && file.size>5000000){ msg.textContent='الصورة أكبر من ٥ ميجا، صغّرها وجرّب تاني'; return; }
+  if(!txt && !file){ msg.textContent='اكتب الإجابة أو ارفع صورة الواجب'; return; }
+  btn.disabled=true; btn.textContent='بيسلّم…';
+  function doSend(photo){
+    hwPost({action:'hwsubmit',code:MYCODE,hwKey:h.k,text:txt,photo:photo},function(r){
+      btn.disabled=false; btn.textContent='سلّم الواجب';
+      if(!r){ msg.textContent='مفيش رد — اتأكد من النت وجرّب تاني'; return; }
+      if(!r.ok){ msg.textContent=r.error||'حصل خطأ، جرّب تاني'; return; }
+      msg.textContent=''; msg.className='err';
+      hwRefresh();
+    });
+  }
+  if(file){
+    var rd=new FileReader();
+    rd.onload=function(){ doSend({name:file.name,mime:file.type||'image/jpeg',data:rd.result}); };
+    rd.onerror=function(){ btn.disabled=false; btn.textContent='سلّم الواجب'; msg.textContent='مقدرتش أقرا الصورة، جرّب تاني'; };
+    rd.readAsDataURL(file);
+  }else{
+    doSend(null);
+  }
+}
+function hwRefresh(){
+  var name='hw'+Math.floor(Math.random()*1e9);
+  var sc=document.createElement('script'); var done=false;
+  function fin(d){ if(done) return; done=true; try{ delete window[name] }catch(e){ window[name]=null } if(sc.parentNode) sc.parentNode.removeChild(sc); if(!d||d.error) return; var m={}; for(var i=0;i<(d.subs||[]).length;i++) m[d.subs[i].k]=d.subs[i]; for(var j=0;j<D.hw.length;j++){ var s=m[D.hw[j].k]; if(s){ D.hw[j].st=s.status; D.hw[j].g=s.grade; D.hw[j].fb=s.fb; D.hw[j].sd=s.date; D.hw[j].ph=s.photo; D.hw[j].pt=s.text; } } renderHw(); }
+  window[name]=function(d){ fin(d||null) };
+  sc.onerror=function(){ fin(null) };
+  sc.src=API+'?api=1&act=hwstatus&id='+encodeURIComponent('st'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(MYCODE)+'&callback='+name;
+  document.body.appendChild(sc);
+  setTimeout(function(){ fin(null) },45000);
+}
+
 </script><script src="/ui.js?v=3" defer></script>
 </body></html>
