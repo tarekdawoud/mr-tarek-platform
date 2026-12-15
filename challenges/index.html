@@ -194,6 +194,7 @@ a{color:var(--gold)}
     </div>
     <div class="card" id="profileCard" style="display:none;margin-top:12px;text-align:center">
       <div class="prow"><span style="font-size:22px">👤</span><b id="meName" style="font-size:18px"></b><span class="chip" id="meLevel"></span><span class="chip" id="meStreak"></span></div>
+      <div class="small" id="meGrade" style="margin-top:4px"></div>
       <div style="margin-top:8px"><span style="font-size:14px;color:var(--ink2);font-weight:700">نقاطك: </span><b id="mePoints" style="font-size:20px;color:var(--gold)"></b></div>
       <div class="pbar"><i id="meProg" style="width:0%"></i></div>
       <div class="small" id="meNext"></div>
@@ -204,6 +205,7 @@ a{color:var(--gold)}
         <button class="btn dark" id="meBoardBtn" style="width:auto;min-height:44px;padding:10px 18px;font-size:14px">لوحة الصدارة</button>
       </div>
     </div>
+    <div id="homeHeroes"></div>
     <div class="modes">
       <button class="mode" data-go="wheel">
         <div class="em" style="color:var(--gold)">🎡</div>
@@ -666,6 +668,7 @@ function selectGrade(g){
   const nq=$('#nQ'); [...nq.options].forEach(o=>{ o.disabled=+o.value>QUESTIONS.length; });
   if(+nq.value>QUESTIONS.length){ nq.value=[...nq.options].filter(o=>!o.disabled).pop().value; }
   drawWheel&&typeof wx!=='undefined'&&drawWheel(rot);
+  loadHomeHeroes();
 }
 function pick(catKey){
   let p = pools[catKey];
@@ -732,7 +735,7 @@ function go(v){
   window.scrollTo(0,0);
   if(v==='screen') $('#back').style.display='none';
   if(v!=='screen'&&v!=='wheel'&&v!=='online') stopScreenTimer();
-  if(v==='board'){ $('#bdGrade').value=GRADE; loadBoard(); }
+  if(v==='board'){ const bg=(ME&&ME.grade&&BANK[ME.grade])?ME.grade:GRADE; $('#bdGrade').value=bg; loadBoard(); }
   if(v==='daily') openDaily();
   if(v==='duel') loadDuel();
   if(v==='speed'){ resetSpeed(); if(ME&&ME.firstName) $('#spAnonNote').textContent=''; else $('#spAnonNote').textContent='سجّل بالكود عشان نقطك تتسجّل — أو العب دلوقتي من غير تسجيل.'; $('#spReward').style.display=hasReward('double')?'inline-flex':'none'; }
@@ -1069,6 +1072,7 @@ function submitResult(o){
         if(d&&d.ok){
           note.textContent=o.hw?'النتيجة وصلت للمستر ✓':'النتيجة اتسجلت في لوحة الصدارة ✓';
           if(d.points!=null){ const p=$('#onPoints'); if(p) p.textContent='نقاطك: '+AR(d.points)+' نقطة'; }
+          bumpPoints(d.points,{level:d.level,levelName:d.levelName});
           showBadges(d.badges,'onBadges');
           if(prevLevel!=null&&d.level!=null&&d.level>prevLevel){
             LAST_CERT_ACH='وصل لمستوى '+(d.levelName||'جديد');
@@ -1154,9 +1158,11 @@ function renderProfile(){
   $('#loginCard').style.display=logged?'none':'block';
   $('#profileCard').style.display=logged?'block':'none';
   if(loginBtn) loginBtn.style.display=logged?'none':'inline-flex';
-  if(!logged){ if(chip) chip.style.display='none'; return; }
+  if(!logged){ if(chip) chip.style.display='none'; const sub0=$('#gradeSub'); if(sub0&&GRADE&&BANK[GRADE]) sub0.textContent=BANK[GRADE].name+' — إنجليزي'; loadHomeHeroes(); return; }
   if(chip){ chip.style.display='inline-flex'; chip.textContent='👤 '+(ME.firstName||ME.name||'')+' · '+(ME.levelName||'')+' · '+AR(ME.points||0)+' نقطة'+(ME.streak?' · 🔥'+AR(ME.streak):''); }
   $('#meName').textContent=ME.firstName||ME.name||'';
+  const mg=$('#meGrade'); if(mg) mg.textContent=studentGradeName();
+  const sub=$('#gradeSub'); if(sub) sub.textContent=studentGradeName()+' — إنجليزي';
   $('#meLevel').textContent=ME.levelName||'';
   $('#meStreak').textContent=ME.streak?'🔥 '+AR(ME.streak)+' يوم':'';
   $('#mePoints').textContent=AR(ME.points||0);
@@ -1167,6 +1173,26 @@ function renderProfile(){
   (ME.badges||[]).forEach(function(b){ const s=document.createElement('span'); s.className='badge'; s.textContent=(b.icon||'🏅')+' '+b.label; bb.appendChild(s); });
   const rr=$('#meRewards'); rr.innerHTML='';
   REWARDS.forEach(function(r){ const s=document.createElement('span'); s.className='rewardchip'; s.textContent='🎁 '+r.label; rr.appendChild(s); });
+  loadHomeHeroes();
+}
+// اسم صف الطالب للعرض: اسم بنك التحديات + «أزهر» لو الصف أزهري (مثل G11A)
+function studentGradeName(){
+  if(!ME||!ME.grade||!BANK[ME.grade]) return '';
+  let n=BANK[ME.grade].name;
+  if(ME.sysGrade && /A$/.test(ME.sysGrade)) n+=' أزهر';
+  return n;
+}
+// تحديث فوري لنقاط الطالب في الواجهة بعد أي إرسال يغيّر النقاط،
+// من غير انتظار رد refreshMe (وهو يراجع الأرقام بعدها).
+function bumpPoints(roundPoints, extra){
+  if(!ME||!ME.code) return;
+  ME.points=(ME.points||0)+(roundPoints||0);
+  if(extra){
+    if(extra.streak!=null) ME.streak=extra.streak;
+    if(extra.level!=null) ME.level=extra.level;
+    if(extra.levelName) ME.levelName=extra.levelName;
+  }
+  renderProfile();
 }
 function refreshMe(){
   if(!ME||!ME.code||!API_URL) return Promise.resolve(null);
@@ -1183,14 +1209,17 @@ function doLogin(code, silent){
   code=(code||'').trim();
   if(!/^\d{8}$/.test(code)){ if(!silent) showToast('الكود ٨ أرقام'); return Promise.resolve(false); }
   if(!API_URL){ if(!silent) showToast('سجّل بالكود الأول — الخدمة لسه محتاجة تفعيل'); return Promise.resolve(false); }
+  const btn=$('#loginBtn');
+  if(btn){ btn.disabled=true; btn.textContent='بيتحمّل…'; }
   return jsonp(API_URL+'?action=login&code='+encodeURIComponent(code)).then(function(d){
+    if(btn){ btn.disabled=false; btn.textContent='دخول'; }
     if(!d||!d.ok) throw new Error((d&&d.error)||'bad');
     ME=Object.assign({},d,{code:code});
     try{ localStorage.setItem(CODE_KEY,code); }catch(e){}
     renderProfile(); refreshMe();
     if(!silent) showToast('أهلاً '+(ME.firstName||ME.name||'')+' 👋');
     return true;
-  }).catch(function(){ if(!silent) showToast('الكود مش صحيح — جرّب تاني'); return false; });
+  }).catch(function(){ if(btn){ btn.disabled=false; btn.textContent='دخول'; } if(!silent) showToast('الكود مش صحيح — جرّب تاني'); return false; });
 }
 function doLogout(){
   ME=null; REWARDS=[]; ROUND_REWARD=null;
@@ -1225,14 +1254,15 @@ function onWheelCorrect(){
       confetti(80); floatText('🎁 مكافأة: '+d.reward.label,'var(--gold)');
       showToast('🎁 مكافأة: '+d.reward.label);
       if(d.reward.kind) REWARDS.push({kind:d.reward.kind,label:d.reward.label,granted:true});
+      if(d.reward.kind==='points20') bumpPoints(20);
       refreshMe();
     }
   }).catch(function(){});
 }
 
 /* ---------- leaderboard heroes ---------- */
-function loadHeroes(g){
-  const box=$('#bdHeroes'); if(!box) return; box.innerHTML='';
+function renderHeroesInto(box,g){
+  if(!box) return; box.innerHTML='';
   if(!API_URL) return;
   // NOTE: ?action=heroes is also the data source for a future homepage "أبطال الأسبوع" section.
   jsonp(API_URL+'?action=heroes').then(function(d){
@@ -1251,6 +1281,11 @@ function loadHeroes(g){
     box.appendChild(strip);
   }).catch(function(){});
 }
+function loadHeroes(g){ renderHeroesInto($('#bdHeroes'),g); }
+function loadHomeHeroes(){
+  const g=(ME&&ME.grade&&BANK[ME.grade])?ME.grade:GRADE;
+  renderHeroesInto($('#homeHeroes'),g);
+}
 
 /* ================= DAILY CHALLENGE ================= */
 let dy=null, dyTimer=null;
@@ -1263,8 +1298,9 @@ function openDaily(){
   $('#dyDate').textContent='';
   $('#dyDoneBox').style.display='none';
   $('#dyStart').style.display='block';
+  const dyBtn=$('#dyStart'); dyBtn.disabled=true; dyBtn.textContent='بيتحمّل…';
   $('#dyAnonNote').textContent=(ME&&ME.code)?'':'سجّل بالكود عشان نقطك وسلسلتك تتسجّل';
-  if(!API_URL){ dy={grade:g,date:'',indices:shuffle(BANK[g].qs.map(function(_,i){return i;})).slice(0,10),done:false,streak:0}; return; }
+  if(!API_URL){ dy={grade:g,date:'',indices:shuffle(BANK[g].qs.map(function(_,i){return i;})).slice(0,10),done:false,streak:0}; dyBtn.disabled=false; dyBtn.textContent='ابدأ تحدي النهاردة'; return; }
   let url=API_URL+'?action=daily&grade='+encodeURIComponent(g);
   if(ME&&ME.code) url+='&code='+encodeURIComponent(ME.code);
   jsonp(url).then(function(d){
@@ -1273,12 +1309,15 @@ function openDaily(){
     $('#dyDate').textContent=d.date||'';
     if(d.streak) $('#dyStreak').textContent='🔥 '+AR(d.streak)+' يوم';
     if(d.done){ $('#dyDoneBox').style.display='block'; $('#dyDoneSub').textContent='سلسلتك: '+AR(d.streak||0)+' يوم — تعالى بكرة لتحدي جديد.'; $('#dyStart').textContent='العب تاني (تدريب — مش بيتسجّل)'; }
+    else { $('#dyStart').textContent='ابدأ تحدي النهاردة'; }
+    $('#dyStart').disabled=false;
   }).catch(function(){
     dy={grade:g,date:'',indices:shuffle(BANK[g].qs.map(function(_,i){return i;})).slice(0,10),done:false,streak:0};
+    const sb=$('#dyStart'); sb.disabled=false; sb.textContent='ابدأ تحدي النهاردة';
   });
 }
 $('#dyStart').onclick=()=>{
-  if(!dy) return;
+  if(!dy){ showToast('استنى ثانية… تحدي النهاردة لسه بيتحمّل'); return; }
   ac(); ROUND_REWARD=null;
   if(hasReward('easy')) ROUND_REWARD='easy';
   else if(hasReward('double')) ROUND_REWARD='double';
@@ -1349,6 +1388,7 @@ function dyEnd(){
   postApi(body).then(function(d){
     if(!d||!d.ok) throw new Error('bad');
     $('#dyPoints').textContent='نقاطك: '+AR(d.points)+' نقطة · السلسلة: 🔥 '+AR(d.streak)+' يوم';
+    bumpPoints(d.points,{streak:d.streak,level:d.level,levelName:d.levelName});
     showBadges(d.badges,'dyBadges');
     if(d.right!=null) $('#dySub').textContent=AR(d.right)+' من '+AR(d.total)+' صح';
     LAST_CERT_ACH=(prevLevel!=null&&d.level!=null&&d.level>prevLevel)?('أكمل تحدي اليوم ووصل لمستوى '+(d.levelName||'جديد')):'أكمل تحدي اليوم';
@@ -1436,6 +1476,7 @@ function spFinish(timedOut){
   postApi(body).then(function(d){
     if(!d||!d.ok) throw new Error('bad');
     $('#spPoints').textContent='نقاطك: '+AR(d.points)+' نقطة';
+    bumpPoints(d.points,{level:d.level,levelName:d.levelName});
     showBadges(d.badges,'spBadges');
     refreshMe();
   }).catch(function(){ $('#spPoints').textContent='النتيجة متحفظتش — جرّب تاني بعد شوية.'; });
@@ -1586,6 +1627,7 @@ function duEnd(){
       $('#duSub').textContent='نتيجتك: '+AR(d.myScore)+' نقطة — أول ما '+esc(cur.oppName)+' يلعب هتعرف مين الفايز';
     }
     if(d.points!=null) $('#duPoints').textContent='نقاطك: '+AR(d.points)+' نقطة';
+    bumpPoints(d.points,{level:d.level,levelName:d.levelName});
     showBadges(d.badges,'duBadges');
     refreshMe();
   }).catch(function(){ $('#duSub').textContent='النتيجة متحفظتش — جرّب تاني بعد شوية.'; });
