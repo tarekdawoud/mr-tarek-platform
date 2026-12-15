@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تسجيل طالب جديد - منصة مستر طارق داود</title>
+<title data-en="New Student Registration - Mr. Tarek Dawoud Platform">تسجيل طالب جديد - منصة مستر طارق داود</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -35,48 +35,48 @@ footer{text-align:center;color:#667;font-size:12px;padding:20px}
 </head>
 <body>
 <header>
-<h1>منصة مستر طارق داود</h1>
-<p>معلم خبير اللغة الإنجليزية<br>حاصل على شهادة CELTA من جامعة كامبريدج</p>
+<h1 data-en="Mr. Tarek Dawoud Platform">منصة مستر طارق داود</h1>
+<p><span data-en="Expert English language teacher">معلم خبير اللغة الإنجليزية</span><br><span data-en="CELTA certified by Cambridge University">حاصل على شهادة CELTA من جامعة كامبريدج</span></p>
 <p class="phone"><a href="https://wa.me/201005445395" target="_blank" rel="noopener" dir="ltr">01005445395</a></p>
 </header>
 <main>
-<h2>تسجيل طالب جديد</h2>
+<h2 data-en="New Student Registration">تسجيل طالب جديد</h2>
 <div class="box" id="formbox">
-<p class="hint">املا البيانات وابعت الطلب. بعد المراجعة هيوصلك كود الدخول على واتساب، والكود بيفتح لك حضورك ودرجاتك وملفات مجموعتك.</p>
-<label for="name">الاسم</label>
-<input id="name" autocomplete="name" placeholder="اكتب اسمك بالكامل">
-<label for="grade">الصف</label>
+<p class="hint" data-en="Fill in your details and send the request. After review, your login code will reach you on WhatsApp — the code opens your attendance, grades and group files.">املا البيانات وابعت الطلب. بعد المراجعة هيوصلك كود الدخول على واتساب، والكود بيفتح لك حضورك ودرجاتك وملفات مجموعتك.</p>
+<label for="name" data-en="Name">الاسم</label>
+<input id="name" autocomplete="name" placeholder="اكتب اسمك بالكامل" data-en-ph="Write your full name">
+<label for="grade" data-en="Grade">الصف</label>
 <select id="grade">
-<option value="">اختر الصف</option>
-<option>الصف الخامس الابتدائي</option>
-<option>الصف السادس الابتدائي</option>
-<option>الصف الأول الإعدادي</option>
-<option>الصف الثاني الإعدادي</option>
-<option>الصف الثالث الإعدادي</option>
-<option>الصف الأول الثانوي</option>
-<option>الصف الثاني الثانوي</option>
-<option>الصف الثالث الثانوي</option>
-<option>٢ بكالوريا</option>
+<option value="" data-en="Choose your grade">اختر الصف</option>
+<option data-en="5th Primary">الصف الخامس الابتدائي</option>
+<option data-en="6th Primary">الصف السادس الابتدائي</option>
+<option data-en="1st Preparatory">الصف الأول الإعدادي</option>
+<option data-en="2nd Preparatory">الصف الثاني الإعدادي</option>
+<option data-en="3rd Preparatory">الصف الثالث الإعدادي</option>
+<option data-en="1st Secondary">الصف الأول الثانوي</option>
+<option data-en="2nd Secondary">الصف الثاني الثانوي</option>
+<option data-en="3rd Secondary">الصف الثالث الثانوي</option>
+<option data-en="Baccalaureate 2">٢ بكالوريا</option>
 </select>
-<label for="group">المجموعة <span class="note">(اختياري — اختر من القائمة أو اكتب اسم مجموعتك)</span></label>
-<input id="group" list="grouplist" placeholder="اسم المجموعة (إن وجدت)" autocomplete="off">
+<label for="group"><span data-en="Group">المجموعة</span> <span class="note" data-en="(Optional — pick from the list or write your group name)">(اختياري — اختر من القائمة أو اكتب اسم مجموعتك)</span></label>
+<input id="group" list="grouplist" placeholder="اسم المجموعة (إن وجدت)" data-en-ph="Group name (if any)" autocomplete="off">
 <datalist id="grouplist"></datalist>
-<label for="phone">رقم الواتساب</label>
+<label for="phone" data-en="WhatsApp number">رقم الواتساب</label>
 <input id="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">
-<label for="email">الإيميل (اختياري) <span class="note">(يفضل من أجل الحصول على ملفات ومراجعات المنهج)</span></label>
+<label for="email"><span data-en="Email (optional)">الإيميل (اختياري)</span> <span class="note" data-en="(Recommended to receive the curriculum files and revisions)">(يفضل من أجل الحصول على ملفات ومراجعات المنهج)</span></label>
 <input id="email" inputmode="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:right">
-<button id="send" type="button">إرسال التسجيل</button>
+<button id="send" type="button" data-en="Submit Registration">إرسال التسجيل</button>
 <div class="msg" id="msg"></div>
 </div>
 <div class="box ok" id="done" style="display:none">
 <div class="big">✅</div>
 <h3 id="doneName">تم استلام تسجيلك</h3>
-<p>تسجيلك وصل للمستر. هيوصلك كود الدخول على واتساب بعد المراجعة.<br>بعد ما يوصلك الكود، افتح صفحة المنصة واكتبه في خانة «دخول الطالب».</p>
-<a class="btn" href="https://mrtarekdawoud.com/">صفحة المنصة</a>
+<p><span data-en="Your registration reached Mr. Tarek. Your login code will come to you on WhatsApp after review.">تسجيلك وصل للمستر. هيوصلك كود الدخول على واتساب بعد المراجعة.</span><br><span data-en="Once you get the code, open the platform page and enter it in the “Student Login” box.">بعد ما يوصلك الكود، افتح صفحة المنصة واكتبه في خانة «دخول الطالب».</span></p>
+<a class="btn" href="https://mrtarekdawoud.com/" data-en="Platform Page">صفحة المنصة</a>
 </div>
-<a class="back" href="https://mrtarekdawoud.com/">← رجوع للمنصة</a>
+<a class="back" href="https://mrtarekdawoud.com/" data-en="← Back to Platform">← رجوع للمنصة</a>
 </main>
-<footer>منصة مستر طارق داود</footer>
+<footer data-en="Mr. Tarek Dawoud Platform">منصة مستر طارق داود</footer>
 <script>
 /*
   الفورم ده متوصل على نفس مشروع التسجيل (Apps Script) عن طريق رابط الـ Web App
@@ -87,9 +87,32 @@ footer{text-align:center;color:#667;font-size:12px;padding:20px}
   قائمة الصفوف والمجموعات بتتجيب من نفس المشروع بـ GET ‏?action=grades / ?action=groups،
   ولو الطلب فشل لأي سبب الفورم بيكمل بالقائمة الثابتة اللي في الصفحة والمجموعة نص حر.
 */
+var GRADE_EN = {
+  "اختر الصف": "Choose your grade",
+  "الصف الخامس الابتدائي": "5th Primary",
+  "الصف السادس الابتدائي": "6th Primary",
+  "الصف الأول الإعدادي": "1st Preparatory",
+  "الصف الثاني الإعدادي": "2nd Preparatory",
+  "الصف الثالث الإعدادي": "3rd Preparatory",
+  "الصف الأول الثانوي": "1st Secondary",
+  "الصف الثاني الثانوي": "2nd Secondary",
+  "الصف الثالث الثانوي": "3rd Secondary",
+  "٢ بكالوريا": "Baccalaureate 2"
+};
+
 var REGISTRATION_ENDPOINT = "https://script.google.com/macros/s/AKfycbxbxiPfGbVwg_0OFXLA3lfJxih4-4pgGelk0NA-bftuJdmxLxQQcEHFcFrM8wgq6vvrlQ/exec";
 
 function el(id){return document.getElementById(id);}
+
+/* ---------- الترجمة (English toggle) ---------- */
+function mtpEn(){ try { return localStorage.getItem('mtp_lang') === 'en'; } catch(e){ return false; } }
+function L(a, b){ return mtpEn() ? b : a; }
+var lastMsg = null, lastRegName = '';
+function setMsg(ar, en){ lastMsg = { ar: ar, en: en }; el('msg').textContent = mtpEn() ? en : ar; }
+window.addEventListener('mtp-lang', function(){
+  if (lastMsg) el('msg').textContent = mtpEn() ? lastMsg.en : lastMsg.ar;
+  if (lastRegName) el('doneName').textContent = mtpEn() ? ('Registration received, ' + lastRegName) : ('تم استلام تسجيلك يا ' + lastRegName);
+});
 
 // قائمة الصفوف من المشروع؛ لو فشل الطلب، القائمة الثابتة اللي في الصفحة بتفضل زي ما هي
 function loadGrades(){
@@ -98,12 +121,15 @@ function loadGrades(){
     .then(function(list){
       if(!list || !list.length) return;
       var s = el('grade');
-      s.innerHTML = '<option value="">اختر الصف</option>';
+      s.innerHTML = '<option value="" data-en="Choose your grade">اختر الصف</option>';
       list.forEach(function(g){
         var o = document.createElement('option');
         o.value = g.code; o.textContent = g.label;
+        o.setAttribute('data-ar', g.label);
+        o.setAttribute('data-en', GRADE_EN[g.label] || g.label);
         s.appendChild(o);
       });
+      if (window.__mtpApplyLang) window.__mtpApplyLang();
     })
     .catch(function(){ /* القائمة الثابتة شغالة */ });
 }
@@ -133,32 +159,33 @@ function sendForm(){
     phone: el('phone').value.replace(/[\s\-]/g,''),
     email: el('email').value.trim()
   };
-  el('msg').textContent = '';
+  setMsg('', '');
 
   // تحقق من البيانات قبل الإرسال
-  if(!d.name){ el('msg').textContent = 'اكتب اسمك بالكامل.'; return; }
-  if(!d.grade){ el('msg').textContent = 'اختر الصف.'; return; }
-  if(!/^01[0-9]{9}$/.test(d.phone)){ el('msg').textContent = 'اكتب رقم واتساب صحيح من ١١ رقم يبدأ بـ 01.'; return; }
-  if(d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){ el('msg').textContent = 'اكتب إيميل صحيح أو سيب الخانة فاضية.'; return; }
+  if(!d.name){ setMsg('اكتب اسمك بالكامل.', 'Write your full name.'); return; }
+  if(!d.grade){ setMsg('اختر الصف.', 'Choose your grade.'); return; }
+  if(!/^01[0-9]{9}$/.test(d.phone)){ setMsg('اكتب رقم واتساب صحيح من ١١ رقم يبدأ بـ 01.', 'Enter a valid WhatsApp number: 11 digits starting with 01.'); return; }
+  if(d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){ setMsg('اكتب إيميل صحيح أو سيب الخانة فاضية.', 'Enter a valid email or leave the field empty.'); return; }
 
   var b = el('send');
-  b.disabled = true; b.textContent = 'جارٍ الإرسال...';
+  b.disabled = true; b.textContent = L('جارٍ الإرسال...', 'Sending...');
   fetch(REGISTRATION_ENDPOINT, {
     method: 'POST',
     headers: {'Content-Type': 'text/plain;charset=utf-8'},
     body: JSON.stringify(d)
   }).then(function(res){ return res.json(); }).then(function(r){
-    b.disabled = false; b.textContent = 'إرسال التسجيل';
+    b.disabled = false; b.textContent = L('إرسال التسجيل', 'Submit Registration');
     if(r && r.ok){
       el('formbox').style.display = 'none';
       el('done').style.display = 'block';
-      el('doneName').textContent = 'تم استلام تسجيلك يا ' + r.name;
+      lastRegName = r.name || '';
+      el('doneName').textContent = mtpEn() ? ('Registration received, ' + r.name) : ('تم استلام تسجيلك يا ' + r.name);
     } else {
-      el('msg').textContent = (r && r.error) ? r.error : 'حصل خطأ، جرب تاني.';
+      if (r && r.error) { setMsg(r.error, r.error); } else { setMsg('حصل خطأ، جرب تاني.', 'Something went wrong, try again.'); }
     }
   }).catch(function(){
-    b.disabled = false; b.textContent = 'إرسال التسجيل';
-    el('msg').textContent = 'حصل خطأ في الاتصال. جرب تاني.';
+    b.disabled = false; b.textContent = L('إرسال التسجيل', 'Submit Registration');
+    setMsg('حصل خطأ في الاتصال. جرب تاني.', 'Connection error. Try again.');
   });
 }
 
@@ -166,5 +193,6 @@ el('send').addEventListener('click', sendForm);
 el('grade').addEventListener('change', function(){ loadGroups(this.value); });
 loadGrades();
 </script>
+<script src="/ui.js?v=6" defer></script>
 </body>
 </html>
