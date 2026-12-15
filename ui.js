@@ -104,7 +104,7 @@
     bar.appendChild(clk);
     var sp=document.createElement('div');sp.className='mtp-sp';bar.appendChild(sp);
     var langB=document.createElement('button');langB.className='mtp-lang';langB.type='button';
-    langB.onclick=function(){lang=(lang==='ar')?'en':'ar';localStorage.setItem('mtp_lang',lang);apply();applyLangToPage();relabel();tick();};
+    langB.onclick=function(){lang=(lang==='ar')?'en':'ar';localStorage.setItem('mtp_lang',lang);apply();applyLangToPage();relabel();tick();if(window.dispatchEvent)window.dispatchEvent(new Event('mtp-lang'));}; // pages that render their own content re-render on 'mtp-lang'
     var thB=document.createElement('button');thB.className='mtp-ico-btn';thB.type='button';
     thB.onclick=function(){theme=(theme==='dark')?'light':'dark';localStorage.setItem('mtp_theme',theme);apply();relabel();};
     var ctB=document.createElement('button');ctB.type='button';ctB.className='mtp-ct';
