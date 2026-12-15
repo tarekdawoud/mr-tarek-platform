@@ -24,7 +24,10 @@
  var box=document.getElementById("box");
  var ok=/^https:\/\/media\.mrtarekdawoud\.com\//.test(f||"");
  if(!ok){box.appendChild(RV.empty("مفيش ملف مفتوح. ارجع واختار ملف من القسم."));return}
- var fr=document.createElement("iframe"); fr.className="frame"; fr.src=f;
+ var src=(/\.pdf($|\?)/i.test(f))
+   ? "https://docs.google.com/viewer?embedded=true&url="+encodeURIComponent(f)
+   : f;
+ var fr=document.createElement("iframe"); fr.className="frame"; fr.src=src;
  fr.setAttribute("allow","autoplay"); fr.setAttribute("title",t||"عرض الملف");
  box.appendChild(fr);
  box.appendChild(RV.el("div","tip","لو العرض مش ظاهر، استخدم زرار «تحميل الملف» تحت."));
