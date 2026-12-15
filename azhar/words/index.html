@@ -264,7 +264,7 @@ function auFind(word){
   var d=AU.idx&&AU.idx.units; if(!d) return null;
   var key=String(word||'').trim().toLowerCase();
   for(var u in d){ if(!d.hasOwnProperty(u)) continue; var ws=d[u].words||{};
-    if(ws[key]) return {file:'audio/'+d[u].file,start:ws[key][0],dur:ws[key][1]}; }
+    if(ws[key]) return {file:/^https?:/.test(d[u].file)?d[u].file:'audio/'+d[u].file,start:ws[key][0],dur:ws[key][1]}; }
   return null;
 }
 function playWord(word,cb){
