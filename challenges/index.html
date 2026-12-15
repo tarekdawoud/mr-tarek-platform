@@ -120,7 +120,7 @@ body{
 .sheet h3{margin:0 0 10px;font-size:18px}
 .sheet li{font-size:13.5px;line-height:1.9;color:var(--ink2);font-weight:600}
 a{color:var(--gold)}
-.grades{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.gbtn{font-family:inherit;font-weight:800;font-size:14px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;min-height:44px}.gbtn.on{background:var(--gold);color:#0b1030;border-color:var(--gold)}
+.grades{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.gbtn{font-family:inherit;font-weight:800;font-size:14px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;min-height:44px}.gbtn.on{background:var(--gold);color:#0b1030;border-color:var(--gold)}.gbtn:disabled{opacity:.4;cursor:not-allowed}
 .teams2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:4px}
 .teams2 .team .sc{font-size:34px}
 .rv{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
@@ -183,6 +183,7 @@ a{color:var(--gold)}
       <div style="font-size:20px;font-weight:900;margin-top:8px">جاهز نتحدى النهاردة؟</div>
       <div class="small" style="margin-top:6px" id="homeInfo"></div>
       <div class="grades" id="grades"></div>
+      <div class="small" id="gradeLockNote" style="margin-top:8px;display:none"></div>
     </div>
     <div class="card" id="loginCard" style="margin-top:12px;text-align:center">
       <div style="font-weight:900;font-size:15px">دخول بالكود 🔑</div>
@@ -658,6 +659,8 @@ const catOf = q => q.k;
 
 const nCats = n => n===1 ? 'قسم واحد' : AR(n)+' أقسام';
 function selectGrade(g){
+  // قفل الصف: الطالب المسجّل بنكه من صفه بس — أي محاولة تبديل لصف تاني تتجاهل.
+  if(ME&&ME.code&&ME.grade&&BANK[ME.grade]&&g!==ME.grade) return;
   GRADE=g; const B=BANK[g]; QUESTIONS=B.qs; CATS=B.cats; pools={};
   CATS.forEach(c=>pools[c.key]=shuffle(QUESTIONS.filter(q=>q.k===c.key)));
   try{localStorage.setItem('hasti_ch_grade',g);}catch(e){}
@@ -962,7 +965,8 @@ $('#onStart').onclick=()=>{
   const nm=$('#onName').value.trim();
   if(nm.length<2){ $('#onName').focus(); $('#onName').style.borderColor='var(--red)'; return; }
   ac();
-  const g=$('#onGrade').value||GRADE;
+  // الطالب المسجّل بيلعب من صفه بس مهما كان مختار في القايمة
+  const g=(ME&&ME.grade&&BANK[ME.grade])?ME.grade:($('#onGrade').value||GRADE);
   let pool=shuffle(poolFor(g,$('#onCat').value,$('#onDiff').value));
   if(!pool.length){ showToast('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
   ROUND_REWARD=null;
@@ -1158,11 +1162,14 @@ function renderProfile(){
   $('#loginCard').style.display=logged?'none':'block';
   $('#profileCard').style.display=logged?'block':'none';
   if(loginBtn) loginBtn.style.display=logged?'none':'inline-flex';
-  if(!logged){ if(chip) chip.style.display='none'; const sub0=$('#gradeSub'); if(sub0&&GRADE&&BANK[GRADE]) sub0.textContent=BANK[GRADE].name+' — إنجليزي'; loadHomeHeroes(); return; }
+  if(!logged){ if(chip) chip.style.display='none'; const sub0=$('#gradeSub'); if(sub0&&GRADE&&BANK[GRADE]) sub0.textContent=BANK[GRADE].name+' — إنجليزي'; applyGradeLock(); loadHomeHeroes(); return; }
   if(chip){ chip.style.display='inline-flex'; chip.textContent='👤 '+(ME.firstName||ME.name||'')+' · '+(ME.levelName||'')+' · '+AR(ME.points||0)+' نقطة'+(ME.streak?' · 🔥'+AR(ME.streak):''); }
   $('#meName').textContent=ME.firstName||ME.name||'';
   const mg=$('#meGrade'); if(mg) mg.textContent=studentGradeName();
   const sub=$('#gradeSub'); if(sub) sub.textContent=studentGradeName()+' — إنجليزي';
+  // البنك يتبع صف الطالب الحقيقي (مش الصف اللي كان مختار قبل الدخول)
+  if(ME.grade&&BANK[ME.grade]&&GRADE!==ME.grade) selectGrade(ME.grade);
+  applyGradeLock();
   $('#meLevel').textContent=ME.levelName||'';
   $('#meStreak').textContent=ME.streak?'🔥 '+AR(ME.streak)+' يوم':'';
   $('#mePoints').textContent=AR(ME.points||0);
@@ -1181,6 +1188,41 @@ function studentGradeName(){
   let n=BANK[ME.grade].name;
   if(ME.sysGrade && /A$/.test(ME.sysGrade)) n+=' أزهر';
   return n;
+}
+// قفل الصف للطالب المسجّل: أزرار الصفوف وقوائم الصف في نماذج اللعب
+// (أونلاين + جولة سرعة) بتتقفل على صف الطالب، وبترجع حرة للزائر المجهول.
+// ملاحظة: وضع الشاشة (sc) وتحدي الفريقين (tt) لعب جماعي من غير نقاط،
+// فصفوفهم بتفضل حرة — التغيير هنا للمسارات اللي بتسجّل نقاط بس.
+function applyGradeLock(){
+  const locked=!!(ME&&ME.code&&ME.grade&&BANK[ME.grade]);
+  const g=locked?ME.grade:GRADE;
+  $$('.gbtn').forEach(function(b){
+    b.disabled=locked&&b.dataset.g!==g;
+    if(locked) b.classList.toggle('on',b.dataset.g===g);
+  });
+  const note=$('#gradeLockNote');
+  if(note){
+    if(locked){ note.style.display='block'; note.textContent='🔒 صفك: '+studentGradeName()+' — الأسئلة والنقاط من صفك بس.'; }
+    else note.style.display='none';
+  }
+  [['#onGrade','#onCat','#onDiff'],['#spGrade','#spCat',null]].forEach(function(p){
+    const sel=$(p[0]); if(!sel) return;
+    if(locked){
+      sel.value=g; sel.disabled=true;
+      fillCats(p[0],p[1]);
+      if(p[2]) fillDiff(p[0],p[1],p[2]);
+    } else {
+      sel.disabled=false;
+      if(BANK[GRADE]){ sel.value=GRADE; fillCats(p[0],p[1]); if(p[2]) fillDiff(p[0],p[1],p[2]); }
+    }
+  });
+  if(locked){
+    const hb=$('#hwBanner');
+    if(hb&&hb.style.display!=='none'){
+      const cat=$('#onCat').selectedOptions[0]?$('#onCat').selectedOptions[0].textContent:'';
+      hb.textContent='تحدي البيت من مستر طارق داود · '+BANK[g].name+' · '+cat;
+    }
+  }
 }
 // تحديث فوري لنقاط الطالب في الواجهة بعد أي إرسال يغيّر النقاط،
 // من غير انتظار رد refreshMe (وهو يراجع الأرقام بعدها).
@@ -1224,7 +1266,12 @@ function doLogin(code, silent){
 function doLogout(){
   ME=null; REWARDS=[]; ROUND_REWARD=null;
   try{ localStorage.removeItem(CODE_KEY); }catch(e){}
-  renderProfile(); showToast('خرجت من حسابك');
+  renderProfile();
+  // القفل يتفك ويرجع الصف المحفوظ (أو الافتراضي) زي ما كان قبل الدخول
+  let g=null; try{g=localStorage.getItem('hasti_ch_grade');}catch(e){}
+  selectGrade(BANK[g]?g:'G8');
+  applyGradeLock();
+  showToast('خرجت من حسابك');
 }
 $('#loginBtn').onclick=()=>{ sfx.click(); doLogin($('#loginCode').value); };
 $('#loginCode').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin($('#loginCode').value); });
@@ -1249,7 +1296,7 @@ $('#certPrint').onclick=()=>{ window.print(); };
 function onWheelCorrect(){
   if(!ME||!ME.code){ showToast('سجّل بالكود عشان تكسب مكافآت العجلة'); return; }
   if(!API_URL) return;
-  postApi({action:'wheelReward',code:ME.code,grade:GRADE,correct:true}).then(function(d){
+  postApi({action:'wheelReward',code:ME.code,grade:(ME&&ME.grade)||GRADE,correct:true}).then(function(d){
     if(d&&d.ok&&d.reward){
       confetti(80); floatText('🎁 مكافأة: '+d.reward.label,'var(--gold)');
       showToast('🎁 مكافأة: '+d.reward.label);
@@ -1406,7 +1453,8 @@ function resetSpeed(){ clearInterval(spTimer); spTimer=null; sp=null; const p=$(
 $('#spGrade').onchange=function(){ fillCats('#spGrade','#spCat'); };
 $('#spStart').onclick=()=>{
   ac(); ROUND_REWARD=null;
-  const g=$('#spGrade').value||GRADE, cat=$('#spCat').value;
+  // الطالب المسجّل بيلعب جولة السرعة من صفه بس مهما كان مختار في القايمة
+  const g=(ME&&ME.grade&&BANK[ME.grade])?ME.grade:($('#spGrade').value||GRADE), cat=$('#spCat').value;
   let pool=shuffle(poolFor(g,cat,'all'));
   if(!pool.length){ showToast('مفيش أسئلة في الاختيار ده. غيّر القسم.'); return; }
   if(hasReward('easy')){ const ez=pool.filter(function(q){ return difficulty(q)==='easy'; }); if(ez.length>=5){ pool=ez; ROUND_REWARD='easy'; } }
