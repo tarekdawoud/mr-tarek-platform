@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1030">
-<title>تحديات حصتي</title>
+<title data-en="Hasti Challenges">تحديات حصتي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -166,12 +166,12 @@ a{color:var(--gold)}
   <div class="top">
     <button class="iconbtn" id="back" style="display:none" aria-label="رجوع">→</button>
     <div>
-      <h1>تحديات حصتي</h1>
-      <div class="sub" id="gradeSub">اختار الصف</div>
+      <h1 data-en="Hasti Challenges">تحديات حصتي</h1>
+      <div class="sub" id="gradeSub" data-en="Choose your grade">اختار الصف</div>
     </div>
     <div class="spacer"></div>
     <span class="chip" id="profileChip" style="display:none;cursor:pointer"></span>
-    <button class="chip" id="loginTop" style="cursor:pointer">دخول بالكود</button>
+    <button class="chip" id="loginTop" style="cursor:pointer" data-en="Log in with code">دخول بالكود</button>
     <button class="iconbtn" id="snd" aria-label="الصوت">🔊</button>
     <button class="iconbtn" id="help" aria-label="مساعدة">؟</button>
   </div>
@@ -180,73 +180,73 @@ a{color:var(--gold)}
   <section class="view on" id="v-home">
     <div class="card" style="text-align:center;padding:22px 18px">
       <div style="font-size:40px;line-height:1">🎯</div>
-      <div style="font-size:20px;font-weight:900;margin-top:8px">جاهز نتحدى النهاردة؟</div>
+      <div style="font-size:20px;font-weight:900;margin-top:8px" data-en="Ready for a challenge today?">جاهز نتحدى النهاردة؟</div>
       <div class="small" style="margin-top:6px" id="homeInfo"></div>
       <div class="grades" id="grades"></div>
       <div class="small" id="gradeLockNote" style="margin-top:8px;display:none"></div>
     </div>
     <div class="card" id="loginCard" style="margin-top:12px;text-align:center">
-      <div style="font-weight:900;font-size:15px">دخول بالكود 🔑</div>
-      <div class="small" style="margin:6px 0 10px">سجّل بالكود بتاعك عشان نقطك وسلسلتك وشاراتك تتسجّل، وتقدر تلعب تحدي ثنائي.</div>
+      <div style="font-weight:900;font-size:15px" data-en="Log in with code 🔑">دخول بالكود 🔑</div>
+      <div class="small" style="margin:6px 0 10px" data-en="Log in with your code so your points, streak and badges are saved, and you can play a duel.">سجّل بالكود بتاعك عشان نقطك وسلسلتك وشاراتك تتسجّل، وتقدر تلعب تحدي ثنائي.</div>
       <div style="display:flex;gap:8px">
-        <input id="loginCode" inputmode="numeric" maxlength="8" placeholder="الكود (٨ أرقام)" autocomplete="off" style="flex:1;font-family:inherit;font-size:17px;font-weight:800;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);text-align:center;letter-spacing:3px">
-        <button class="btn" id="loginBtn" style="width:auto;min-height:52px;padding:13px 20px">دخول</button>
+        <input id="loginCode" inputmode="numeric" maxlength="8" placeholder="الكود (٨ أرقام)" data-en-ph="Code (8 digits)" autocomplete="off" style="flex:1;font-family:inherit;font-size:17px;font-weight:800;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);text-align:center;letter-spacing:3px">
+        <button class="btn" id="loginBtn" style="width:auto;min-height:52px;padding:13px 20px" data-en="Log in">دخول</button>
       </div>
     </div>
     <div class="card" id="profileCard" style="display:none;margin-top:12px;text-align:center">
       <div class="prow"><span style="font-size:22px">👤</span><b id="meName" style="font-size:18px"></b><span class="chip" id="meLevel"></span><span class="chip" id="meStreak"></span></div>
       <div class="small" id="meGrade" style="margin-top:4px"></div>
-      <div style="margin-top:8px"><span style="font-size:14px;color:var(--ink2);font-weight:700">نقاطك: </span><b id="mePoints" style="font-size:20px;color:var(--gold)"></b></div>
+      <div style="margin-top:8px"><span style="font-size:14px;color:var(--ink2);font-weight:700" data-en="Your points: ">نقاطك: </span><b id="mePoints" style="font-size:20px;color:var(--gold)"></b></div>
       <div class="pbar"><i id="meProg" style="width:0%"></i></div>
       <div class="small" id="meNext"></div>
       <div class="badges" id="meBadges"></div>
       <div class="badges" id="meRewards"></div>
       <div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
-        <button class="btn ghost" id="logoutBtn" style="width:auto;min-height:44px;padding:10px 18px;font-size:14px">خروج</button>
-        <button class="btn dark" id="meBoardBtn" style="width:auto;min-height:44px;padding:10px 18px;font-size:14px">لوحة الصدارة</button>
+        <button class="btn ghost" id="logoutBtn" style="width:auto;min-height:44px;padding:10px 18px;font-size:14px" data-en="Log out">خروج</button>
+        <button class="btn dark" id="meBoardBtn" style="width:auto;min-height:44px;padding:10px 18px;font-size:14px" data-en="Leaderboard">لوحة الصدارة</button>
       </div>
     </div>
     <div id="homeHeroes"></div>
     <div class="modes">
       <button class="mode" data-go="wheel">
         <div class="em" style="color:var(--gold)">🎡</div>
-        <div><b>عجلة الحظ</b><span>العجلة تختار القسم والسؤال — تختار عشوائيًا من غير ما تفكر</span></div>
+        <div><b data-en="Wheel of Fortune">عجلة الحظ</b><span data-en="The wheel picks the category and the question — a random pick, no thinking needed">العجلة تختار القسم والسؤال — تختار عشوائيًا من غير ما تفكر</span></div>
       </button>
       <button class="mode" data-go="screen">
         <div class="em" style="color:var(--teal)">🖥️</div>
-        <div><b>تحدي الشاشة</b><span>فرق بتتنافس على البروجيكتور جوّه الحصة، بدرجات ومؤقت</span></div>
+        <div><b data-en="Screen Challenge">تحدي الشاشة</b><span data-en="Teams compete on the projector in class, with scores and a timer">فرق بتتنافس على البروجيكتور جوّه الحصة، بدرجات ومؤقت</span></div>
       </button>
       <button class="mode" data-go="online">
         <div class="em" style="color:var(--violet)">📱</div>
-        <div><b>تحدي الأونلاين</b><span>كل طالب يلعب من موبايله لوحده ويبعت نتيجته لك على واتساب</span></div>
+        <div><b data-en="Online Challenge">تحدي الأونلاين</b><span data-en="Each student plays alone from their phone and sends you the result on WhatsApp">كل طالب يلعب من موبايله لوحده ويبعت نتيجته لك على واتساب</span></div>
       </button>
       <button class="mode" data-go="tt">
         <div class="em" style="color:var(--gold)">⚔️</div>
-        <div><b>تحدي الفريقين</b><span>فريق أ ضد فريق ب على البروجيكتور، الأسئلة بالتبادل والدرجات قدام الفصل</span></div>
+        <div><b data-en="Two-Team Challenge">تحدي الفريقين</b><span data-en="Team A vs Team B on the projector, questions alternate and scores show in front of the class">فريق أ ضد فريق ب على البروجيكتور، الأسئلة بالتبادل والدرجات قدام الفصل</span></div>
       </button>
       <button class="mode" data-go="board">
         <div class="em" style="color:var(--teal)">🏆</div>
-        <div><b>لوحة الصدارة</b><span>أحسن الطلبة في كل صف، بتتجمع كل أسبوع</span></div>
+        <div><b data-en="Leaderboard">لوحة الصدارة</b><span data-en="Top students in each grade, collected every week">أحسن الطلبة في كل صف، بتتجمع كل أسبوع</span></div>
       </button>
       <button class="mode" data-go="hw">
         <div class="em" style="color:var(--violet)">🏠</div>
-        <div><b>تحدي للبيت</b><span>لينك للمجموعة يلعبوه في أي وقت، ونتايجهم توصلك</span></div>
+        <div><b data-en="Homework Challenge">تحدي للبيت</b><span data-en="A link for the group to play any time, and their results reach you">لينك للمجموعة يلعبوه في أي وقت، ونتايجهم توصلك</span></div>
       </button>
       <button class="mode" data-go="daily">
         <div class="em" style="color:var(--pink)">🔥</div>
-        <div><b>تحدي اليوم</b><span>١٠ أسئلة كل يوم، وحافظ على سلسلتك — سجّل بالكود عشان نقطك تتسجّل</span></div>
+        <div><b data-en="Daily Challenge">تحدي اليوم</b><span data-en="10 questions every day, keep your streak — log in with your code so your points are saved">١٠ أسئلة كل يوم، وحافظ على سلسلتك — سجّل بالكود عشان نقطك تتسجّل</span></div>
       </button>
       <button class="mode" data-go="duel">
         <div class="em" style="color:var(--gold)">⚔️</div>
-        <div><b>تحدي ثنائي</b><span>تحدَّ زميلك في نفس الصف: كل واحد يلعب ١٠ أسئلة، والفايز ياخد +٣٠ نقطة</span></div>
+        <div><b data-en="Duel">تحدي ثنائي</b><span data-en="Challenge a classmate in the same grade: each plays 10 questions, the winner gets +30 points">تحدَّ زميلك في نفس الصف: كل واحد يلعب ١٠ أسئلة، والفايز ياخد +٣٠ نقطة</span></div>
       </button>
       <button class="mode" data-go="speed">
         <div class="em" style="color:var(--teal)">⏱️</div>
-        <div><b>جولة سرعة</b><span>١٠ أسئلة في ١٨٠ ثانية بس — كل ثانية بتفرق</span></div>
+        <div><b data-en="Speed Round">جولة سرعة</b><span data-en="10 questions in just 180 seconds — every second counts">١٠ أسئلة في ١٨٠ ثانية بس — كل ثانية بتفرق</span></div>
       </button>
     </div>
     <div class="grow"></div>
-    <div class="small center" style="margin-top:16px">منصة مستر طارق داود · الأسئلة من ملفات المراجعة بتاعتك</div>
+    <div class="small center" style="margin-top:16px" data-en="Mr. Tarek Dawoud Platform · Questions from your revision files">منصة مستر طارق داود · الأسئلة من ملفات المراجعة بتاعتك</div>
   </section>
 
   <!-- WHEEL -->
@@ -257,7 +257,7 @@ a{color:var(--gold)}
       <button class="hub" id="spin" aria-label="لُف العجلة">🎡</button>
     </div>
     <div class="center" style="margin-top:10px">
-      <button class="btn" id="spinbtn">لُف العجلة</button>
+      <button class="btn" id="spinbtn" data-en="Spin the wheel">لُف العجلة</button>
     </div>
     <div class="grow"></div>
     <div class="small center" id="wheelInfo"></div>
@@ -267,29 +267,29 @@ a{color:var(--gold)}
   <section class="view" id="v-screen">
     <div id="sc-setup">
       <div class="card">
-        <div style="font-weight:900;font-size:16px;margin-bottom:12px">إعداد التحدي</div>
+        <div style="font-weight:900;font-size:16px;margin-bottom:12px" data-en="Challenge setup">إعداد التحدي</div>
         <div class="row2">
-          <div class="field"><label>الصف</label><select id="scGrade"></select></div>
-          <div class="field"><label>القسم</label><select id="scCat"></select></div>
+          <div class="field"><label data-en="Grade">الصف</label><select id="scGrade"></select></div>
+          <div class="field"><label data-en="Category">القسم</label><select id="scCat"></select></div>
         </div>
         <div class="row2">
-          <div class="field"><label>الصعوبة</label><select id="scDiff"></select></div>
-          <div class="field"><label>عدد الفرق</label>
-            <select id="nTeams"><option value="2">٢ فرق</option><option value="3">٣ فرق</option><option value="4">٤ فرق</option></select>
+          <div class="field"><label data-en="Difficulty">الصعوبة</label><select id="scDiff"></select></div>
+          <div class="field"><label data-en="Number of teams">عدد الفرق</label>
+            <select id="nTeams"><option value="2" data-en="2 teams">٢ فرق</option><option value="3" data-en="3 teams">٣ فرق</option><option value="4" data-en="4 teams">٤ فرق</option></select>
           </div>
         </div>
         <div class="row2">
-          <div class="field"><label>عدد الأسئلة</label>
-            <select id="nQ"><option value="10">١٠ أسئلة</option><option value="15" selected>١٥ سؤال</option><option value="20">٢٠ سؤال</option></select>
+          <div class="field"><label data-en="Number of questions">عدد الأسئلة</label>
+            <select id="nQ"><option value="10" data-en="10 questions">١٠ أسئلة</option><option value="15" selected data-en="15 questions">١٥ سؤال</option><option value="20" data-en="20 questions">٢٠ سؤال</option></select>
           </div>
         </div>
-        <div class="field"><label>وقت السؤال</label>
-          <select id="nT"><option value="20">٢٠ ثانية</option><option value="30" selected>٣٠ ثانية</option><option value="45">٤٥ ثانية</option></select>
+        <div class="field"><label data-en="Time per question">وقت السؤال</label>
+          <select id="nT"><option value="20" data-en="20 seconds">٢٠ ثانية</option><option value="30" selected data-en="30 seconds">٣٠ ثانية</option><option value="45" data-en="45 seconds">٤٥ ثانية</option></select>
         </div>
         <div id="teamNames" class="row2"></div>
       </div>
-      <div style="margin-top:14px"><button class="btn teal" id="startScreen">ابدأ التحدي</button></div>
-      <div class="small center" style="margin-top:10px">افتح الصفحة على لابتوب موصول بالبروجيكتور، والفرق تجاوب بصوت عالي وإنت تدوس الإجابة.</div>
+      <div style="margin-top:14px"><button class="btn teal" id="startScreen" data-en="Start the challenge">ابدأ التحدي</button></div>
+      <div class="small center" style="margin-top:10px" data-en="Open the page on a laptop connected to the projector; teams answer out loud and you tap the correct answer.">افتح الصفحة على لابتوب موصول بالبروجيكتور، والفرق تجاوب بصوت عالي وإنت تدوس الإجابة.</div>
     </div>
     <div id="sc-play" style="display:none" class="qwrap">
       <div class="teams" id="scTeams"></div>
@@ -304,7 +304,7 @@ a{color:var(--gold)}
       </div>
       <div class="qtext big" id="scQ"></div>
       <div class="opts" id="scOpts"></div>
-      <div id="scNextWrap" style="display:none"><button class="btn" id="scNext">السؤال اللي بعده</button></div>
+      <div id="scNextWrap" style="display:none"><button class="btn" id="scNext" data-en="Next question">السؤال اللي بعده</button></div>
     </div>
     <div id="sc-end" style="display:none">
       <div class="card center">
@@ -314,8 +314,8 @@ a{color:var(--gold)}
         <div class="list" id="scFinal"></div>
       </div>
       <div style="margin-top:14px;display:grid;gap:10px">
-        <button class="btn" id="scAgain">تحدي جديد</button>
-        <button class="btn ghost" data-go="home">الرئيسية</button>
+        <button class="btn" id="scAgain" data-en="New challenge">تحدي جديد</button>
+        <button class="btn ghost" data-go="home" data-en="Home">الرئيسية</button>
       </div>
     </div>
   </section>
@@ -324,24 +324,24 @@ a{color:var(--gold)}
   <section class="view" id="v-tt">
     <div id="tt-setup">
       <div class="card">
-        <div class="hd">تحدي الفريقين</div>
+        <div class="hd" data-en="Two-Team Challenge">تحدي الفريقين</div>
         <div class="row2">
-          <div class="field"><label>الصف</label><select id="ttGrade"></select></div>
-          <div class="field"><label>القسم</label><select id="ttCat"></select></div>
+          <div class="field"><label data-en="Grade">الصف</label><select id="ttGrade"></select></div>
+          <div class="field"><label data-en="Category">القسم</label><select id="ttCat"></select></div>
         </div>
         <div class="row2">
-          <div class="field"><label>الصعوبة</label><select id="ttDiff"></select></div>
-          <div class="field"><label>أسئلة لكل فريق</label>
-            <select id="ttN"><option value="5">٥ أسئلة</option><option value="8" selected>٨ أسئلة</option><option value="10">١٠ أسئلة</option></select>
+          <div class="field"><label data-en="Difficulty">الصعوبة</label><select id="ttDiff"></select></div>
+          <div class="field"><label data-en="Questions per team">أسئلة لكل فريق</label>
+            <select id="ttN"><option value="5" data-en="5 questions">٥ أسئلة</option><option value="8" selected data-en="8 questions">٨ أسئلة</option><option value="10" data-en="10 questions">١٠ أسئلة</option></select>
           </div>
         </div>
         <div class="row2">
-          <div class="field"><label>الفريق الأول</label><input id="ttA" value="فريق أ" maxlength="18"></div>
-          <div class="field"><label>الفريق التاني</label><input id="ttB" value="فريق ب" maxlength="18"></div>
+          <div class="field"><label data-en="First team">الفريق الأول</label><input id="ttA" value="فريق أ" maxlength="18"></div>
+          <div class="field"><label data-en="Second team">الفريق التاني</label><input id="ttB" value="فريق ب" maxlength="18"></div>
         </div>
       </div>
-      <div style="margin-top:14px"><button class="btn teal" id="ttStart">ابدأ تحدي الفريقين</button></div>
-      <div class="small center" style="margin-top:10px">افتح الصفحة على البروجيكتور. السؤال بيتبادل بين الفريقين، والدرجات بتظهر قدام الفصل أول بأول.</div>
+      <div style="margin-top:14px"><button class="btn teal" id="ttStart" data-en="Start the two-team challenge">ابدأ تحدي الفريقين</button></div>
+      <div class="small center" style="margin-top:10px" data-en="Open the page on the projector. Questions alternate between the teams, and scores show in front of the class as they go.">افتح الصفحة على البروجيكتور. السؤال بيتبادل بين الفريقين، والدرجات بتظهر قدام الفصل أول بأول.</div>
     </div>
     <div id="tt-play" style="display:none" class="qwrap">
       <div class="teams2" id="ttBoard"></div>
@@ -352,7 +352,7 @@ a{color:var(--gold)}
       </div>
       <div class="qtext big" id="ttQ"></div>
       <div class="opts" id="ttOpts"></div>
-      <div id="ttNextWrap" style="display:none"><button class="btn" id="ttNext">السؤال اللي بعده</button></div>
+      <div id="ttNextWrap" style="display:none"><button class="btn" id="ttNext" data-en="Next question">السؤال اللي بعده</button></div>
     </div>
     <div id="tt-end" style="display:none">
       <div class="card center">
@@ -362,8 +362,8 @@ a{color:var(--gold)}
         <div class="list" id="ttFinal"></div>
       </div>
       <div style="margin-top:14px;display:grid;gap:10px">
-        <button class="btn" id="ttAgain">تحدي جديد</button>
-        <button class="btn ghost" data-go="home">الرئيسية</button>
+        <button class="btn" id="ttAgain" data-en="New challenge">تحدي جديد</button>
+        <button class="btn ghost" data-go="home" data-en="Home">الرئيسية</button>
       </div>
     </div>
   </section>
@@ -372,24 +372,24 @@ a{color:var(--gold)}
   <section class="view" id="v-online">
     <div id="on-start">
       <div class="card">
-        <div style="font-weight:900;font-size:16px">تحدي الأونلاين</div>
-        <div class="small" style="margin:6px 0 14px">٢٠ ثانية للسؤال · كل إجابة صح ١٠ درجات + نقاط سرعة</div>
+        <div style="font-weight:900;font-size:16px" data-en="Online Challenge">تحدي الأونلاين</div>
+        <div class="small" style="margin:6px 0 14px" data-en="20 seconds per question · each correct answer is 10 marks + speed points">٢٠ ثانية للسؤال · كل إجابة صح ١٠ درجات + نقاط سرعة</div>
         <div class="banner" id="hwBanner" style="display:none"></div>
         <div class="row2">
-          <div class="field"><label>الصف</label><select id="onGrade"></select></div>
-          <div class="field"><label>القسم</label><select id="onCat"></select></div>
+          <div class="field"><label data-en="Grade">الصف</label><select id="onGrade"></select></div>
+          <div class="field"><label data-en="Category">القسم</label><select id="onCat"></select></div>
         </div>
         <div class="row2">
-          <div class="field"><label>الصعوبة</label><select id="onDiff"></select></div>
-          <div class="field"><label>عدد الأسئلة</label>
-            <select id="onN"><option value="5">٥ أسئلة</option><option value="10" selected>١٠ أسئلة</option><option value="15">١٥ سؤال</option></select>
+          <div class="field"><label data-en="Difficulty">الصعوبة</label><select id="onDiff"></select></div>
+          <div class="field"><label data-en="Number of questions">عدد الأسئلة</label>
+            <select id="onN"><option value="5" data-en="5 questions">٥ أسئلة</option><option value="10" selected data-en="10 questions">١٠ أسئلة</option><option value="15" data-en="15 questions">١٥ سؤال</option></select>
           </div>
         </div>
-        <div class="field"><label>اسمك</label><input id="onName" placeholder="اكتب اسمك" maxlength="30" autocomplete="off"></div>
-        <button class="btn" id="onStart">يلا نبدأ</button>
+        <div class="field"><label data-en="Your name">اسمك</label><input id="onName" placeholder="اكتب اسمك" data-en-ph="Write your name" maxlength="30" autocomplete="off"></div>
+        <button class="btn" id="onStart" data-en="Let's start">يلا نبدأ</button>
       </div>
       <div class="card" style="margin-top:12px" id="onBestCard">
-        <div style="font-weight:900;font-size:14px">نتايجك على الجهاز ده</div>
+        <div style="font-weight:900;font-size:14px" data-en="Your results on this device">نتايجك على الجهاز ده</div>
         <div class="list" id="onHist"><div class="small">لسه مفيش نتايج.</div></div>
       </div>
     </div>
@@ -401,7 +401,7 @@ a{color:var(--gold)}
       <div class="qmeta"><span class="chip" id="onQn">سؤال ١ / ١٠</span><span class="chip" id="onScore">٠</span><span class="chip" id="onReward" style="display:none">×2</span></div>
       <div class="qtext" id="onQ"></div>
       <div class="opts" id="onOpts"></div>
-      <button class="btn ghost skipbtn" id="onSkip" style="display:none">تخطي السؤال ⏭️</button>
+      <button class="btn ghost skipbtn" id="onSkip" style="display:none"> data-en="Skip the question ⏭️">تخطي السؤال ⏭️</button>
     </div>
     <div id="on-end" style="display:none">
       <div class="card center">
@@ -412,18 +412,18 @@ a{color:var(--gold)}
         <div class="badges" id="onBadges"></div>
       </div>
       <div class="card" id="onReviewCard" style="display:none;margin-top:12px">
-        <div class="hd">مراجعة الأخطاء</div>
+        <div class="hd" data-en="Review your mistakes">مراجعة الأخطاء</div>
         <div class="small" id="onRevSub" style="margin-bottom:10px"></div>
         <div class="list" id="onReview"></div>
-        <button class="btn teal" id="onRedo" style="margin-top:12px">أعد الأسئلة اللي غلطت فيها</button>
+        <button class="btn teal" id="onRedo" style="margin-top:12px" data-en="Retry the questions you got wrong">أعد الأسئلة اللي غلطت فيها</button>
       </div>
       <div class="small center" id="onSentNote" style="margin-top:10px"></div>
       <div style="margin-top:14px;display:grid;gap:10px">
-        <button class="btn teal" id="onCert" style="display:none">🎓 شهادتك</button>
-        <button class="btn teal" id="onSend">ابعت نتيجتك للمستر على واتساب</button>
-        <button class="btn ghost" id="onCopy">انسخ النتيجة</button>
-        <button class="btn dark" id="onAgain">العب تاني</button>
-        <button class="btn ghost" data-go="home">الرئيسية</button>
+        <button class="btn teal" id="onCert" style="display:none" data-en="🎓 Your certificate">🎓 شهادتك</button>
+        <button class="btn teal" id="onSend" data-en="Send your result to Mr. Tarek on WhatsApp">ابعت نتيجتك للمستر على واتساب</button>
+        <button class="btn ghost" id="onCopy" data-en="Copy the result">انسخ النتيجة</button>
+        <button class="btn dark" id="onAgain" data-en="Play again">العب تاني</button>
+        <button class="btn ghost" data-go="home" data-en="Home">الرئيسية</button>
       </div>
     </div>
   </section>
@@ -434,11 +434,11 @@ a{color:var(--gold)}
     <div id="dy-start">
       <div class="card center">
         <div style="font-size:40px">🔥</div>
-        <div style="font-size:19px;font-weight:900;margin-top:6px">تحدي اليوم</div>
-        <div class="small" style="margin-top:6px" id="dyInfo">١٠ أسئلة · ٢٠ ثانية للسؤال · سجّل بالكود عشان نقطك وسلسلتك تتسجّل</div>
+        <div style="font-size:19px;font-weight:900;margin-top:6px" data-en="Daily Challenge">تحدي اليوم</div>
+        <div class="small" style="margin-top:6px" id="dyInfo" data-en="10 questions · 20 seconds per question · log in with your code so your points and streak are saved">١٠ أسئلة · ٢٠ ثانية للسؤال · سجّل بالكود عشان نقطك وسلسلتك تتسجّل</div>
         <div class="prow" style="margin-top:10px"><span class="chip" id="dyGrade"></span><span class="chip" id="dyStreak"></span><span class="chip" id="dyDate"></span></div>
         <div id="dyDoneBox" style="display:none;margin-top:12px">
-          <div style="font-size:18px;font-weight:900;color:var(--green)">خلّصت تحدي النهاردة ✓</div>
+          <div style="font-size:18px;font-weight:900;color:var(--green)" data-en="You finished today's challenge ✓">خلّصت تحدي النهاردة ✓</div>
           <div class="small" id="dyDoneSub" style="margin-top:6px"></div>
         </div>
         <div style="margin-top:14px"><button class="btn" id="dyStart">ابدأ تحدي النهاردة</button></div>
@@ -453,7 +453,7 @@ a{color:var(--gold)}
       <div class="qmeta"><span class="chip" id="dyQn">سؤال ١ / ١٠</span><span class="chip" id="dyScore">٠</span><span class="chip" id="dyReward" style="display:none">×2</span></div>
       <div class="qtext" id="dyQ"></div>
       <div class="opts" id="dyOpts"></div>
-      <button class="btn ghost skipbtn" id="dySkip" style="display:none">تخطي السؤال ⏭️</button>
+      <button class="btn ghost skipbtn" id="dySkip" style="display:none"> data-en="Skip the question ⏭️">تخطي السؤال ⏭️</button>
     </div>
     <div id="dy-end" style="display:none">
       <div class="card center">
@@ -464,9 +464,9 @@ a{color:var(--gold)}
         <div class="badges" id="dyBadges"></div>
       </div>
       <div style="margin-top:14px;display:grid;gap:10px">
-        <button class="btn teal" id="dyCert" style="display:none">🎓 شهادتك</button>
-        <button class="btn dark" id="dyAgain">العب تاني (تدريب)</button>
-        <button class="btn ghost" data-go="home">الرئيسية</button>
+        <button class="btn teal" id="dyCert" style="display:none" data-en="🎓 Your certificate">🎓 شهادتك</button>
+        <button class="btn dark" id="dyAgain" data-en="Play again (practice)">العب تاني (تدريب)</button>
+        <button class="btn ghost" data-go="home" data-en="Home">الرئيسية</button>
       </div>
     </div>
   </section>
@@ -476,24 +476,24 @@ a{color:var(--gold)}
     <div id="du-login" style="display:none">
       <div class="card center">
         <div style="font-size:40px">⚔️</div>
-        <div style="font-size:18px;font-weight:900;margin-top:6px">تحدي ثنائي محتاج دخول بالكود</div>
-        <div class="small" style="margin-top:6px">سجّل بالكود الأول من الصفحة الرئيسية عشان تقدر تتحدى زمايلك.</div>
-        <div style="margin-top:14px"><button class="btn" data-go="home">روح للصفحة الرئيسية</button></div>
+        <div style="font-size:18px;font-weight:900;margin-top:6px" data-en="A duel needs login with your code">تحدي ثنائي محتاج دخول بالكود</div>
+        <div class="small" style="margin-top:6px" data-en="Log in with your code first from the home page so you can challenge your classmates.">سجّل بالكود الأول من الصفحة الرئيسية عشان تقدر تتحدى زمايلك.</div>
+        <div style="margin-top:14px"><button class="btn" data-go="home" data-en="Go to the home page">روح للصفحة الرئيسية</button></div>
       </div>
     </div>
     <div id="du-list">
       <div class="card">
-        <div class="hd">تحدي جديد</div>
-        <div class="field"><label>اختار زميل من نفس الصف</label><select id="duOpp"></select></div>
-        <button class="btn" id="duCreate">ابعت التحدي ⚔️</button>
-        <div class="small" style="margin-top:8px">هتلعب ١٠ أسئلة دلوقتي، وزميلك يلعب نفس الأسئلة بعدين. الفايز ياخد +٣٠ نقطة.</div>
+        <div class="hd" data-en="New challenge">تحدي جديد</div>
+        <div class="field"><label data-en="Choose a classmate from the same grade">اختار زميل من نفس الصف</label><select id="duOpp"></select></div>
+        <button class="btn" id="duCreate" data-en="Send the challenge ⚔️">ابعت التحدي ⚔️</button>
+        <div class="small" style="margin-top:8px" data-en="You will play 10 questions now, and your classmate plays the same questions later. The winner gets +30 points.">هتلعب ١٠ أسئلة دلوقتي، وزميلك يلعب نفس الأسئلة بعدين. الفايز ياخد +٣٠ نقطة.</div>
       </div>
       <div class="card" style="margin-top:12px">
-        <div class="hd">تحديات مستنياك</div>
+        <div class="hd" data-en="Challenges waiting for you">تحديات مستنياك</div>
         <div class="list" id="duPending"><div class="small">مفيش تحديات مستنياك دلوقتي.</div></div>
       </div>
       <div class="card" style="margin-top:12px">
-        <div class="hd">نتايجك</div>
+        <div class="hd" data-en="Your results">نتايجك</div>
         <div class="list" id="duRecent"><div class="small">لسه مفيش تحديات ثنائية.</div></div>
       </div>
     </div>
@@ -505,7 +505,7 @@ a{color:var(--gold)}
       <div class="qmeta"><span class="chip" id="duQn">سؤال ١ / ١٠</span><span class="chip" id="duScore">٠</span><span class="chip" id="duOppName"></span><span class="chip" id="duReward" style="display:none">×2</span></div>
       <div class="qtext" id="duQ"></div>
       <div class="opts" id="duOpts"></div>
-      <button class="btn ghost skipbtn" id="duSkip" style="display:none">تخطي السؤال ⏭️</button>
+      <button class="btn ghost skipbtn" id="duSkip" style="display:none"> data-en="Skip the question ⏭️">تخطي السؤال ⏭️</button>
     </div>
     <div id="du-end" style="display:none">
       <div class="card center">
@@ -516,9 +516,9 @@ a{color:var(--gold)}
         <div class="badges" id="duBadges"></div>
       </div>
       <div style="margin-top:14px;display:grid;gap:10px">
-        <button class="btn teal" id="duCert" style="display:none">🎓 شهادتك</button>
-        <button class="btn" id="duBack">رجوع للتحديات الثنائية</button>
-        <button class="btn ghost" data-go="home">الرئيسية</button>
+        <button class="btn teal" id="duCert" style="display:none" data-en="🎓 Your certificate">🎓 شهادتك</button>
+        <button class="btn" id="duBack" data-en="Back to duels">رجوع للتحديات الثنائية</button>
+        <button class="btn ghost" data-go="home" data-en="Home">الرئيسية</button>
       </div>
     </div>
   </section>
@@ -527,14 +527,14 @@ a{color:var(--gold)}
   <section class="view" id="v-speed">
     <div id="sp-start">
       <div class="card">
-        <div style="font-weight:900;font-size:16px">جولة سرعة ⏱️</div>
-        <div class="small" style="margin:6px 0 14px">١٠ أسئلة في ١٨٠ ثانية للجولة كلها. لو الوقت خلص، اللي جاوبته بس هو اللي بيتحسب.</div>
+        <div style="font-weight:900;font-size:16px" data-en="Speed round ⏱️">جولة سرعة ⏱️</div>
+        <div class="small" style="margin:6px 0 14px" data-en="10 questions in 180 seconds for the whole round. If time runs out, only what you answered counts.">١٠ أسئلة في ١٨٠ ثانية للجولة كلها. لو الوقت خلص، اللي جاوبته بس هو اللي بيتحسب.</div>
         <div class="row2">
-          <div class="field"><label>الصف</label><select id="spGrade"></select></div>
-          <div class="field"><label>القسم</label><select id="spCat"></select></div>
+          <div class="field"><label data-en="Grade">الصف</label><select id="spGrade"></select></div>
+          <div class="field"><label data-en="Category">القسم</label><select id="spCat"></select></div>
         </div>
-        <div class="prow" style="justify-content:flex-start;margin-bottom:12px"><span class="chip" id="spReward" style="display:none">×2 نقاط مضاعفة للجولة دي</span></div>
-        <button class="btn" id="spStart">ابدأ جولة السرعة</button>
+        <div class="prow" style="justify-content:flex-start;margin-bottom:12px"><span class="chip" id="spReward" style="display:none" data-en="×2 double points for this round">×2 نقاط مضاعفة للجولة دي</span></div>
+        <button class="btn" id="spStart" data-en="Start the speed round">ابدأ جولة السرعة</button>
         <div class="small" id="spAnonNote" style="margin-top:10px"></div>
       </div>
     </div>
@@ -546,7 +546,7 @@ a{color:var(--gold)}
       <div class="qmeta"><span class="chip" id="spQn">سؤال ١ / ١٠</span><span class="chip" id="spScore">٠</span></div>
       <div class="qtext" id="spQ"></div>
       <div class="opts" id="spOpts"></div>
-      <button class="btn ghost skipbtn" id="spSkip" style="display:none">تخطي السؤال ⏭️</button>
+      <button class="btn ghost skipbtn" id="spSkip" style="display:none"> data-en="Skip the question ⏭️">تخطي السؤال ⏭️</button>
     </div>
     <div id="sp-end" style="display:none">
       <div class="card center">
@@ -557,8 +557,8 @@ a{color:var(--gold)}
         <div class="badges" id="spBadges"></div>
       </div>
       <div style="margin-top:14px;display:grid;gap:10px">
-        <button class="btn dark" id="spAgain">جولة تانية</button>
-        <button class="btn ghost" data-go="home">الرئيسية</button>
+        <button class="btn dark" id="spAgain" data-en="Another round">جولة تانية</button>
+        <button class="btn ghost" data-go="home" data-en="Home">الرئيسية</button>
       </div>
     </div>
   </section>
@@ -566,44 +566,44 @@ a{color:var(--gold)}
   <!-- LEADERBOARD -->
   <section class="view" id="v-board">
     <div class="card">
-      <div class="hd">لوحة الصدارة</div>
+      <div class="hd" data-en="Leaderboard">لوحة الصدارة</div>
       <div id="bdHeroes"></div>
-      <div class="field"><label>الصف</label><select id="bdGrade"></select></div>
+      <div class="field"><label data-en="Grade">الصف</label><select id="bdGrade"></select></div>
       <div class="small" id="bdWeek" style="margin-bottom:8px"></div>
       <div class="list" id="bdList"></div>
       <div class="small" id="bdNote" style="margin-top:10px"></div>
     </div>
-    <div style="margin-top:14px"><button class="btn ghost" data-go="home">الرئيسية</button></div>
+    <div style="margin-top:14px"><button class="btn ghost" data-go="home" data-en="Home">الرئيسية</button></div>
   </section>
 
   <!-- HOMEWORK -->
   <section class="view" id="v-hw">
     <div class="card">
-      <div class="hd">تحدي للبيت</div>
-      <div class="small" style="margin-bottom:12px">اختار الصف والوحدة، وابعت اللينك للمجموعة. الطلبة يلعبوا في أي وقت، ونتايجهم تجيلك هنا.</div>
+      <div class="hd" data-en="Homework Challenge">تحدي للبيت</div>
+      <div class="small" style="margin-bottom:12px" data-en="Choose the grade and unit, and send the link to the group. Students play any time, and their results come to you here.">اختار الصف والوحدة، وابعت اللينك للمجموعة. الطلبة يلعبوا في أي وقت، ونتايجهم تجيلك هنا.</div>
       <div class="row2">
-        <div class="field"><label>الصف</label><select id="hwGrade"></select></div>
-        <div class="field"><label>القسم</label><select id="hwCat"></select></div>
+        <div class="field"><label data-en="Grade">الصف</label><select id="hwGrade"></select></div>
+        <div class="field"><label data-en="Category">القسم</label><select id="hwCat"></select></div>
       </div>
       <div class="row2">
-        <div class="field"><label>الصعوبة</label><select id="hwDiff"></select></div>
-        <div class="field"><label>عدد الأسئلة</label>
-          <select id="hwN"><option value="5">٥ أسئلة</option><option value="10" selected>١٠ أسئلة</option><option value="15">١٥ سؤال</option></select>
+        <div class="field"><label data-en="Difficulty">الصعوبة</label><select id="hwDiff"></select></div>
+        <div class="field"><label data-en="Number of questions">عدد الأسئلة</label>
+          <select id="hwN"><option value="5" data-en="5 questions">٥ أسئلة</option><option value="10" selected data-en="10 questions">١٠ أسئلة</option><option value="15" data-en="15 questions">١٥ سؤال</option></select>
         </div>
       </div>
-      <button class="btn teal" id="hwMake">اعمل لينك الواجب</button>
+      <button class="btn teal" id="hwMake" data-en="Create the homework link">اعمل لينك الواجب</button>
       <div id="hwOut" style="display:none;margin-top:14px">
-        <div class="small" style="margin-bottom:6px">اللينك ده ابعتُه للمجموعة:</div>
+        <div class="small" style="margin-bottom:6px" data-en="Send this link to the group:">اللينك ده ابعتُه للمجموعة:</div>
         <input class="linkbox" id="hwLink" readonly>
         <div style="display:grid;gap:8px;margin-top:10px">
-          <button class="btn" id="hwWa">ابعته على واتساب</button>
-          <button class="btn ghost" id="hwCopy">انسخ اللينك</button>
-          <button class="btn dark" id="hwRes">شوف نتايج الواجب</button>
+          <button class="btn" id="hwWa" data-en="Send it on WhatsApp">ابعته على واتساب</button>
+          <button class="btn ghost" id="hwCopy" data-en="Copy the link">انسخ اللينك</button>
+          <button class="btn dark" id="hwRes" data-en="See the homework results">شوف نتايج الواجب</button>
         </div>
         <div class="list" id="hwResBox" style="margin-top:12px"></div>
       </div>
     </div>
-    <div style="margin-top:14px"><button class="btn ghost" data-go="home">الرئيسية</button></div>
+    <div style="margin-top:14px"><button class="btn ghost" data-go="home" data-en="Home">الرئيسية</button></div>
   </section>
 </div>
 
@@ -612,36 +612,36 @@ a{color:var(--gold)}
   <div class="box">
     <div id="certBox" class="certbox">
       <div style="font-size:44px">🎓</div>
-      <h2>شهادة تقدير</h2>
-      <div class="small" style="color:#5a4a1a;font-weight:700">منصة مستر طارق داود</div>
+      <h2 data-en="Certificate of Appreciation">شهادة تقدير</h2>
+      <div class="small" style="color:#5a4a1a;font-weight:700" data-en="Mr. Tarek Dawoud Platform">منصة مستر طارق داود</div>
       <div class="cname" id="certName">—</div>
       <div class="cach" id="certAch">—</div>
       <div class="small" style="margin-top:12px;color:#5a4a1a;font-weight:700" id="certDate"></div>
     </div>
     <div style="display:grid;gap:10px;margin-top:14px">
-      <button class="btn" id="certPrint">اطبع الشهادة 🖨️</button>
-      <button class="btn ghost" id="certClose">تمام</button>
+      <button class="btn" id="certPrint" data-en="Print the certificate 🖨️">اطبع الشهادة 🖨️</button>
+      <button class="btn ghost" id="certClose" data-en="OK">تمام</button>
     </div>
   </div>
 </div>
 <canvas id="confetti"></canvas>
 <div class="sheet" id="sheet">
   <div class="box">
-    <h3>إزاي تستخدم التحديات؟</h3>
+    <h3 data-en="How do you use the challenges?">إزاي تستخدم التحديات؟</h3>
     <ul>
-      <li><b>عجلة الحظ:</b> دوس لُف. العجلة تقف على قسم، وتطلعلك سؤال منه. مناسب للأسئلة السريعة في أول الحصة.</li>
-      <li><b>تحدي الشاشة:</b> افتح الصفحة على لابتوب موصول بالبروجيكتور. الفرق تجاوب بصوت عالي، وإنت تدوس الإجابة الصح. الدرجة ١٠ + لحد ٥ نقاط سرعة.</li>
-      <li><b>تحدي الأونلاين:</b> ابعت اللينك للطلاب. كل طالب يكتب اسمه ويلعب ١٠ أسئلة على موبايله، وفي الآخر يبعتلك نتيجته على واتساب.</li>
-      <li><b>تحدي الفريقين:</b> فريق أ ضد فريق ب، الأسئلة بالتبادل والدرجات قدام الفصل. اختار الصف والوحدة قبل ما تبدأ.</li>
-      <li><b>لوحة الصدارة:</b> أحسن نتيجة لكل طالب في الأسبوع، لكل صف لوحده. الأسبوع بيبدأ السبت.</li>
-      <li><b>تحدي للبيت:</b> اعمل لينك وابعته للمجموعة، والطلبة يلعبوا في أي وقت، ونتايجهم تجيلك.</li>
-      <li><b>تحدي اليوم:</b> ١٠ أسئلة كل يوم. سجّل بالكود عشان نقطك وسلسلتك تتسجّل.</li>
-      <li><b>تحدي ثنائي:</b> تحدَّ زميلك من نفس الصف، والفايز ياخد +٣٠ نقطة.</li>
-      <li><b>جولة سرعة:</b> ١٠ أسئلة في ١٨٠ ثانية للجولة كلها.</li>
-      <li>اختار صفك من الصفحة الرئيسية. الأسئلة من بنك أسئلة المستر لكل صف، وبعضها صح أم غلط.</li>
-      <li>الصعوبة (سهل / متوسط / صعب) تصنيف تقريبي من طول السؤال ونوعه، مش من بنك الأسئلة نفسه.</li>
+      <li><b data-en="Wheel of Fortune:">عجلة الحظ:</b> <span data-en="Tap spin. The wheel stops on a category and gives you a question from it. Good for quick questions at the start of the class.">دوس لُف. العجلة تقف على قسم، وتطلعلك سؤال منه. مناسب للأسئلة السريعة في أول الحصة.</span></li>
+      <li><b data-en="Screen Challenge:">تحدي الشاشة:</b> <span data-en="Open the page on a laptop connected to the projector. Teams answer out loud, and you tap the correct answer. Score 10 + up to 5 speed points.">افتح الصفحة على لابتوب موصول بالبروجيكتور. الفرق تجاوب بصوت عالي، وإنت تدوس الإجابة الصح. الدرجة ١٠ + لحد ٥ نقاط سرعة.</span></li>
+      <li><b data-en="Online Challenge:">تحدي الأونلاين:</b> <span data-en="Send the link to the students. Each student writes their name and plays 10 questions on their phone, then sends you the result on WhatsApp.">ابعت اللينك للطلاب. كل طالب يكتب اسمه ويلعب ١٠ أسئلة على موبايله، وفي الآخر يبعتلك نتيجته على واتساب.</span></li>
+      <li><b data-en="Two-Team Challenge:">تحدي الفريقين:</b> <span data-en="Team A vs Team B, questions alternate and scores show in front of the class. Choose the grade and unit before you start.">فريق أ ضد فريق ب، الأسئلة بالتبادل والدرجات قدام الفصل. اختار الصف والوحدة قبل ما تبدأ.</span></li>
+      <li><b data-en="Leaderboard:">لوحة الصدارة:</b> <span data-en="Best result per student in the week, for each grade separately. The week starts on Saturday.">أحسن نتيجة لكل طالب في الأسبوع، لكل صف لوحده. الأسبوع بيبدأ السبت.</span></li>
+      <li><b data-en="Homework Challenge:">تحدي للبيت:</b> <span data-en="Create a link and send it to the group; students play any time, and their results come to you.">اعمل لينك وابعته للمجموعة، والطلبة يلعبوا في أي وقت، ونتايجهم تجيلك.</span></li>
+      <li><b data-en="Daily Challenge:">تحدي اليوم:</b> <span data-en="10 questions every day. Log in with your code so your points and streak are saved.">١٠ أسئلة كل يوم. سجّل بالكود عشان نقطك وسلسلتك تتسجّل.</span></li>
+      <li><b data-en="Duel:">تحدي ثنائي:</b> <span data-en="Challenge a classmate from the same grade; the winner gets +30 points.">تحدَّ زميلك من نفس الصف، والفايز ياخد +٣٠ نقطة.</span></li>
+      <li><b data-en="Speed Round:">جولة سرعة:</b> <span data-en="10 questions in 180 seconds for the whole round.">١٠ أسئلة في ١٨٠ ثانية للجولة كلها.</span></li>
+      <li><span data-en="Choose your grade from the home page. Questions come from Mr. Tarek's question bank for each grade, some of them true or false.">اختار صفك من الصفحة الرئيسية. الأسئلة من بنك أسئلة المستر لكل صف، وبعضها صح أم غلط.</span></li>
+      <li><span data-en="Difficulty (easy / medium / hard) is a rough rating from the question's length and type, not from the question bank itself.">الصعوبة (سهل / متوسط / صعب) تصنيف تقريبي من طول السؤال ونوعه، مش من بنك الأسئلة نفسه.</span></li>
     </ul>
-    <button class="btn ghost" id="sheetClose" style="margin-top:14px">تمام</button>
+    <button class="btn ghost" id="sheetClose" style="margin-top:14px" data-en="OK">تمام</button>
   </div>
 </div>
 
@@ -653,20 +653,194 @@ let QUESTIONS=[], CATS=[], GRADE=null, pools={};
 const $ = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
-const AR = n => String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const AR = n => CH.isEn() ? String(n) : String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+/* ---------- الترجمة (English toggle) ---------- */
+const CH={
+ EN:{
+  "قسم واحد": "1 category",
+  "{0} أقسام": "{0} categories",
+  "إنجليزي": "English",
+  "سؤال {0} / {1}": "Question {0} / {1}",
+  "دور: ": "Turn: ",
+  "دور ": "Turn ",
+  "صح ✅": "Correct ✅",
+  "الإجابة الصح {0}": "The correct answer is {0}",
+  "الوقت خلص ⏰": "Time is up ⏰",
+  "غلط ❌": "Wrong ❌",
+  "غلط": "Wrong",
+  "النتيجة النهائية": "Final result",
+  "السؤال اللي بعده": "Next question",
+  "شوف النتيجة": "See the result",
+  "تعادل!": "Tie!",
+  "الفريق الفايز: ": "Winning team: ",
+  "نفس الدرجة — إعادة الجولة تحسم": "Same score — replay the round to decide",
+  "بـ {0} نقطة": "with {0} points",
+  " نقطة": " points",
+  "نقاطك: ": "Your points: ",
+  " نقطة · السلسلة: 🔥 ": " points · Streak: 🔥 ",
+  " يوم": " days",
+  "مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.": "No questions for this choice. Change the category or difficulty.",
+  "مفيش أسئلة في الاختيار ده. غيّر القسم.": "No questions for this choice. Change the category.",
+  "مفيش أسئلة كفاية في الاختيار ده. غيّر القسم أو الصعوبة.": "Not enough questions for this choice. Change the category or difficulty.",
+  "اسم الفريق {0}": "Team {0} name",
+  "فريق أ": "Team A",
+  "فريق ب": "Team B",
+  "غلطت في {0} من {1}. دي الأسئلة اللي غلطت فيها وإجابتها الصح:": "You got {0} of {1} wrong. Here are the questions you missed and their correct answers:",
+  "مجاش وقت": "No time",
+  "إجابتك: ": "Your answer: ",
+  "الصح: ": "The correct answer: ",
+  "النتيجة وصلت للمستر ✓": "The result reached Mr. Tarek ✓",
+  "النتيجة اتسجلت في لوحة الصدارة ✓": "The result was saved to the leaderboard ✓",
+  "وصل لمستوى ": "Reached level ",
+  "جديد": "new",
+  "مبروك! وصلت لمستوى {0} 🎉": "Congratulations! You reached level {0} 🎉",
+  "لسه مفيش نتايج.": "No results yet.",
+  "اتنسخت ✓": "Copied ✓",
+  "اتنسخ ✓": "Copied ✓",
+  "مقدرتش أنسخ — اختار النص بإيدك": "Could not copy — select the text yourself",
+  "انسخ النتيجة": "Copy the result",
+  "شارة جديدة: ": "New badge: ",
+  "، ": ", ",
+  " أزهر": " Azhar",
+  "صفك: ": "Your grade: ",
+  " — الأسئلة والنقاط من صفك بس.": " — questions and points are from your grade only.",
+  "تحدي البيت من مستر طارق داود · ": "Homework challenge from Mr. Tarek Dawoud · ",
+  "الكود ٨ أرقام": "The code is 8 digits",
+  "سجّل بالكود الأول — الخدمة لسه محتاجة تفعيل": "Log in with your code first — the service still needs activation",
+  "بيتحمّل…": "Loading…",
+  "دخول": "Log in",
+  "أهلاً ": "Welcome ",
+  "الكود مش صحيح — جرّب تاني": "The code is not correct — try again",
+  "خرجت من حسابك": "You logged out",
+  "سجّل بالكود عشان تكسب مكافآت العجلة": "Log in with your code to earn wheel rewards",
+  "🎁 مكافأة: ": "🎁 Reward: ",
+  "أبطال الأسبوع": "Heroes of the week",
+  " · مستوى ": " · Level ",
+  "سجّل بالكود عشان نقطك وسلسلتك تتسجّل": "Log in with your code so your points and streak are saved",
+  "ابدأ تحدي النهاردة": "Start today's challenge",
+  "العب تاني (تدريب — مش بيتسجّل)": "Play again (practice — not saved)",
+  "سلسلتك: {0} يوم — تعالى بكرة لتحدي جديد.": "Your streak: {0} days — come back tomorrow for a new challenge.",
+  "استنى ثانية… تحدي النهاردة لسه بيتحمّل": "Wait a second… today's challenge is still loading",
+  "سجّل بالكود عشان نقطك تتسجّل": "Log in with your code so your points are saved",
+  "دي جولة تدريب — خلّصت تحدي النهاردة قبل كده.": "This is a practice round — you already finished today's challenge.",
+  "النتيجة متحفظتش — جرّب تاني بعد شوية.": "The result was not saved — try again in a bit.",
+  "أكمل تحدي اليوم ووصل لمستوى ": "Completed the daily challenge and reached level ",
+  "أكمل تحدي اليوم": "Completed the daily challenge",
+  "{0} من {1} صح": "{0} of {1} correct",
+  "{0} من {1} صح · {2}": "{0} of {1} correct · {2}",
+  " · الوقت خلص": " · Time is up",
+  " · في {0} ثانية": " · in {0} seconds",
+  "مفيش زمايل في نفس الصف": "No classmates in the same grade",
+  "مش قادر أجيب الزمايل دلوقتي": "Cannot fetch classmates right now",
+  "مفيش تحديات مستنياك دلوقتي.": "No challenges waiting for you right now.",
+  "خصم": "Opponent",
+  "بعتلك تحدي": "sent you a challenge",
+  "العب دلوقتي": "Play now",
+  "مستني الخصم يلعب ⏳": "Waiting for the opponent to play ⏳",
+  "إلغاء": "Cancel",
+  "لسه مفيش تحديات ثنائية.": "No duels yet.",
+  "كسبت 🏆": "You won 🏆",
+  "خسرت": "You lost",
+  "تعادل": "Tie",
+  "اضغط تاني للتأكيد": "Tap again to confirm",
+  "التحدي اتلغى": "The challenge was cancelled",
+  "مقدرتش ألغي التحدي": "Could not cancel the challenge",
+  "سجّل بالكود الأول": "Log in with your code first",
+  "اختار زميل الأول": "Choose a classmate first",
+  "مقدرتش أبعت التحدي — جرّب تاني": "Could not send the challenge — try again",
+  "التحدي ده لسه مجهزش — جرّب تاني بعد شوية": "This challenge is not ready yet — try again in a bit",
+  "أسئلة التحدي مش كاملة — جرّب تاني": "The challenge questions are incomplete — try again",
+  "ضد ": "vs ",
+  "استنى الخصم يلعب ⏳": "Waiting for the opponent to play ⏳",
+  "جبت {0} من {1} صح · {2} نقطة": "You got {0} of {1} correct · {2} points",
+  " — سجّل بالكود عشان النتيجة تتسجّل": " — log in with your code so the result is saved",
+  "كسبت التحدي! 🏆": "You won the challenge! 🏆",
+  "خسرت التحدي": "You lost the challenge",
+  "إنت {0} — {1} {2}": "You {0} — {1} {2}",
+  "فاز في تحدي ثنائي ضد ": "Won a duel against ",
+  "نتيجتك: {0} نقطة — أول ما {1} يلعب هتعرف مين الفايز": "Your result: {0} points — once {1} plays you will know who won",
+  "فاز في تحدي ثنائي": "Won a duel",
+  "كل الأقسام ({0})": "All categories ({0})",
+  "كل المستويات": "All levels",
+  "سهل": "Easy",
+  "متوسط": "Medium",
+  "صعب": "Hard",
+  "لُف العجلة تاني": "Spin the wheel again",
+  "الرئيسية": "Home",
+  "أسبوع السبت ": "Week of Saturday ",
+  "لوحة الصدارة محتاجة تفعيل.": "The leaderboard needs activation.",
+  "لسه محدش لعب في الأسبوع ده. خلي الطلبة يلعبوا تحدي الأونلاين.": "No one has played this week yet. Have the students play the online challenge.",
+  "أحسن نتيجة لكل طالب في الأسبوع ده · {0} طالب": "Best result per student this week · {0} students",
+  "لوحة الصدارة مش متاحة دلوقتي. جرّب تاني بعد شوية.": "The leaderboard is not available right now. Try again in a bit.",
+  "لسه محدش حل الواجب ده.": "No one has solved this homework yet.",
+  " محاولات</span>": " attempts</span>",
+  "مش قادر أجيب النتايج دلوقتي.": "Cannot fetch the results right now.",
+  "سجّل بالكود عشان نقطك تتسجّل — أو العب دلوقتي من غير تسجيل.": "Log in with your code so your points are saved — or play now without logging in.",
+  "المستوى اللي جاي: {0} عند {1} نقطة": "Next level: {0} at {1} points",
+  "إنجاز في التحديات": "Achievement in challenges",
+  "البطل": "The Champion",
+  "+١٠": "+10",
+  "متاح ": "Available ",
+  "من ": "from ",
+  " لحد ": " to ",
+  " كسب": " won",
+  "{0} سؤال من بنك أسئلة {1}، في {2}. اختار طريقة اللعب.": "{0} questions from the {1} question bank, in {2}. Choose how to play."
+},
+ NM:{
+  "أولى إعدادي": "1st Prep",
+  "تانية إعدادي": "2nd Prep",
+  "تالتة إعدادي": "3rd Prep",
+  "أولى ثانوي": "1st Secondary",
+  "تانية ثانوي": "2nd Secondary",
+  "تالتة ثانوي": "3rd Secondary",
+  "٢ بكالوريا": "Baccalaureate 2",
+  "وحدات ٤-٦": "Units 4-6",
+  "صح أم غلط": "True or False",
+  "AL وحدة ٢": "AL Unit 2",
+  "وحدات ١-٣": "Units 1-3",
+  "كلمات": "Vocabulary",
+  "اختبارات": "Tests",
+  "وحدة ٤": "Unit 4",
+  "وحدة ٥": "Unit 5",
+  "وحدة ٦": "Unit 6",
+  "وحدة ٢": "Unit 2",
+  "وحدة ١": "Unit 1",
+  "وحدة ٣": "Unit 3",
+  "أدبي · وحدة ٧": "Literary · Unit 7",
+  "علمي · وحدة ٧": "Scientific · Unit 7"
+},
+ MO_EN:["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+ isEn:function(){ try { return localStorage.getItem('mtp_lang') === 'en'; } catch(e){ return false; } },
+ t:function(s){ return (CH.isEn() && CH.EN[s]) ? CH.EN[s] : s; },
+ f:function(s){ var r = CH.t(s); for (var i = 1; i < arguments.length; i++) r = r.split('{' + (i - 1) + '}').join(arguments[i]); return r; },
+ nm:function(s){ return (CH.isEn() && CH.NM[s]) ? CH.NM[s] : s; },
+ ach:function(a){
+   if (!CH.isEn()) return a;
+   var m = [
+     ['أكمل تحدي اليوم ووصل لمستوى ', 'Completed the daily challenge and reached level '],
+     ['فاز في تحدي ثنائي ضد ', 'Won a duel against '],
+     ['وصل لمستوى ', 'Reached level '],
+     ['أكمل تحدي اليوم', 'Completed the daily challenge'],
+     ['فاز في تحدي ثنائي', 'Won a duel'],
+     ['إنجاز في التحديات', 'Achievement in challenges']
+   ];
+   for (var i = 0; i < m.length; i++) if (a.indexOf(m[i][0]) === 0) return m[i][1] + a.slice(m[i][0].length);
+   return a;
+ }
+};
 const LETTERS = ['A','B','C','D'];
 const catOf = q => q.k;
 
-const nCats = n => n===1 ? 'قسم واحد' : AR(n)+' أقسام';
+const nCats = n => n===1 ? CH.t('قسم واحد') : CH.f('{0} أقسام', AR(n));
 function selectGrade(g){
   // قفل الصف: الطالب المسجّل بنكه من صفه بس — أي محاولة تبديل لصف تاني تتجاهل.
   if(ME&&ME.code&&ME.grade&&BANK[ME.grade]&&g!==ME.grade) return;
   GRADE=g; const B=BANK[g]; QUESTIONS=B.qs; CATS=B.cats; pools={};
   CATS.forEach(c=>pools[c.key]=shuffle(QUESTIONS.filter(q=>q.k===c.key)));
   try{localStorage.setItem('hasti_ch_grade',g);}catch(e){}
-  $('#gradeSub').textContent=B.name+' — إنجليزي';
-  $('#homeInfo').textContent=AR(QUESTIONS.length)+' سؤال من بنك أسئلة '+B.name+'، في '+nCats(CATS.length)+'. اختار طريقة اللعب.';
-  $('#wheelInfo').textContent=nCats(CATS.length)+' · '+CATS.map(c=>c.name).join(' / ');
+  $('#gradeSub').textContent=CH.nm(B.name)+' — '+CH.t('إنجليزي');
+  $('#homeInfo').textContent=CH.f('{0} سؤال من بنك أسئلة {1}، في {2}. اختار طريقة اللعب.', AR(QUESTIONS.length), CH.nm(B.name), nCats(CATS.length));
+  $('#wheelInfo').textContent=nCats(CATS.length)+' · '+CATS.map(c=>CH.nm(c.name)).join(' / ');
   $$('.gbtn').forEach(b=>b.classList.toggle('on',b.dataset.g===g));
   const nq=$('#nQ'); [...nq.options].forEach(o=>{ o.disabled=+o.value>QUESTIONS.length; });
   if(+nq.value>QUESTIONS.length){ nq.value=[...nq.options].filter(o=>!o.disabled).pop().value; }
@@ -741,7 +915,7 @@ function go(v){
   if(v==='board'){ const bg=(ME&&ME.grade&&BANK[ME.grade])?ME.grade:GRADE; $('#bdGrade').value=bg; loadBoard(); }
   if(v==='daily') openDaily();
   if(v==='duel') loadDuel();
-  if(v==='speed'){ resetSpeed(); if(ME&&ME.firstName) $('#spAnonNote').textContent=''; else $('#spAnonNote').textContent='سجّل بالكود عشان نقطك تتسجّل — أو العب دلوقتي من غير تسجيل.'; $('#spReward').style.display=hasReward('double')?'inline-flex':'none'; }
+  if(v==='speed'){ resetSpeed(); if(ME&&ME.firstName) $('#spAnonNote').textContent=''; else $('#spAnonNote').textContent=CH.t('سجّل بالكود عشان نقطك تتسجّل — أو العب دلوقتي من غير تسجيل.'); $('#spReward').style.display=hasReward('double')?'inline-flex':'none'; }
   if(v==='online' && ME && ME.firstName && !$('#onName').value.trim()) $('#onName').value=ME.firstName;
 }
 $('#back').onclick=()=>{ stopScreenTimer(); go('home'); };
@@ -770,7 +944,7 @@ function drawWheel(rotation){
     // label
     wx.save(); wx.translate(cx,cy); wx.rotate((a0+a1)/2);
     wx.textAlign='right'; wx.fillStyle='#0b1030'; wx.font='900 27px Cairo, system-ui, sans-serif';
-    const parts=c.name.split(' · ');
+    const parts=CH.nm(c.name).split(' · ');
     wx.fillText(parts[0], r-34, -6);
     wx.font='800 22px Cairo, system-ui, sans-serif'; wx.fillStyle='rgba(11,16,48,.72)';
     wx.fillText(parts[1]||'', r-34, 24);
@@ -825,13 +999,13 @@ function showWheelQ(cat,q){
       <div class="qtext big" id="wqQ"></div>
       <div class="opts" id="wqOpts"></div>
       <div id="wqNext" style="display:none;display:grid;gap:10px">
-        <button class="btn" id="wqSpin">لُف العجلة تاني</button>
-        <button class="btn ghost" data-go="home">الرئيسية</button>
+        <button class="btn" id="wqSpin">${CH.t('لُف العجلة تاني')}</button>
+        <button class="btn ghost" data-go="home">${CH.t('الرئيسية')}</button>
       </div>
     </div>`;
     $('.wrap').appendChild(wheelQEl);
   }
-  $('#wqCat').textContent=cat.name;
+  $('#wqCat').textContent=CH.nm(cat.name);
   $('#wqQ').textContent=q.q;
   const box=$('#wqOpts'); box.innerHTML='';
   q.o.forEach((txt,i)=>{
@@ -840,7 +1014,7 @@ function showWheelQ(cat,q){
     b.onclick=()=>{
       if(box.dataset.done) return; box.dataset.done='1';
       $$('.opt',box).forEach((o,j)=>{ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
-      if(i===q.a){ sfx.correct(); floatText('صح ✅','var(--green)'); confetti(40); onWheelCorrect(); } else { sfx.wrong(); floatText('الإجابة الصح '+LETTERS[q.a],'var(--red)'); }
+      if(i===q.a){ sfx.correct(); floatText(CH.t('صح ✅'),'var(--green)'); confetti(40); onWheelCorrect(); } else { sfx.wrong(); floatText(CH.f('الإجابة الصح {0}', LETTERS[q.a]),'var(--red)'); }
       $('#wqNext').style.display='grid';
     };
     box.appendChild(b);
@@ -860,7 +1034,7 @@ function renderNameFields(){
   const n=+$('#nTeams').value, box=$('#teamNames'); box.innerHTML='';
   for(let i=0;i<n;i++){
     const d=document.createElement('div'); d.className='field';
-    d.innerHTML=`<label>اسم الفريق ${AR(i+1)}</label><input value="${TEAM_NAMES[i]}" maxlength="18" data-i="${i}">`;
+    d.innerHTML=`<label>${CH.f('اسم الفريق {0}', AR(i+1))}</label><input value="${TEAM_NAMES[i]}" maxlength="18" data-i="${i}">`;
     box.appendChild(d);
   }
 }
@@ -872,7 +1046,7 @@ $('#startScreen').onclick=()=>{
   const n=+$('#nTeams').value, count=+$('#nQ').value, secs=+$('#nT').value;
   const names=$$('#teamNames input').map((inp,i)=>inp.value.trim()||TEAM_NAMES[i]);
   const pool=shuffle(poolFor($('#scGrade').value,$('#scCat').value,$('#scDiff').value));
-  if(!pool.length){ showToast('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  if(!pool.length){ showToast(CH.t('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.')); return; }
   const qs=pool.slice(0,Math.min(count,pool.length));
   sc={teams:names.map((nm,i)=>({name:nm,score:0,color:TEAM_COLORS[i]})),qs,i:0,turn:0,secs,phase:'ask',answered:false};
   $('#sc-setup').style.display='none'; $('#sc-end').style.display='none'; $('#sc-play').style.display='flex';
@@ -890,9 +1064,9 @@ function scRenderTeams(){
 }
 function scLoad(){
   const q=sc.qs[sc.i]; sc.q=q; sc.phase='ask'; sc.answered=false;
-  $('#scQn').textContent=`سؤال ${AR(sc.i+1)} / ${AR(sc.qs.length)}`;
-  $('#scCat').textContent=CATS.find(c=>c.key===catOf(q)).name;
-  $('#scTurn').textContent='دور: '+sc.teams[sc.turn].name;
+  $('#scQn').textContent=CH.f('سؤال {0} / {1}', AR(sc.i+1), AR(sc.qs.length));
+  $('#scCat').textContent=CH.nm(CATS.find(c=>c.key===catOf(q)).name);
+  $('#scTurn').textContent=CH.t('دور: ')+sc.teams[sc.turn].name;
   $('#scQ').textContent=q.q;
   $('#scNextWrap').style.display='none';
   const box=$('#scOpts'); box.innerHTML='';
@@ -928,11 +1102,11 @@ function scAnswer(i){
     sc.teams[sc.turn].score+=pts;
     sfx.correct(); floatText('+'+pts,'var(--green)'); confetti(50);
   } else {
-    sfx.wrong(); floatText(i===-1?'الوقت خلص ⏰':'غلط ❌','var(--red)');
+    sfx.wrong(); floatText(i===-1?CH.t('الوقت خلص ⏰'):CH.t('غلط ❌'),'var(--red)');
   }
   scRenderTeams();
   $('#scNextWrap').style.display='block';
-  $('#scNext').textContent = sc.i+1>=sc.qs.length ? 'النتيجة النهائية' : 'السؤال اللي بعده';
+  $('#scNext').textContent = sc.i+1>=sc.qs.length ? CH.t('النتيجة النهائية') : CH.t('السؤال اللي بعده');
 }
 $('#scNext').onclick=()=>{
   sfx.click();
@@ -944,9 +1118,9 @@ function scEnd(){
   $('#sc-play').style.display='none'; $('#sc-end').style.display='block';
   const sorted=[...sc.teams].sort((a,b)=>b.score-a.score);
   const top=sorted[0], tie=sorted.filter(t=>t.score===top.score).length>1;
-  $('#scWinner').textContent = tie ? 'تعادل!' : 'الفريق الفايز: '+top.name;
+  $('#scWinner').textContent = tie ? CH.t('تعادل!') : CH.t('الفريق الفايز: ')+top.name;
   $('#scWinner').style.color = top.color;
-  $('#scWinnerSub').textContent = tie ? 'نفس الدرجة — إعادة الجولة تحسم' : 'بـ '+top.score+' نقطة';
+  $('#scWinnerSub').textContent = tie ? CH.t('نفس الدرجة — إعادة الجولة تحسم') : CH.f('بـ {0} نقطة', top.score);
   const box=$('#scFinal'); box.innerHTML='';
   sorted.forEach((t,i)=>{
     const d=document.createElement('div'); d.className='li';
@@ -968,7 +1142,7 @@ $('#onStart').onclick=()=>{
   // الطالب المسجّل بيلعب من صفه بس مهما كان مختار في القايمة
   const g=(ME&&ME.grade&&BANK[ME.grade])?ME.grade:($('#onGrade').value||GRADE);
   let pool=shuffle(poolFor(g,$('#onCat').value,$('#onDiff').value));
-  if(!pool.length){ showToast('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  if(!pool.length){ showToast(CH.t('مفيش أسئلة في الاختيار ده. غيّر القسم أو الصعوبة.')); return; }
   ROUND_REWARD=null;
   if(hasReward('easy')){ const ez=pool.filter(function(q){return difficulty(q)==='easy';}); if(ez.length>=5){ pool=ez; ROUND_REWARD='easy'; } }
   if(!ROUND_REWARD&&hasReward('double')) ROUND_REWARD='double';
@@ -984,8 +1158,8 @@ function startOnline(name,qs,g){
 }
 function onLoad(){
   const q=on.qs[on.i]; on.q=q; on.locked=false;
-  $('#onQn').textContent=`سؤال ${AR(on.i+1)} / ${AR(on.qs.length)}`;
-  $('#onScore').textContent=on.score+' نقطة';
+  $('#onQn').textContent=CH.f('سؤال {0} / {1}', AR(on.i+1), AR(on.qs.length));
+  $('#onScore').textContent=on.score+CH.t(' نقطة');
   $('#onReward').style.display=(ROUND_REWARD==='double')?'inline-flex':'none';
   $('#onSkip').style.display=(hasReward('skip')&&!on.skipUsed)?'block':'none';
   $('#onQ').textContent=q.q;
@@ -1001,7 +1175,7 @@ function onLoad(){
 function startOnTimer(){
   clearInterval(onTimer);
   let left=20000; const total=20000; const t0=performance.now();
-  $('#onBar').style.width='100%'; $('#onNum').textContent='٢٠';
+  $('#onBar').style.width='100%';   $('#onNum').textContent=AR(20);
   onTimer=setInterval(()=>{
     left=total-(performance.now()-t0);
     $('#onBar').style.width=Math.max(0,left/total*100)+'%';
@@ -1020,8 +1194,8 @@ function onAnswer(i){
     const pts=10+Math.round(secsLeft/2);
     on.score+=pts; on.right++;
     sfx.correct(); floatText('+'+pts,'var(--green)');
-  } else { sfx.wrong(); floatText(i===-1?'الوقت خلص ⏰':'غلط','var(--red)'); }
-  $('#onScore').textContent=on.score+' نقطة';
+  } else { sfx.wrong(); floatText(i===-1?CH.t('الوقت خلص ⏰'):CH.t('غلط'),'var(--red)'); }
+  $('#onScore').textContent=on.score+CH.t(' نقطة');
   setTimeout(()=>{
     on.i++;
     if(on.i>=on.qs.length) onEnd(); else onLoad();
@@ -1032,7 +1206,7 @@ function onEnd(){
   $('#on-play').style.display='none'; $('#on-end').style.display='block';
   $('#onFinal').textContent=on.score;
   $('#onEmoji').textContent = on.right/on.qs.length>=.9?'🏆':on.right/on.qs.length>=.7?'🎉':on.right/on.qs.length>=.5?'👏':'💪';
-  $('#onSub').textContent=`${AR(on.right)} من ${AR(on.qs.length)} صح · ${on.name}`;
+  $('#onSub').textContent=CH.f('{0} من {1} صح · {2}', AR(on.right), AR(on.qs.length), on.name);
   if(on.right/on.qs.length>=.7){ sfx.win(); confetti(120); }
   saveHistory(on);
   renderReview();
@@ -1044,14 +1218,14 @@ function renderReview(){
   const card=$('#onReviewCard'), box=$('#onReview');
   if(!wrong.length){ card.style.display='none'; return; }
   card.style.display='block';
-  $('#onRevSub').textContent='غلطت في '+AR(wrong.length)+' من '+AR(on.qs.length)+'. دي الأسئلة اللي غلطت فيها وإجابتها الصح:';
+  $('#onRevSub').textContent=CH.f('غلطت في {0} من {1}. دي الأسئلة اللي غلطت فيها وإجابتها الصح:', AR(wrong.length), AR(on.qs.length));
   box.innerHTML='';
   wrong.forEach(a=>{
     const d=document.createElement('div'); d.className='rv';
-    const chosen=a.c<0?'مجاش وقت':a.q.o[a.c];
+    const chosen=a.c<0?CH.t('مجاش وقت'):a.q.o[a.c];
     d.innerHTML='<div class="rq2">'+esc(a.q.q)+'</div>'+
-      '<div class="ra bad">إجابتك: '+esc(chosen)+'</div>'+
-      '<div class="ra good">الصح: '+esc(a.q.o[a.q.a])+'</div>';
+      '<div class="ra bad">'+CH.t('إجابتك: ')+esc(chosen)+'</div>'+
+      '<div class="ra good">'+CH.t('الصح: ')+esc(a.q.o[a.q.a])+'</div>';
     box.appendChild(d);
   });
 }
@@ -1074,14 +1248,14 @@ function submitResult(o){
       body:JSON.stringify(body)})
       .then(r=>r.json()).then(d=>{
         if(d&&d.ok){
-          note.textContent=o.hw?'النتيجة وصلت للمستر ✓':'النتيجة اتسجلت في لوحة الصدارة ✓';
-          if(d.points!=null){ const p=$('#onPoints'); if(p) p.textContent='نقاطك: '+AR(d.points)+' نقطة'; }
+          note.textContent=o.hw?CH.t('النتيجة وصلت للمستر ✓'):CH.t('النتيجة اتسجلت في لوحة الصدارة ✓');
+          if(d.points!=null){ const p=$('#onPoints'); if(p) p.textContent=CH.t('نقاطك: ')+AR(d.points)+CH.t(' نقطة'); }
           bumpPoints(d.points,{level:d.level,levelName:d.levelName});
           showBadges(d.badges,'onBadges');
           if(prevLevel!=null&&d.level!=null&&d.level>prevLevel){
-            LAST_CERT_ACH='وصل لمستوى '+(d.levelName||'جديد');
+            LAST_CERT_ACH=CH.t('وصل لمستوى ')+(d.levelName||CH.t('جديد'));
             const cb=$('#onCert'); if(cb) cb.style.display='block';
-            showToast('مبروك! وصلت لمستوى '+(d.levelName||'جديد')+' 🎉');
+            showToast(CH.f('مبروك! وصلت لمستوى {0} 🎉', (d.levelName||CH.t('جديد'))));
           }
           refreshMe();
         }
@@ -1100,7 +1274,7 @@ function saveHistory(o){
 }
 function renderHist(){
   const h=getHist().slice().sort((a,b)=>b.score-a.score).slice(0,5);
-  const box=$('#onHist'); if(!h.length){ box.innerHTML='<div class="small">لسه مفيش نتايج.</div>'; return; }
+  const box=$('#onHist'); if(!h.length){ box.innerHTML='<div class="small">'+CH.t('لسه مفيش نتايج.')+'</div>'; return; }
   box.innerHTML='';
   h.forEach((r,i)=>{
     const d=document.createElement('div'); d.className='li';
@@ -1117,9 +1291,9 @@ $('#onSend').onclick=()=>{
   window.open('https://wa.me/201005445395?text='+txt,'_blank');
 };
 $('#onCopy').onclick=async()=>{
-  try{ await navigator.clipboard.writeText(waText(on)); $('#onCopy').textContent='اتنسخت ✓'; }
-  catch(e){ $('#onCopy').textContent='مقدرتش أنسخ — اختار النص بإيدك'; }
-  setTimeout(()=>{ $('#onCopy').textContent='انسخ النتيجة'; },2200);
+  try{ await navigator.clipboard.writeText(waText(on)); $('#onCopy').textContent=CH.t('اتنسخت ✓'); }
+  catch(e){ $('#onCopy').textContent=CH.t('مقدرتش أنسخ — اختار النص بإيدك'); }
+  setTimeout(()=>{ $('#onCopy').textContent=CH.t('انسخ النتيجة'); },2200);
 };
 $('#onAgain').onclick=()=>{
   $('#on-end').style.display='none'; $('#on-start').style.display='block';
@@ -1154,7 +1328,7 @@ function showBadges(badges, elId){
   const box=elId?$('#'+elId):null;
   if(box){ box.innerHTML=''; badges.forEach(function(b){ const s=document.createElement('span'); s.className='badge'; s.textContent=(b.icon||'🏅')+' '+b.label; box.appendChild(s); }); }
   confetti(100); sfx.win();
-  showToast('شارة جديدة: '+badges.map(function(b){ return b.label; }).join('، ')+' 🏅');
+  showToast(CH.t('شارة جديدة: ')+badges.map(function(b){ return b.label; }).join(CH.t('، '))+' 🏅');
 }
 function renderProfile(){
   const chip=$('#profileChip'), loginBtn=$('#loginTop');
@@ -1162,20 +1336,20 @@ function renderProfile(){
   $('#loginCard').style.display=logged?'none':'block';
   $('#profileCard').style.display=logged?'block':'none';
   if(loginBtn) loginBtn.style.display=logged?'none':'inline-flex';
-  if(!logged){ if(chip) chip.style.display='none'; const sub0=$('#gradeSub'); if(sub0&&GRADE&&BANK[GRADE]) sub0.textContent=BANK[GRADE].name+' — إنجليزي'; applyGradeLock(); loadHomeHeroes(); return; }
-  if(chip){ chip.style.display='inline-flex'; chip.textContent='👤 '+(ME.firstName||ME.name||'')+' · '+(ME.levelName||'')+' · '+AR(ME.points||0)+' نقطة'+(ME.streak?' · 🔥'+AR(ME.streak):''); }
+  if(!logged){ if(chip) chip.style.display='none'; const sub0=$('#gradeSub'); if(sub0&&GRADE&&BANK[GRADE]) sub0.textContent=CH.nm(BANK[GRADE].name)+' — '+CH.t('إنجليزي'); applyGradeLock(); loadHomeHeroes(); return; }
+  if(chip){ chip.style.display='inline-flex'; chip.textContent='👤 '+(ME.firstName||ME.name||'')+' · '+(ME.levelName||'')+' · '+AR(ME.points||0)+CH.t(' نقطة')+(ME.streak?' · 🔥'+AR(ME.streak)+CH.t(' يوم'):''); }
   $('#meName').textContent=ME.firstName||ME.name||'';
   const mg=$('#meGrade'); if(mg) mg.textContent=studentGradeName();
-  const sub=$('#gradeSub'); if(sub) sub.textContent=studentGradeName()+' — إنجليزي';
+  const sub=$('#gradeSub'); if(sub) sub.textContent=studentGradeName()+' — '+CH.t('إنجليزي');
   // البنك يتبع صف الطالب الحقيقي (مش الصف اللي كان مختار قبل الدخول)
   if(ME.grade&&BANK[ME.grade]&&GRADE!==ME.grade) selectGrade(ME.grade);
   applyGradeLock();
   $('#meLevel').textContent=ME.levelName||'';
-  $('#meStreak').textContent=ME.streak?'🔥 '+AR(ME.streak)+' يوم':'';
+  $('#meStreak').textContent=ME.streak?'🔥 '+AR(ME.streak)+CH.t(' يوم'):'';
   $('#mePoints').textContent=AR(ME.points||0);
   const prog=(ME.progress!=null)?ME.progress:0;
   $('#meProg').style.width=Math.round(Math.min(1,Math.max(0,prog))*100)+'%';
-  $('#meNext').textContent=(ME.nextLevelName&&ME.nextAt!=null)?('المستوى اللي جاي: '+ME.nextLevelName+' عند '+AR(ME.nextAt)+' نقطة'):((ME.levelName||'')+' · '+(ME.points||0)+' نقطة');
+  $('#meNext').textContent=(ME.nextLevelName&&ME.nextAt!=null)?CH.f('المستوى اللي جاي: {0} عند {1} نقطة', ME.nextLevelName, AR(ME.nextAt)):((ME.levelName||'')+' · '+(ME.points||0)+CH.t(' نقطة'));
   const bb=$('#meBadges'); bb.innerHTML='';
   (ME.badges||[]).forEach(function(b){ const s=document.createElement('span'); s.className='badge'; s.textContent=(b.icon||'🏅')+' '+b.label; bb.appendChild(s); });
   const rr=$('#meRewards'); rr.innerHTML='';
@@ -1185,8 +1359,8 @@ function renderProfile(){
 // اسم صف الطالب للعرض: اسم بنك التحديات + «أزهر» لو الصف أزهري (مثل G11A)
 function studentGradeName(){
   if(!ME||!ME.grade||!BANK[ME.grade]) return '';
-  let n=BANK[ME.grade].name;
-  if(ME.sysGrade && /A$/.test(ME.sysGrade)) n+=' أزهر';
+  let n=CH.nm(BANK[ME.grade].name);
+  if(ME.sysGrade && /A$/.test(ME.sysGrade)) n+=CH.t(' أزهر');
   return n;
 }
 // قفل الصف للطالب المسجّل: أزرار الصفوف وقوائم الصف في نماذج اللعب
@@ -1202,7 +1376,7 @@ function applyGradeLock(){
   });
   const note=$('#gradeLockNote');
   if(note){
-    if(locked){ note.style.display='block'; note.textContent='🔒 صفك: '+studentGradeName()+' — الأسئلة والنقاط من صفك بس.'; }
+    if(locked){ note.style.display='block'; note.textContent='🔒 '+CH.t('صفك: ')+studentGradeName()+CH.t(' — الأسئلة والنقاط من صفك بس.'); }
     else note.style.display='none';
   }
   [['#onGrade','#onCat','#onDiff'],['#spGrade','#spCat',null]].forEach(function(p){
@@ -1220,7 +1394,7 @@ function applyGradeLock(){
     const hb=$('#hwBanner');
     if(hb&&hb.style.display!=='none'){
       const cat=$('#onCat').selectedOptions[0]?$('#onCat').selectedOptions[0].textContent:'';
-      hb.textContent='تحدي البيت من مستر طارق داود · '+BANK[g].name+' · '+cat;
+      hb.textContent=CH.t('تحدي البيت من مستر طارق داود · ')+CH.nm(BANK[g].name)+' · '+cat;
     }
   }
 }
@@ -1249,19 +1423,19 @@ function refreshMe(){
 }
 function doLogin(code, silent){
   code=(code||'').trim();
-  if(!/^\d{8}$/.test(code)){ if(!silent) showToast('الكود ٨ أرقام'); return Promise.resolve(false); }
-  if(!API_URL){ if(!silent) showToast('سجّل بالكود الأول — الخدمة لسه محتاجة تفعيل'); return Promise.resolve(false); }
+  if(!/^\d{8}$/.test(code)){ if(!silent) showToast(CH.t('الكود ٨ أرقام')); return Promise.resolve(false); }
+  if(!API_URL){ if(!silent) showToast(CH.t('سجّل بالكود الأول — الخدمة لسه محتاجة تفعيل')); return Promise.resolve(false); }
   const btn=$('#loginBtn');
-  if(btn){ btn.disabled=true; btn.textContent='بيتحمّل…'; }
+  if(btn){ btn.disabled=true; btn.textContent=CH.t('بيتحمّل…'); }
   return jsonp(API_URL+'?action=login&code='+encodeURIComponent(code)).then(function(d){
-    if(btn){ btn.disabled=false; btn.textContent='دخول'; }
+    if(btn){ btn.disabled=false; btn.textContent=CH.t('دخول'); }
     if(!d||!d.ok) throw new Error((d&&d.error)||'bad');
     ME=Object.assign({},d,{code:code});
     try{ localStorage.setItem(CODE_KEY,code); }catch(e){}
     renderProfile(); refreshMe();
-    if(!silent) showToast('أهلاً '+(ME.firstName||ME.name||'')+' 👋');
+    if(!silent) showToast(CH.t('أهلاً ')+(ME.firstName||ME.name||'')+' 👋');
     return true;
-  }).catch(function(){ if(btn){ btn.disabled=false; btn.textContent='دخول'; } if(!silent) showToast('الكود مش صحيح — جرّب تاني'); return false; });
+  }).catch(function(){ if(btn){ btn.disabled=false; btn.textContent=CH.t('دخول'); } if(!silent) showToast(CH.t('الكود مش صحيح — جرّب تاني')); return false; });
 }
 function doLogout(){
   ME=null; REWARDS=[]; ROUND_REWARD=null;
@@ -1271,7 +1445,7 @@ function doLogout(){
   let g=null; try{g=localStorage.getItem('hasti_ch_grade');}catch(e){}
   selectGrade(BANK[g]?g:'G8');
   applyGradeLock();
-  showToast('خرجت من حسابك');
+  showToast(CH.t('خرجت من حسابك'));
 }
 $('#loginBtn').onclick=()=>{ sfx.click(); doLogin($('#loginCode').value); };
 $('#loginCode').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin($('#loginCode').value); });
@@ -1279,13 +1453,13 @@ $('#loginTop').onclick=()=>{ go('home'); setTimeout(()=>{ const i=$('#loginCode'
 $('#profileChip').onclick=()=>{ go('home'); };
 $('#logoutBtn').onclick=()=>{ doLogout(); };
 $('#meBoardBtn').onclick=()=>{ sfx.click(); go('board'); };
-$('#onCert').onclick=()=>{ openCert(LAST_CERT_ACH||'إنجاز في التحديات'); };
+$('#onCert').onclick=()=>{ openCert(LAST_CERT_ACH||CH.t('إنجاز في التحديات')); };
 
 /* ---------- certificate ---------- */
 function openCert(ach){
-  $('#certName').textContent=(ME&&(ME.firstName||ME.name))||(on&&on.name)||'البطل';
-  $('#certAch').textContent=ach;
-  try{ $('#certDate').textContent=new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}); }
+  $('#certName').textContent=(ME&&(ME.firstName||ME.name))||(on&&on.name)||CH.t('البطل');
+  $('#certAch').textContent=CH.ach(ach);
+  try{ $('#certDate').textContent=new Date().toLocaleDateString(CH.isEn()?'en-GB':'ar-EG',{day:'numeric',month:'long',year:'numeric'}); }
   catch(e){ $('#certDate').textContent=''; }
   $('#certSheet').classList.add('on');
 }
@@ -1294,12 +1468,12 @@ $('#certPrint').onclick=()=>{ window.print(); };
 
 /* ---------- wheel rewards ---------- */
 function onWheelCorrect(){
-  if(!ME||!ME.code){ showToast('سجّل بالكود عشان تكسب مكافآت العجلة'); return; }
+  if(!ME||!ME.code){ showToast(CH.t('سجّل بالكود عشان تكسب مكافآت العجلة')); return; }
   if(!API_URL) return;
   postApi({action:'wheelReward',code:ME.code,grade:(ME&&ME.grade)||GRADE,correct:true}).then(function(d){
     if(d&&d.ok&&d.reward){
-      confetti(80); floatText('🎁 مكافأة: '+d.reward.label,'var(--gold)');
-      showToast('🎁 مكافأة: '+d.reward.label);
+      confetti(80); floatText(CH.t('🎁 مكافأة: ')+d.reward.label,'var(--gold)');
+      showToast(CH.t('🎁 مكافأة: ')+d.reward.label);
       if(d.reward.kind) REWARDS.push({kind:d.reward.kind,label:d.reward.label,granted:true});
       if(d.reward.kind==='points20') bumpPoints(20);
       refreshMe();
@@ -1317,12 +1491,12 @@ function renderHeroesInto(box,g){
     const list=d.heroes[g]||[];
     if(!list.length) return;
     const medals=['🥇','🥈','🥉'];
-    const title=document.createElement('div'); title.className='hd'; title.style.marginTop='4px'; title.textContent='أبطال الأسبوع';
+    const title=document.createElement('div'); title.className='hd'; title.style.marginTop='4px'; title.textContent=CH.t('أبطال الأسبوع');
     box.appendChild(title);
     const strip=document.createElement('div'); strip.className='heroes';
     list.slice(0,3).forEach(function(h,i){
       const el=document.createElement('div'); el.className='hero';
-      el.innerHTML='<div style="font-size:28px">'+medals[i]+'</div><div style="font-weight:900">'+esc(h.name)+'</div><div class="small">'+AR(h.score)+' نقطة'+(h.level!=null?' · مستوى '+AR(h.level):'')+'</div>';
+      el.innerHTML='<div style="font-size:28px">'+medals[i]+'</div><div style="font-weight:900">'+esc(h.name)+'</div><div class="small">'+AR(h.score)+CH.t(' نقطة')+(h.level!=null?CH.t(' · مستوى ')+AR(h.level):'')+'</div>';
       strip.appendChild(el);
     });
     box.appendChild(strip);
@@ -1340,31 +1514,31 @@ function resetDaily(){ clearInterval(dyTimer); dyTimer=null; dy=null; const p=$(
 function openDaily(){
   resetDaily();
   const g=(ME&&ME.grade)?ME.grade:GRADE;
-  $('#dyGrade').textContent=BANK[g].name;
-  $('#dyStreak').textContent=(ME&&ME.streak)?('🔥 '+AR(ME.streak)+' يوم'):'';
+  $('#dyGrade').textContent=CH.nm(BANK[g].name);
+  $('#dyStreak').textContent=(ME&&ME.streak)?('🔥 '+AR(ME.streak)+CH.t(' يوم')):'';
   $('#dyDate').textContent='';
   $('#dyDoneBox').style.display='none';
   $('#dyStart').style.display='block';
-  const dyBtn=$('#dyStart'); dyBtn.disabled=true; dyBtn.textContent='بيتحمّل…';
-  $('#dyAnonNote').textContent=(ME&&ME.code)?'':'سجّل بالكود عشان نقطك وسلسلتك تتسجّل';
-  if(!API_URL){ dy={grade:g,date:'',indices:shuffle(BANK[g].qs.map(function(_,i){return i;})).slice(0,10),done:false,streak:0}; dyBtn.disabled=false; dyBtn.textContent='ابدأ تحدي النهاردة'; return; }
+  const dyBtn=$('#dyStart'); dyBtn.disabled=true; dyBtn.textContent=CH.t('بيتحمّل…');
+  $('#dyAnonNote').textContent=(ME&&ME.code)?'':CH.t('سجّل بالكود عشان نقطك وسلسلتك تتسجّل');
+  if(!API_URL){ dy={grade:g,date:'',indices:shuffle(BANK[g].qs.map(function(_,i){return i;})).slice(0,10),done:false,streak:0}; dyBtn.disabled=false; dyBtn.textContent=CH.t('ابدأ تحدي النهاردة'); return; }
   let url=API_URL+'?action=daily&grade='+encodeURIComponent(g);
   if(ME&&ME.code) url+='&code='+encodeURIComponent(ME.code);
   jsonp(url).then(function(d){
     if(!d||!d.ok||!d.indices) throw new Error('bad');
     dy={grade:g,date:d.date||'',indices:d.indices,done:!!d.done,streak:d.streak||0};
     $('#dyDate').textContent=d.date||'';
-    if(d.streak) $('#dyStreak').textContent='🔥 '+AR(d.streak)+' يوم';
-    if(d.done){ $('#dyDoneBox').style.display='block'; $('#dyDoneSub').textContent='سلسلتك: '+AR(d.streak||0)+' يوم — تعالى بكرة لتحدي جديد.'; $('#dyStart').textContent='العب تاني (تدريب — مش بيتسجّل)'; }
-    else { $('#dyStart').textContent='ابدأ تحدي النهاردة'; }
+    if(d.streak) $('#dyStreak').textContent='🔥 '+AR(d.streak)+CH.t(' يوم');
+    if(d.done){ $('#dyDoneBox').style.display='block'; $('#dyDoneSub').textContent=CH.f('سلسلتك: {0} يوم — تعالى بكرة لتحدي جديد.', AR(d.streak||0)); $('#dyStart').textContent=CH.t('العب تاني (تدريب — مش بيتسجّل)'); }
+    else { $('#dyStart').textContent=CH.t('ابدأ تحدي النهاردة'); }
     $('#dyStart').disabled=false;
   }).catch(function(){
     dy={grade:g,date:'',indices:shuffle(BANK[g].qs.map(function(_,i){return i;})).slice(0,10),done:false,streak:0};
-    const sb=$('#dyStart'); sb.disabled=false; sb.textContent='ابدأ تحدي النهاردة';
+    const sb=$('#dyStart'); sb.disabled=false; sb.textContent=CH.t('ابدأ تحدي النهاردة');
   });
 }
 $('#dyStart').onclick=()=>{
-  if(!dy){ showToast('استنى ثانية… تحدي النهاردة لسه بيتحمّل'); return; }
+  if(!dy){ showToast(CH.t('استنى ثانية… تحدي النهاردة لسه بيتحمّل')); return; }
   ac(); ROUND_REWARD=null;
   if(hasReward('easy')) ROUND_REWARD='easy';
   else if(hasReward('double')) ROUND_REWARD='double';
@@ -1380,8 +1554,8 @@ $('#dyStart').onclick=()=>{
 };
 function dyLoad(){
   const x=dy.qs[dy.i]; dy.q=x; dy.locked=false; dy.qStart=performance.now();
-  $('#dyQn').textContent='سؤال '+AR(dy.i+1)+' / '+AR(dy.qs.length);
-  $('#dyScore').textContent=dy.score+' نقطة';
+  $('#dyQn').textContent=CH.f('سؤال {0} / {1}', AR(dy.i+1), AR(dy.qs.length));
+  $('#dyScore').textContent=dy.score+CH.t(' نقطة');
   $('#dyReward').style.display=(ROUND_REWARD==='double')?'inline-flex':'none';
   $('#dySkip').style.display=(hasReward('skip')&&!dy.skipUsed)?'block':'none';
   $('#dyQ').textContent=x.q.q;
@@ -1394,7 +1568,7 @@ function dyLoad(){
   });
   clearInterval(dyTimer);
   let left=20000; const total=20000, t0=performance.now();
-  $('#dyBar').style.width='100%'; $('#dyNum').textContent='٢٠';
+  $('#dyBar').style.width='100%';   $('#dyNum').textContent=AR(20);
   dyTimer=setInterval(function(){
     left=total-(performance.now()-t0);
     $('#dyBar').style.width=Math.max(0,left/total*100)+'%';
@@ -1410,8 +1584,8 @@ function dyAnswer(i){
   dy.answers.push({i:dy.q.bank,c:i,t:Math.round(t*10)/10});
   $$('.opt',box).forEach(function(o,j){ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
   if(i===q.a){ const pts=10+speedBonus(t); dy.score+=pts; dy.right++; sfx.correct(); floatText('+'+pts,'var(--green)'); }
-  else { sfx.wrong(); floatText(i===-1?'الوقت خلص ⏰':'غلط','var(--red)'); }
-  $('#dyScore').textContent=dy.score+' نقطة';
+  else { sfx.wrong(); floatText(i===-1?CH.t('الوقت خلص ⏰'):CH.t('غلط'),'var(--red)'); }
+  $('#dyScore').textContent=dy.score+CH.t(' نقطة');
   setTimeout(function(){ if(!dy) return; dy.i++; if(dy.i>=dy.qs.length) dyEnd(); else dyLoad(); },1100);
 }
 function dyEnd(){
@@ -1420,29 +1594,29 @@ function dyEnd(){
   $('#dy-play').style.display='none'; $('#dy-end').style.display='block';
   $('#dyFinal').textContent=dy.score;
   $('#dyEmoji').textContent=dy.right/dy.qs.length>=.9?'🏆':dy.right/dy.qs.length>=.7?'🎉':dy.right/dy.qs.length>=.5?'👏':'💪';
-  $('#dySub').textContent=AR(dy.right)+' من '+AR(dy.qs.length)+' صح';
+  $('#dySub').textContent=CH.f('{0} من {1} صح', AR(dy.right), AR(dy.qs.length));
   const dur=Math.round((Date.now()-dy.t0)/1000);
   if(!ME||!ME.code||!API_URL){
-    $('#dyPoints').textContent='سجّل بالكود عشان نقطك وسلسلتك تتسجّل';
+    $('#dyPoints').textContent=CH.t('سجّل بالكود عشان نقطك وسلسلتك تتسجّل');
     if(dy.right/dy.qs.length>=.7){ sfx.win(); confetti(100); }
     return;
   }
-  if(dy.done){ $('#dyPoints').textContent='دي جولة تدريب — خلّصت تحدي النهاردة قبل كده.'; return; }
+  if(dy.done){ $('#dyPoints').textContent=CH.t('دي جولة تدريب — خلّصت تحدي النهاردة قبل كده.'); return; }
   const body={action:'dailySubmit',code:ME.code,grade:dy.grade,date:dy.date,answers:dy.answers,durationSec:dur};
   if(ROUND_REWARD) body.rewardUsed=ROUND_REWARD;
   const used=ROUND_REWARD; ROUND_REWARD=null;
   const prevLevel=ME.level;
   postApi(body).then(function(d){
     if(!d||!d.ok) throw new Error('bad');
-    $('#dyPoints').textContent='نقاطك: '+AR(d.points)+' نقطة · السلسلة: 🔥 '+AR(d.streak)+' يوم';
+    $('#dyPoints').textContent=CH.t('نقاطك: ')+AR(d.points)+CH.t(' نقطة · السلسلة: 🔥 ')+AR(d.streak)+CH.t(' يوم');
     bumpPoints(d.points,{streak:d.streak,level:d.level,levelName:d.levelName});
     showBadges(d.badges,'dyBadges');
-    if(d.right!=null) $('#dySub').textContent=AR(d.right)+' من '+AR(d.total)+' صح';
-    LAST_CERT_ACH=(prevLevel!=null&&d.level!=null&&d.level>prevLevel)?('أكمل تحدي اليوم ووصل لمستوى '+(d.levelName||'جديد')):'أكمل تحدي اليوم';
+    if(d.right!=null) $('#dySub').textContent=CH.f('{0} من {1} صح', AR(d.right), AR(d.total));
+    LAST_CERT_ACH=(prevLevel!=null&&d.level!=null&&d.level>prevLevel)?(CH.t('أكمل تحدي اليوم ووصل لمستوى ')+(d.levelName||CH.t('جديد'))):CH.t('أكمل تحدي اليوم');
     $('#dyCert').style.display='block';
     if(d.streak||(d.badges&&d.badges.length)){ sfx.win(); confetti(120); }
     refreshMe();
-  }).catch(function(){ $('#dyPoints').textContent='النتيجة متحفظتش — جرّب تاني بعد شوية.'; });
+  }).catch(function(){ $('#dyPoints').textContent=CH.t('النتيجة متحفظتش — جرّب تاني بعد شوية.'); });
 }
 $('#dyCert').onclick=()=>{ openCert('أكمل تحدي اليوم'); };
 $('#dyAgain').onclick=()=>{ sfx.click(); openDaily(); };
@@ -1456,7 +1630,7 @@ $('#spStart').onclick=()=>{
   // الطالب المسجّل بيلعب جولة السرعة من صفه بس مهما كان مختار في القايمة
   const g=(ME&&ME.grade&&BANK[ME.grade])?ME.grade:($('#spGrade').value||GRADE), cat=$('#spCat').value;
   let pool=shuffle(poolFor(g,cat,'all'));
-  if(!pool.length){ showToast('مفيش أسئلة في الاختيار ده. غيّر القسم.'); return; }
+  if(!pool.length){ showToast(CH.t('مفيش أسئلة في الاختيار ده. غيّر القسم.')); return; }
   if(hasReward('easy')){ const ez=pool.filter(function(q){ return difficulty(q)==='easy'; }); if(ez.length>=5){ pool=ez; ROUND_REWARD='easy'; } }
   if(!ROUND_REWARD&&hasReward('double')) ROUND_REWARD='double';
   const qs=pool.slice(0,10);
@@ -1477,8 +1651,8 @@ function startSpTimer(){
 }
 function spLoad(){
   const q=sp.qs[sp.i]; sp.q=q; sp.locked=false; sp.qStart=performance.now();
-  $('#spQn').textContent='سؤال '+AR(sp.i+1)+' / '+AR(sp.qs.length);
-  $('#spScore').textContent=sp.score+' نقطة';
+  $('#spQn').textContent=CH.f('سؤال {0} / {1}', AR(sp.i+1), AR(sp.qs.length));
+  $('#spScore').textContent=sp.score+CH.t(' نقطة');
   $('#spSkip').style.display=(hasReward('skip')&&!sp.skipUsed)?'block':'none';
   $('#spQ').textContent=q.q;
   const box=$('#spOpts'); box.innerHTML='';
@@ -1498,8 +1672,8 @@ function spAnswer(i){
   sp.answers.push({i:bankIdx,c:i,t:Math.round(t*10)/10});
   $$('.opt',box).forEach(function(o,j){ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
   if(i===q.a){ const pts=10+speedBonus(t); sp.score+=pts; sp.right++; sfx.correct(); floatText('+'+pts,'var(--green)'); }
-  else { sfx.wrong(); floatText(i===-1?'الوقت خلص ⏰':'غلط','var(--red)'); }
-  $('#spScore').textContent=sp.score+' نقطة';
+  else { sfx.wrong(); floatText(i===-1?CH.t('الوقت خلص ⏰'):CH.t('غلط'),'var(--red)'); }
+  $('#spScore').textContent=sp.score+CH.t(' نقطة');
   setTimeout(function(){ if(!sp) return; sp.i++; if(sp.i>=sp.qs.length) spFinish(false); else spLoad(); },700);
 }
 function spFinish(timedOut){
@@ -1510,11 +1684,11 @@ function spFinish(timedOut){
   $('#sp-play').style.display='none'; $('#sp-end').style.display='block';
   $('#spFinal').textContent=sp.score;
   $('#spEmoji').textContent=timedOut?'⏰':(sp.right/sp.qs.length>=.7?'🏆':'⏱️');
-  $('#spSub').textContent=AR(sp.right)+' من '+AR(sp.qs.length)+' صح'+(timedOut?' · الوقت خلص':'')+' · في '+AR(Math.round((Date.now()-sp.t0)/1000))+' ثانية';
+  $('#spSub').textContent=CH.f('{0} من {1} صح', AR(sp.right), AR(sp.qs.length))+(timedOut?CH.t(' · الوقت خلص'):'')+CH.f(' · في {0} ثانية', AR(Math.round((Date.now()-sp.t0)/1000)));
   const dur=Math.round((Date.now()-sp.t0)/1000);
   const cur=sp; sp=null;
   if(!ME||!ME.code||!API_URL){
-    $('#spPoints').textContent='سجّل بالكود عشان نقطك تتسجّل';
+    $('#spPoints').textContent=CH.t('سجّل بالكود عشان نقطك تتسجّل');
     if(cur.right/cur.qs.length>=.7){ sfx.win(); confetti(100); }
     return;
   }
@@ -1523,11 +1697,11 @@ function spFinish(timedOut){
   ROUND_REWARD=null;
   postApi(body).then(function(d){
     if(!d||!d.ok) throw new Error('bad');
-    $('#spPoints').textContent='نقاطك: '+AR(d.points)+' نقطة';
+    $('#spPoints').textContent=CH.t('نقاطك: ')+AR(d.points)+CH.t(' نقطة');
     bumpPoints(d.points,{level:d.level,levelName:d.levelName});
     showBadges(d.badges,'spBadges');
     refreshMe();
-  }).catch(function(){ $('#spPoints').textContent='النتيجة متحفظتش — جرّب تاني بعد شوية.'; });
+  }).catch(function(){ $('#spPoints').textContent=CH.t('النتيجة متحفظتش — جرّب تاني بعد شوية.'); });
 }
 $('#spAgain').onclick=()=>{ sfx.click(); resetSpeed(); };
 
@@ -1538,14 +1712,14 @@ function loadDuel(){
   resetDuel();
   if(!ME||!ME.code){ $('#du-login').style.display='block'; $('#du-list').style.display='none'; return; }
   $('#du-login').style.display='none'; $('#du-list').style.display='block';
-  const sel=$('#duOpp'); sel.innerHTML='<option value="">بيتحمّل…</option>';
-  if(!API_URL){ sel.innerHTML='<option value="">سجّل بالكود الأول — الخدمة لسه محتاجة تفعيل</option>'; return; }
+  const sel=$('#duOpp'); sel.innerHTML='<option value="">'+CH.t('بيتحمّل…')+'</option>';
+  if(!API_URL){ sel.innerHTML='<option value="">'+CH.t('سجّل بالكود الأول — الخدمة لسه محتاجة تفعيل')+'</option>'; return; }
   jsonp(API_URL+'?action=classmates&code='+encodeURIComponent(ME.code)).then(function(d){
     sel.innerHTML='';
     const list=(d&&d.ok&&d.list)||[];
-    if(!list.length){ const o=document.createElement('option'); o.value=''; o.textContent='مفيش زمايل في نفس الصف'; sel.appendChild(o); return; }
+    if(!list.length){ const o=document.createElement('option'); o.value=''; o.textContent=CH.t('مفيش زمايل في نفس الصف'); sel.appendChild(o); return; }
     list.forEach(function(c){ const o=document.createElement('option'); o.value=c.id; o.textContent=c.name; sel.appendChild(o); });
-  }).catch(function(){ sel.innerHTML='<option value="">مش قادر أجيب الزمايل دلوقتي</option>'; });
+  }).catch(function(){ sel.innerHTML='<option value="">'+CH.t('مش قادر أجيب الزمايل دلوقتي')+'</option>'; });
   jsonp(API_URL+'?action=duelList&code='+encodeURIComponent(ME.code)).then(function(d){
     if(!d||!d.ok) return;
     DUEL_LIST=(d.pending||[]).concat(d.recent||[]);
@@ -1556,49 +1730,49 @@ function renderDuelLists(pending, recent){
   const pb=$('#duPending'); pb.innerHTML='';
   const playable=pending.filter(function(x){ return x.canPlay; });
   const waiting=pending.filter(function(x){ return !x.canPlay; });
-  if(!pending.length){ pb.innerHTML='<div class="small">مفيش تحديات مستنياك دلوقتي.</div>'; }
+  if(!pending.length){ pb.innerHTML='<div class="small">'+CH.t('مفيش تحديات مستنياك دلوقتي.')+'</div>'; }
   playable.forEach(function(x){
     const d2=document.createElement('div'); d2.className='li';
-    d2.innerHTML='<span>'+esc(x.oppName||'خصم')+'</span><span class="small" style="margin-inline-start:6px">بعتلك تحدي</span>';
-    const b=document.createElement('button'); b.className='btn teal'; b.style.cssText='width:auto;min-height:40px;padding:8px 14px;font-size:14px'; b.textContent='العب دلوقتي';
+    d2.innerHTML='<span>'+esc(x.oppName||CH.t('خصم'))+'</span><span class="small" style="margin-inline-start:6px">'+CH.t('بعتلك تحدي')+'</span>';
+    const b=document.createElement('button'); b.className='btn teal'; b.style.cssText='width:auto;min-height:40px;padding:8px 14px;font-size:14px'; b.textContent=CH.t('العب دلوقتي');
     b.onclick=function(){ playPendingDuel(x); };
     d2.appendChild(b); pb.appendChild(d2);
   });
   waiting.forEach(function(x){
     const d2=document.createElement('div'); d2.className='li';
-    d2.innerHTML='<span>'+esc(x.oppName||'خصم')+'</span><span class="small" style="margin-inline-start:6px">مستني الخصم يلعب ⏳</span>';
-    const b=document.createElement('button'); b.className='btn ghost'; b.style.cssText='width:auto;min-height:40px;padding:8px 14px;font-size:14px'; b.textContent='إلغاء';
+    d2.innerHTML='<span>'+esc(x.oppName||CH.t('خصم'))+'</span><span class="small" style="margin-inline-start:6px">'+CH.t('مستني الخصم يلعب ⏳')+'</span>';
+    const b=document.createElement('button'); b.className='btn ghost'; b.style.cssText='width:auto;min-height:40px;padding:8px 14px;font-size:14px'; b.textContent=CH.t('إلغاء');
     b.onclick=function(){ cancelDuel(x.id,b); };
     d2.appendChild(b); pb.appendChild(d2);
   });
   const rb=$('#duRecent'); rb.innerHTML='';
-  if(!recent.length){ rb.innerHTML='<div class="small">لسه مفيش تحديات ثنائية.</div>'; return; }
+  if(!recent.length){ rb.innerHTML='<div class="small">'+CH.t('لسه مفيش تحديات ثنائية.')+'</div>'; return; }
   recent.forEach(function(x){
     const d2=document.createElement('div'); d2.className='li'+(x.winner==='me'?' duelwin':'');
-    const res=x.winner==='me'?'كسبت 🏆':(x.winner==='opp'?'خسرت':'تعادل');
-    d2.innerHTML='<span>'+esc(x.oppName||'خصم')+'</span><span class="small" style="margin-inline-start:6px">'+AR(x.myScore||0)+' - '+AR(x.oppScore||0)+'</span><span class="v">'+res+'</span>';
+    const res=x.winner==='me'?CH.t('كسبت 🏆'):(x.winner==='opp'?CH.t('خسرت'):CH.t('تعادل'));
+    d2.innerHTML='<span>'+esc(x.oppName||CH.t('خصم'))+'</span><span class="small" style="margin-inline-start:6px">'+AR(x.myScore||0)+' - '+AR(x.oppScore||0)+'</span><span class="v">'+res+'</span>';
     rb.appendChild(d2);
   });
 }
 function cancelDuel(id, btn){
-  if(!btn.dataset.armed){ btn.dataset.armed='1'; btn.classList.add('armed'); btn.textContent='اضغط تاني للتأكيد'; setTimeout(function(){ delete btn.dataset.armed; btn.classList.remove('armed'); btn.textContent='إلغاء'; },60000); return; }
-  postApi({action:'duelCancel',code:ME.code,duelId:id}).then(function(d){ if(d&&d.ok){ showToast('التحدي اتلغى'); loadDuel(); } }).catch(function(){ showToast('مقدرتش ألغي التحدي'); });
+  if(!btn.dataset.armed){ btn.dataset.armed='1'; btn.classList.add('armed'); btn.textContent=CH.t('اضغط تاني للتأكيد'); setTimeout(function(){ delete btn.dataset.armed; btn.classList.remove('armed'); btn.textContent=CH.t('إلغاء'); },60000); return; }
+  postApi({action:'duelCancel',code:ME.code,duelId:id}).then(function(d){ if(d&&d.ok){ showToast(CH.t('التحدي اتلغى')); loadDuel(); } }).catch(function(){ showToast(CH.t('مقدرتش ألغي التحدي')); });
 }
 $('#duCreate').onclick=()=>{
-  if(!ME||!ME.code||!API_URL){ showToast('سجّل بالكود الأول'); return; }
+  if(!ME||!ME.code||!API_URL){ showToast(CH.t('سجّل بالكود الأول')); return; }
   const opp=$('#duOpp').value;
-  if(!opp){ showToast('اختار زميل الأول'); return; }
+  if(!opp){ showToast(CH.t('اختار زميل الأول')); return; }
   const btn=$('#duCreate'); btn.disabled=true;
   postApi({action:'duelCreate',code:ME.code,opponentId:opp,grade:ME.grade||GRADE}).then(function(d){
     btn.disabled=false;
     if(!d||!d.ok||!d.duel) throw new Error((d&&d.error)||'bad');
     startDuel(d.duel.id, d.duel.indices, d.duel.oppName||'', d.duel.grade||ME.grade||GRADE);
-  }).catch(function(){ btn.disabled=false; showToast('مقدرتش أبعت التحدي — جرّب تاني'); });
+  }).catch(function(){ btn.disabled=false; showToast(CH.t('مقدرتش أبعت التحدي — جرّب تاني')); });
 };
 function playPendingDuel(x){
   // duelList items are expected to carry the shared question indices (same 10 for both players).
   const idx=x.indices||x.qs||null;
-  if(!idx||!idx.length){ showToast('التحدي ده لسه مجهزش — جرّب تاني بعد شوية'); return; }
+  if(!idx||!idx.length){ showToast(CH.t('التحدي ده لسه مجهزش — جرّب تاني بعد شوية')); return; }
   startDuel(x.id, idx, x.oppName||'', x.grade||ME.grade||GRADE);
 }
 function startDuel(duelId, indices, oppName, grade){
@@ -1606,19 +1780,19 @@ function startDuel(duelId, indices, oppName, grade){
   if(hasReward('easy')) ROUND_REWARD='easy';
   else if(hasReward('double')) ROUND_REWARD='double';
   const qs=indices.map(function(i){ return {bank:i,q:BANK[grade].qs[i]}; }).filter(function(x){ return !!x.q; });
-  if(qs.length<5){ showToast('أسئلة التحدي مش كاملة — جرّب تاني'); return; }
+  if(qs.length<5){ showToast(CH.t('أسئلة التحدي مش كاملة — جرّب تاني')); return; }
   let use=qs;
   if(ROUND_REWARD==='easy'){ const ez=qs.filter(function(x){ return difficulty(x.q)==='easy'; }); if(ez.length>=5) use=ez; else ROUND_REWARD=null; }
   du={duelId:duelId,grade:grade,oppName:oppName,qs:use.slice(0,10),i:0,score:0,right:0,answers:[],skipUsed:false,skipped:0,t0:Date.now()};
   $('#du-list').style.display='none'; $('#du-end').style.display='none'; $('#du-play').style.display='flex';
-  $('#duOppName').textContent='ضد '+oppName;
+  $('#duOppName').textContent=CH.t('ضد ')+oppName;
   $('#duBadges').innerHTML=''; $('#duPoints').textContent=''; $('#duCert').style.display='none';
   duLoad();
 }
 function duLoad(){
   const x=du.qs[du.i]; du.q=x; du.locked=false; du.qStart=performance.now();
-  $('#duQn').textContent='سؤال '+AR(du.i+1)+' / '+AR(du.qs.length);
-  $('#duScore').textContent=du.score+' نقطة';
+  $('#duQn').textContent=CH.f('سؤال {0} / {1}', AR(du.i+1), AR(du.qs.length));
+  $('#duScore').textContent=du.score+CH.t(' نقطة');
   $('#duReward').style.display=(ROUND_REWARD==='double')?'inline-flex':'none';
   $('#duSkip').style.display=(hasReward('skip')&&!du.skipUsed)?'block':'none';
   $('#duQ').textContent=x.q.q;
@@ -1631,7 +1805,7 @@ function duLoad(){
   });
   clearInterval(duTimer);
   let left=20000; const total=20000, t0=performance.now();
-  $('#duBar').style.width='100%'; $('#duNum').textContent='٢٠';
+  $('#duBar').style.width='100%';   $('#duNum').textContent=AR(20);
   duTimer=setInterval(function(){
     left=total-(performance.now()-t0);
     $('#duBar').style.width=Math.max(0,left/total*100)+'%';
@@ -1647,8 +1821,8 @@ function duAnswer(i){
   du.answers.push({i:du.q.bank,c:i,t:Math.round(t*10)/10});
   $$('.opt',box).forEach(function(o,j){ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
   if(i===q.a){ const pts=10+speedBonus(t); du.score+=pts; du.right++; sfx.correct(); floatText('+'+pts,'var(--green)'); }
-  else { sfx.wrong(); floatText(i===-1?'الوقت خلص ⏰':'غلط','var(--red)'); }
-  $('#duScore').textContent=du.score+' نقطة';
+  else { sfx.wrong(); floatText(i===-1?CH.t('الوقت خلص ⏰'):CH.t('غلط'),'var(--red)'); }
+  $('#duScore').textContent=du.score+CH.t(' نقطة');
   setTimeout(function(){ if(!du) return; du.i++; if(du.i>=du.qs.length) duEnd(); else duLoad(); },1100);
 }
 function duEnd(){
@@ -1657,30 +1831,30 @@ function duEnd(){
   $('#du-play').style.display='none'; $('#du-end').style.display='block';
   const dur=Math.round((Date.now()-du.t0)/1000);
   const cur=du;
-  $('#duResult').textContent='استنى الخصم يلعب ⏳';
-  $('#duSub').textContent='جبت '+AR(cur.right)+' من '+AR(cur.qs.length)+' صح · '+AR(cur.score)+' نقطة';
-  if(!ME||!ME.code||!API_URL){ $('#duSub').textContent+=' — سجّل بالكود عشان النتيجة تتسجّل'; return; }
+  $('#duResult').textContent=CH.t('استنى الخصم يلعب ⏳');
+  $('#duSub').textContent=CH.f('جبت {0} من {1} صح · {2} نقطة', AR(cur.right), AR(cur.qs.length), AR(cur.score));
+  if(!ME||!ME.code||!API_URL){ $('#duSub').textContent+=CH.t(' — سجّل بالكود عشان النتيجة تتسجّل'); return; }
   const body={action:'duelSubmit',code:ME.code,duelId:cur.duelId,answers:cur.answers,durationSec:dur};
   if(ROUND_REWARD) body.rewardUsed=ROUND_REWARD;
   ROUND_REWARD=null;
   postApi(body).then(function(d){
     if(!d||!d.ok) throw new Error('bad');
     if(d.status==='done'||d.winner){
-      $('#duResult').textContent=d.winner==='me'?'كسبت التحدي! 🏆':(d.winner==='opp'?'خسرت التحدي':'تعادل!');
+      $('#duResult').textContent=d.winner==='me'?CH.t('كسبت التحدي! 🏆'):(d.winner==='opp'?CH.t('خسرت التحدي'):CH.t('تعادل!'));
       $('#duEmoji').textContent=d.winner==='me'?'🏆':(d.winner==='opp'?'💪':'🤝');
-      $('#duSub').textContent='إنت '+AR(d.myScore)+' — '+esc(cur.oppName)+' '+AR(d.oppScore);
-      if(d.winner==='me'){ confetti(160); sfx.win(); LAST_CERT_ACH='فاز في تحدي ثنائي ضد '+cur.oppName; $('#duCert').style.display='block'; }
+      $('#duSub').textContent=CH.f('إنت {0} — {1} {2}', AR(d.myScore), esc(cur.oppName), AR(d.oppScore));
+      if(d.winner==='me'){ confetti(160); sfx.win(); LAST_CERT_ACH=CH.t('فاز في تحدي ثنائي ضد ')+cur.oppName; $('#duCert').style.display='block'; }
     } else {
-      $('#duResult').textContent='استنى الخصم يلعب ⏳';
-      $('#duSub').textContent='نتيجتك: '+AR(d.myScore)+' نقطة — أول ما '+esc(cur.oppName)+' يلعب هتعرف مين الفايز';
+      $('#duResult').textContent=CH.t('استنى الخصم يلعب ⏳');
+      $('#duSub').textContent=CH.f('نتيجتك: {0} نقطة — أول ما {1} يلعب هتعرف مين الفايز', AR(d.myScore), esc(cur.oppName));
     }
-    if(d.points!=null) $('#duPoints').textContent='نقاطك: '+AR(d.points)+' نقطة';
+    if(d.points!=null) $('#duPoints').textContent=CH.t('نقاطك: ')+AR(d.points)+CH.t(' نقطة');
     bumpPoints(d.points,{level:d.level,levelName:d.levelName});
     showBadges(d.badges,'duBadges');
     refreshMe();
-  }).catch(function(){ $('#duSub').textContent='النتيجة متحفظتش — جرّب تاني بعد شوية.'; });
+  }).catch(function(){ $('#duSub').textContent=CH.t('النتيجة متحفظتش — جرّب تاني بعد شوية.'); });
 }
-$('#duCert').onclick=()=>{ openCert(LAST_CERT_ACH||'فاز في تحدي ثنائي'); };
+$('#duCert').onclick=()=>{ openCert(LAST_CERT_ACH||CH.t('فاز في تحدي ثنائي')); };
 $('#duBack').onclick=()=>{ sfx.click(); loadDuel(); };
 
 /* ================= helpers: difficulty, pools, selectors ================= */
@@ -1702,16 +1876,16 @@ function poolFor(g,cat,diff){
 }
 function fillGrades(sel,cur){
   const el=$(sel); if(!el) return; el.innerHTML='';
-  Object.keys(BANK).forEach(function(g){ const o=document.createElement('option'); o.value=g; o.textContent=BANK[g].name; el.appendChild(o); });
+  Object.keys(BANK).forEach(function(g){ const o=document.createElement('option'); o.value=g; o.textContent=CH.nm(BANK[g].name); el.appendChild(o); });
   el.value=(cur&&BANK[cur])?cur:GRADE;
 }
 function fillCats(gradeSel,catSel){
   const g=$(gradeSel).value, el=$(catSel); if(!el) return;
   const prev=el.value||'all'; el.innerHTML='';
-  const all=document.createElement('option'); all.value='all'; all.textContent='كل الأقسام ('+AR(BANK[g].qs.length)+')'; el.appendChild(all);
+  const all=document.createElement('option'); all.value='all'; all.textContent=CH.f('كل الأقسام ({0})', AR(BANK[g].qs.length)); el.appendChild(all);
   BANK[g].cats.forEach(function(c){
     const n=BANK[g].qs.filter(function(q){return q.k===c.key;}).length;
-    const o=document.createElement('option'); o.value=c.key; o.textContent=c.name+' ('+AR(n)+')'; el.appendChild(o);
+    const o=document.createElement('option'); o.value=c.key; o.textContent=CH.nm(c.name)+' ('+AR(n)+')'; el.appendChild(o);
   });
   el.value=[].some.call(el.options,function(o){return o.value===prev;})?prev:'all';
 }
@@ -1720,6 +1894,7 @@ function fillDiff(gradeSel,catSel,diffSel){
   const prev=el.value||'all'; const pool=poolFor(g,cat,'all');
   el.innerHTML='';
   [['all','كل المستويات'],['easy','سهل'],['mid','متوسط'],['hard','صعب']].forEach(function(p){
+    p[1]=CH.t(p[1]);
     const n=p[0]==='all'?pool.length:pool.filter(function(q){return q.d===p[0];}).length;
     const o=document.createElement('option'); o.value=p[0]; o.textContent=p[1]+' ('+AR(n)+')'; if(!n) o.disabled=true; el.appendChild(o);
   });
@@ -1741,9 +1916,9 @@ function resetTT(){
 function ttStart(){
   const g=$('#ttGrade').value, cat=$('#ttCat').value, diff=$('#ttDiff').value, n=+$('#ttN').value;
   const pool=shuffle(poolFor(g,cat,diff));
-  if(pool.length<4){ showToast('مفيش أسئلة كفاية في الاختيار ده. غيّر القسم أو الصعوبة.'); return; }
+  if(pool.length<4){ showToast(CH.t('مفيش أسئلة كفاية في الاختيار ده. غيّر القسم أو الصعوبة.')); return; }
   const total=Math.min(n*2,pool.length);
-  tt={a:$('#ttA').value.trim()||'فريق أ', b:$('#ttB').value.trim()||'فريق ب', sa:0, sb:0, qs:pool.slice(0,total), i:0, answered:false};
+  tt={a:$('#ttA').value.trim()||CH.t('فريق أ'), b:$('#ttB').value.trim()||CH.t('فريق ب'), sa:0, sb:0, qs:pool.slice(0,total), i:0, answered:false};
   $('#tt-setup').style.display='none'; $('#tt-end').style.display='none'; $('#tt-play').style.display='flex';
   $('#back').style.display='grid';
   ttLoad();
@@ -1757,10 +1932,10 @@ function ttLoad(){
     d.innerHTML='<div class="nm">'+esc(x[0])+'</div><div class="sc">'+AR(x[1])+'</div>';
     board.appendChild(d);
   });
-  $('#ttQn').textContent='سؤال '+AR(tt.i+1)+' / '+AR(tt.qs.length);
+  $('#ttQn').textContent=CH.f('سؤال {0} / {1}', AR(tt.i+1), AR(tt.qs.length));
   const c=CATS.find(function(c){return c.key===q.k;});
-  $('#ttCat2').textContent=c?c.name:'—';
-  $('#ttTurn').textContent='دور '+(turn===0?tt.a:tt.b);
+  $('#ttCat2').textContent=c?CH.nm(c.name):'—';
+  $('#ttTurn').textContent=CH.t('دور ')+(turn===0?tt.a:tt.b);
   $('#ttQ').textContent=q.q;
   const box=$('#ttOpts'); box.innerHTML='';
   q.o.forEach(function(txt,i){
@@ -1775,12 +1950,12 @@ function ttAnswer(i){
   if(!tt||tt.answered) return; tt.answered=true;
   const q=tt.qs[tt.i], turn=tt.i%2;
   $$('#ttOpts .opt').forEach(function(o,j){ if(j===q.a) o.classList.add('right'); else if(j===i) o.classList.add('wrong'); else o.classList.add('dim'); });
-  if(i===q.a){ if(turn===0) tt.sa+=10; else tt.sb+=10; sfx.correct(); floatText('+١٠','var(--green)'); }
-  else { sfx.wrong(); floatText('غلط','var(--red)'); }
+  if(i===q.a){ if(turn===0) tt.sa+=10; else tt.sb+=10; sfx.correct(); floatText(CH.t('+١٠'),'var(--green)'); }
+  else { sfx.wrong(); floatText(CH.t('غلط'),'var(--red)'); }
   const cards=$$('#ttBoard .team');
   if(cards[0]) cards[0].querySelector('.sc').textContent=AR(tt.sa);
   if(cards[1]) cards[1].querySelector('.sc').textContent=AR(tt.sb);
-  $('#ttNext').textContent=(tt.i+1>=tt.qs.length)?'شوف النتيجة':'السؤال اللي بعده';
+  $('#ttNext').textContent=(tt.i+1>=tt.qs.length)?CH.t('شوف النتيجة'):CH.t('السؤال اللي بعده');
   $('#ttNextWrap').style.display='block';
 }
 $('#ttNext').onclick=function(){
@@ -1792,7 +1967,7 @@ $('#ttNext').onclick=function(){
 function ttEnd(){
   $('#tt-play').style.display='none'; $('#tt-end').style.display='block';
   const win=tt.sa===tt.sb?null:(tt.sa>tt.sb?tt.a:tt.b);
-  $('#ttWinner').textContent=win?(win+' كسب'):'تعادل';
+  $('#ttWinner').textContent=win?(win+CH.t(' كسب')):CH.t('تعادل');
   $('#ttWinnerSub').textContent=tt.a+' '+AR(tt.sa)+' · '+tt.b+' '+AR(tt.sb);
   const box=$('#ttFinal'); box.innerHTML='';
   [[tt.a,tt.sa],[tt.b,tt.sb]].forEach(function(x){
@@ -1821,18 +1996,18 @@ function jsonp(url){
 const MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function fmtWeek(w){
   const s=String(w); if(s.length!==8) return '';
-  return AR(+s.slice(6,8))+' '+MO[+s.slice(4,6)-1];
+  return AR(+s.slice(6,8))+' '+(CH.isEn()?CH.MO_EN[+s.slice(4,6)-1]:MO[+s.slice(4,6)-1]);
 }
 function loadBoard(){
   const g=$('#bdGrade').value||GRADE, list=$('#bdList');
-  list.innerHTML='<div class="small">بيتحمّل…</div>';
+  list.innerHTML='<div class="small">'+CH.t('بيتحمّل…')+'</div>';
   $('#bdWeek').textContent=''; $('#bdNote').textContent='';
-  if(!API_URL){ list.innerHTML='<div class="small">لوحة الصدارة محتاجة تفعيل.</div>'; return; }
+  if(!API_URL){ list.innerHTML='<div class="small">'+CH.t('لوحة الصدارة محتاجة تفعيل.')+'</div>'; return; }
   jsonp(API_URL+'?action=board&grade='+encodeURIComponent(g)).then(function(d){
     if(!d||!d.ok||!d.board) throw new Error('bad');
     const b=d.board;
-    $('#bdWeek').textContent='أسبوع السبت '+fmtWeek(b.week);
-    if(!b.top.length){ list.innerHTML='<div class="small">لسه محدش لعب في الأسبوع ده. خلي الطلبة يلعبوا تحدي الأونلاين.</div>'; return; }
+    $('#bdWeek').textContent=CH.t('أسبوع السبت ')+fmtWeek(b.week);
+    if(!b.top.length){ list.innerHTML='<div class="small">'+CH.t('لسه محدش لعب في الأسبوع ده. خلي الطلبة يلعبوا تحدي الأونلاين.')+'</div>'; return; }
     list.innerHTML='';
     b.top.forEach(function(r,i){
       const d2=document.createElement('div'); d2.className='li';
@@ -1841,9 +2016,9 @@ function loadBoard(){
         '<span class="v">'+AR(r.score)+'</span>';
       list.appendChild(d2);
     });
-    $('#bdNote').textContent='أحسن نتيجة لكل طالب في الأسبوع ده · '+AR(b.total)+' طالب';
+    $('#bdNote').textContent=CH.f('أحسن نتيجة لكل طالب في الأسبوع ده · {0} طالب', AR(b.total));
   }).catch(function(){
-    list.innerHTML='<div class="small">لوحة الصدارة مش متاحة دلوقتي. جرّب تاني بعد شوية.</div>';
+    list.innerHTML='<div class="small">'+CH.t('لوحة الصدارة مش متاحة دلوقتي. جرّب تاني بعد شوية.')+'</div>';
   });
   loadHeroes(g);
 }
@@ -1863,7 +2038,7 @@ function hwMakeLink(){
 }
 $('#hwMake').onclick=function(){ sfx.click(); hwMakeLink(); };
 $('#hwCopy').onclick=async function(){
-  try{ await navigator.clipboard.writeText($('#hwLink').value); $('#hwCopy').textContent='اتنسخ ✓'; }
+  try{ await navigator.clipboard.writeText($('#hwLink').value); $('#hwCopy').textContent=CH.t('اتنسخ ✓'); }
   catch(e){ $('#hwLink').select(); }
 };
 $('#hwWa').onclick=function(){
@@ -1873,11 +2048,11 @@ $('#hwWa').onclick=function(){
 $('#hwRes').onclick=function(){
   if(!HW){ return; }
   const box=$('#hwResBox');
-  box.innerHTML='<div class="small">بيتحمّل…</div>';
+  box.innerHTML='<div class="small">'+CH.t('بيتحمّل…')+'</div>';
   jsonp(API_URL+'?action=hw&id='+encodeURIComponent(HW.id)).then(function(d){
     if(!d||!d.ok||!d.hw) throw new Error('bad');
     const rows=d.hw.rows||[];
-    if(!rows.length){ box.innerHTML='<div class="small">لسه محدش حل الواجب ده.</div>'; return; }
+    if(!rows.length){ box.innerHTML='<div class="small">'+CH.t('لسه محدش حل الواجب ده.')+'</div>'; return; }
     const best={}, plays={};
     rows.forEach(function(r){
       const k=r.name||'—';
@@ -1890,12 +2065,12 @@ $('#hwRes').onclick=function(){
     list.forEach(function(r,i){
       const d2=document.createElement('div'); d2.className='li';
       d2.innerHTML='<span class="n">'+AR(i+1)+'</span><span>'+esc(r.name)+'</span>'+
-        (r.plays>1?'<span class="small" style="margin-inline-start:6px">'+AR(r.plays)+' محاولات</span>':'')+
+        (r.plays>1?'<span class="small" style="margin-inline-start:6px">'+AR(r.plays)+CH.t(' محاولات</span>'):'')+
         '<span class="small" style="margin-inline-start:6px">'+AR(r.right)+'/'+AR(r.total)+'</span>'+
         '<span class="v">'+AR(r.score)+'</span>';
       box.appendChild(d2);
     });
-  }).catch(function(){ box.innerHTML='<div class="small">مش قادر أجيب النتايج دلوقتي.</div>'; });
+  }).catch(function(){ box.innerHTML='<div class="small">'+CH.t('مش قادر أجيب النتايج دلوقتي.')+'</div>'; });
 };
 function initHw(){
   const p=new URLSearchParams(location.search);
@@ -1911,12 +2086,12 @@ function initHw(){
   const gg=g&&BANK[g]?g:$('#onGrade').value;
   const catName=$('#onCat').selectedOptions[0]?$('#onCat').selectedOptions[0].textContent:'';
   $('#hwBanner').style.display='block';
-  $('#hwBanner').textContent='تحدي البيت من مستر طارق داود · '+BANK[gg].name+' · '+catName;
+  $('#hwBanner').textContent=CH.t('تحدي البيت من مستر طارق داود · ')+CH.nm(BANK[gg].name)+' · '+catName;
   go('online');
 }
 
 (function(){
-  const box=$('#grades'); Object.keys(BANK).forEach(g=>{ const b=document.createElement('button'); b.className='gbtn'; b.dataset.g=g; b.textContent=BANK[g].name; b.onclick=()=>{sfx.click();selectGrade(g);}; box.appendChild(b); });
+  const box=$('#grades'); Object.keys(BANK).forEach(g=>{ const b=document.createElement('button'); b.className='gbtn'; b.dataset.g=g; b.textContent=CH.nm(BANK[g].name); b.onclick=()=>{sfx.click();selectGrade(g);}; box.appendChild(b); });
   let g=null; try{g=localStorage.getItem('hasti_ch_grade');}catch(e){}
   const q=new URLSearchParams(location.search).get('g'); if(q&&BANK[q]) g=q;
   selectGrade(BANK[g]?g:'G8');
@@ -1933,8 +2108,30 @@ function initHw(){
   const savedCode=getCode();
   if(savedCode) doLogin(savedCode,true);
   initHw();
+
+/* ---------- إعادة الرسم عند تبديل اللغة ---------- */
+window.addEventListener('mtp-lang', function(){
+  if (window.__mtpApplyLang) window.__mtpApplyLang();
+  try {
+    if (GRADE) selectGrade(GRADE);
+    renderProfile();
+    renderHist();
+    ['sc','tt','on','hw'].forEach(function(p){
+      var gs = $('#' + p + 'Grade'); if (!gs) return;
+      var g = gs.value, c = $('#' + p + 'Cat') ? $('#' + p + 'Cat').value : null;
+      fillGrades('#' + p + 'Grade', g);
+      fillCats('#' + p + 'Grade', '#' + p + 'Cat');
+      var df = $('#' + p + 'Diff'); if (df) fillDiff('#' + p + 'Grade', '#' + p + 'Cat', '#' + p + 'Diff');
+    });
+    var spg = $('#spGrade'); if (spg) { var sg = spg.value; fillGrades('#spGrade', sg); fillCats('#spGrade', '#spCat'); }
+    var bdg = $('#bdGrade'); if (bdg) fillGrades('#bdGrade', bdg.value);
+    if (view === 'board') loadBoard();
+    drawWheel(rot);
+  } catch (e) {}
+});
+
 })();
 </script>
-<script src="/ui.js?v=3" defer></script>
+<script src="/ui.js?v=6" defer></script>
 </body>
   </html>
