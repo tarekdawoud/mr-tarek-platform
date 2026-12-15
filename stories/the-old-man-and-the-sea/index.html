@@ -75,12 +75,12 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
 
 <script>
 var EPS=[
-  {n:1,ar:'٨٤ يوم من غير سمكة',en:'Eighty-four Days Without a Fish',src:'ep1.mp4',dur:'٣:٣٨'},
-  {n:2,ar:'فجر اليوم ٨٥',en:'The Dawn of Day Eighty-five',src:'ep2.mp4',dur:'٣:٠٤'},
-  {n:3,ar:'شدّة على الخيط',en:'A Strain on the Line',src:'ep3.mp4',dur:'٣:٠٥'},
-  {n:4,ar:'مين هيمسك؟',en:'Who Holds the Line?',src:'ep4.mp4',dur:'٣:١٩'},
-  {n:5,ar:'المارلين يطلع للسطح',en:'The Marlin Rises to the Surface',src:'ep5.mp4',dur:'٣:٢١'},
-  {n:6,ar:'القروش على أثر المارلين',en:'The Sharks Follow the Marlin',src:'ep6.mp4',dur:'٣:١٤'}
+  {n:1,ar:'٨٤ يوم من غير سمكة',en:'Eighty-four Days Without a Fish',src:'ep1.mp4',dur:'3:38'},
+  {n:2,ar:'فجر اليوم ٨٥',en:'The Dawn of Day Eighty-five',src:'ep2.mp4',dur:'3:04'},
+  {n:3,ar:'شدّة على الخيط',en:'A Strain on the Line',src:'ep3.mp4',dur:'3:05'},
+  {n:4,ar:'مين هيمسك؟',en:'Who Holds the Line?',src:'ep4.mp4',dur:'3:19'},
+  {n:5,ar:'المارلين يطلع للسطح',en:'The Marlin Rises to the Surface',src:'ep5.mp4',dur:'3:21'},
+  {n:6,ar:'القروش على أثر المارلين',en:'The Sharks Follow the Marlin',src:'ep6.mp4',dur:'3:14'}
 ];
 function ar(n){var d='٠١٢٣٤٥٦٧٨٩',s='';while(n>0){s=d[n%10]+s;n=Math.floor(n/10);}return s||'٠';}
 var v=document.getElementById('v'),nowEl=document.getElementById('now'),box=document.getElementById('eps'),cur=0;
@@ -90,7 +90,7 @@ function show(i,play){
   if(play){var p=v.play();if(p&&p.catch)p.catch(function(){});}
   nowEl.textContent='الحلقة '+ar(e.n)+' — '+e.ar;
   var bs=box.querySelectorAll('.ep');
-  for(var k=0;k<bs.length;k++)bs[k].className='ep'+(k===i?' on':'');
+  for(var k=0;k<bs.length;k++){bs[k].className='ep'+(k===i?' on':'');var lb=bs[k].querySelector('.pl');if(lb)lb.textContent=(k===i?'\u0628\u062a\u0634\u062a\u063a\u0644':'\u0634\u0627\u0647\u062f');}
   if(history.replaceState)history.replaceState(null,'','#ep'+e.n);
 }
 EPS.forEach(function(e,i){
