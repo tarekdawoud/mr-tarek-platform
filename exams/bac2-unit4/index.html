@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>امتحان ٢ بكالوريا — الوحدة ٤ — نموذج ١ | منصة مستر طارق داود</title>
+<title data-en="2nd Baccalaureate Exam — Unit 4 — Model 1 | Mr. Tarek Dawoud Platform">امتحان ٢ بكالوريا — الوحدة ٤ — نموذج ١ | منصة مستر طارق داود</title>
 <meta name="theme-color" content="#1d4e89">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,26 +52,26 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
 </style>
 </head><body>
 <header>
-  <h1>امتحان ٢ بكالوريا — الوحدة ٤</h1>
-  <p>نموذج ١ — الوحدة الرابعة: The Power of Choice — تصحيح ذاتي — منصة مستر طارق داود</p>
+  <h1 data-en="2nd Baccalaureate Exam — Unit 4">امتحان ٢ بكالوريا — الوحدة ٤</h1>
+  <p data-en="Model 1 — Unit 4: The Power of Choice — self-graded — Mr. Tarek Dawoud Platform">نموذج ١ — الوحدة الرابعة: The Power of Choice — تصحيح ذاتي — منصة مستر طارق داود</p>
 </header>
 <main>
 
   <!-- ======= الدخول ======= -->
   <section id="loginView">
-    <h2 class="sec">دخول الامتحان</h2>
+    <h2 class="sec" data-en="Enter the Exam">دخول الامتحان</h2>
     <div class="card">
-      <p style="text-align:center;margin:0 0 4px">اكتب كود الدخول الخاص بك (٨ أرقام)</p>
+      <p style="text-align:center;margin:0 0 4px" data-en="Enter your login code (8 digits)">اكتب كود الدخول الخاص بك (٨ أرقام)</p>
       <input class="code" id="codeInp" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••••••">
-      <button class="btn" id="startBtn">ابدأ الامتحان</button>
+      <button class="btn" id="startBtn" data-en="Start the Exam">ابدأ الامتحان</button>
       <div class="msg" id="loginMsg"></div>
       <div class="rules">
-        <b>الزمن:</b> ٦٠ دقيقة (ساعة) — يبدأ العدّاد فور الدخول.<br>
-        <b>الدرجة:</b> ٢٥ درجة — تصحيح آلي فوري بالكامل (اختيار من متعدد).<br>
-        <b>محاولة واحدة فقط</b> لكل طالب — لا يمكن إعادة الامتحان.<br>
-        <b>سؤال واحد على الشاشة</b> ومن غير رجوع للأسئلة السابقة.<br>
-        <b>الخروج من الصفحة أو تبديل التطبيق</b> يُحسب — بعد ٥ مرات يُسلَّم الامتحان تلقائيا.<br>
-        <b>الإجابات النموذجية لا تظهر</b> إلا بعد إغلاق الامتحان.
+        <b data-en="Time:">الزمن:</b> <span data-en="60 minutes (one hour) — the timer starts as soon as you enter.">٦٠ دقيقة (ساعة) — يبدأ العدّاد فور الدخول.</span><br>
+        <b data-en="Score:">الدرجة:</b> <span data-en="25 marks — fully automatic instant grading (multiple choice).">٢٥ درجة — تصحيح آلي فوري بالكامل (اختيار من متعدد).</span><br>
+        <b data-en="Only one attempt">محاولة واحدة فقط</b> <span data-en="per student — you cannot retake the exam.">لكل طالب — لا يمكن إعادة الامتحان.</span><br>
+        <b data-en="One question per screen">سؤال واحد على الشاشة</b> <span data-en="with no going back to previous questions.">ومن غير رجوع للأسئلة السابقة.</span><br>
+        <b data-en="Leaving the page or switching apps">الخروج من الصفحة أو تبديل التطبيق</b> <span data-en="counts — after 5 times the exam is submitted automatically.">يُحسب — بعد ٥ مرات يُسلَّم الامتحان تلقائيا.</span><br>
+        <b data-en="Model answers are not shown">الإجابات النموذجية لا تظهر</b> <span data-en="until the exam is closed.">إلا بعد إغلاق الامتحان.</span>
       </div>
     </div>
   </section>
@@ -83,18 +83,18 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
     <h2 class="sec" id="secTitle"></h2>
     <div class="card" id="qBox"></div>
     <button class="btn" id="nextBtn">التالي ←</button>
-    <p class="note">لا تغلق الصفحة ولا تخرج من التطبيق أثناء الامتحان — إجاباتك تُحفظ عند التسليم فقط.</p>
+    <p class="note" data-en="Do not close the page or leave the app during the exam — your answers are saved only on submit.">لا تغلق الصفحة ولا تخرج من التطبيق أثناء الامتحان — إجاباتك تُحفظ عند التسليم فقط.</p>
   </section>
 
   <!-- ======= النتيجة ======= -->
   <section id="resultView" class="hide">
-    <h2 class="sec">تم تسليم الامتحان</h2>
+    <h2 class="sec" data-en="Exam Submitted">تم تسليم الامتحان</h2>
     <div class="card">
-      <div class="score"><span id="scoreNum">–</span><small>من ٢٥</small></div>
+      <div class="score"><span id="scoreNum">–</span><small data-en="out of 25">من ٢٥</small></div>
       <div class="msg ok" id="resMsg"></div>
       <table class="res" id="resTable"></table>
-      <p class="note">باقي ٥ درجات (الكتابة) بانتظار تصحيح المعلم، وتُضاف لدرجتك بعد التصحيح.<br>الإجابات النموذجية لا تظهر قبل إغلاق الامتحان لجميع الطلاب.</p>
-      <a class="btn ghost" href="/" style="text-align:center;text-decoration:none;display:block">رجوع للمنصة</a>
+      <p class="note"><span data-en="The remaining 5 marks (writing) are waiting for the teacher's grading and will be added to your score after correction.">باقي ٥ درجات (الكتابة) بانتظار تصحيح المعلم، وتُضاف لدرجتك بعد التصحيح.</span><br><span data-en="Model answers are not shown until the exam is closed for all students.">الإجابات النموذجية لا تظهر قبل إغلاق الامتحان لجميع الطلاب.</span></p>
+      <a class="btn ghost" href="/" style="text-align:center;text-decoration:none;display:block" data-en="Back to Platform">رجوع للمنصة</a>
     </div>
   </section>
 
@@ -113,7 +113,10 @@ var S = { token: null, name: '', sections: [], i: 0, answers: {}, switches: 0,
           endAt: 0, timerInt: null, submitted: false, startedAt: 0 };
 
 function $(id){ return document.getElementById(id); }
-function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function ar(n){ if (mtpEn()) return String(n); return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+/* ---------- الترجمة (English toggle) ---------- */
+function mtpEn(){ try { return localStorage.getItem('mtp_lang') === 'en'; } catch(e){ return false; } }
+function L(a, b){ return mtpEn() ? b : a; }
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function say(id, t, cls){ var el = $(id); el.textContent = t; el.className = 'msg ' + (cls || ''); }
 
@@ -128,14 +131,14 @@ function apiPost(obj){
 /* ---------- الدخول وبدء الامتحان ---------- */
 $('startBtn').onclick = function(){
   var code = $('codeInp').value.replace(/\s/g, '');
-  if (code.length < 4) { say('loginMsg', 'اكتب الكود كاملا', 'err'); return; }
-  if (API_URL.indexOf('PASTE_EXEC_URL') >= 0) { say('loginMsg', 'صفحة الامتحان لم تُربط بعد — راجع المعلم', 'err'); return; }
-  say('loginMsg', 'جارٍ التحقق من الكود...', '');
+  if (code.length < 4) { say('loginMsg', L('اكتب الكود كاملا', 'Enter the full code'), 'err'); return; }
+  if (API_URL.indexOf('PASTE_EXEC_URL') >= 0) { say('loginMsg', L('صفحة الامتحان لم تُربط بعد — راجع المعلم', 'This exam page is not linked yet — ask your teacher'), 'err'); return; }
+  say('loginMsg', L('جارٍ التحقق من الكود...', 'Checking your code...'), '');
   $('startBtn').disabled = true;
   var dev = JSON.stringify({ua: navigator.userAgent, platform: navigator.platform || '', screen: (screen.width + 'x' + screen.height), lang: navigator.language || '', tz: -new Date().getTimezoneOffset()/60});
   apiGet('action=start&code=' + encodeURIComponent(code) + '&device=' + encodeURIComponent(dev)).then(function(d){
     $('startBtn').disabled = false;
-    if (!d || d.ok === false) { say('loginMsg', (d && d.error) || 'حصل خطأ، جرّب تاني', 'err'); return; }
+    if (!d || d.ok === false) { say('loginMsg', (d && d.error) || L('حصل خطأ، جرّب تاني', 'Something went wrong, try again'), 'err'); return; }
     S.token = d.token; S.name = d.name || '';
     S.sections = d.sections || [];
     S.timeLimit = d.timeLimitMin || TIME_LIMIT_MIN;
@@ -150,7 +153,7 @@ $('startBtn').onclick = function(){
     armAntiCheat();
   }).catch(function(){
     $('startBtn').disabled = false;
-    say('loginMsg', 'مشكلة في النت، جرّب تاني', 'err');
+    say('loginMsg', L('مشكلة في النت، جرّب تاني', 'Connection problem, try again'), 'err');
   });
 };
 $('codeInp').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('startBtn').click(); });
@@ -187,18 +190,18 @@ function onSwitch(){
   var w = $('switchWarn');
   w.classList.remove('hide');
   if (S.switches >= S.maxSwitches) {
-    w.textContent = 'تم تجاوز عدد مرات الخروج المسموح — يُسلَّم الامتحان الآن.';
+    w.textContent = L('تم تجاوز عدد مرات الخروج المسموح — يُسلَّم الامتحان الآن.', 'You exceeded the allowed number of exits — the exam will be submitted now.');
     setTimeout(function(){ submitExam(true); }, 800);
   } else {
-    w.textContent = 'تنبيه: خرجت من صفحة الامتحان (' + ar(S.switches) + ' من ' + ar(S.maxSwitches) + ') — تكرار الخروج يسلّم الامتحان تلقائيا.';
+    w.textContent = L('تنبيه: خرجت من صفحة الامتحان (' + ar(S.switches) + ' من ' + ar(S.maxSwitches) + ') — تكرار الخروج يسلّم الامتحان تلقائيا.', 'Warning: you left the exam page (' + S.switches + ' of ' + S.maxSwitches + ') — leaving again will submit the exam automatically.');
   }
 }
 
 /* ---------- عرض الأسئلة (سؤال واحد على الشاشة) ---------- */
 function renderSection(){
   var sec = S.sections[S.i];
-  $('progLbl').textContent = 'سؤال ' + ar(S.i + 1) + ' من ' + ar(S.sections.length);
-  $('secTitle').textContent = 'السؤال ' + (sec.n ? ar(sec.n) : ar(S.i + 1)) + ' — ' + sec.title + '  (' + ar(sec.marks) + ' درجات)';
+  $('progLbl').textContent = L('سؤال ' + ar(S.i + 1) + ' من ' + ar(S.sections.length), 'Question ' + (S.i + 1) + ' of ' + S.sections.length);
+  $('secTitle').textContent = L('السؤال ' + (sec.n ? ar(sec.n) : ar(S.i + 1)) + ' — ' + sec.title + '  (' + ar(sec.marks) + ' درجات)', 'Question ' + (sec.n ? sec.n : S.i + 1) + ' — ' + sec.title + '  (' + sec.marks + ' marks)');
   var h = '';
   if (sec.intro) h += '<p style="margin-top:0;line-height:1.8">' + esc(sec.intro) + '</p>';
   if (sec.passage) h += '<div class="passage">' + esc(sec.passage) + '</div>';
@@ -210,7 +213,7 @@ function renderSection(){
       h += '<div><b>' + esc(ln.sp) + ':</b> ';
       if (ln.gap) {
         h += esc(ln.after).replace('(1)', '').replace('(2)', '').replace('(3)', '').replace('(4)', '');
-        h += ' <input class="txt" data-item="' + ln.gap + '" dir="ltr" placeholder="اكتب سؤالك هنا" value="' + esc(S.answers[ln.gap] || '') + '">';
+        h += ' <input class="txt" data-item="' + ln.gap + '" dir="ltr" placeholder="اكتب سؤالك هنا" data-en-ph="Write your question here" value="' + esc(S.answers[ln.gap] || '') + '">';
       } else {
         h += esc(ln.text);
       }
@@ -223,9 +226,10 @@ function renderSection(){
     h += renderItem(sec, it);
   });
   $('qBox').innerHTML = h;
-  $('nextBtn').textContent = (S.i === S.sections.length - 1) ? 'تسلّم الامتحان ✓' : 'التالي ←';
+  $('nextBtn').textContent = (S.i === S.sections.length - 1) ? L('تسلّم الامتحان ✓', 'Submit the Exam ✓') : L('التالي ←', 'Next →');
   $('nextBtn').style.background = '';
   bindItems(sec);
+  if (window.__mtpApplyLang) window.__mtpApplyLang();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function renderItem(sec, it){
@@ -240,11 +244,11 @@ function renderItem(sec, it){
       h += '<button type="button" class="opt' + sel + '" data-item="' + it.id + '" data-val="' + esc(o.text) + '"><span class="k">' + letters[k] + ')</span> ' + esc(o.text) + '</button>';
     });
   } else if (it.kind === 'text') {
-    h += '<textarea class="txt" data-item="' + it.id + '" dir="' + (it.dir === 'ar' ? 'rtl' : 'ltr') + '" placeholder="اكتب إجابتك هنا">' + esc(S.answers[it.id] || '') + '</textarea>';
+    h += '<textarea class="txt" data-item="' + it.id + '" dir="' + (it.dir === 'ar' ? 'rtl' : 'ltr') + '" placeholder="اكتب إجابتك هنا" data-en-ph="Write your answer here">' + esc(S.answers[it.id] || '') + '</textarea>';
   } else if (sec.type === 'correct') {
-    h += '<input class="txt" data-item="' + it.id + '" dir="ltr" placeholder="اكتب الكلمة الصحيحة" value="' + esc(S.answers[it.id] || '') + '">';
+    h += '<input class="txt" data-item="' + it.id + '" dir="ltr" placeholder="اكتب الكلمة الصحيحة" data-en-ph="Write the correct word" value="' + esc(S.answers[it.id] || '') + '">';
   } else {
-    h += '<input class="txt" data-item="' + it.id + '" dir="ltr" placeholder="اكتب إجابتك هنا" value="' + esc(S.answers[it.id] || '') + '">';
+    h += '<input class="txt" data-item="' + it.id + '" dir="ltr" placeholder="اكتب إجابتك هنا" data-en-ph="Write your answer here" value="' + esc(S.answers[it.id] || '') + '">';
   }
   h += '</div>';
   return h;
@@ -282,10 +286,10 @@ $('nextBtn').onclick = function(){
   if (!submitArmedAt || (now - submitArmedAt) > SUBMIT_ARM_MS) {
     submitArmedAt = now;
     var b = $('nextBtn');
-    b.textContent = 'اضغط تاني للتأكيد ✓';
+    b.textContent = L('اضغط تاني للتأكيد ✓', 'Tap again to confirm ✓');
     b.style.background = '#b91c1c';
     var w = $('switchWarn');
-    w.textContent = 'متأكد إنك عايز تسلّم؟ مش هتقدر ترجع تعدّل بعد التسليم — اضغط زرار التسليم تاني للتأكيد.';
+    w.textContent = L('متأكد إنك عايز تسلّم؟ مش هتقدر ترجع تعدّل بعد التسليم — اضغط زرار التسليم تاني للتأكيد.', 'Are you sure you want to submit? You will not be able to edit after submitting — tap the submit button again to confirm.');
     w.classList.remove('hide');
     return;
   }
@@ -301,7 +305,7 @@ function submitExam(auto){
   if (S.timerInt) clearInterval(S.timerInt);
   var btn = $('nextBtn');
   btn.disabled = true;
-  btn.textContent = 'جارٍ التسليم...';
+  btn.textContent = L('جارٍ التسليم...', 'Submitting...');
   var durationSec = Math.round((Date.now() - S.startedAt) / 1000);
   apiPost({ action: 'submit', token: S.token, answers: S.answers, switches: S.switches, durationSec: durationSec })
     .then(function(d){
@@ -310,19 +314,20 @@ function submitExam(auto){
       $('examView').classList.add('hide');
       $('resultView').classList.remove('hide');
       $('scoreNum').textContent = '؟';
-      say('resMsg', 'تم استلام إجاباتك لكن تعذّر عرض الدرجة الآن — راجع المعلم.', 'err');
+      say('resMsg', L('تم استلام إجاباتك لكن تعذّر عرض الدرجة الآن — راجع المعلم.', 'Your answers were received but your score could not be shown now — ask your teacher.'), 'err');
     });
 }
 function showResult(d, auto){
+  S._lastRes = { d: d, auto: auto };
   $('examView').classList.add('hide');
   $('resultView').classList.remove('hide');
   if (!d || d.ok === false) {
     $('scoreNum').textContent = '؟';
-    say('resMsg', (d && d.error) || 'حصل خطأ أثناء التسليم — راجع المعلم.', 'err');
+    say('resMsg', (d && d.error) || L('حصل خطأ أثناء التسليم — راجع المعلم.', 'An error happened during submission — ask your teacher.'), 'err');
     return;
   }
   $('scoreNum').textContent = ar(d.autoScore) + ' / ' + ar(d.autoMax);
-  say('resMsg', (auto ? 'انتهى الوقت وتم تسليم الامتحان تلقائيا. ' : '') + (d.message || ''), 'ok');
+  say('resMsg', (auto ? L('انتهى الوقت وتم تسليم الامتحان تلقائيا. ', 'Time is up and the exam was submitted automatically. ') : '') + (d.message || ''), 'ok');
   var rows = '';
   if (d.perSection) {
     Object.keys(d.perSection).forEach(function(k){
@@ -334,5 +339,12 @@ function showResult(d, auto){
   }
   $('resTable').innerHTML = rows;
 }
+</script>
+<script src="/ui.js?v=6" defer>/* ---------- إعادة الرسم عند تبديل اللغة ---------- */
+window.addEventListener('mtp-lang', function(){
+  if (window.__mtpApplyLang) window.__mtpApplyLang();
+  if (!$('examView').classList.contains('hide')) { collectCurrent(); renderSection(); }
+  if (!$('resultView').classList.contains('hide') && S._lastRes) showResult(S._lastRes.d, S._lastRes.auto);
+});
 </script>
 </body></html>
