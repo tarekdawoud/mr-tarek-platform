@@ -30,7 +30,8 @@
    var n=all.filter(function(it){return it.st===S.s}).length;
    var a=RV.el("a","c"); a.href="stage.html?s="+encodeURIComponent(S.s);
    a.appendChild(RV.el("h3",null,RV.t(S.s)));
-   a.appendChild(RV.el("small",null,S.grades.length+" "+(RV.isEn()?"grades":"صفوف")+" · "+n+" "+(RV.isEn()?(n===1?"file":"files"):(n===1?"ملف":"ملفات"))));
+   var gl=S.grades.length;
+   a.appendChild(RV.el("small",null,gl+" "+(RV.isEn()?(gl===1?"grade":"grades"):(gl===1?"صف":"صفوف"))+" · "+n+" "+(RV.isEn()?(n===1?"file":"files"):(n===1?"ملف":"ملفات"))));
    stg.appendChild(a);
   });
  }
