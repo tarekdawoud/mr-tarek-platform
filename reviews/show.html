@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عرض في المتصفح | منصة مستر طارق داود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.frame{width:100%;height:80vh;border:0;border-radius:10px;background:#fff;box-shadow:0 1px 4px #0002}
+.tip{font-size:14px;color:#667;margin:8px 0 10px}
+</style><link rel="stylesheet" href="/ui.css?v=3">
+</head><body>
+<header><h1 id="h1">عرض في المتصفح</h1><p id="sub">الترم الأول ٢٠٢٦-٢٠٢٧</p></header>
+<main>
+<p class="note perm">العرض بيتفتح هنا جوه المنصة من غير تحميل. مفتاح الإجابة بيتبعت بعد الموافقة — دوس على «اطلب مفتاح الإجابة».</p>
+<div id="box"></div>
+<a class="bk" id="bk" href="./">الرجوع للمراجعات والنماذج</a>
+</main>
+<script src="app.js"></script>
+<script>
+(function(){
+ var f=RV.qp("f"), t=RV.qp("t");
+ if(t){document.getElementById("h1").textContent=t;document.title=t+" | منصة مستر طارق داود"}
+ var box=document.getElementById("box");
+ var ok=/^https:\/\/media\.mrtarekdawoud\.com\//.test(f||"");
+ if(!ok){box.appendChild(RV.empty("مفيش ملف مفتوح. ارجع واختار ملف من القسم."));return}
+ var fr=document.createElement("iframe"); fr.className="frame"; fr.src=f;
+ fr.setAttribute("allow","autoplay"); fr.setAttribute("title",t||"عرض الملف");
+ box.appendChild(fr);
+ box.appendChild(RV.el("div","tip","لو العرض مش ظاهر، استخدم زرار «تحميل الملف» تحت."));
+ var a=document.createElement("a"); a.className="bk"; a.style.marginTop="10px";
+ a.textContent="تحميل الملف"; a.target="_blank"; a.rel="noopener"; a.href=f;
+ box.appendChild(a);
+})();
+</script>
+<script src="/ui.js?v=3" defer></script>
+</body></html>
