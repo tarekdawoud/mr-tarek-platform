@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتحانات سابقة للأزهر | منصة مستر طارق داود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../fonts.css">
+<style>
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:19px;background:#f4f7fb;color:#1b2a41}
+header{background:#1d4e89;color:#fff;text-align:center;padding:26px 16px}
+header h1{margin:0 0 6px;font-size:30px;font-weight:900}header p{margin:0;font-size:17px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.c{background:#fff;border-radius:10px;padding:14px;color:#1d4e89;box-shadow:0 1px 4px #0002}
+.c h3{margin:0 0 4px;font-size:21px;font-weight:900}.c small{display:block;font-size:14px;color:#667;font-weight:700}
+.note{font-size:15px;color:#667;margin:14px 0}
+.bk{display:block;text-align:center;text-decoration:none;padding:12px;margin-top:18px;font-size:18px;font-weight:900;background:#1d4e89;color:#fff;border-radius:8px}
+.hide{display:none!important}
+.gate{background:#fff;border-radius:12px;padding:22px 18px;text-align:center;box-shadow:0 1px 6px #0002;margin-top:8px}
+.gate h2{margin:0 0 6px;color:#1d4e89;font-size:22px;font-weight:900}
+.gate p{margin:6px 0;color:#445;font-size:16px}
+.gate .row{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.gate input{font:inherit;font-weight:700;text-align:center;padding:10px;border:2px solid #1d4e89;border-radius:8px;width:170px;letter-spacing:2px}
+.gate button{font:inherit;font-weight:900;background:#1d4e89;color:#fff;border:0;border-radius:8px;padding:10px 22px;cursor:pointer}
+.err{color:#b00020!important;min-height:22px}
+.who{background:#e8f0fa;border-radius:8px;padding:8px 12px;font-size:15px;color:#1d4e89;margin-bottom:12px;text-align:center}
+.who a{color:#b00020}
+details{background:#fff;border-radius:10px;padding:10px 14px;margin:8px 0;box-shadow:0 1px 4px #0002}
+summary{cursor:pointer;color:#1d4e89;font-weight:900;font-size:19px}
+summary .cnt{font-size:14px;color:#667;font-weight:700}
+.in{margin:8px 12px 2px 0;border-right:3px solid #dbe7f5;padding-right:10px}
+a.f{display:block;background:#fff;border-radius:8px;padding:9px 12px;margin:6px 0;color:#1b2a41;text-decoration:none;box-shadow:0 1px 3px #0002;font-size:16px}
+a.f .sz{float:left;font-size:13px;color:#667}
+.sec{margin-top:18px}
+</style><link rel="stylesheet" href="/ui.css?v=3">
+</head><body>
+<header><h1>امتحانات سابقة للأزهر</h1><p>نماذج وامتحانات سابقة — الابتدائي والإعدادي والثانوي الأزهري</p></header>
+<main>
+<div id="gate" class="gate">
+  <h2>🔐 دخول بالكود — طلاب ٣ ثانوي فقط</h2>
+  <p>القسم ده لطلاب ٣ ثانوي — دخّل كودك الشخصي عشان تشوف الملفات.</p>
+  <div class="row"><input id="code" inputmode="numeric" autocomplete="off" placeholder="الكود — ٨ أرقام"><button onclick="go()">دخول</button></div>
+  <p id="err" class="err"></p>
+</div>
+<div id="who" class="who hide">أهلاً <b id="nm"></b> • <span id="gr"></span> — <a href="#" onclick="logout();return false">خروج</a></div>
+<div id="content" class="hide">
+<details><summary>📁 1- المرحلة الابتدائية <span class="cnt">77 ملف</span></summary><div class="in"><details><summary>📁 1- الثالث الابتدائي <span class="cnt">12 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/199KVKmXMxGOTbNDVuZSBS6SDv1-hJHjJ/view?usp=drivesdk" target="_blank" rel="noopener">📄 التجويد سؤال وجواب الصف الثالث.pdf <span class="sz">866 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1fbRW3froCC0AypqLMKvWJhFRUF5nwTB-/view?usp=drivesdk" target="_blank" rel="noopener">📄 امتحانات الصف الثالث الترم الأول 2026  2025.pdf <span class="sz">294 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/13JixP-ATqU3b0Kzln19Obry6RdRdU1Yx/view?usp=drivesdk" target="_blank" rel="noopener">📄 دين 3 (1).pdf <span class="sz">379 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1tajuLTQd8NRqF74-dlsiwxkxAG0MxBns/view?usp=drivesdk" target="_blank" rel="noopener">📄 دين 3.pdf <span class="sz">62 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1DN2kuqVBqKsGhFbE6diQX0pxBvdBzCav/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 3.pdf <span class="sz">75 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Tfd2fv2oWp2CZ_22z5UmmC55_f8yQsZT/view?usp=drivesdk" target="_blank" rel="noopener">📄 عربي 3.pdf <span class="sz">72 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1g1jMjgjdEPifBJN9szclTsLvi8NLxSgX/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن 3.pdf <span class="sz">66 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1KV4w23tkMoaMGZmihj36vrd1YIRM1euQ/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن 3ب.pdf <span class="sz">641 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1k1dzbWW7TxbxJu0Ybo-RKLiQ_7kBfd1U/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن كريم 3.pdf <span class="sz">641 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1lcuHD_Q89N3kObayAnXJ70eRMuWifRbY/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن كريم الثالث الابتدائي شهري أكتوبر ونوفمبر2026.pdf <span class="sz">896 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1-Wtc9WN-XEy7HMV6XZ_7vfuYGbaFo7Mx/view?usp=drivesdk" target="_blank" rel="noopener">📄 لغة إنجليزية 3.pdf <span class="sz">90 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1hV4J6tpSyusuo6ZtnXHpMHTe4rBRT-30/view?usp=drivesdk" target="_blank" rel="noopener">📄 لغة عربية 3.pdf <span class="sz">339 KB</span></a></div></details>
+<details><summary>📁 2- الرابع الابتدائي <span class="cnt">20 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1xTv96xQZhVMway3c5LcMO6gvBVFE1qgD/view?usp=drivesdk" target="_blank" rel="noopener">📄 إنجليزي 4.pdf <span class="sz">87 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1hx8fiG7_kp8KNRUhLxM17GAHwKKFEElK/view?usp=drivesdk" target="_blank" rel="noopener">📄 التجويد سؤال وجواب الصف الرابع.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1gtruKKtOvcpUJmXxoYdDtbolCA6f5nOy/view?usp=drivesdk" target="_blank" rel="noopener">📄 امتحانات الصف الرابع الترم الأول 2025  2026_Redacted.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1qX-M1GmgdykmckkBnq5pxzMNHfFu14ih/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات   4ب.pdf <span class="sz">87 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/11B3x1WXbDDqUe88yrrbyL3SwExOgmAUQ/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات  4.pdf <span class="sz">251 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1wbCO15U259SkiIcT_M1hd9VH1cd7TZPX/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات  4ب.pdf <span class="sz">177 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1e4IuAj_1WXSGkQf9rPGTCbZSPvRsmTWw/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 4 (1).pdf <span class="sz">427 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1-bWFww2jFfb82s_Z_2D4b6Nm7G-a3JLp/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 4.pdf <span class="sz">46 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1EPL3dhLenpvLV7bbtY3bg9hmSfw1Ncu3/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 4ب.pdf <span class="sz">93 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/173lOzy90A-q-mP1-2Lxj-EO_j00der6b/view?usp=drivesdk" target="_blank" rel="noopener">📄 دين 4.pdf <span class="sz">81 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1s1wRJMjtM0cG9Lg1gSQLhKgqMYcMBJLU/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 4.pdf <span class="sz">79 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/13mYnfJ_j5bcdRfBQeNP31qrP4f_bJG8N/view?usp=drivesdk" target="_blank" rel="noopener">📄 عربي 4 (1).pdf <span class="sz">336 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1R8mnDStutsFO8pOZuBfCS1KiJpzhq4GE/view?usp=drivesdk" target="_blank" rel="noopener">📄 عربي 4.pdf <span class="sz">111 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1k8P_ttiHMDCYMHnSLV7uHdOvVi70IyFj/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 4 (1).pdf <span class="sz">78 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1mrmcNr-yHlTW8kFB23W7vyBEtZpfDS4w/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 4.pdf <span class="sz">379 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1VtmRcAFbo_eamwTIuTrWO3FQdqUs1edl/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن 4.pdf <span class="sz">73 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1fBG80q42ut16U4F3MV-jf68wWrVi0vAj/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن 4ب.pdf <span class="sz">605 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1TeQFPiVEm9p76oAeFrjW8Da4w4LRyfr_/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن كريم 4.pdf <span class="sz">605 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1PfXnoyh-gW9y1tob857Rw4HiLnlQwYVe/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن كريم الرابع الابتدائي شهري أكتوبر ونوفمبر2026.pdf <span class="sz">695 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1-I9Tt7jqLunw3KGxAIeP9981rqe0fmbP/view?usp=drivesdk" target="_blank" rel="noopener">📄 لغة عربية 4.pdf <span class="sz">721 KB</span></a></div></details>
+<details><summary>📁 3- الخامس الابتدائي <span class="cnt">23 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1k6zIi7LS1JOw-7GXKGOJ-3TWkx8ze0kC/view?usp=drivesdk" target="_blank" rel="noopener">📄 إنجليزي 5.pdf <span class="sz">75 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1DQTmS5Z4GK3vIpWJ0_4U38iPeFa9oeJf/view?usp=drivesdk" target="_blank" rel="noopener">📄 التجويد سؤال وجواب الصف الخامس.pdf <span class="sz">665 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1FGB8mU9pvVeJQttQlGGhK4ZAzy2R_rRc/view?usp=drivesdk" target="_blank" rel="noopener">📄 امتحانات الصف الخامس الترم الأول 2026  2025.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1xWRBVWalpyT8De6JJG0KbViyBmrA-al0/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات   5ب.pdf <span class="sz">83 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1txLfhsKaoqP_sc2ErM8j2cpyUEArZSGI/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات  5.pdf <span class="sz">265 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1LbtuRhxRHbzSBMVJ58SdqaMoJtoSGizH/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 5 (1).pdf <span class="sz">430 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ILOyrCNa9A4sY94Vq2s2Ks-11P5GsQmB/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 5 (2).pdf <span class="sz">376 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1BDaeCdFI01i_5l-HFaqiGBPHOBeEWJDF/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 5 ب.pdf <span class="sz">265 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/141eFgM7ZhPKsqrSFZXT_9o1CQNtAEgkF/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 5.pdf <span class="sz">81 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1t_V5-mTMvQBdUrg5PKjJbNwiPOmIE60i/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 5ب.pdf <span class="sz">153 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Tv36l0SLen2ncF9MlPDhiADoJp8RTtNh/view?usp=drivesdk" target="_blank" rel="noopener">📄 دين 5.pdf <span class="sz">55 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Dfc2KBS-RrIe8iSm33lNKzhbYn2Ob94x/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 5.pdf <span class="sz">75 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1xe7LLNZlvRQYmQCMgLxDOlUWcPCyVY0v/view?usp=drivesdk" target="_blank" rel="noopener">📄 عربي 5 (1).pdf <span class="sz">634 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1RKBL3YDwPToJ0F7bc4yeIi5yru-J9dY5/view?usp=drivesdk" target="_blank" rel="noopener">📄 عربي 5.pdf <span class="sz">96 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1zn_yhmn7XeSLkdzcY8AH-0nXcuf0rI7W/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 5 (1).pdf <span class="sz">84 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1LR9n0dG-ufTz2IZSCDFW9Umq0iLI6K0u/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 5 (2).pdf <span class="sz">469 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1UmXLx495mJS6X-xY_Ba43f4j7LsOlu2C/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 5.pdf <span class="sz">408 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1O0AY8KqdqVG3d9QY14RsQo6KVyDEDNo2/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن 5.pdf <span class="sz">95 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1z04SNIFTsNcaUdq4nBFGy_z7vx9RH7-I/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن 5ب.pdf <span class="sz">616 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1TZDYvfTHASkWGmERaUjNTmPn0n6cBWSX/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن كريم 5.pdf <span class="sz">616 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Kpin_M6o17y5FthYU7LU09ARpCXfuAF8/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن كريم الخامس الابتدائي شهري أكتوبر ونوفمبر2026.pdf <span class="sz">846 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1DfCio4DzWYs23CZmCF7Utg_RP466jF4H/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرأن  5.pdf <span class="sz">476 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/18FnStFTVOmIzsF7Pmd1TJQZekVrNU6lf/view?usp=drivesdk" target="_blank" rel="noopener">📄 لغة عربية 5.pdf <span class="sz">336 KB</span></a></div></details>
+<details><summary>📁 4- السادس الابتدائي <span class="cnt">21 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1Ho3qOPkxPIIPya5KkvhGr7GrZdUhoHJE/view?usp=drivesdk" target="_blank" rel="noopener">📄 إنجليزي 6.pdf <span class="sz">94 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1BXNl1pPU0yAPNvH0SI8VzyyXGxbSf2hX/view?usp=drivesdk" target="_blank" rel="noopener">📄 التجويد سؤال وجواب الصف السادس.pdf <span class="sz">684 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/18g1CHxtjrmGWomYeBfFIWNl8nXxsXNPk/view?usp=drivesdk" target="_blank" rel="noopener">📄 امتحانات الصف السادس الترم الأول 2026  2025.pdf <span class="sz">477 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1EDoQVRRQiOeSiDjHliXFvJOemzs8lRhs/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات   6 ب.pdf <span class="sz">65 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/14YSV1XTOz-gz4tTWGJ-fCKdorYKhZx9X/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات   6ب.pdf <span class="sz">182 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1qzuJSas_PighdWWQp6q_EEykVbxFJNA_/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات  6.pdf <span class="sz">335 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ubI9sUwuqgP6aNr1lF0Cc4jDZbB3F_Dg/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 6 ب (1).pdf <span class="sz">335 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/190nCTPO-yVTEMu2B3bz0qv38zyXBLwkF/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 6 ب.pdf <span class="sz">335 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1BBpQk-KWbJYMjlIHZ2Xn9Nbv2-MFOZoL/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 6.pdf <span class="sz">64 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1j7khTgp1dWU1PPbTA773GDY_5slJPorW/view?usp=drivesdk" target="_blank" rel="noopener">📄 دين 6.pdf <span class="sz">71 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1XxPyYLLbe6SK08On7X9cmmby-pMIZjY6/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 6 (1).pdf <span class="sz">301 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ABU5Dzr79hQfeBuY8ZEUGLNmqw7LSEYE/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 6.pdf <span class="sz">70 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1vECveoQzdZfsB_cma9aMQTm9cM1F_-he/view?usp=drivesdk" target="_blank" rel="noopener">📄 عربي 6.pdf <span class="sz">80 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/12uIiSdl_sWbuGSFs5Px0hE6frsefJWjf/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 6 (1).pdf <span class="sz">107 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/16Nw4jFBVmnsZjsY_Js7afwA2VGvvfxb1/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 6.pdf <span class="sz">385 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/15Gj7_RZlX8_DevJ3Z4HsRyD7XRJWleeG/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ قرآن 6.jpeg <span class="sz">113 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1-gzdfr_GLavKvTHFJBdDH7PWcj_isTu0/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن 6.pdf <span class="sz">78 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1b2bYbRpoy1veiBfyicxejqL6sAdhxtAY/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن 6ب.pdf <span class="sz">618 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1JiSP6lEK-r_cfqK3j21shePbrvK6hbPG/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن كريم 6.pdf <span class="sz">618 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1qa-gUBGuLuITj65p_Px8Y56KtlF-vm1M/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن كريم السادس الابتدائي شهري أكتوبر ونوفمبر2026.pdf <span class="sz">910 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/197ZXdBXHbUmZnfcwctkinlqABxi-Gist/view?usp=drivesdk" target="_blank" rel="noopener">📄 لغة عربية 6.pdf <span class="sz">336 KB</span></a></div></details>
+<a class="f" href="https://drive.google.com/file/d/1P8LD8Gp_aClcwmGkcDDegU4PMuvwM6H2/view?usp=drivesdk" target="_blank" rel="noopener">📄 النماذج الاسترشادية لادارة منفلوط التعليية الازهرية اختبار شهري اكتوبر ونوفمبر 2026-2027م.pdf <span class="sz">27.8 MB</span></a></div></details>
+<details><summary>📁 2- المرحلة الإعدادية <span class="cnt">71 ملف</span></summary><div class="in"><details><summary>📁 1- الأول الإعدادي <span class="cnt">34 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1sPN41nGF3586iw1iNs5-2sffPpyWJydM/view?usp=drivesdk" target="_blank" rel="noopener">📄 1ع انجليزى نموذج استرشادي.pdf <span class="sz">445 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1reJBEtQMLvxVrNT8ZKmJVMzdiXCJJCJq/view?usp=drivesdk" target="_blank" rel="noopener">📄 أصول دين    1ع.pdf <span class="sz">358 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1z_-iP9K-sS0lYHgbpEiMicF8MYMXHb0j/view?usp=drivesdk" target="_blank" rel="noopener">📄 أصول دين 1ع.pdf <span class="sz">556 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1mo6jj5N77pNfTko3wLx_quommjpkkg0k/view?usp=drivesdk" target="_blank" rel="noopener">📄 اختبار_رياضيات_الصف_الأول_الإعدادي.pdf <span class="sz">823 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1J6WIBnTlLRL20MMsOuotirjZu__rNnsX/view?usp=drivesdk" target="_blank" rel="noopener">📄 اللغة العربية  ورقة ثانية 1ع.pdf <span class="sz">504 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1J5XMGzDWJINrCKzxh75olinRQAAvI6m-/view?usp=drivesdk" target="_blank" rel="noopener">📄 اللغة العربية ورقه أولي 1ع.pdf <span class="sz">505 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/12gGW_5FcQTvSuyerjTpa7wQLIl4ex1ff/view?usp=drivesdk" target="_blank" rel="noopener">📄 امتحانات استرشادية للأول الإعدادي.pdf <span class="sz">1.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1XwYpNYwPN2mePb-lvuG8puZdfT8QM2X_/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات   1ع .pdf <span class="sz">65 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1SRIXaP3ZbmqWZTDITAyHOYHz-b5qibAc/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ دراسات 1ع.jpeg <span class="sz">86 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1mxbQCLU5GieGBOp6JcOVWj1qH4FBqs3d/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 1ع.pdf <span class="sz">440 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1AYhxFngZgo_4ZCNoHviYQEPaJ137gu0S/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات نموذج استرشادي 1ع.pdf <span class="sz">434 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1nuHtMQBa4q10BI3lwkwgJnzulR3iRbpJ/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 1ع (1).pdf <span class="sz">782 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1mEoau42w6gvQBHTOc8yI3KWQ8kTZ4A9K/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 1ع (2).pdf <span class="sz">252 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Uz1F5D9kY6lD5yRcoWNmrRvfGVlTnE1V/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 1ع (3).pdf <span class="sz">252 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/14XpYUuRetjCdhTaBCUIzDps76SbV0JrJ/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 1ع.pdf <span class="sz">415 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Ki76xH4SHdAqFCbWI4w17p7QQmvMwwxJ/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات الأول الإعدادي.pdf <span class="sz">416 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1fUIrh7-_x5C5y9OW3eMF6Plsb258ci7w/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات.pdf <span class="sz">444 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1fc10z7QVFP3DZiPkv7ZRSdyqLW-ZSGsW/view?usp=drivesdk" target="_blank" rel="noopener">📄 عربي  1ع.pdf <span class="sz">207 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1iIY0R3_d6soRQfF_Mg-w2fy72cZ8HMQM/view?usp=drivesdk" target="_blank" rel="noopener">📄 عربي 1ع.pdf <span class="sz">606 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1WNUNzlp4TNuTNI-ZT3URKCGdA6ydNNjN/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 1ع (1).pdf <span class="sz">717 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1nDu7-w11mB0JmT6HAe_GOwoUBoYc1Cux/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 1ع (2).pdf <span class="sz">201 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1gks3RgtQ4dVDCpyQ_TirdobzN-VadrWk/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ علوم 1ع.jpeg <span class="sz">80 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1BuByrEMfba7iy2UYtTn9v5dZeXHw5uKQ/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 1ع.pdf <span class="sz">479 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Eirfj7oBb86v6w2f9Yu5fZ8EzrBBJZty/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم اولى اعدادى استرشادي.pdf <span class="sz">797 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1k-0tiUpXCL40gz-UQA35A28fcEGL3Tb-/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه 1ع.pdf <span class="sz">436 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/18mjodiLNvz_TwH5ltgvfuTgwXJZtZnwP/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفي 1ع.pdf <span class="sz">390 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/15HbfJ0adkdHozTbj4Kp6d4QZDf3L6CQX/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن 1ع.pdf <span class="sz">588 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1GR0VvMXEBX_X0wty8Ql99OH2qld2PvJH/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن كريم 1ع.pdf <span class="sz">588 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Ox20XzOWcIVy4-axo_TOL3LTHxHSLTN2/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن كريم الأول الإعدادي شهري أكتوبر ونوفمبر2026.pdf <span class="sz">392 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1bZLxE8z2KLyj6X3KYIkNn8yjxgRWCeL_/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ لغة عربية 1ع.jpeg <span class="sz">85 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1rc-toxnmcb9hDkcbNYXcZkji4Kn4Es-K/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ مطالعة وفنون الكتابة 1ع.jpeg <span class="sz">197 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1PjUdkkUd3jkh5dBATT3EvG_kAsjNsTSg/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ نحو 1ع (1).jpeg <span class="sz">179 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1qFThf-VVANmKb_XIUuCZwMfoWRi0JHo_/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ نحو 1ع.jpeg <span class="sz">92 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1tFj2cIs_CKWaL2C58bnXAwc0mxu9dIOi/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج_استرشادي_أكتوبر_ونوفمبر_رياضيات_الأول_الإعدادي_بهيج.pdf <span class="sz">403 KB</span></a></div></details>
+<details><summary>📁 2- الثاني الإعدادي <span class="cnt">30 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1JNvAcFuAaz3zvh7wj1dFHOJtymqeyJmX/view?usp=drivesdk" target="_blank" rel="noopener">📄 أصول دين  2ع.pdf <span class="sz">377 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1N8vu1XDbCgnyTph3YwbGBTOhHOGBCLRl/view?usp=drivesdk" target="_blank" rel="noopener">📄 أصول دين 2ع.pdf <span class="sz">547 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1QwLiRgJ4eMjrdVPulnHb9URTH_jzUVU0/view?usp=drivesdk" target="_blank" rel="noopener">📄 اختبار علوم استرشادي الصف الثاني الإعدادي.pdf <span class="sz">154 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1vNBS8QXxOlMn9kL8QOcE6XTG0-zUO-4q/view?usp=drivesdk" target="_blank" rel="noopener">📄 اختبار_رياضيات_الصف_الثاني_الإعدادي (1).pdf <span class="sz">745 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1L7qq0B9Uz5N--GGy83TFFw7_7bVZWtfC/view?usp=drivesdk" target="_blank" rel="noopener">📄 اللغة العربية الورقة الاولي 2ع.pdf <span class="sz">504 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1EDVHCjH1n_wsxUA-ReZeEMb1G7UTDgFP/view?usp=drivesdk" target="_blank" rel="noopener">📄 اللغة العربية الورقة الثانية 2ع.pdf <span class="sz">505 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1KNtT6O_md5s1FVMaIphn5Iwy_hoAIa8a/view?usp=drivesdk" target="_blank" rel="noopener">📄 امتحان استرشادي (تجريبي) علوم شهر أكتوبر ونوفمبر - الصف الثاني الإعدادي الأزهري.pdf <span class="sz">548 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1TMLS60D8-Pq6D-kyeASybeSN9LQfhbB6/view?usp=drivesdk" target="_blank" rel="noopener">📄 امتحانات استرشادية للثاني الإعدادي.pdf <span class="sz">1.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/10FlByryBDt06xQ1FCuhpKAObDble4jKg/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات   2ع .pdf <span class="sz">58 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1_qHYHY49_qDLzgMJSRx7C3LLFaNLsnS2/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 2ع.pdf <span class="sz">435 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1r7-DYSkpVv9GAtwf5Oooki5NtAm4UQ9W/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات نموذج استرشادي 2ع.pdf <span class="sz">438 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1x1SIsl-FMf-Xbmwvr7uX7GK3HX7gllSA/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 2 ع.pdf <span class="sz">489 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1AbIrSMoeWqbmMBjizELVBqz1uXYOpjhu/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 2ع (1).pdf <span class="sz">847 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1rxiO5XEnt6xblxkGwicR46gKRtwkKDxY/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 2ع (2).pdf <span class="sz">152 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1f5Vwle6BiiuQHhZR7ELOnrDI-IDsiyyU/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 2ع (3).pdf <span class="sz">152 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1bETdQimuDe3OxEF6DSs2Neof_sAnX2fp/view?usp=drivesdk" target="_blank" rel="noopener">📄 رياضيات 2ع.pdf <span class="sz">414 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/181V2VohwNncNfepndf_mAILwgcetbEbe/view?usp=drivesdk" target="_blank" rel="noopener">📄 عربي  2ع.pdf <span class="sz">595 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/15LQ6snW_Mr3E_I4s7Z8gHXS79tN_8BSB/view?usp=drivesdk" target="_blank" rel="noopener">📄 عربي 2ع.pdf <span class="sz">213 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1bkGr0Q1XP6wPfKgD5cTA85wjyLPh457N/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 2ع (1).pdf <span class="sz">368 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1NHEgXfPOtEKt3mO71hN5Ykao_u4di5Uj/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 2ع.pdf <span class="sz">518 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1sv-KExyjzhboctdSWvh1YV8QasmR86ze/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفي 2ث.pdf <span class="sz">364 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1G5RAL47U7N5nAKx7XOgpJ209IHg0iQ1U/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفي 2ع.pdf <span class="sz">278 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1dIEn7gDbXN3Ty8YdaUDWENWzmnNe1Xyt/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن 2ع.pdf <span class="sz">565 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/10IbvXdnbx4MRqCdMOkHfqVBwpGhXlI_M/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن كريم الثاني الإعدادي شهري أكتوبر ونوفمبر2026.pdf <span class="sz">200 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1xLtgkacNpgJ5kFCcFjC6IAFnwX7gezuA/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ مطالعة وفنون الكتابة 2ع.jpeg <span class="sz">211 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1tbbOHtpAJlPGdc3HnRMc4ds24zoC-Ho2/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ مطالعة ونصوص 2ع.jpeg <span class="sz">68 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1GskgdFq2-umEwtcJK-5JA3HV3if3hn7L/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ نحو وصرف 2ع (1).jpeg <span class="sz">197 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1DAKULkzy6Q5Nw1wGROl-fNDMZmQfGC6B/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ نحو وصرف 2ع.jpeg <span class="sz">95 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1_kzKdRtj7HJHnUeRVBWdm0UZdo7iX2hP/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج استرشادي 2ع انجليزي.pdf <span class="sz">452 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/13JAzRf2f-aXuCd6mUMREaJQMUQPfefY7/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج_استرشادي_أكتوبر_ونوفمبر_رياضيات_الثاني_الإعدادي_بهيج.pdf <span class="sz">417 KB</span></a></div></details>
+<details><summary>📁 3- الثالث الإعدادي <span class="cnt">7 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1AuBdEsugrqTbqEgqx3Bp0oGiSdwqwqRA/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 3ع (1).pdf <span class="sz">246 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1DxZovv68zmLE1Z0DqrdSJzvVfdOM8VBq/view?usp=drivesdk" target="_blank" rel="noopener">📄 دراسات 3ع.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/10MDPfvG4Z6YeH1lJped91wUmdgNfZT04/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 3ع (1).pdf <span class="sz">104 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1r3gfkAqjdbuSbcmBJ6phRQZu-XFnnzUP/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم 3ع.pdf <span class="sz">520 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1BCmQ7tgbFBdES-5kJppZUrKTd8nHMVjC/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن 3ع.pdf <span class="sz">599 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1i4RX9r5LVJFY6vFbtl2Z3nvOkW7exP8Z/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ مطالعة وفنون الكتابة 3ع.jpeg <span class="sz">187 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1GAl8WwSfVlwRvAi75tzPEasXb7A7Nj0D/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ نحو وصرف 3ع.jpeg <span class="sz">200 KB</span></a></div></details></div></details>
+<details><summary>📁 3- المرحلة الثانوية <span class="cnt">398 ملف</span></summary><div class="in"><details><summary>📁 1- الأول الثانوي <span class="cnt">104 ملف</span></summary><div class="in"><details><summary>📁 البرمجة والذكاء الاصطناعي <span class="cnt">6 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1kItKqUaIL_zLyhxUgYZ5q-SbHsiidoSV/view?usp=drivesdk" target="_blank" rel="noopener">📄 البرمجة والذكاء الاصطناعي 2026-2027ف1 1.pdf <span class="sz">923 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/17149dsICeHSVmSoQWq4q4je-fZyvfxCf/view?usp=drivesdk" target="_blank" rel="noopener">📄 البرمجة والذكاء الاصطناعي 2026-2027ف1 2.pdf <span class="sz">898 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/190m5wa6Nq45npjjB8hPOEqmJVgvk2f_Z/view?usp=drivesdk" target="_blank" rel="noopener">📄 البرمجة والذكاء الاصطناعي 2026-2027ف1 3.pdf <span class="sz">897 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1oNoCFDEufmnmIggeDT8WP84hSfmNHzpI/view?usp=drivesdk" target="_blank" rel="noopener">📄 البرمجة والذكاء الاصطناعي 2026-2027ف1 4.pdf <span class="sz">921 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1BjZH99qrO_adGXwfuCh2D2yxNApFKxdq/view?usp=drivesdk" target="_blank" rel="noopener">📄 البرمجة والذكاء الاصطناعي 2026-2027ف1 5.pdf <span class="sz">947 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1-sTzaeDMMRUhSjdvZKuKYml7Ty7eLnXy/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم متكاملة.pdf <span class="sz">326 KB</span></a></div></details>
+<details><summary>📁 الرياضيات <span class="cnt">10 ملف</span></summary><div class="in"><details><summary>📁 الجبر <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1KF8XObfnKV7jzEY_fQ_3DHwzgmAguLYi/view?usp=drivesdk" target="_blank" rel="noopener">📄 الجبر وحساب المثلثات 1ث تجريبي ترم أول ن1.pdf <span class="sz">972 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ACKarZFcleOkN4geY0Amp2u0UUeTETAq/view?usp=drivesdk" target="_blank" rel="noopener">📄 لجبر وحساب المثلثات 1ث تجريبي ترم أول ن3.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/17QeofJKTK1QEFG5XzC8pq676yBcbs9ui/view?usp=drivesdk" target="_blank" rel="noopener">📄 لجبر وحساب المثلثات 1ث تجريبي ترم أول ن5.pdf <span class="sz">1.6 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1HbPwViwomzhchSwKujYcDLxjdzwWog5n/view?usp=drivesdk" target="_blank" rel="noopener">📄 لجبر وحساب المثلثات1ث تجريبي ترم أول ن2.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1pDskfhR8i_tga0RjM-RETSJ7tuXZM_TR/view?usp=drivesdk" target="_blank" rel="noopener">📄 لجبر وحساب المثلثات1ث تجريبي ترم أول ن4.pdf <span class="sz">944 KB</span></a></div></details>
+<details><summary>📁 الهندسة <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/197k6xWCwJKsF0iI-lljLqF5ds7Y49lmZ/view?usp=drivesdk" target="_blank" rel="noopener">📄 الهندسة 1ث تجريبي ترم أول ن1.pdf <span class="sz">1.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Ucb99pUqpB90tjqf4c8Vf6CY_ojtPaqi/view?usp=drivesdk" target="_blank" rel="noopener">📄 الهندسة 1ث تجريبي ترم أول ن2.pdf <span class="sz">1.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1_cS8mIHu4gpJ6dPRnjAEv-ayKD2d-F_O/view?usp=drivesdk" target="_blank" rel="noopener">📄 الهندسة 1ث تجريبي ترم أول ن3.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Bgt19pReUEVvNbfTZi0YD9SUVQHlWfG5/view?usp=drivesdk" target="_blank" rel="noopener">📄 الهندسة 1ث تجريبي ترم أول ن4.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Pk1eZGZ-lwVxZXxC6Lf_06Y_YEsmg85f/view?usp=drivesdk" target="_blank" rel="noopener">📄 الهندسة 1ث تجريبي ترم أول ن5.pdf <span class="sz">1.1 MB</span></a></div></details></div></details>
+<details><summary>📁 العلوم المتكاملة <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1Bt7g7sDmmzZVLZYE2ZXUGS3XE5_fFR86/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم متكاملة 1ث تجريبي ترم أول ن1.pdf <span class="sz">1.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/10_trrTd3rY85Q1of3_N4TQtTp2HdCdUF/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم متكاملة 1ث تجريبي ترم أول ن2.pdf <span class="sz">1.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/13Z-bkzTxEJ2R35ShH69hRUWmZnfm4Ry_/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم متكاملة 1ث تجريبي ترم أول ن3.pdf <span class="sz">1.6 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1wxSeSwZoTyUF4cvKe57RtxAQLnlumyVj/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم متكاملة 1ث تجريبي ترم أول ن4.pdf <span class="sz">1.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1UAGjTRKAsqAUN7zmOdjJFFabJjkhnXjX/view?usp=drivesdk" target="_blank" rel="noopener">📄 علوم متكاملة 1ث تجريبي ترم أول ن5.pdf <span class="sz">1.9 MB</span></a></div></details>
+<details><summary>📁 اللغة الانجليزية <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1293_E6TF6Hi77jSK9WkMnPqfBJhNmxmK/view?usp=drivesdk" target="_blank" rel="noopener">📄 لغة انجليزية 1ث تجريبي ترم أول ن1.pdf <span class="sz">664 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1dtOyU1OQsiRffmrAsjy0x18uyxfT1tNv/view?usp=drivesdk" target="_blank" rel="noopener">📄 لغة انجليزية 1ث تجريبي ترم أول ن2.pdf <span class="sz">587 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1SoR1WlgRvuvR9EGPcXhDCw2XeAcR8Mtg/view?usp=drivesdk" target="_blank" rel="noopener">📄 لغة انجليزية 1ث تجريبي ترم أول ن3.pdf <span class="sz">640 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1DZ4F1lEChVkL-9vkh1asObxX9asSy310/view?usp=drivesdk" target="_blank" rel="noopener">📄 لغة انجليزية 1ث تجريبي ترم أول ن4.pdf <span class="sz">661 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1OPrpt2WAqF2qNEeqxl8elE2DD1fGR0WO/view?usp=drivesdk" target="_blank" rel="noopener">📄 لغة انجليزية 1ث تجريبي ترم أول ن5.pdf <span class="sz">615 KB</span></a></div></details>
+<details><summary>📁 تاريخ <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1jguQLRmwJbzRhpDuOGStJV2Gxzw0Jird/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ نموذج 1.pdf <span class="sz">411 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1FFKS0sxajkNGbCh6RygsUkojgVZWxB40/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ نموذج 2.pdf <span class="sz">409 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1kVy1EldOwagXhhyCKzVt5GpBYyje4AXe/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ نموذج 3.pdf <span class="sz">409 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1byZ5x3L1sBX2nG-0bSJSPk1ludzXzuEV/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ نموذج 4.pdf <span class="sz">410 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1rJa3t1YuDuGqpG-Ek0Zs3d_YAgxcjXlh/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ نموذج 5.pdf <span class="sz">410 KB</span></a></div></details>
+<details><summary>📁 فلسفة ومنطق <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1yEUNC-mDa2dgD6ku_byCC6uWmG_eiVaB/view?usp=drivesdk" target="_blank" rel="noopener">📄 فلسفة نموذج 1.pdf <span class="sz">411 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ZaOMYnO3W8fht3NAy3sLDTro9Uaw3zhV/view?usp=drivesdk" target="_blank" rel="noopener">📄 فلسفة نموذج 2.pdf <span class="sz">411 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/10Gio1BM_rmlIyBanbhh0rO_7QaPn4f1_/view?usp=drivesdk" target="_blank" rel="noopener">📄 فلسفة نموذج 3.pdf <span class="sz">411 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Yhh5BoRMvhEkdHzJn3V0pZ3EiC0mOHkm/view?usp=drivesdk" target="_blank" rel="noopener">📄 فلسفة نموذج 4.pdf <span class="sz">412 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/13trcgl2xTa7HZVbKn7UHfcB-GuP52aB9/view?usp=drivesdk" target="_blank" rel="noopener">📄 فلسفة نموذج 5.pdf <span class="sz">413 KB</span></a></div></details>
+<details><summary>📁 مواد شرعية <span class="cnt">42 ملف</span></summary><div class="in"><details><summary>📁 التفسير <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1Ln_picV949fV4sBZ9mfoNzN-7Z3or-F2/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 1.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ZDwKwcG76sNFBFYy7nwcAorWwMO7mJMt/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 2.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1O6iWIDlC4og_66PhhfamijJYA6p3MWoN/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 3.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/11y9MFzfKeKXBs4GaiHhguvOclH5GrFOq/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 4.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1phP9vCCTlXvAMtohehKUWz4gSc2ELG32/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 5.pdf <span class="sz">1.3 MB</span></a></div></details>
+<details><summary>📁 التوحيد والمنطق <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1KkAm0HmweJ5Pp2ux_QpJWslt7M1laAes/view?usp=drivesdk" target="_blank" rel="noopener">📄 التوحيد والمنطق نموذج 1.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1eTXvRhmZ4hltk9g0vaVGmrvWlHH8dVvk/view?usp=drivesdk" target="_blank" rel="noopener">📄 التوحيد والمنطق نموذج 2.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1fDjGA6aMgRRUIRuXEuTLVnAjMRdD_lV9/view?usp=drivesdk" target="_blank" rel="noopener">📄 التوحيد والمنطق نموذج 3.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/19J1ToNlAsL14yGTg8ZHt1to-ypm1_x0c/view?usp=drivesdk" target="_blank" rel="noopener">📄 التوحيد والمنطق نموذج 4.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1GK4OJKhvQPcx-OLqB5e_2FWM-0mtWZa7/view?usp=drivesdk" target="_blank" rel="noopener">📄 التوحيد والمنطق نموذج 5.pdf <span class="sz">1.1 MB</span></a></div></details>
+<details><summary>📁 الثقافة الإسلامية <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1rRVBl7fe-2bWySptZ7EN8cUoyG4u5qTo/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 1.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1TrHIh21eLcjsiZI6_MTOurBpcGBbyy8d/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 2.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1rlq8oQqb6W5EcmTvpdOsGdXO0fzUpNs3/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 3.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1fJZBer-ESIoC_rlMcDHvGbp1hGcF5bJj/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 4.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/12FwkQt4wC0m9NIFqfvJYLMOurC9HRcg6/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 5.pdf <span class="sz">1.1 MB</span></a></div></details>
+<details><summary>📁 الحديث <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1gG_vyvDeQQaIMf_exNqE-82YnqOEaITr/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 1.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1bBS5Rx9SeLJ_tAhzFK9sgN3JxmPOEirx/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 2.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/17iSg6xN05cTZz-r3Wq9MqzZ5Fr9tR00i/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 3.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1d87EVE7kgnMrevGm73Lv0zl2eeRxtMHM/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 4.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1tPnCKoezyrdTvHXuhOO3Lfq9-RhNLbgW/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 5.pdf <span class="sz">1.3 MB</span></a></div></details>
+<details><summary>📁 الفقه الحنبلي <span class="cnt">2 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1eS3-ZurY2Q97efcFoclScbxJxRPoUn0A/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنبلي نموذج 1.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/13GiiQDm3xaFMQdx3gpL77ca-EIZH471W/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنبلي نموذج 2.pdf <span class="sz">1.2 MB</span></a></div></details>
+<details><summary>📁 الفقه الحنفي <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/12SnbjroKKO6jGRnNfYK6ld9Fj3lbzEyq/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنفي نموذج 1.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1OTEaqG5kmjOh5tSn_VSYcbln6Vq7QKCp/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنفي نموذج 2.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ujimp1QQejBEnywHo5V0Btzaf7gWYxUR/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنفي نموذج 3.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1CLB-0PA2NhzSas6zOhJSDxm19lFEWa_M/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنفي نموذج 4.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1HqVjSyhh-_vjkcw7m1mBsOyk0BaIxQUt/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنفي نموذج 5.pdf <span class="sz">1.1 MB</span></a></div></details>
+<details><summary>📁 الفقه الشافعي <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1fAnglPpU7ahQDLBnTPITX45tzb26f2Iw/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 1.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Rj6TXo_DClANk5VhZCLTxpCdHB9GLLGV/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 2.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1jcTgkK0EY_x7a-4L0_TNLHXX5ojq-Ksf/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 3.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/12GyoaBsb37d_3iJqtS5-kWsB0jIrN-ak/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 4.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1x9IhVuCA6DsqPoYJd6vI7vK8X7DgcVnc/view?usp=drivesdk" target="_blank" rel="noopener">📄 نموذج 5.pdf <span class="sz">1.2 MB</span></a></div></details>
+<details><summary>📁 الفقه المالكي <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1Lexhfkusbd490TT81eFIcYdsw6kT2R6w/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه المالكي نموذج 1.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1dX9sUt28UpvW4voMPScStZDu4tSmFBg5/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه المالكي نموذج 2.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1RdnOOwoUOhVqEuj29N9g-IHS4p-7F20i/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه المالكي نموذج 3.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1fqR2jw2M7yaCZ00_GcOq5ST897VnCkjG/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه المالكي نموذج 4.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1xv4DbnjM67u-DfC5zafMhz4tZsoxNEw-/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه المالكي نموذج 5.pdf <span class="sz">1.1 MB</span></a></div></details>
+<details><summary>📁 القرآن الكريم <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1D6qr7R-l-eUZXgpiI97ZDJpPkSijufws/view?usp=drivesdk" target="_blank" rel="noopener">📄 القرآن الكريم نموذج 1.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/181itBRraOGbGxEb4K3jYr44-ZzpJ0YCc/view?usp=drivesdk" target="_blank" rel="noopener">📄 القرآن الكريم نموذج 2.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1bZDYqxMxqZmekCvt8-ERlFUAbeOUF-ye/view?usp=drivesdk" target="_blank" rel="noopener">📄 القرآن الكريم نموذج 3.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ukIGyb_6ecNImkfW-_JzJ3RFVAMLNTnN/view?usp=drivesdk" target="_blank" rel="noopener">📄 القرآن الكريم نموذج 4.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1fuQB5xlhg4tBD_DQR7G1zQhzh9i4tTGQ/view?usp=drivesdk" target="_blank" rel="noopener">📄 القرآن الكريم نموذج 5.pdf <span class="sz">1.3 MB</span></a></div></details></div></details>
+<details><summary>📁 مواد عربية <span class="cnt">20 ملف</span></summary><div class="in"><details><summary>📁 أدب <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1NuU31-dhU9FyxIcDmrHlOOhmDpWKwB-z/view?usp=drivesdk" target="_blank" rel="noopener">📄 أدب نموذج 1.pdf <span class="sz">421 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1eUufzKLi5j3ErbbwRSn8AJ5CXBu2DP0U/view?usp=drivesdk" target="_blank" rel="noopener">📄 أدب نموذج 2.pdf <span class="sz">427 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1sDiCzIvsdgXaKILX1EgsV9ptDmt4jcvt/view?usp=drivesdk" target="_blank" rel="noopener">📄 أدب نموذج 3.pdf <span class="sz">423 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1w3rszTeOEs11sPbJ8ce0lJXdmlcEF6FW/view?usp=drivesdk" target="_blank" rel="noopener">📄 أدب نموذج 4.pdf <span class="sz">424 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1w1zrLB--IJebrcrGA2x50oQIxF_4kb8I/view?usp=drivesdk" target="_blank" rel="noopener">📄 أدب نموذج 5.pdf <span class="sz">425 KB</span></a></div></details>
+<details><summary>📁 بلاغة <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1TgkiVWWJ5-HFogLEWqEveO6XEbiB5BWE/view?usp=drivesdk" target="_blank" rel="noopener">📄 بلاغة نموذج 1.pdf <span class="sz">487 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1s7QTVF1Jfo5MhlTiqlZejwyQ-PRYj3-t/view?usp=drivesdk" target="_blank" rel="noopener">📄 بلاغة نموذج 2.pdf <span class="sz">433 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1jki_ipZW_yEglRX2eYtP2lsv377hnaHx/view?usp=drivesdk" target="_blank" rel="noopener">📄 بلاغة نموذج 3.pdf <span class="sz">428 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/16bxsvqisRFft0KLjZ-kE_yecY_ote6Hl/view?usp=drivesdk" target="_blank" rel="noopener">📄 بلاغة نموذج 4.pdf <span class="sz">620 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1japNPkE1z3dZyJAezvumvijxxZXJX4op/view?usp=drivesdk" target="_blank" rel="noopener">📄 بلاغة نموذج 5.pdf <span class="sz">555 KB</span></a></div></details>
+<details><summary>📁 صرف <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1CtjYiHm3IJUPCOTZJzW02yOVu1XctExW/view?usp=drivesdk" target="_blank" rel="noopener">📄 صرف نموذج 1.pdf <span class="sz">444 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1SG-mFpHcB2pWWwY7UHvdLYMETnp_C8-X/view?usp=drivesdk" target="_blank" rel="noopener">📄 صرف نموذج 2.pdf <span class="sz">492 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1KJLSBKUHRHZqtlEJLyyrSt67jku6tcJU/view?usp=drivesdk" target="_blank" rel="noopener">📄 صرف نموذج 3.pdf <span class="sz">472 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1p8OVbl4CXWjBOiAHg_HvpAtbkBamk7H5/view?usp=drivesdk" target="_blank" rel="noopener">📄 صرف نموذج 4.pdf <span class="sz">486 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1lZREXdH1rPg_2LMZYJCqGNMl9G8rXPo4/view?usp=drivesdk" target="_blank" rel="noopener">📄 صرف نموذج 5.pdf <span class="sz">445 KB</span></a></div></details>
+<details><summary>📁 نحو <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1X5QjQOKxmES6Cfls8sISElzlZvRcmk5i/view?usp=drivesdk" target="_blank" rel="noopener">📄 نحو نموذج 1.pdf <span class="sz">505 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1EmpuZup8Ytw5elw4J4ZVqRCZp0kbUpC2/view?usp=drivesdk" target="_blank" rel="noopener">📄 نحو نموذج 2.pdf <span class="sz">492 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1QcQ29IRjYOyAxMNTXeQBZGaR3_2Pq6aD/view?usp=drivesdk" target="_blank" rel="noopener">📄 نحو نموذج 3.pdf <span class="sz">480 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1SLgZyNEq0N3q8MURo-S3h4Ydc4tjPYDp/view?usp=drivesdk" target="_blank" rel="noopener">📄 نحو نموذج 4.pdf <span class="sz">482 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1FbIM0s4iLQa7wHsr6Tj6rwDL3IOfHtVP/view?usp=drivesdk" target="_blank" rel="noopener">📄 نحو نموذج 5.pdf <span class="sz">483 KB</span></a></div></details></div></details>
+<a class="f" href="https://drive.google.com/file/d/1KXpW7xvmzM5D33pI6s98DaGtqHkQzJcW/view?usp=drivesdk" target="_blank" rel="noopener">📄 اختبار_العلوم_المتكاملة_الوحدة_الأولى-v3.pdf <span class="sz">308 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1k39_TbN2ttYlcDc1cZDH0GbrMVEJIN4Z/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ    1ث.pdf <span class="sz">62 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Bynmn5MXpLIAJLjWbW4lULAV80l54ezc/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ   1ث .pdf <span class="sz">72 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1nv_FPpKnI7Fzkb0aVSDNdPMJCfc5cu_Y/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ 1ث (1).pdf <span class="sz">191 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ucgce8NJJaINCEMwH01GjNWsKmjPnSLK/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ 1ث.pdf <span class="sz">191 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/15hbCYoH-OrT5xQvT6lhu33G9uXOplcVb/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه 1ث.pdf <span class="sz">370 KB</span></a></div></details>
+<details><summary>📁 2- الثاني الثانوي <span class="cnt">7 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/16sov2Ldr72X-89fns5-u0I8NpltxJWwc/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ   2ث .pdf <span class="sz">144 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Adb0zlKRkcbXBPP52eUKe1YfXNaza7Cx/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ 2ث (1).pdf <span class="sz">456 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1FXiXP2V1StdqFR1Mas4QpolKNvGVl38k/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ 2ث.pdf <span class="sz">455 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1wT6v4cRz1I2fD1QngrfvNJVh_xCXV59w/view?usp=drivesdk" target="_blank" rel="noopener">📄 جغرافيا   2ث .pdf <span class="sz">59 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1tLhsBwKps8_ixhX2vKLnNeSOiTAoda9G/view?usp=drivesdk" target="_blank" rel="noopener">📄 جغرافيا 2ث (1).pdf <span class="sz">200 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Jx3tYCLnMeHWGuP_zJ6vt_Jzu_LxAauq/view?usp=drivesdk" target="_blank" rel="noopener">📄 جغرافيا 2ث.pdf <span class="sz">200 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1uRC4RRl3DGIPOBdyMFbf5Ilvf88xfxHC/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن 2ث.pdf <span class="sz">574 KB</span></a></div></details>
+<details><summary>📁 3- الثالث الثانوي <span class="cnt">287 ملف</span></summary><div class="in"><details><summary>📁 نماذج الامتحانات التجريبية (البوكليت) الصادرة من قطاع المعاهد الأزهرية <span class="cnt">283 ملف</span></summary><div class="in"><details><summary>📁 البوكليت التجريبي 1446هـ  2025 <span class="cnt">43 ملف</span></summary><div class="in"><details><summary>📁 المواد الثقافية <span class="cnt">18 ملف</span></summary><div class="in"><details><summary>📁 الاحصاء <span class="cnt">2 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1T7S5gKN8DoJcHlPfc5bCpS8jvxeDgEPL/view?usp=drivesdk" target="_blank" rel="noopener">📄 1446-2~2.PDF <span class="sz">4.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/12Vrn9n0uvsONfcmXrKE3XSewjOIeikSS/view?usp=drivesdk" target="_blank" rel="noopener">📄 البوكليت التجريبي الاحصاء  1446-2025.pdf <span class="sz">5.2 MB</span></a></div></details>
+<details><summary>📁 الاحياء <span class="cnt">2 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1iOh6jE8k8lX2DpDkV96ekwzsfArZv9-L/view?usp=drivesdk" target="_blank" rel="noopener">📄 أحياء ثانوية تجريبي 2025.pdf <span class="sz">1006 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1lkYZs165GJC4tTjEEBEMWC0E0WGM01Du/view?usp=drivesdk" target="_blank" rel="noopener">📄 أحياء ثانوية تجريبي مترجم 2025.pdf <span class="sz">964 KB</span></a></div></details>
+<details><summary>📁 التاريخ <span class="cnt">1 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1pPIBbK4vGjbtsOPDlFQDI1Y-YHR-cOKT/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ ثانوية 2025 تجريبي.pdf <span class="sz">1.9 MB</span></a></div></details>
+<details><summary>📁 الجغرافيا <span class="cnt">1 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1nnvYX-D1YSI3hxIUBAa3te6wE9Dthm0h/view?usp=drivesdk" target="_blank" rel="noopener">📄 جغرافيا ثانوية تجريبي 2025.pdf <span class="sz">1.8 MB</span></a></div></details>
+<details><summary>📁 الرياضيات <span class="cnt">4 ملف</span></summary><div class="in"><details><summary>📁 البحتة <span class="cnt">2 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1M1E8ca-uEv_jXKCKSECwLW6-rg_MoeDg/view?usp=drivesdk" target="_blank" rel="noopener">📄 الرياضيات البحته التجريبي.pdf <span class="sz">6.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1pEyfiGInjJC3StByPMVP0ml6uLs15v1n/view?usp=drivesdk" target="_blank" rel="noopener">📄 الرياضيات البحته لغات التجريبي.pdf <span class="sz">6.5 MB</span></a></div></details>
+<details><summary>📁 التطبيقية <span class="cnt">2 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1UYq_01Rk_df0WePdiXxOpgi5bweQwlZ_/view?usp=drivesdk" target="_blank" rel="noopener">📄 220C~1.PDF <span class="sz">6.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1WVy4R-dx9mO_B2Ce-OS2H6mJyNTC0LZX/view?usp=drivesdk" target="_blank" rel="noopener">📄 E4F1~1.PDF <span class="sz">6.7 MB</span></a></div></details></div></details>
+<details><summary>📁 الفلسفة والمنطق تجريبي 2025 <span class="cnt">1 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/17L8FzCy863BtnVUsQYxQ8hBfxu98YHoW/view?usp=drivesdk" target="_blank" rel="noopener">📄 2025~1.PDF <span class="sz">1.8 MB</span></a></div></details>
+<details><summary>📁 الفيزياء <span class="cnt">2 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/10sTiU61knjtdmnP25iPKuf2MzAatJ3WY/view?usp=drivesdk" target="_blank" rel="noopener">📄 فيزياء ثانوية تجريبي 2025.pdf <span class="sz">2.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1cssDbyN33Uwz2nDOi3Kas-fCBhVqIe0C/view?usp=drivesdk" target="_blank" rel="noopener">📄 فيزياء لغات ثانوية تجريبي 2025.pdf <span class="sz">2.1 MB</span></a></div></details>
+<details><summary>📁 الكيمياء <span class="cnt">2 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1ijNzhgj9X4s7OOfOaQQDFxH4GIkiN9OK/view?usp=drivesdk" target="_blank" rel="noopener">📄 كيمياء تجريبي لغات 1446-2025 .pdf <span class="sz">1.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/11srk-Vb9mpERhDYyJelH8ZyJsSsVIaY3/view?usp=drivesdk" target="_blank" rel="noopener">📄 كيمياء تجريبي2025.pdf <span class="sz">2.5 MB</span></a></div></details>
+<details><summary>📁 بوكليت تجريبي اللغة الانجليزية2025 <span class="cnt">2 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1XSf3VqY3ARwenLeBpksLAk89QnT0F2F3/view?usp=drivesdk" target="_blank" rel="noopener">📄 2025~1.PDF <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/13VJx2cIB7kMaNUmiWI_O4_IsQ_nBGMM4/view?usp=drivesdk" target="_blank" rel="noopener">📄 2025~2.PDF <span class="sz">1.1 MB</span></a></div></details>
+<details><summary>📁 فرنسي <span class="cnt">1 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1iZ4TOq3jYsB5EoNAk3_5avLBpmB2yGax/view?usp=drivesdk" target="_blank" rel="noopener">📄 بوكليت الفرنساوي 1446- 2025.pdf <span class="sz">1.3 MB</span></a></div></details></div></details>
+<details><summary>📁 المواد الشرعية <span class="cnt">16 ملف</span></summary><div class="in"><details><summary>📁 01 أدبي <span class="cnt">8 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1bQ1FNqM78t-9caQcKyyFV61m2R46rSne/view?usp=drivesdk" target="_blank" rel="noopener">📄 القرآن_ادبي1.pdf <span class="sz">1.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1JHrjUfbD0TaNkarsxOT6ZqxGJhn8tIfU/view?usp=drivesdk" target="_blank" rel="noopener">📄 تفسير_ادبي1.pdf <span class="sz">1.6 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/19nbQySMDWF0x2BiYKvQ_cLQIMRYcCQY2/view?usp=drivesdk" target="_blank" rel="noopener">📄 توحيد_ادبي1.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1-6btDVfQnyChngezk9nrxo3gVdB_NC5W/view?usp=drivesdk" target="_blank" rel="noopener">📄 حديث_ادبي1.pdf <span class="sz">718 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1hv-XuwsJa5N8y6gElCLvrA1Eb36pdwCB/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنبلي_ادبي1.pdf <span class="sz">866 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1knH58wJ4TuHRzKoESzYUdBS0ubo_we-J/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفي_ادبي1.pdf <span class="sz">890 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/11pnPGzM3_XDHzzQbZGLg_fk7v9oTY2ll/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه شافعي_ادبي1.pdf <span class="sz">1.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1IH5Y4GeicqefEoqXd9aiZ6ADLEXylfnB/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه مالكي_ادبي1.pdf <span class="sz">762 KB</span></a></div></details>
+<details><summary>📁 02 علمي <span class="cnt">8 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/175mTFsqid2gYXreweawEsBD4FQ3fRY60/view?usp=drivesdk" target="_blank" rel="noopener">📄 القرآن_علمي.pdf <span class="sz">1.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Bki-GIua6jn_vDhRisv_4c6lLm5_hCEW/view?usp=drivesdk" target="_blank" rel="noopener">📄 تفسير_علمي_1.pdf <span class="sz">737 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1fR6-AKCLWObsOorcqAwv5H5owTARkJy_/view?usp=drivesdk" target="_blank" rel="noopener">📄 توحيد_علمي1.pdf <span class="sz">896 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1s7lZRQxb9i9YOK_yA8t3XnAQMw2zV4u2/view?usp=drivesdk" target="_blank" rel="noopener">📄 حديث_علمي1.pdf <span class="sz">739 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1VxlJ9k8Y6SI3prdWRwsvVB9R0vvDccF8/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنبلي_علمي1.pdf <span class="sz">864 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1g0kfJcwl1hEcWa9jdCKoY_ORAKcoQhAf/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفي_علمي1.pdf <span class="sz">694 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1y4m4aTgQlB3un-Nz5qAO7zX0yh9y3AIK/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه شافعي_علمي1.pdf <span class="sz">754 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1HcaxRYH1EUdTjG9Ap3GA-e9UJDSoD2C5/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه مالكي_علمي1.pdf <span class="sz">664 KB</span></a></div></details></div></details>
+<details><summary>📁 المواد العربية <span class="cnt">9 ملف</span></summary><div class="in"><details><summary>📁 أدبي <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1fZraqS2e39HNkrEEvFFSLT-M5Sl7EjAs/view?usp=drivesdk" target="_blank" rel="noopener">📄 الأدب أدبي 2025.pdf <span class="sz">508 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1xOpTFAcvEwTa3lbu-iICnuggAoFzSe7-/view?usp=drivesdk" target="_blank" rel="noopener">📄 الانشاء أدبي 2025.pdf <span class="sz">460 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1KIu6z5t-tLJhKYuyFzw5iFJba25v-JPs/view?usp=drivesdk" target="_blank" rel="noopener">📄 الصرف أدبي 2025.pdf <span class="sz">572 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1aIcj9P_X679igsO4WpGQHl4ofjXbr5b2/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو أدبي 2025.pdf <span class="sz">546 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1tmWwONrJbssBUqEAha_khJgu1B5MRa3y/view?usp=drivesdk" target="_blank" rel="noopener">📄 بلاغة أدبي 2025.pdf <span class="sz">580 KB</span></a></div></details>
+<details><summary>📁 علمي <span class="cnt">4 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1Q0cX1zEyETp0Bujibp0XJpjMoVjziW3b/view?usp=drivesdk" target="_blank" rel="noopener">📄 ادب علمى 2025.pdf <span class="sz">2.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1fD_fbMI4JO7QqkwuLwIKZFvVYlbYxRxM/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو  علمى 2025.pdf <span class="sz">517 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1SbLWDjgi4ma03hq_PF2UOBp9teSSwb8n/view?usp=drivesdk" target="_blank" rel="noopener">📄 بلاغة علمى 2025بلاغة.pdf <span class="sz">589 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Z-ktdURNvy_A2Im4px2M5vdcyozpUSVA/view?usp=drivesdk" target="_blank" rel="noopener">📄 صرف علمى 2025.pdf <span class="sz">564 KB</span></a></div></details></div></details></div></details>
+<details><summary>📁 البوكليت التجريبي 2026 <span class="cnt">41 ملف</span></summary><div class="in"><details><summary>📁 القسم الأدبي <span class="cnt">19 ملف</span></summary><div class="in"><details><summary>📁 اللغة العربية <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1e7oxOmv3eKN7cloJ2ggV4m6hZCVFTI2G/view?usp=drivesdk" target="_blank" rel="noopener">📄 الأدب والنصوص والمطالعة أدبي.pdf <span class="sz">487 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1gUiR2yN9HNAUhMgZYTOQUuTYda_G7URA/view?usp=drivesdk" target="_blank" rel="noopener">📄 الإنشاء أدبي.pdf <span class="sz">435 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1EIEvtGQmbgg2tTp81GqKKDJF53vSv5G5/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغة أدبي.pdf <span class="sz">616 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Tx6U5DXtrshXK8uRlHLcATs4xI63xVC0/view?usp=drivesdk" target="_blank" rel="noopener">📄 الصرف أدبي.pdf <span class="sz">537 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1I6k9fu94avzfP5Gi6c4dcB-J1djHYWro/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو أدبي.pdf <span class="sz">493 KB</span></a></div></details>
+<details><summary>📁 المواد الثقافية <span class="cnt">6 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1bEabtvEdeQbbISgySlDzgu1SDH_SegS6/view?usp=drivesdk" target="_blank" rel="noopener">📄 الإحصاء لغات.pdf <span class="sz">3.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1E_kQNodCPvXPXrBwqu2sfljp_hNy50fy/view?usp=drivesdk" target="_blank" rel="noopener">📄 الإحصاء.pdf <span class="sz">3.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1_XQwDTW-9wKyQCUoclpetHKOEma42aB7/view?usp=drivesdk" target="_blank" rel="noopener">📄 التاريخ.pdf <span class="sz">1.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1DSTosjFqnoftySDRTvxtjS6n9D6dA2Ti/view?usp=drivesdk" target="_blank" rel="noopener">📄 الجغرافيا.pdf <span class="sz">1.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1v1zxOv79SpBD_ckWjubomqAdk6vSeIt3/view?usp=drivesdk" target="_blank" rel="noopener">📄 اللغة الإنجليزية أدبي.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Cx4PSi22fk0CsqY2I_94fWpjO8bh3FqS/view?usp=drivesdk" target="_blank" rel="noopener">📄 اللغة الفرنسية.pdf <span class="sz">1.2 MB</span></a></div></details>
+<details><summary>📁 المواد الشرعية <span class="cnt">8 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1I4CZCHF-qm5x6T6fQeeh6cnu3CBwl9vr/view?usp=drivesdk" target="_blank" rel="noopener">📄 التفسير أدبي.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1pHn11ZvJ6iZmKpfr6Dyq_bxfRf2LKQCs/view?usp=drivesdk" target="_blank" rel="noopener">📄 التوحيد.pdf <span class="sz">929 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ynHA7wA9bOzCKzCSYNFD2lAfwBl4mR_G/view?usp=drivesdk" target="_blank" rel="noopener">📄 الحديث.pdf <span class="sz">927 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/16aCV5jEIUSxolkbP-nTyZzZKFi6Z3OdU/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنبلي.pdf <span class="sz">811 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1LFst6R4oKndXi1pJ7XzD2jiqwTlVVYi4/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنفي.pdf <span class="sz">806 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ZQYiTG_OW2DoBqW85NIAA8ryN-xShodL/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الشافعي.pdf <span class="sz">813 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1B9NExalChoUN3_MwAbEfeN0r-4YWNbWR/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه المالكي.pdf <span class="sz">813 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1WGPtKd7R3G5Kw0su2_pKCTsHbezmEyph/view?usp=drivesdk" target="_blank" rel="noopener">📄 القرآن الكريم أدبي.pdf <span class="sz">868 KB</span></a></div></details></div></details>
+<details><summary>📁 القسم العلمي <span class="cnt">22 ملف</span></summary><div class="in"><details><summary>📁 اللغة العربية <span class="cnt">4 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1W1q6665wCGFLYzbGHCymhzEtD4lJBLSb/view?usp=drivesdk" target="_blank" rel="noopener">📄 أدب علمى 2026.pdf <span class="sz">451 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/11fpIosERsQwpYje84eT_84h3bWQAtzPz/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو علمى 2026.pdf <span class="sz">520 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/18xzK4yGX3C-jRSR6RcpRzAoT7kM9rSRh/view?usp=drivesdk" target="_blank" rel="noopener">📄 بلاغة علمى 2026.pdf <span class="sz">614 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1i3NfqNFmPtqSnFMnXsCvGlV6ithnLPde/view?usp=drivesdk" target="_blank" rel="noopener">📄 صرف علمى 2026.pdf <span class="sz">488 KB</span></a></div></details>
+<details><summary>📁 المواد الثقافية <span class="cnt">10 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1qtan7gqJ8PhEkhZvqPIht40QtwgzUOsx/view?usp=drivesdk" target="_blank" rel="noopener">📄 أحياء لغات.pdf <span class="sz">1.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1hVUviOc1MXjwgOiIki6KWA0nHHBUs4m2/view?usp=drivesdk" target="_blank" rel="noopener">📄 أحياء.pdf <span class="sz">2.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1YwQ9DYmPCjXCc02vyzpZjY613xn3ymrb/view?usp=drivesdk" target="_blank" rel="noopener">📄 الرياضيات البحتة.pdf <span class="sz">10.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1xjJCMhEz3ECmPHQ4iCbo9p5K2eW0754v/view?usp=drivesdk" target="_blank" rel="noopener">📄 الرياضيات البحتة.pdf لغات.pdf <span class="sz">8.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1TVpuQto5zyzDDFCrndD6-v71u1UZi2yu/view?usp=drivesdk" target="_blank" rel="noopener">📄 الرياضيات التطبيقية لغات.pdf <span class="sz">10.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1TSLX5dPbHnHXx-aHL2AHhRmabfXWOqUJ/view?usp=drivesdk" target="_blank" rel="noopener">📄 الرياضيات التطبيقية.pdf <span class="sz">10.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Wa13r7Qrn5kJO1Rv_rXNWLTcv24rQaxY/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفيزياء.pdf <span class="sz">3.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1svsnLvWUWs0BthOC--VXJPMxskcUcs2Z/view?usp=drivesdk" target="_blank" rel="noopener">📄 الكيمياء.pdf <span class="sz">2.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1D9t2qGuuzMTsOQIfFqx3nYMhmAgJUQaz/view?usp=drivesdk" target="_blank" rel="noopener">📄 اللغة الإنجليزية علمي.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1IH8HXKe7zRxPwGmfOHwHvX9SRNtuS94X/view?usp=drivesdk" target="_blank" rel="noopener">📄 كيمياء لغات.pdf <span class="sz">1.5 MB</span></a></div></details>
+<details><summary>📁 المواد الشرعية <span class="cnt">8 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1Me87k4jSZNQIIsNH1LaB0Tb86MjbRCNb/view?usp=drivesdk" target="_blank" rel="noopener">📄 تفسير علمي.pdf <span class="sz">978 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1B0xE7uHaymul34ZsjUxCQs_0Wjx7_u_V/view?usp=drivesdk" target="_blank" rel="noopener">📄 توحيد علمي.pdf <span class="sz">911 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1IIbjo9CdbgmiZTA-zhuPAOwbGFQX8a1Q/view?usp=drivesdk" target="_blank" rel="noopener">📄 حديث علمي.pdf <span class="sz">908 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1D-ubKBabaICxp1FV3wqsKAjR7gvsjpMP/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنبلي علمي.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Y_H48KXrMDETiNofmAjeg_MWOh49ksgG/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفي علمي.pdf <span class="sz">990 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1-fXFrm3xLX9Q_imVT83sfl1GS0QhPabd/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه شافعي علمي.pdf <span class="sz">1001 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ByMPOmiTXjUFIhScGhFDeaq5M9lTgyem/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه مالكي علمي.pdf <span class="sz">877 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/16YjDVwW6fwL1-kIZiusKlYDFrcCO0G0T/view?usp=drivesdk" target="_blank" rel="noopener">📄 قرآن كريم علمي.pdf <span class="sz">1.0 MB</span></a></div></details></div></details></div></details>
+<details><summary>📁 بوكليت أبريل 2017 <span class="cnt">29 ملف</span></summary><div class="in"><details><summary>📁 أدبى <span class="cnt">11 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1uTTCmcF6W6iEMQrXMrnzI45CFNmoZIVV/view?usp=drivesdk" target="_blank" rel="noopener">📄 إنجلش لغة تانية .pdf <span class="sz">1008 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1QhIvVyovaW6Cp2FV8hZfvM9JXd0SJs19/view?usp=drivesdk" target="_blank" rel="noopener">📄 ادب ونصوص ومطالعه ادبى.pdf <span class="sz">2.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1HzH50VOKw2tPSOBsEITj4F8_ZagTchSu/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغة ادبى.pdf <span class="sz">1.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1sYBrerAyCWxBokvLM4ghtNCxuA4u3sWG/view?usp=drivesdk" target="_blank" rel="noopener">📄 التفسير أدبى1.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1vESJBRlKoe1C4l9N7eiAH6M--YTEuor9/view?usp=drivesdk" target="_blank" rel="noopener">📄 التوحيد أدبي.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1PqdEZ1dRTw5orVzCtxeuidMFMxs5cbjR/view?usp=drivesdk" target="_blank" rel="noopener">📄 الصرف أدبي.pdf <span class="sz">1.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/10TxusBnCf88Eaa8LzHoGYMjr21eQfogT/view?usp=drivesdk" target="_blank" rel="noopener">📄 القران الكريم أدبي.pdf <span class="sz">1.6 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1XKhCz7me5rvLZMbWD4O-6d4GNboddaBg/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو ادبي .pdf <span class="sz">1.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1VDU_Za8F9fF4O_oltwKujyPgAba9_HsU/view?usp=drivesdk" target="_blank" rel="noopener">📄 انجليزي ادبي.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1e4oFxhbmV558QSlyGBic-D0Y5xKOwgiG/view?usp=drivesdk" target="_blank" rel="noopener">📄 حديث ادبى.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1f4G3ZDPefOsl4bIWoJA8xdE355_HrVd4/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفى ادبي.pdf <span class="sz">1.3 MB</span></a></div></details>
+<details><summary>📁 علمى <span class="cnt">18 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1RGCoQUFhjruIveG00AlumKKQYBVIyC5W/view?usp=drivesdk" target="_blank" rel="noopener">📄 احياء.pdf <span class="sz">1.6 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1vDdt-8d1gM0KPkK5N-XqhlBWDpDBjecO/view?usp=drivesdk" target="_blank" rel="noopener">📄 ادب ونصوص علمي.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1YmfTq5ijwiIpp5HXCaxYp8udMHa6Uch3/view?usp=drivesdk" target="_blank" rel="noopener">📄 الانجليزي علمي.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1SyhMMbPuSl_MH9JoRfNV-bAtBtWFimQz/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغة علمي.pdf <span class="sz">2.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1CocikdfLaQnCMFTX5o22pUrftz8xMryK/view?usp=drivesdk" target="_blank" rel="noopener">📄 التفاضل11.pdf <span class="sz">1004 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ARABariF7Lk3YzGjYSPhby3x1fNLLLaN/view?usp=drivesdk" target="_blank" rel="noopener">📄 التفسير علمى.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1TbCSxnrKlMiQ8rDP7IvlGVx-fSr82VLu/view?usp=drivesdk" target="_blank" rel="noopener">📄 التوحيد علمي.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1DagVdxNUV6vvOEPAuaETg11ObD4W1kFe/view?usp=drivesdk" target="_blank" rel="noopener">📄 الصرف علمي.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ofiVJX401a21TBWPu5bbL9W4mT6e7iEh/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الشافعي علمي .pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1aIxiSu8EFuaJy3Hw6o7XBlP4hITmjiXu/view?usp=drivesdk" target="_blank" rel="noopener">🖼️ القران الكريم علمي.jpg <span class="sz">146 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/12FZBQsqDi76IQ_n5q0fDaY-icLUHm6FZ/view?usp=drivesdk" target="_blank" rel="noopener">📄 القران الكريم علمي.pdf <span class="sz">1.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1gc-TGHtolz45hiFhtLNi4vvZ9WiOsQdo/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو علمي.pdf <span class="sz">2.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/19DXRUdgpcUpm-rkHYITtydwru8kasDPN/view?usp=drivesdk" target="_blank" rel="noopener">📄 جبر11.pdf <span class="sz">1023 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Lvnui4WLZMFZjpnFWV6G2wbwmrOh5Zft/view?usp=drivesdk" target="_blank" rel="noopener">📄 حديث علمى.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1msDpTw_tU500tJevCMJPQdVsh1JKblVk/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفى علمي1.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1xb9iUXmVSIXN-7KgklwZFzsia1581XlF/view?usp=drivesdk" target="_blank" rel="noopener">📄 فيزياء نهائى111.pdf <span class="sz">2.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1GcZCvnSeEw2YhCfZsKxeEE39OoKZ2PtZ/view?usp=drivesdk" target="_blank" rel="noopener">📄 كيمياء.pdf <span class="sz">2.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1i9GwBffCZsFLqDzwpnAiQhL2PDT6A8vb/view?usp=drivesdk" target="_blank" rel="noopener">📄 ميكانيكا11.pdf <span class="sz">1.0 MB</span></a></div></details></div></details>
+<details><summary>📁 بوكليت تجريبي 2019 <span class="cnt">32 ملف</span></summary><div class="in"><details><summary>📁 ثقافي <span class="cnt">13 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1uWSKhZ_hiY0ZjH-iOeAmkMiUSt9fGTvV/view?usp=drivesdk" target="_blank" rel="noopener">📄 استاتيكا.pdf <span class="sz">1.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Gyi8YJ9zut6dahm4PHjw08o1SbHeA8J0/view?usp=drivesdk" target="_blank" rel="noopener">📄 التاريخ.pdf <span class="sz">932 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1tDNn4krYu1y_Xvoj_8AMnSUZb9HIabQH/view?usp=drivesdk" target="_blank" rel="noopener">📄 التفاضل والتكامل.pdf <span class="sz">1.6 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ZC7mSOtPa89ybqLyn0kKqIksPi2Tp43C/view?usp=drivesdk" target="_blank" rel="noopener">📄 الجبر والهندسة الفراغية.pdf <span class="sz">1.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1pXJWmjCw4GIoEdXwEIjHqWtOz-EjBJXK/view?usp=drivesdk" target="_blank" rel="noopener">📄 الجغرافيا.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1MqIYUWlX0oNi7a5xVfHFH-QhUSGorCA2/view?usp=drivesdk" target="_blank" rel="noopener">📄 الديناميكا.pdf <span class="sz">1.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1WiTsOGn0uyGROMawcTnuP6bin5XA-1qH/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفيزياء.pdf <span class="sz">2.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1VzpckoRP1gjVwqZmWQ6m8Vgb5ErJiydO/view?usp=drivesdk" target="_blank" rel="noopener">📄 الكيمياء.pdf <span class="sz">1.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1icDkXfsLj-cC6nyYn8OuYI8Ro74dY9bD/view?usp=drivesdk" target="_blank" rel="noopener">📄 اللغة الفرنسية2019.pdf <span class="sz">1.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/14T38FAybR6GF4ZJT50dyjgp_piA0K4md/view?usp=drivesdk" target="_blank" rel="noopener">📄 المنطق.pdf <span class="sz">947 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1k-vt6-jmwMf-2T6p9eXLLXQEfwRN9T6V/view?usp=drivesdk" target="_blank" rel="noopener">📄 بوكلت  الادبى الانجليزى 2019.pdf <span class="sz">1.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1n3FDbWRPiDymEOZOzyh66jUbk68qSYu2/view?usp=drivesdk" target="_blank" rel="noopener">📄 بوكلت  علمى الانجليزى 2019.pdf <span class="sz">705 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1dpyk-F4TQ0r2zeiVolXEGh1VeegqDwi-/view?usp=drivesdk" target="_blank" rel="noopener">📄 بوكلت 1 كيمياء 2019.pdf <span class="sz">735 KB</span></a></div></details>
+<details><summary>📁 شرعي <span class="cnt">10 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1FTrMb3svm--K3ea1c0SoU5WhHe7p-GJV/view?usp=drivesdk" target="_blank" rel="noopener">📄 تفسير أدبي.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/11JK6-UCH6fXsE7dQk_mR2-E9ICl2z9GD/view?usp=drivesdk" target="_blank" rel="noopener">📄 توحيد  علمي .pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1XCFFt2B07Q93jq8OE6uJ3_mNI4CIKDYp/view?usp=drivesdk" target="_blank" rel="noopener">📄 توحيد أدبي.pdf <span class="sz">1021 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1QghiS9qrOnYjEeu9scqKDzlQL0fVJ_es/view?usp=drivesdk" target="_blank" rel="noopener">📄 حديث أدبي.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/19XjZXJ5h93nIxfNpXo9xZuuqwgygqb1C/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنبلي أدبي.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ykVHs4pMgumutuDVrynqD23QzlcIswVf/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفي أدبي.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1JyYQ6d-te0VWIlHNeL-Mmq0mVC8O7QHc/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفي علمي .pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1MIKu7-TETw6rKLu1-bQn_Eae6D2561KL/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه شافعي أدبي.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1o1xyBgIYp3fU1TEnuQnBZC_eSn7ihyVu/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه شافعي علمي .pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1n7QXNUqEfNcgJs7wg1GRiDJoe1myS-lQ/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه مالكي أدبي.pdf <span class="sz">1.0 MB</span></a></div></details>
+<details><summary>📁 عربي <span class="cnt">9 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1vFr9NtsZ2DWwRGfI8rh1w0IRD2IT09cb/view?usp=drivesdk" target="_blank" rel="noopener">📄 أدب ومطالعة ونصوص أدبي.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1wcWzNrN917dqPlX6DNgrQnL5MTMp-tWx/view?usp=drivesdk" target="_blank" rel="noopener">📄 أدب ونصوص علمي .pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1LfAoX3L4gaFtyUzBPibK2EG8hqhDV9Zk/view?usp=drivesdk" target="_blank" rel="noopener">📄 إنشاء أدبي.pdf <span class="sz">995 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1BGjEliVxTfBm1p38NRfNfkbfz3GpnDis/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغة أدبي.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1FmWGhcKcjPitztXWYx6AHx3csDUTihFl/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغة علمي.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1hXJlqii_k0g9TJzZr9BouBjW7O0bmG_9/view?usp=drivesdk" target="_blank" rel="noopener">📄 الصرف أدبي.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1U773L2KQGdWHZ2THP2TQfixRnhhiKVKE/view?usp=drivesdk" target="_blank" rel="noopener">📄 الصرف علمي.pdf <span class="sz">979 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Hz5ykoMKsTusv493Q9-XiBGFw2Rk9nI6/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو أدبي.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1D5tKaDkMOfABgzKTuQBxk3v4fBInEVo4/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو علمي.pdf <span class="sz">1.0 MB</span></a></div></details></div></details>
+<details><summary>📁 بوكليت فبراير 2017 <span class="cnt">27 ملف</span></summary><div class="in"><details><summary>📁 ثقافي <span class="cnt">8 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1onzncrLO0alu_1u2AmDwF6WI9kslfIoS/view?usp=drivesdk" target="_blank" rel="noopener">📄 احياءعلمي-نهائي.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1hmsB0Qw7mBQDA6Bh5bAVa_oIZe7Z1Eim/view?usp=drivesdk" target="_blank" rel="noopener">📄 الانجليزي علمي.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1DMWL8Hu8Xu9lxxit7LgUlTn-dRdvZGS1/view?usp=drivesdk" target="_blank" rel="noopener">📄 التفاضل والتكامل (1).pdf <span class="sz">5.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1EjzSeDmduVFdYXG2HvnF6L7aixDsqrm_/view?usp=drivesdk" target="_blank" rel="noopener">📄 الجبر والهندسة الفراغية 55.pdf <span class="sz">721 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ZLc4s0uD_3xK1Dzk8CLMzWRnQ4S0ejPm/view?usp=drivesdk" target="_blank" rel="noopener">📄 الكيمياء.pdf <span class="sz">1.6 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/17CF-D1KrjvOb0pY_hTwhmF1IeUXR40Vv/view?usp=drivesdk" target="_blank" rel="noopener">📄 الميكانيكا 55.pdf <span class="sz">867 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1d0UksToXjoJHI8brnGaJzYyJ2FpVBD9T/view?usp=drivesdk" target="_blank" rel="noopener">📄 فيزياء.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1BywSMbXNouT0OSV30JThmQ01f9USnIrm/view?usp=drivesdk" target="_blank" rel="noopener">📄 كيمياء معدل.pdf <span class="sz">1.5 MB</span></a></div></details>
+<details><summary>📁 شرعي <span class="cnt">11 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1K6fqa7TCxScvZCfU88c2FuMwy4Wz1bhn/view?usp=drivesdk" target="_blank" rel="noopener">📄 التفسير أدبى.pdf <span class="sz">1.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Whn9Ayxk9X2hPEmUzYTukz3Ys2bCUC1P/view?usp=drivesdk" target="_blank" rel="noopener">📄 التفسير علمى.pdf <span class="sz">1.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1b_8Q2sBjlm3ahkSeuOcc1QhcmiK8Qh7q/view?usp=drivesdk" target="_blank" rel="noopener">📄 القرأن الكريم(1).pdf <span class="sz">887 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1vHUV5H5dwjbDFb6kmeFzbkrX_5zunCzx/view?usp=drivesdk" target="_blank" rel="noopener">📄 القرأن الكريم.pdf <span class="sz">887 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1E8ch4-KMC65Wdnm-gZCrOOcV16ikMEGI/view?usp=drivesdk" target="_blank" rel="noopener">📄 انجليزي ادبي.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/120YlQGA7GqikK-MVqeFpjUdYyz0F8_bP/view?usp=drivesdk" target="_blank" rel="noopener">📄 توحيد أدبي.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1AKxmZmZPDd10vNyumjpJovefTbV5eeAE/view?usp=drivesdk" target="_blank" rel="noopener">📄 توحيد علمي.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/18QdUVasaEg9EoEOj7h8LjhEKZk_46CSs/view?usp=drivesdk" target="_blank" rel="noopener">📄 حديث أدبى.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1DRUj-A76LHXHh3niUni_RScGvAhMFhf0/view?usp=drivesdk" target="_blank" rel="noopener">📄 حديث علمى.docx.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ehEg67y9sYPINXD55NeZ51C5a-rdTTUM/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفى علمى.pdf <span class="sz">1.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1GeZG2a-vDfLC-HPt6YbYoNQgzwKYcJgL/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفي أدبي.pdf <span class="sz">1.2 MB</span></a></div></details>
+<details><summary>📁 عربي <span class="cnt">8 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1XMfphvpeRqglHq6GdybmUhVCnMmXC8P4/view?usp=drivesdk" target="_blank" rel="noopener">📄 أدب ونصوص ومطالعه ادبى.pdf <span class="sz">992 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/10dhIWHdOThLXGfa9WrFbgTF7q2EiJpnN/view?usp=drivesdk" target="_blank" rel="noopener">📄 أدب ونصوص ومطالعه علمى.pdf <span class="sz">984 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Izs-45I4V7uUJOdgauEyUpK-Rsif2Hgm/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغة ادبى.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1QmD2zKa_o7dH86-BD1TzVw3tfSu5AbFU/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغة علمي_1.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1FlbZmPT5gmOjEw4dVtnOfN6KaT7EA8Cf/view?usp=drivesdk" target="_blank" rel="noopener">📄 الصرف ادبى.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1nOUkPtJfg89quUTnA1sP92jt_pWhgez-/view?usp=drivesdk" target="_blank" rel="noopener">📄 الصرف علمى.pdf <span class="sz">1024 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ltGankBABVRna6KIfomWriTHBcRxuNiq/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو أدبي.pdf <span class="sz">565 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1JCfTc5_gZ0ZkeaEvxlGfQ5Q-iOhNnPFv/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو علمي.pdf <span class="sz">775 KB</span></a></div></details></div></details>
+<details><summary>📁 بوكليت مارس 2018 <span class="cnt">19 ملف</span></summary><div class="in"><details><summary>📁 ثقافي <span class="cnt">11 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1aFiT25pTkE2TmlX3pkINNt1UTBejh4Gx/view?usp=drivesdk" target="_blank" rel="noopener">📄 استاتيكا.pdf <span class="sz">4.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1fj1ODwjYq9ZLzEwRY69b9U1OgmXw4bJH/view?usp=drivesdk" target="_blank" rel="noopener">📄 الأحياء.pdf <span class="sz">2.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1tVVXI2a2pyfVQDP7aMnbWNBsBCBeUjVm/view?usp=drivesdk" target="_blank" rel="noopener">📄 التاريخ.pdf <span class="sz">4.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1IqtAF_oRkGynCMJZM_rP99SnqW6vLQ2u/view?usp=drivesdk" target="_blank" rel="noopener">📄 التفاضل والتكامل.pdf <span class="sz">4.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/16Q2yPUrGk_VqbfrPMZm7GZZUv8j26VKI/view?usp=drivesdk" target="_blank" rel="noopener">📄 الجبر والهندسة الفراغية.pdf <span class="sz">4.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1SvzVh78xzVGRc0iGOrCHHjxNsQ4p7vNv/view?usp=drivesdk" target="_blank" rel="noopener">📄 الجغرافيا.pdf <span class="sz">4.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1i8yLWhse7EoMaBW4RSz02zi6T-_MVlYF/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفيزياء.pdf <span class="sz">4.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1gyTvPmx0y7UIq45tomuWVKxG4CR7wrUh/view?usp=drivesdk" target="_blank" rel="noopener">📄 اللغة الانجليزية ادبي.pdf <span class="sz">4.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/10XYXrKUXzH54K7buojU4rFwRQ-9YeQg3/view?usp=drivesdk" target="_blank" rel="noopener">📄 اللغة الانجليزية علمي.pdf <span class="sz">4.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1HO5aun-7KUJYZSywpSv666YGVbF89_66/view?usp=drivesdk" target="_blank" rel="noopener">📄 اللغة الفرنسية.pdf <span class="sz">4.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1kTQ8pHO1GQs1b8FvVNZjhL_KjtU6EhYs/view?usp=drivesdk" target="_blank" rel="noopener">📄 ديناميكا.pdf <span class="sz">4.9 MB</span></a></div></details>
+<details><summary>📁 عربي <span class="cnt">8 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1O6ZQruyGfAUbWW5OsoJhnN9rC74jRFjC/view?usp=drivesdk" target="_blank" rel="noopener">📄 الأدب والنصوص-أدبي.pdf <span class="sz">3.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1aMCfGY6Vcot0PFBxSYRmY0DYFfmF8IjH/view?usp=drivesdk" target="_blank" rel="noopener">📄 الأدب والنصوص-علمي.pdf <span class="sz">3.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/11Z6fdgheVByB5lJ7wegMXlbHq1OyT_8j/view?usp=drivesdk" target="_blank" rel="noopener">📄 الإنشاء.pdf <span class="sz">4.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1hnJgWnQJAFjaEIe4yTEBUTsdB2FYWQ4C/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغة-أدبي.pdf <span class="sz">4.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/180NmKbZL8_ev2dn0Rg1swS0OrsxH0RX0/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغة-علمي.pdf <span class="sz">4.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1NNVyFVFU0NNn9fQcyRk-WNugj3jV_bZh/view?usp=drivesdk" target="_blank" rel="noopener">📄 الصرف-أدبي.pdf <span class="sz">3.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Q7zNnC7JjSC1h5kashi4DwWXqOZPBwb3/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو-أدبي.pdf <span class="sz">3.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1CQvhkAq7XNKaUIzkx4H40Wh-_gniyMf2/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو-علمي.pdf <span class="sz">4.5 MB</span></a></div></details></div></details>
+<details><summary>📁 بوكليت مايو 2018 <span class="cnt">31 ملف</span></summary><div class="in"><details><summary>📁 ثقافي <span class="cnt">9 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1tBREAFhBVdkt8N3eWQjSUWTK-AslgXBN/view?usp=drivesdk" target="_blank" rel="noopener">📄 احياء.pdf <span class="sz">711 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1iDLY2CD0He9tTQk7UFxsl6yp6EdYUNi0/view?usp=drivesdk" target="_blank" rel="noopener">📄 الجغرافيا.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1XGFMrQUlOuqpKZ-1rcctknrfSw7POyOo/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفيزياء.pdf <span class="sz">810 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1AddiaIhffvKfu3ERh3dzFymVrv9ahgF8/view?usp=drivesdk" target="_blank" rel="noopener">📄 اللغة الفرنسية.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1uhvl6UGIiXQAytFRoK0zHGr-DWgjdEjb/view?usp=drivesdk" target="_blank" rel="noopener">📄 المنطق الحديث.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1IvdiU2y8PWBw4golnJ0nTyy5bxYqj7ri/view?usp=drivesdk" target="_blank" rel="noopener">📄 انجليزي ادبى.pdf <span class="sz">726 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1OZnASMs4q7HrvOcv6tUZFUbjF5dIbeFH/view?usp=drivesdk" target="_blank" rel="noopener">📄 انجليزي علمي.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1HvFE6sozHmtQbcbBm98c-AyyVRU2znN5/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ.pdf <span class="sz">691 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1uzi05NWpWQq5wKQw8dD9gJBIJdu171Kr/view?usp=drivesdk" target="_blank" rel="noopener">📄 كيمياء.pdf <span class="sz">791 KB</span></a></div></details>
+<details><summary>📁 شرعي <span class="cnt">13 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1BQyClwUnTZogyWWoBJWvc4ilHZrILk1T/view?usp=drivesdk" target="_blank" rel="noopener">📄 القران الكريم.pdf <span class="sz">989 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1c30IEyRqVksLlvM4D1OQh5UP9fAMj1nQ/view?usp=drivesdk" target="_blank" rel="noopener">📄 تفسير أدبي.pdf <span class="sz">1.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1yfzqpJyAt3aQ7xEFJGT4LZ1V6mKd8SxZ/view?usp=drivesdk" target="_blank" rel="noopener">📄 تفسير علمي.pdf <span class="sz">1.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/19rm78_t-01U9gnG2r1sJZXDEGo2-jV2Z/view?usp=drivesdk" target="_blank" rel="noopener">📄 توحيد أدبي.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/17tKCTsmnZZXq_EhtIczP0TM2qLeBG-YO/view?usp=drivesdk" target="_blank" rel="noopener">📄 توحيد علمي.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1cO2c_UCkkuoiTI8VqfrAuiDo48S6NmsL/view?usp=drivesdk" target="_blank" rel="noopener">📄 حديث أدبي.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1IlNgVxF1-tbelB_WPTWwlQg79qDMII1O/view?usp=drivesdk" target="_blank" rel="noopener">📄 حديث علمي.pdf <span class="sz">687 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1y6VbyfaG9KeSc-VtK7ghoWYRMNaZ0cdi/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفي ادبي.pdf <span class="sz">665 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Nxz3zW_tdPzeL6Xnvy3KSEpQkN8LoUZu/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفي علمي.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1qsZeiJcoqUAONKwZJcyVx3yjip4Zmtdc/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه شافعي ادبي.pdf <span class="sz">658 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/17VzI55_ezT0lKRCpPPM0wbSdCcBe9MJt/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه شافعي علمي.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1GHAclYMBz3DzdqpEwlX8RTFMeCoJ7wIa/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه مالكي ادبى.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1YjPWmwG_eJ8hWg0TCVKHQuaOVO78RZfc/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه مالكي علمي.pdf <span class="sz">730 KB</span></a></div></details>
+<details><summary>📁 عربي <span class="cnt">9 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1dMbojWDlMkM_JOw42QPVGE4TdMLyMdPb/view?usp=drivesdk" target="_blank" rel="noopener">📄 الأدب والنصوص  العلمي.pdf <span class="sz">738 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1LAFOfca7pULVk5N4cooPMGbGyhQauWvc/view?usp=drivesdk" target="_blank" rel="noopener">📄 الأدب والنصوص والمطالعة أدبي.pdf <span class="sz">658 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1cqZLP_elBjs45QUkljqXVpV101f80fi4/view?usp=drivesdk" target="_blank" rel="noopener">📄 الانشاء.pdf <span class="sz">1.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/18kPFt4-mgDX8FZLdOKGdCt6ZIKSEmn4y/view?usp=drivesdk" target="_blank" rel="noopener">📄 بلاغه ادبي.pdf <span class="sz">1.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1LYRfzCi7uYY3wXDF9wJoS4j1q0gsjonW/view?usp=drivesdk" target="_blank" rel="noopener">📄 بلاغه علمي.pdf <span class="sz">1.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Q42LWWZxcdmmTLZTDKlwZDL6bJTuV6z2/view?usp=drivesdk" target="_blank" rel="noopener">📄 صرف أدبي.pdf <span class="sz">831 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1hmvrHbJ3Skfp_tQSp30GYfI_lgzZnLkE/view?usp=drivesdk" target="_blank" rel="noopener">📄 صرف علمي.pdf <span class="sz">1.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1mkWPRPg_MonWZrnfEPnmgPUUvoKb9HGc/view?usp=drivesdk" target="_blank" rel="noopener">📄 نحو أدبي.pdf <span class="sz">1.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1DdQHRoszn07SYSdec502bPf_ewEPGV1a/view?usp=drivesdk" target="_blank" rel="noopener">📄 نحو علمي.pdf <span class="sz">2.1 MB</span></a></div></details></div></details>
+<details><summary>📁 تجريبي 2024 <span class="cnt">24 ملف</span></summary><div class="in"><details><summary>📁 المواد الثقافية <span class="cnt">3 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1aJ5257MonuPQHec7DmyHNb9-h71WkS73/view?usp=drivesdk" target="_blank" rel="noopener">📄 أحياء تجريبي نهائي2024.pdf <span class="sz">684 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/17GtrJIJLO4ihU92fx39zMPrLVnp_3qJI/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفلسفة والمنطق 2024.pdf <span class="sz">1.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1KF_OEb1Ge-EG2Fx2cCyikrhXFHHFxd2H/view?usp=drivesdk" target="_blank" rel="noopener">📄 كيمياء ثانوية تجريبي 2024.pdf <span class="sz">1.8 MB</span></a></div></details>
+<details><summary>📁 المواد الشرعية <span class="cnt">12 ملف</span></summary><div class="in"><details><summary>📁 أدبي <span class="cnt">6 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1iGKVLkkDdSHrm6P2P4Rp5-t_9RD1hoAM/view?usp=drivesdk" target="_blank" rel="noopener">📄 التفسير.pdf <span class="sz">1.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1M-bcLsbqzqNZPOsnOKKG1CUeaGlti9tj/view?usp=drivesdk" target="_blank" rel="noopener">📄 الحديث.pdf <span class="sz">1.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1elE7jkEogXjceniMR00aVjHsrtwGcARD/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنبلي.pdf <span class="sz">1.6 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1sZvPDztjFbm2wCigybHgslAUhKEyKQCK/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنفي.pdf <span class="sz">1.6 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1YxXy-3-SmkM7XpXLjFgVuo3DY96FIv4C/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الشافعي.pdf <span class="sz">1.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1VYCCN4khD5Zk4m-Vi29KHpI-A8c5D5Rg/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه المالكي.pdf <span class="sz">1.3 MB</span></a></div></details>
+<details><summary>📁 علمي <span class="cnt">6 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1KEAGOiYBIXsjAVlpi-1UP5ik0eC2Sckr/view?usp=drivesdk" target="_blank" rel="noopener">📄 التفسير.pdf <span class="sz">1.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/10AlmADmzcaPEF_9C7M8luIqX_EcLcvmo/view?usp=drivesdk" target="_blank" rel="noopener">📄 الحديث.pdf <span class="sz">1.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1hqEdeuQyyt-EBDQnNGO4okkfYgNNjRls/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنبلي.pdf <span class="sz">1.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/12iOybJScgOpyXyk4XrAjOQilYcS12ODS/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الحنفي.pdf <span class="sz">1.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Owz7n4QhHo5QfDYiiNSWzHaj8Qmu4KNM/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه الشافعي.pdf <span class="sz">1.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1t2B4jNGec_96BOmbjf6HUfc5ghS7Ib39/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفقه المالكي.pdf <span class="sz">1.3 MB</span></a></div></details></div></details>
+<details><summary>📁 المواد العربية <span class="cnt">9 ملف</span></summary><div class="in"><details><summary>📁 أدبي <span class="cnt">5 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/10kB_XdqG2g4d-qYqQBqc9F388lwGwI0E/view?usp=drivesdk" target="_blank" rel="noopener">📄 الأدب أدبي 2024.pdf <span class="sz">2.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1aLKaeMCtjY0-H3e82BtkgY_IJxb1JzIl/view?usp=drivesdk" target="_blank" rel="noopener">📄 الانشاء أدبي 2024.pdf <span class="sz">1.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1fgHQsfNauC5pcKUHvXU8coMgYNdsKm9U/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغة أدبي 2024.pdf <span class="sz">2.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1UPm3Wlq9-F9zh-FToA2ZxnD4AQbUGtzN/view?usp=drivesdk" target="_blank" rel="noopener">📄 الصرف أدبي 2024.pdf <span class="sz">1.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1pQhAdOFFuogndOvxZlhmrAOT4fCtpLkP/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو أدبي 2024.pdf <span class="sz">1.6 MB</span></a></div></details>
+<details><summary>📁 علمي <span class="cnt">4 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/13i9ZVtnSDPZCAabDLvH-9HOMoSAY1xo7/view?usp=drivesdk" target="_blank" rel="noopener">📄 الأدب علمى 2024.pdf <span class="sz">1.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1XAP6AoGXmXQ6Big8S_D1zndmuFExA8XI/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغة علمى 2024.pdf <span class="sz">1.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1xOaxGWINE4LqVqRnF56l6lC2KijQVhlM/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو  علمى 2024.pdf <span class="sz">1.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ci7Ux11Wvey-k_Mp-speDhGMlZgg9aA_/view?usp=drivesdk" target="_blank" rel="noopener">📄 صرف علمى 2024.pdf <span class="sz">1.7 MB</span></a></div></details></div></details></div></details>
+<details><summary>📁 تجريبي أدبي.2022 <span class="cnt">17 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/15BeUcJndvUCV1M1ssfGfBZ4nZf0_ZAOh/view?usp=drivesdk" target="_blank" rel="noopener">📄 _فقه شافعى أدبى .pdf <span class="sz">4.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1FlD7kRrPTPpi0kyqTxe46M_QUbl8cbty/view?usp=drivesdk" target="_blank" rel="noopener">📄 _فقه مالكى أدبى .pdf <span class="sz">3.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1lo0Wd9b2VIFN9AKrQu-iSzCbi6dT6rVn/view?usp=drivesdk" target="_blank" rel="noopener">📄 ادب ونصوص ومطالعة أدبي.pdf <span class="sz">8.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Xv9_7fkwEtCTA8AKZaZI8z_4fc4nhalT/view?usp=drivesdk" target="_blank" rel="noopener">📄 الإنشاء.pdf <span class="sz">4.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1dP6wJnLa_8b8rOMhLmircGz0Wri5-z4-/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغة أدبي.pdf <span class="sz">4.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1xpZyUqyChbszw5dZVKsWzYclUsjtiW5U/view?usp=drivesdk" target="_blank" rel="noopener">📄 التاريخ.pdf <span class="sz">3.9 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1LN3DSCIrfKL6c0aFJ2IzWNv81RysjVMa/view?usp=drivesdk" target="_blank" rel="noopener">📄 الجغرافيا .pdf <span class="sz">4.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1TSB9Xm6xEXeayrJKDfTS9fAonavcb7Uu/view?usp=drivesdk" target="_blank" rel="noopener">📄 الصرف الأدبي.pdf <span class="sz">6.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1wBhb6WwuFf212TAOL4wRkiZs1FpP7ijB/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفلسفة والمنطق.pdf <span class="sz">4.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1NPwljd9bydwDzBElR1szKOxYbxiiLdGv/view?usp=drivesdk" target="_blank" rel="noopener">📄 القرآن الكريم علمي وأدبي.pdf <span class="sz">5.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/17jIT9ojWsNlkgw6xf5Kf_2AEyaXNqGYu/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو- أدبي.pdf <span class="sz">5.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1BVTT5bgMyceYJ99Z_BjQ72f-o84uYHLG/view?usp=drivesdk" target="_blank" rel="noopener">📄 بوكلت  الادبى الانجليزى 2022.pdf <span class="sz">7.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1JO57hNX4UbiSp57VZJ3E6MzikPKgYW_H/view?usp=drivesdk" target="_blank" rel="noopener">📄 تفسير ادبي .pdf <span class="sz">8.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1v9_lyAOC2iPRzz-17mMZKKmYQEniw8b6/view?usp=drivesdk" target="_blank" rel="noopener">📄 توحيد ادبي.pdf <span class="sz">6.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1ru44Bj42pKAebDdGgYAFe0QRS8lc71du/view?usp=drivesdk" target="_blank" rel="noopener">📄 حديث أدبي .pdf <span class="sz">5.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/12rNryvzCyWj4f1P3fNpzGCgV8nb-jwF_/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقة حنبلي أدبي .pdf <span class="sz">4.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/16eH5ovGuXjF2sO74SQmifpOhpbPtzVkW/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفي ادبي.pdf <span class="sz">4.9 MB</span></a></div></details>
+<details><summary>📁 تجريبي علمي.2022 <span class="cnt">20 ملف</span></summary><div class="in"><a class="f" href="https://drive.google.com/file/d/1vhEVPXiREX0ZHYe8ylXGc35dkdS6wfbG/view?usp=drivesdk" target="_blank" rel="noopener">📄 ادب نصوص علمي.pdf <span class="sz">6.7 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1I0sL0M-pOUVXHygKf0s3iIyg1rhzHE8n/view?usp=drivesdk" target="_blank" rel="noopener">📄 الأحياء.pdf <span class="sz">8.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/13331MuG3LO7RKzs7FX_SMxgsGZlPpJPJ/view?usp=drivesdk" target="_blank" rel="noopener">📄 الاستاتيكا 2022.pdf <span class="sz">6.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/15hDScHK8WUrFTI6PyITCUwM1N8A_OwnQ/view?usp=drivesdk" target="_blank" rel="noopener">📄 البلاغه علمي.pdf <span class="sz">4.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1BIh6cdLoQwYKeJQB52SNK-VAAVEILIkK/view?usp=drivesdk" target="_blank" rel="noopener">📄 التفاضل والتكامل 2022.pdf <span class="sz">6.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1MqLqwJqAB96CU_nqiIS5ayUQB48SzoKz/view?usp=drivesdk" target="_blank" rel="noopener">📄 الجبر والهندسة الفراغية 2022.pdf <span class="sz">6.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Ey0FQfoMBBj5RokscJZ-5m9epGYew2mg/view?usp=drivesdk" target="_blank" rel="noopener">📄 الصرف علمي.pdf <span class="sz">5.6 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1cny0f0EYKGuNVZuQtFG1CXdoc1AUbR9a/view?usp=drivesdk" target="_blank" rel="noopener">📄 الفيزياء.pdf <span class="sz">7.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1eBXWl5-Ie-LAOSNpJYI6bHE9VmVRGcFz/view?usp=drivesdk" target="_blank" rel="noopener">📄 القرآن الكريم علمي وأدبي.pdf <span class="sz">5.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1nMNzHuTVaLddlLynsvH-Mcr_uJhe-pN2/view?usp=drivesdk" target="_blank" rel="noopener">📄 النحو علمي.pdf <span class="sz">5.6 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1URuTflphhtIHe7xSPQSDeDZORDuQ4GXm/view?usp=drivesdk" target="_blank" rel="noopener">📄 بوكلت الانجليزى  القسم العلمى 2022.pdf <span class="sz">5.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1lDUdSqUBosHStCzZ-lj-wV73JCAqBv8r/view?usp=drivesdk" target="_blank" rel="noopener">📄 تفسير علمي .pdf <span class="sz">7.1 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Ke7SIkPVwnt96-yuDkATik9eL6Qfm1i-/view?usp=drivesdk" target="_blank" rel="noopener">📄 توحيد علمي.pdf <span class="sz">6.2 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1jGa47Kb-kQjJnR-B1_vOtR1EFEhOAhLU/view?usp=drivesdk" target="_blank" rel="noopener">📄 حديث علمي .pdf <span class="sz">4.3 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1OGMNamyc3_b8vUr03Za-A9ejM6lxLlq0/view?usp=drivesdk" target="_blank" rel="noopener">📄 ديناميكا 2022.pdf <span class="sz">6.4 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1BpUa3-pgQE_NT7R8fBzTF4K1NOdQPI1I/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقة حنبلي  علمي.pdf <span class="sz">4.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/16anyBEs5TfRhn860gGeZkuTHDKxXOKlo/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه حنفى علمى.pdf <span class="sz">3.8 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1xFvjK54p6Z_cMZR13fGL4KZvLWhk70QP/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه شافعى علمى.pdf <span class="sz">4.5 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1Xjxo5i7NwWVTbJe1HXUKLzOGGaaIJieE/view?usp=drivesdk" target="_blank" rel="noopener">📄 فقه مالكي علمي.pdf <span class="sz">3.0 MB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1NzcUdY6bZUcgvb3c3IfSQr7g02uizvca/view?usp=drivesdk" target="_blank" rel="noopener">📄 كيمياء.pdf <span class="sz">5.6 MB</span></a></div></details></div></details>
+<a class="f" href="https://drive.google.com/file/d/196I2avaGCXU3pn_dSDl6HgV3u9KCZOoI/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ 3ث (1).pdf <span class="sz">175 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1rFhNv5aAdqrdIhC8HBsyh4_zuKdakA0a/view?usp=drivesdk" target="_blank" rel="noopener">📄 تاريخ 3ث.pdf <span class="sz">174 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1j348863j6vCchRnjEgzTt7koXZ6WfT2G/view?usp=drivesdk" target="_blank" rel="noopener">📄 جغرافيا 3ث (1).pdf <span class="sz">550 KB</span></a>
+<a class="f" href="https://drive.google.com/file/d/1xjkKgxgvUaf3jg2tcEVLpPYdRh8jrYQx/view?usp=drivesdk" target="_blank" rel="noopener">📄 جغرافيا 3ث.pdf <span class="sz">550 KB</span></a></div></details></div></details>
+<a class="bk" href="../">الرجوع لصفحة الامتحانات السابقة</a>
+</div>
+</main>
+
+<script>
+var API='https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec';
+var KEY='azharExamsAuth';
+function isG12(g){g=String(g||'');return g==='G12'||g==='G12A'||g==='بكالوريا';}
+function api1(code,cb){
+  var name='hs'+Math.floor(Math.random()*1e9);
+  var sc=document.createElement('script'); var done=false;
+  function fin(d){ if(done) return; done=true; try{ delete window[name] }catch(e){ window[name]=null } if(sc.parentNode) sc.parentNode.removeChild(sc); cb(d) }
+  window[name]=function(d){ fin(d||{error:'مفيش رد من السيرفر'}) };
+  sc.onerror=function(){ fin(null) };
+  sc.src=API+'?api=1&act=studentdash&id='+encodeURIComponent('st'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(code)+'&callback='+name;
+  document.body.appendChild(sc);
+  setTimeout(function(){ fin(null) },45000);
+}
+function showContent(d){
+  document.getElementById('gate').classList.add('hide');
+  document.getElementById('content').classList.remove('hide');
+  document.getElementById('who').classList.remove('hide');
+  document.getElementById('nm').textContent=d.name||'';
+  document.getElementById('gr').textContent=d.grade||'';
+}
+function go(){
+  var el=document.getElementById('err'); el.textContent='';
+  var c=document.getElementById('code').value.replace(/\s/g,'');
+  if(!c){el.textContent='اكتب الكود';return;}
+  el.textContent='بنجيب بياناتك...';
+  api1(c,function(d){
+    if(!d){el.textContent='مفيش رد — اتأكد من النت وجرّب تاني';return;}
+    if(d.error){el.textContent=d.error;return;}
+    if(!isG12(d.grade)){el.textContent='القسم ده لطلاب ٣ ثانوي بس — الكود ده للصف '+(d.grade||'؟');return;}
+    try{sessionStorage.setItem(KEY,JSON.stringify({code:c,name:d.name,grade:d.grade}));}catch(e){}
+    el.textContent=''; showContent(d);
+  });
+}
+function logout(){try{sessionStorage.removeItem(KEY);}catch(e){} location.reload();}
+(function(){
+  try{var s=JSON.parse(sessionStorage.getItem(KEY)||'null'); if(s&&isG12(s.grade)){showContent(s);return;}}catch(e){}
+  var qm=(location.search||'').match(/[?&]code=([^&]+)/);
+  if(qm){var qc='';try{qc=decodeURIComponent(qm[1]);}catch(e){qc=qm[1];} qc=qc.replace(/\s/g,''); if(qc){document.getElementById('code').value=qc; go();}}
+})();
+document.getElementById('code').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+</script>
+
+<script src="/ui.js?v=3" defer></script>
+</body></html>
