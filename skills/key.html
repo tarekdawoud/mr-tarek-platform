@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>طلب مفتاح الإجابة | منصة مستر طارق داود</title>
+<title data-en="Request the Answer Key | Mr. Tarek Dawoud Platform">طلب مفتاح الإجابة | منصة مستر طارق داود</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../fonts.css">
@@ -24,35 +24,53 @@ button.alt{background:#0f7b57;margin-top:8px}
 .ttl{background:#f9fbfe;border:2px solid #cfdcec;border-radius:8px;padding:11px 12px;font-size:17px;color:#1b2a41;line-height:1.45}
 </style><link rel="stylesheet" href="/ui.css?v=3">
 </head><body>
-<header><h1>مفتاح الإجابة</h1><p>المفتاح بيتبعت بعد الموافقة — مش بيتحمّل على طول</p></header>
+<header><h1 data-en="Answer Key">مفتاح الإجابة</h1><p data-en="The key is sent after approval — it does not download directly">المفتاح بيتبعت بعد الموافقة — مش بيتحمّل على طول</p></header>
 <main>
-<p class="note" id="note">اكتب اسمك وإيميلك واختار المهارة، وابعت الطلب. بعد ما مستر طارق يوافق، المفتاح هيوصلك على نفس الإيميل.</p>
+<p class="note" id="note" data-en="Type your name and email, choose the skill, and send the request. After Mr. Tarek approves, the key will reach you on the same email.">اكتب اسمك وإيميلك واختار المهارة، وابعت الطلب. بعد ما مستر طارق يوافق، المفتاح هيوصلك على نفس الإيميل.</p>
 <div class="c">
 <div class="ok hide" id="okbox"></div>
 <div id="form">
-<label for="nm">اسمك</label>
-<input id="nm" type="text" autocomplete="name" placeholder="اكتب اسمك">
-<label for="em">إيميلك</label>
+<label for="nm" data-en="Your name">اسمك</label>
+<input id="nm" type="text" autocomplete="name" placeholder="اكتب اسمك" data-en-ph="Type your name">
+<label for="em" data-en="Your email">إيميلك</label>
 <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="example@gmail.com">
-<div id="skwrap"><label for="sk">المهارة</label>
+<div id="skwrap"><label for="sk" data-en="Skill">المهارة</label>
 <select id="sk">
-<option value="الترجمة">الترجمة</option>
-<option value="المقال">المقال</option>
-<option value="المحادثة">المحادثة</option>
-<option value="القطعة">القطعة</option>
-<option value="باقي مهارات الامتحان">باقي مهارات الامتحان</option>
+<option value="الترجمة" data-en="Translation">الترجمة</option>
+<option value="المقال" data-en="Essay">المقال</option>
+<option value="المحادثة" data-en="Dialogue">المحادثة</option>
+<option value="القطعة" data-en="Passage">القطعة</option>
+<option value="باقي مهارات الامتحان" data-en="Other Exam Skills">باقي مهارات الامتحان</option>
 </select></div>
-<div id="tbox" class="hide"><label>الملف المطلوب</label><div class="ttl" id="ttl"></div></div>
+<div id="tbox" class="hide"><label data-en="Requested file">الملف المطلوب</label><div class="ttl" id="ttl"></div></div>
 <div class="err" id="err"></div>
-<button id="send" type="button">ابعت الطلب</button>
-<div class="sub">لو حصلت مشكلة في الإرسال، ابعت نفس البيانات على واتساب أو إيميل مستر طارق:</div>
-<button id="wa" class="alt" type="button">ابعت على واتساب</button>
-<button id="ml" class="alt" type="button">ابعت على الإيميل</button>
+<button id="send" type="button" data-en="Send the request">ابعت الطلب</button>
+<div class="sub" data-en="If sending fails, send the same details on WhatsApp or to Mr. Tarek email:">لو حصلت مشكلة في الإرسال، ابعت نفس البيانات على واتساب أو إيميل مستر طارق:</div>
+<button id="wa" class="alt" type="button" data-en="Send on WhatsApp">ابعت على واتساب</button>
+<button id="ml" class="alt" type="button" data-en="Send by email">ابعت على الإيميل</button>
 </div>
 </div>
-<a class="bk" id="bk" href="./">الرجوع لصفحة المهارات</a>
+<a class="bk" id="bk" href="./" data-en="Back to the Skills page">الرجوع لصفحة المهارات</a>
 </main>
 <script>
+/* ---------- الترجمة (English toggle) ---------- */
+const KY={EN:{
+  "اكتب اسمك وإيميلك وابعت الطلب. بعد ما مستر طارق يوافق، مفتاح الإجابة هيوصلك على نفس الإيميل.": "Type your name and email and send the request. After Mr. Tarek approves, the answer key will reach you on the same email.",
+  "الرجوع للامتحانات والمراجعات": "Back to Exams and Revisions",
+  "الرجوع للمراجعات والنماذج": "Back to Revisions and Models",
+  "اكتب اسمك الأول (حرفين على الأقل).": "Type your first name (at least 2 letters).",
+  "اكتب إيميل صح عشان المفتاح يوصلك.": "Type a valid email so the key can reach you.",
+  "بنسجّل طلبك…": "Submitting your request…",
+  "ابعت الطلب": "Send the request",
+  "الطلب ده متسجل عندنا بالفعل — مستر طارق هيوافق ويبعتلك المفتاح على ": "This request is already registered — Mr. Tarek will approve and send you the key on ",
+  "اتسجل طلبك. هنراجعه ونبعتلك المفتاح على ": "Your request was registered. We will review it and send you the key on ",
+  " بعد الموافقة.": " after approval.",
+  "مقدرناش نسجّل الطلب دلوقتي (": "We could not register the request now (",
+  "مشكلة في الاتصال": "connection problem",
+  "). ابعت نفس البيانات على واتساب أو إيميل مستر طارق من الأزرار اللي تحت.": "). Send the same details on WhatsApp or to Mr. Tarek email using the buttons below.",
+  "مقدرناش نسجّل الطلب دلوقتي (مشكلة في الاتصال). ابعت نفس البيانات على واتساب أو إيميل مستر طارق من الأزرار اللي تحت.": "We could not register the request now (connection problem). Send the same details on WhatsApp or to Mr. Tarek email using the buttons below.",
+  "الطلب أخد وقت ومحصلش تأكيد. جرّب تاني، أو ابعت نفس البيانات على واتساب أو إيميل مستر طارق من الأزرار اللي تحت.": "The request took too long and was not confirmed. Try again, or send the same details on WhatsApp or to Mr. Tarek email using the buttons below."
+},isEn:function(){try{return localStorage.getItem('mtp_lang')==='en';}catch(e){return false;}},t:function(s){return (KY.isEn()&&KY.EN[s])?KY.EN[s]:s;}};
 var API="https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec";
 var WA="201005445395", MAIL="tarekdawoud2005@gmail.com";
 function qp(k){var m=new RegExp("[?&]"+k+"=([^&]*)").exec(location.search);return m?decodeURIComponent(m[1].replace(/\+/g," ")):""}
@@ -65,13 +83,13 @@ var m=/[?&]s=([^&]*)/.exec(location.search);
 if(m){var v=decodeURIComponent(m[1].replace(/\+/g," "));for(var i=0;i<q("sk").options.length;i++){if(q("sk").options[i].value===v)q("sk").selectedIndex=i}}
 if(TITLE){
  q("skwrap").className="hide"; q("tbox").className=""; q("ttl").textContent=TITLE;
- q("note").textContent="اكتب اسمك وإيميلك وابعت الطلب. بعد ما مستر طارق يوافق، مفتاح الإجابة هيوصلك على نفس الإيميل.";
- var BK=qp("bk"); var bk=q("bk"); bk.href=BK||"../reviews/"; bk.textContent=BK?"الرجوع للامتحانات والمراجعات":"الرجوع للمراجعات والنماذج";
+ q("note").textContent=KY.t("اكتب اسمك وإيميلك وابعت الطلب. بعد ما مستر طارق يوافق، مفتاح الإجابة هيوصلك على نفس الإيميل.");
+ var BK=qp("bk"); var bk=q("bk"); bk.href=BK||"../reviews/"; bk.textContent=BK?KY.t("الرجوع للامتحانات والمراجعات"):KY.t("الرجوع للمراجعات والنماذج");
 }
 function data(){
  var nm=q("nm").value.trim(), em=q("em").value.trim(), sk=TITLE||q("sk").value;
- if(nm.length<2){q("err").textContent="اكتب اسمك الأول (حرفين على الأقل).";return null}
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){q("err").textContent="اكتب إيميل صح عشان المفتاح يوصلك.";return null}
+ if(nm.length<2){q("err").textContent=KY.t("اكتب اسمك الأول (حرفين على الأقل).");return null}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){q("err").textContent=KY.t("اكتب إيميل صح عشان المفتاح يوصلك.");return null}
  q("err").textContent="";
  return {name:nm,email:em,skill:sk};
 }
@@ -83,25 +101,26 @@ q("wa").onclick=function(){var d=data();if(d)location.href="https://wa.me/"+WA+"
 q("ml").onclick=function(){var d=data();if(d)location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("طلب مفتاح إجابة - "+d.skill)+"&body="+encodeURIComponent(msgText(d))};
 q("send").onclick=function(){
  var d=data(); if(!d) return;
- var btn=q("send"); btn.disabled=true; btn.textContent="بنسجّل طلبك…";
+ var btn=q("send"); btn.disabled=true; btn.textContent=KY.t("بنسجّل طلبك…");
  var cb="tdcb"+Math.floor(Math.random()*1e9), done=false, sc=document.createElement("script");
  function finish(ok,text){
   if(done) return; done=true;
   try{delete window[cb]}catch(e){window[cb]=undefined}
   if(sc.parentNode) sc.parentNode.removeChild(sc);
-  btn.disabled=false; btn.textContent="ابعت الطلب";
+  btn.disabled=false; btn.textContent=KY.t("ابعت الطلب");
   if(ok){q("form").className="hide";q("okbox").className="ok";q("okbox").textContent=text}
   else {fallback(text)}
  }
  window[cb]=function(r){
-  if(r&&r.ok){finish(true, r.dup? "الطلب ده متسجل عندنا بالفعل — مستر طارق هيوافق ويبعتلك المفتاح على "+d.email : "اتسجل طلبك. هنراجعه ونبعتلك المفتاح على "+d.email+" بعد الموافقة.")}
-  else {finish(false,"مقدرناش نسجّل الطلب دلوقتي ("+((r&&r.error)||"مشكلة في الاتصال")+"). ابعت نفس البيانات على واتساب أو إيميل مستر طارق من الأزرار اللي تحت.")}
+  if(r&&r.ok){finish(true, r.dup? KY.t("الطلب ده متسجل عندنا بالفعل — مستر طارق هيوافق ويبعتلك المفتاح على ")+d.email : KY.t("اتسجل طلبك. هنراجعه ونبعتلك المفتاح على ")+d.email+KY.t(" بعد الموافقة."))}
+  else {finish(false,KY.t("مقدرناش نسجّل الطلب دلوقتي (")+((r&&r.error)||KY.t("مشكلة في الاتصال"))+KY.t("). ابعت نفس البيانات على واتساب أو إيميل مستر طارق من الأزرار اللي تحت."))}
  };
  var u=API+"?api=3&name="+encodeURIComponent(d.name)+"&email="+encodeURIComponent(d.email)+"&skill="+encodeURIComponent(d.skill)+"&src="+encodeURIComponent(SRC)+"&id="+encodeURIComponent(cid())+"&callback="+cb;
- sc.src=u; sc.onerror=function(){finish(false,"مقدرناش نسجّل الطلب دلوقتي (مشكلة في الاتصال). ابعت نفس البيانات على واتساب أو إيميل مستر طارق من الأزرار اللي تحت.")};
+ sc.src=u; sc.onerror=function(){finish(false,KY.t("مقدرناش نسجّل الطلب دلوقتي (مشكلة في الاتصال). ابعت نفس البيانات على واتساب أو إيميل مستر طارق من الأزرار اللي تحت."))};
  document.body.appendChild(sc);
- setTimeout(function(){finish(false,"الطلب أخد وقت ومحصلش تأكيد. جرّب تاني، أو ابعت نفس البيانات على واتساب أو إيميل مستر طارق من الأزرار اللي تحت.")},15000);
+ setTimeout(function(){finish(false,KY.t("الطلب أخد وقت ومحصلش تأكيد. جرّب تاني، أو ابعت نفس البيانات على واتساب أو إيميل مستر طارق من الأزرار اللي تحت."))},15000);
 };
+window.addEventListener('mtp-lang',function(){ if(window.__mtpApplyLang)window.__mtpApplyLang(); if(TITLE){ q("note").textContent=KY.t("اكتب اسمك وإيميلك وابعت الطلب. بعد ما مستر طارق يوافق، مفتاح الإجابة هيوصلك على نفس الإيميل."); var BK=qp("bk"); q("bk").textContent=BK?KY.t("الرجوع للامتحانات والمراجعات"):KY.t("الرجوع للمراجعات والنماذج"); } });
 </script>
-<script src="/ui.js?v=3" defer></script>
+<script src="/ui.js?v=6" defer></script>
 </body></html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>متابعة أولياء الأمور | مستر طارق داود</title>
+<title data-en="Parents Follow-up | Mr. Tarek Dawoud">متابعة أولياء الأمور | مستر طارق داود</title>
 <meta name="theme-color" content="#1d4e89">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
@@ -54,18 +54,18 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>متابعة أولياء الأمور</h1>
-    <p>مستر طارق داود — حضور ودرجات ابنك في مكان واحد</p>
+    <h1 data-en="Parents Follow-up">متابعة أولياء الأمور</h1>
+    <p data-en="Mr. Tarek Dawoud — your son&apos;s attendance and grades in one place">مستر طارق داود — حضور ودرجات ابنك في مكان واحد</p>
   </header>
 
   <section id="login">
     <div class="card">
       <h2><span class="ic">🔑</span> الدخول</h2>
-      <label for="code">كود الطالب اللي المستر أعطاه لك</label>
-      <input id="code" inputmode="numeric" autocomplete="off" placeholder="مثال: 12345678" maxlength="12">
+      <label for="code" data-en="The student code Mr. Tarek gave you">كود الطالب اللي المستر أعطاه لك</label>
+      <input id="code" inputmode="numeric" autocomplete="off" placeholder="مثال: 12345678" data-en-ph="e.g. 12345678" maxlength="12">
       <button id="go">دخول</button>
       <div class="err" id="err"></div>
-      <div class="hint">الكود بيخصّ ابنك بس. متدّيهوش لحد، ولو ضاع كلّم المستر.</div>
+      <div class="hint" data-en="This code belongs to your son only. Do not share it; if it is lost, contact Mr. Tarek.">الكود بيخصّ ابنك بس. متدّيهوش لحد، ولو ضاع كلّم المستر.</div>
     </div>
   </section>
 
@@ -82,40 +82,40 @@
     </div>
 
     <div class="card">
-      <h2><span class="ic">📅</span> الحضور والغياب</h2>
+      <h2><span class="ic">📅</span> <span data-en="Attendance">الحضور والغياب</span></h2>
       <div class="stats">
-        <div class="stat ok"><b id="ap">0</b><span>حاضر</span></div>
-        <div class="stat no"><b id="aa">0</b><span>غياب</span></div>
-        <div class="stat"><b id="at">0</b><span>إجمالي الحصص</span></div>
+        <div class="stat ok"><b id="ap">0</b><span data-en="Present">حاضر</span></div>
+        <div class="stat no"><b id="aa">0</b><span data-en="Absent">غياب</span></div>
+        <div class="stat"><b id="at">0</b><span data-en="Total sessions">إجمالي الحصص</span></div>
       </div>
       <div class="bar"><i id="abar" style="width:0%"></i></div>
       <div id="sessions" style="margin-top:10px"></div>
     </div>
 
     <div class="card" id="paycard" hidden>
-      <h2><span class="ic">💰</span> المدفوعات</h2>
+      <h2><span class="ic">💰</span> <span data-en="Payments">المدفوعات</span></h2>
       <div class="stats">
-        <div class="stat"><b id="pamt">0</b><span>المطلوب</span></div>
-        <div class="stat ok"><b id="ppaid">0</b><span>المدفوع</span></div>
-        <div class="stat no"><b id="pdue">0</b><span>المتأخر</span></div>
+        <div class="stat"><b id="pamt">0</b><span data-en="Required">المطلوب</span></div>
+        <div class="stat ok"><b id="ppaid">0</b><span data-en="Paid">المدفوع</span></div>
+        <div class="stat no"><b id="pdue">0</b><span data-en="Late">المتأخر</span></div>
       </div>
       <div id="prows" style="margin-top:10px"></div>
     </div>
 
     <div class="card">
-      <h2><span class="ic">📊</span> الدرجات</h2>
-      <div id="grades"><div class="empty">مفيش درجات مسجّلة لحد دلوقتي.</div></div>
+      <h2><span class="ic">📊</span> <span data-en="Grades">الدرجات</span></h2>
+      <div id="grades"><div class="empty" data-en="No grades recorded yet.">مفيش درجات مسجّلة لحد دلوقتي.</div></div>
       <div id="gtotal" style="margin-top:10px"></div>
     </div>
 
     <div class="card" id="hwcard" hidden>
-      <h2><span class="ic">📝</span> الواجبات</h2>
+      <h2><span class="ic">📝</span> <span data-en="Homework">الواجبات</span></h2>
       <div id="hw"></div>
     </div>
 
     <div class="foot">
-      البيانات بتتحدّث أول ما المستر يسجّل الحضور أو الدرجة.<br>
-      لو في حاجة مش مفهومة، كلّم المستر على 01005445395.
+      <span data-en="Data updates as soon as Mr. Tarek records attendance or a grade.">البيانات بتتحدّث أول ما المستر يسجّل الحضور أو الدرجة.</span><br>
+      <span data-en="If anything is unclear, contact Mr. Tarek on 01005445395.">لو في حاجة مش مفهومة، كلّم المستر على 01005445395.</span>
     </div>
   </section>
 </div>
@@ -124,6 +124,25 @@
 (function(){
   var API='https://script.google.com/macros/s/AKfycbzpG63AxgHHbpGNgifDj1sDXgis7DIFQ47oQDPDr7PLD-N4sZgX1vwUOiHgduzMIMpong/exec';
   var KEY='parents.code';
+/* ---------- الترجمة (English toggle) ---------- */
+var PA={
+ EN:{
+  'المجموعة: ':'Group: ',
+  'حاضر':'Present','غايب':'Absent',
+  'مفيش حصص مسجّلة لحد دلوقتي.':'No sessions recorded yet.',
+  ' مطلوب / ':' required / ',' مدفوع':' paid',
+  'مفيش درجات مسجّلة لحد دلوقتي.':'No grades recorded yet.',
+  'الإجمالي':'Total','التقدير':'Grade',
+  'الكود غلط. راجع الكود اللي المستر أعطاه لك.':'Wrong code. Check the code Mr. Tarek gave you.',
+  'مفيش نت أو السيرفر مش بيرد. جرّب تاني.':'No internet or the server is not responding. Try again.',
+  'اكتب الكود الأول.':'Enter the code first.'
+ },
+ isEn:function(){ try { return localStorage.getItem('mtp_lang') === 'en'; } catch(e){ return false; } },
+ t:function(s){ return (PA.isEn() && PA.EN[s]) ? PA.EN[s] : s; }
+};
+var LASTD=null;
+var lastErr=null;
+
   var $=function(id){return document.getElementById(id)};
   var jsonpN=0;
   function jsonp(code){
@@ -148,8 +167,9 @@
   }
 
   function render(d){
+    LASTD=d;
     $('sname').textContent=d.name||'—';
-    $('sgroup').textContent=d.group?('المجموعة: '+d.group):'';
+    $('sgroup').textContent=d.group?(PA.t('المجموعة: ')+d.group):'';
     $('sgrade').textContent=d.grade||'';
 
     var att=d.att||{};
@@ -163,13 +183,14 @@
       var rows=sess.slice(-8).reverse().map(function(x){
         var lbl=(x.l||'')+(x.d?(' — '+x.d):'');
         var sv=String(x.s==null?'':x.s);
-        var st=(sv==='present'||x.s===1||x.s===true)?'حاضر':((sv==='absent'||x.s===0)?'غايب':'');
-        var cls=(st==='غايب')?'v" style="color:#c0392b':'v';
+        var stA=(sv==='present'||x.s===1||x.s===true)?'حاضر':((sv==='absent'||x.s===0)?'غايب':'');
+        var st=PA.t(stA);
+        var cls=(stA==='غايب')?'v" style="color:#c0392b':'v';
         return '<div class="row"><span class="k">'+esc(lbl)+'</span><span class="'+cls+'">'+esc(st)+'</span></div>';
       }).join('');
       $('sessions').innerHTML=rows;
     } else {
-      $('sessions').innerHTML='<div class="empty">مفيش حصص مسجّلة لحد دلوقتي.</div>';
+      $('sessions').innerHTML='<div class="empty">'+PA.t('مفيش حصص مسجّلة لحد دلوقتي.')+'</div>';
     }
 
     var pay=d.pay;
@@ -180,7 +201,7 @@
       $('pdue').textContent=Math.round(pay.due||0);
       var pr=(pay.rows||[]).slice(0,6).map(function(x){
         var lbl=(x.m||'')+(x.t?(' — '+x.t):'');
-        var v=(Math.round(x.a||0)+' مطلوب / '+Math.round(x.p||0)+' مدفوع');
+        var v=(Math.round(x.a||0)+PA.t(' مطلوب / ')+Math.round(x.p||0)+PA.t(' مدفوع'));
         return '<div class="row"><span class="k">'+esc(lbl)+'</span><span class="v">'+esc(v)+'</span></div>';
       }).join('');
       $('prows').innerHTML=pr||'';
@@ -199,10 +220,10 @@
         html+='<div class="row"><span class="k">'+esc(it.h||'')+'</span><span class="v">'+esc(it.v)+'</span></div>';
       });
     });
-    $('grades').innerHTML=html||'<div class="empty">مفيش درجات مسجّلة لحد دلوقتي.</div>';
+    $('grades').innerHTML=html||'<div class="empty">'+PA.t('مفيش درجات مسجّلة لحد دلوقتي.')+'</div>';
     var tot='';
-    if(g.total!==''&&g.total!=null) tot+='<div class="row"><span class="k">الإجمالي</span><span class="v">'+esc(g.total)+'</span></div>';
-    if(g.rating!==''&&g.rating!=null) tot+='<div class="row"><span class="k">التقدير</span><span class="v">'+esc(g.rating)+'</span></div>';
+    if(g.total!==''&&g.total!=null) tot+='<div class="row"><span class="k">'+PA.t('الإجمالي')+'</span><span class="v">'+esc(g.total)+'</span></div>';
+    if(g.rating!==''&&g.rating!=null) tot+='<div class="row"><span class="k">'+PA.t('التقدير')+'</span><span class="v">'+esc(g.rating)+'</span></div>';
     $('gtotal').innerHTML=tot;
 
     var hw=Array.isArray(d.hw)?d.hw:[];
@@ -217,25 +238,26 @@
   }
 
   function load(code){
+    lastErr=null;
     $('err').textContent='';
     $('go').disabled=true;
     jsonp(code).then(function(d){
       $('go').disabled=false;
       if(!d||d.error||!d.name){
-        $('err').textContent=(d&&d.error)?d.error:'الكود غلط. راجع الكود اللي المستر أعطاه لك.';
+        lastErr=(d&&d.error)?d.error:'الكود غلط. راجع الكود اللي المستر أعطاه لك.'; $('err').textContent=(d&&d.error)?d.error:PA.t('الكود غلط. راجع الكود اللي المستر أعطاه لك.');
         return;
       }
       try{localStorage.setItem(KEY,code)}catch(e){}
       render(d); show(true);
     }).catch(function(){
       $('go').disabled=false;
-      $('err').textContent='مفيش نت أو السيرفر مش بيرد. جرّب تاني.';
+      lastErr='مفيش نت أو السيرفر مش بيرد. جرّب تاني.'; $('err').textContent=PA.t('مفيش نت أو السيرفر مش بيرد. جرّب تاني.');
     });
   }
 
   $('go').onclick=function(){
     var c=String($('code').value||'').replace(/[٠-٩]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'.indexOf(x)}).replace(/\s/g,'');
-    if(!c){ $('err').textContent='اكتب الكود الأول.'; return }
+    if(!c){ lastErr='اكتب الكود الأول.'; $('err').textContent=PA.t('اكتب الكود الأول.'); return }
     load(c);
   };
   $('code').addEventListener('keydown',function(e){ if(e.key==='Enter') $('go').click() });
@@ -244,9 +266,14 @@
   var saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
   if(saved){ $('code').value=saved; load(saved) }
 
+  window.addEventListener('mtp-lang', function(){
+    if (window.__mtpApplyLang) window.__mtpApplyLang();
+    if (LASTD) render(LASTD);
+    else if (lastErr) $('err').textContent=PA.t(lastErr);
+  });
   if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}) }) }
 })();
 </script>
-<script src="/ui.js?v=3" defer></script>
+<script src="/ui.js?v=6" defer></script>
 </body>
 </html>

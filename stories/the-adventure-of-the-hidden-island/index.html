@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Adventure of the Hidden Island — قصة تانية إعدادي | منصة مستر طارق داود</title>
+<title data-en="The Adventure of the Hidden Island — 2nd Preparatory Story | Mr. Tarek Dawoud Platform">The Adventure of the Hidden Island — قصة تانية إعدادي | منصة مستر طارق داود</title>
 <meta name="description" content="The Adventure of the Hidden Island للصف الثاني الإعدادي على منصة مستر طارق داود: ٣ حلقات فيديو بتعليق إنجليزي وترجمة عربية، مفتوحة للجميع بدون كود.">
 <meta property="og:title" content="The Adventure of the Hidden Island — قصة تانية إعدادي">
 <meta property="og:description" content="٣ حلقات من القصة بتعليق إنجليزي وترجمة عربية على منصة مستر طارق داود.">
@@ -53,9 +53,9 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
 
 <header>
   <h1>The Adventure of the Hidden Island</h1>
-  <div class="gr">قصة الصف الثاني الإعدادي</div>
-  <p>القصة كاملة في ٣ حلقات بتعليق إنجليزي وترجمة عربية</p>
-  <p class="cr">منصة مستر طارق داود - خبير اللغة الإنجليزية وحاصل على شهادة CELTA من جامعة كامبريدج</p>
+  <div class="gr" data-en="2nd Preparatory Story">قصة الصف الثاني الإعدادي</div>
+  <p data-en="The complete story in 3 episodes with English narration and Arabic translation">القصة كاملة في ٣ حلقات بتعليق إنجليزي وترجمة عربية</p>
+  <p class="cr" data-en="Mr. Tarek Dawoud Platform — English language expert, CELTA certified by Cambridge University">منصة مستر طارق داود - خبير اللغة الإنجليزية وحاصل على شهادة CELTA من جامعة كامبريدج</p>
   <p class="ph"><a href="tel:+201005445395">01005445395</a></p>
 </header>
 
@@ -63,42 +63,49 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
   <div class="pbox">
     <video id="v" controls playsinline preload="metadata" poster="https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/poster.jpg" src="https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/ep1.mp4" title="The Adventure of the Hidden Island"></video>
   </div>
-  <div class="now"><span class="lab">بتتفرج على</span><span id="now">الحلقة ١ — مختلفون لكن متّصلون</span></div>
+  <div class="now"><span class="lab" data-en="You are watching">بتتفرج على</span><span id="now" data-en="Episode 1 — Different but Connected">الحلقة ١ — مختلفون لكن متّصلون</span></div>
 
-  <h2 class="sec">الحلقات</h2>
+  <h2 class="sec" data-en="Episodes">الحلقات</h2>
   <div id="eps"></div>
-  <p class="note">كل الحلقات مفتوحة للجميع، مفيش كود مطلوب. لو الفيديو مش شغال، جرّب تتفرج عليه على واي فاي أو حدّث الصفحة.</p>
+  <p class="note" data-en="All episodes are open to everyone, no code needed. If a video does not play, try watching on Wi-Fi or refresh the page.">كل الحلقات مفتوحة للجميع، مفيش كود مطلوب. لو الفيديو مش شغال، جرّب تتفرج عليه على واي فاي أو حدّث الصفحة.</p>
 
-  <a class="bk alt" href="../">كل القصص</a>
+  <a class="bk alt" href="../" data-en="All Stories">كل القصص</a>
   <a class="bk" href="../../">رجوع للمنصة</a>
 </main>
 
 <script>
+/* ---------- الترجمة (English toggle) ---------- */
+const ST={EN:{
+  "بتشتغل": "Playing",
+  "شاهد": "Watch"
+},isEn:function(){try{return localStorage.getItem('mtp_lang')==='en';}catch(e){return false;}},t:function(s){return (ST.isEn()&&ST.EN[s])?ST.EN[s]:s;}};
 var EPS=[
   {n:1,ar:'مختلفون لكن متّصلون',en:'Different, but Connected',src:'https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/ep1.mp4',dur:'5:36'},
   {n:2,ar:'الحرية والصداقة',en:'Freedom and Friendship',src:'https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/ep2.mp4',dur:'5:31'},
   {n:3,ar:'العمل الجماعي',en:'Teamwork',src:'https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/ep3.mp4',dur:'5:26'}
 ];
-function ar(n){var d='٠١٢٣٤٥٦٧٨٩',s='';while(n>0){s=d[n%10]+s;n=Math.floor(n/10);}return s||'٠';}
+function ar(n){if(ST.isEn())return String(n);var d='٠١٢٣٤٥٦٧٨٩',s='';while(n>0){s=d[n%10]+s;n=Math.floor(n/10);}return s||'٠';}
 var v=document.getElementById('v'),nowEl=document.getElementById('now'),box=document.getElementById('eps'),cur=0;
 function show(i,play){
   var e=EPS[i];if(!e)return;cur=i;
   v.poster='https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/poster.jpg';v.src=e.src;
   if(play){var p=v.play();if(p&&p.catch)p.catch(function(){});}
-  nowEl.textContent='الحلقة '+ar(e.n)+' — '+e.ar;
+  nowEl.textContent=ST.isEn()?('Episode '+e.n+' — '+e.en):('الحلقة '+ar(e.n)+' — '+e.ar);
   var bs=box.querySelectorAll('.ep');
-  for(var k=0;k<bs.length;k++){bs[k].className='ep'+(k===i?' on':'');var lb=bs[k].querySelector('.pl');if(lb)lb.textContent=(k===i?'بتشتغل':'شاهد');}
+  for(var k=0;k<bs.length;k++){bs[k].className='ep'+(k===i?' on':'');var lb=bs[k].querySelector('.pl');if(lb)lb.textContent=(k===i?ST.t('بتشتغل'):ST.t('شاهد'));}
   if(history.replaceState)history.replaceState(null,'','#ep'+e.n);
 }
-EPS.forEach(function(e,i){
+function buildEps(){box.innerHTML='';EPS.forEach(function(e,i){
   var b=document.createElement('button');
   b.type='button';b.className='ep'+(i===cur?' on':'');
-  b.innerHTML='<span class="num">'+ar(e.n)+'</span><span class="t"><b>الحلقة '+ar(e.n)+' — '+e.ar+'</b><small dir="ltr">'+e.en+' &middot; '+e.dur+'</small></span><span class="pl">'+(i===cur?'بتشتغل':'شاهد')+'</span>';
+  b.innerHTML='<span class="num">'+ar(e.n)+'</span><span class="t"><b>'+(ST.isEn()?('Episode '+e.n+' — '+e.en):('الحلقة '+ar(e.n)+' — '+e.ar))+'</b><small dir="ltr">'+e.en+' &middot; '+e.dur+'</small></span><span class="pl">'+(i===cur?ST.t('بتشتغل'):ST.t('شاهد'))+'</span>';
   b.onclick=function(){show(i,true);};
   box.appendChild(b);
-});
+});}
+buildEps();
 var h=location.hash.match(/^#ep(\d+)$/);
 if(h){for(var i=0;i<EPS.length;i++)if(EPS[i].n===+h[1])show(i,false);}
+window.addEventListener('mtp-lang',function(){ if(window.__mtpApplyLang)window.__mtpApplyLang(); var e=EPS[cur]; if(e) nowEl.textContent=ST.isEn()?('Episode '+e.n+' — '+e.en):('الحلقة '+ar(e.n)+' — '+e.ar); buildEps(); });
 </script>
-<script src="/ui.js?v=3" defer></script>
+<script src="/ui.js?v=6" defer></script>
 </body></html>

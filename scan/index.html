@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تسجيل بالـQR</title><link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#1d4e89">
+<title data-en="QR Check-in">تسجيل بالـQR</title><link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#1d4e89">
 <style>
 body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:20px;background:#f4f7fb;color:#1b2a41}
 header{background:#1d4e89;color:#fff;padding:18px 16px;text-align:center}header h1{margin:0;font-size:28px}
@@ -15,15 +15,15 @@ main{max-width:560px;margin:0 auto;padding:16px}
 #help{display:none;background:#fff;border:1px solid #d7dfeb;border-radius:10px;padding:12px;font-size:15px;font-weight:400;line-height:1.7;color:#3d4d66;margin:8px 0}
 </style><link rel="stylesheet" href="/ui.css?v=3">
 </head><body>
-<header><h1>تسجيل بالـQR</h1></header>
+<header><h1 data-en="QR Check-in">تسجيل بالـQR</h1></header>
 <main>
-<button class="btn" id="go" type="button">افتح الكاميرا وامسح كارت الطالب</button>
+<button class="btn" id="go" type="button" data-en="Open the camera and scan the student card">افتح الكاميرا وامسح كارت الطالب</button>
 <div id="vw"><video id="v" playsinline autoplay muted></video><div id="fr"></div></div>
-<button class="btn alt" id="stop" type="button" style="display:none">إيقاف الكاميرا</button>
-<button class="btn" id="retry" type="button" style="display:none">جرّب تاني</button>
-<div id="msg">وجّه الكاميرا ناحية الـQR على كارت الطالب.</div>
+<button class="btn alt" id="stop" type="button" style="display:none" data-en="Stop the camera">إيقاف الكاميرا</button>
+<button class="btn" id="retry" type="button" style="display:none" data-en="Try again">جرّب تاني</button>
+<div id="msg" data-en="Point the camera at the QR on the student card.">وجّه الكاميرا ناحية الـQR على كارت الطالب.</div>
 <div id="help"></div>
-<label class="btn alt" for="pic">لو الكاميرا مش بتفتح: صوّر الكارت أو اختر صورة</label>
+<label class="btn alt" for="pic" data-en="If the camera does not open: photograph the card or choose a photo">لو الكاميرا مش بتفتح: صوّر الكارت أو اختر صورة</label>
 <input id="pic" type="file" accept="image/*" capture="environment" style="display:none">
 <a class="btn alt" href="../">رجوع للمنصة</a>
 </main>
@@ -31,6 +31,30 @@ main{max-width:560px;margin:0 auto;padding:16px}
 <script src="jsQR.min.js"></script>
 <script>
 (function(){
+/* ---------- الترجمة (English toggle) ---------- */
+const SC={EN:{
+  "الكود ده مش كارت طالب من حصتي. جرّب كارت تاني.": "This code is not a Hassati student card. Try another card.",
+  "تم المسح، بفتح صفحة الطالب...": "Scanned, opening the student page…",
+  "اتقفلت الكاميرا.": "The camera is off.",
+  "الكاميرا مش مسموحة على اللينك ده. لازم تفتح المنصة من لينك https.": "The camera is not allowed on this link. You must open the platform from an https link.",
+  "افتح المنصة من لينك https://mrtarekdawoud.com/scan/ وبعدين دوس الزرار تاني. أو استخدم زرار تصوير الكارت تحت.": "Open the platform from https://mrtarekdawoud.com/scan/ then tap the button again. Or use the card photo button below.",
+  "المتصفح ده مش بيفتح الكاميرا من الصفحة.": "This browser cannot open the camera from the page.",
+  "جرّب تفتح اللينك من كروم أو سفاري، أو استخدم زرار تصوير الكارت تحت.": "Try opening the link in Chrome or Safari, or use the card photo button below.",
+  "بطلب إذن الكاميرا...": "Asking for camera permission…",
+  "الكاميرا اتفتحت بس مفيش صورة ظاهرة. اقفل أي تطبيق تاني شغّال الكاميرا وجرّب تاني.": "The camera opened but no image is showing. Close any other app using the camera and try again.",
+  "وجّه الكاميرا ناحية الـQR على كارت الطالب.": "Point the camera at the QR on the student card.",
+  "إذن الكاميرا مقفول للموقع ده.": "Camera permission is blocked for this site.",
+  "دوس على علامة القفل جنب اللينك فوق ← إعدادات الموقع ← الكاميرا ← السماح، وبعدين دوس «جرّب تاني». أو استخدم زرار تصوير الكارت تحت.": "Tap the lock icon next to the link above ← Site settings ← Camera ← Allow, then tap \"Try again\". Or use the card photo button below.",
+  "مفيش كاميرا متاحة للمتصفح.": "No camera is available to the browser.",
+  "استخدم زرار تصوير الكارت تحت، أو افتح اللينك من الموبايل نفسه بدل الكمبيوتر.": "Use the card photo button below, or open the link from the phone itself instead of the computer.",
+  "الكاميرا مشغولة بتطبيق تاني.": "The camera is busy with another app.",
+  "اقفل التطبيق التاني (كاميرا/فيديو) وجرّب تاني.": "Close the other app (camera/video) and try again.",
+  "تعذر فتح الكاميرا": "Could not open the camera",
+  "جرّب تاني، أو استخدم زرار تصوير الكارت تحت.": "Try again, or use the card photo button below.",
+  "بقرأ الصورة...": "Reading the photo…",
+  "مفيش QR واضح في الصورة. قرّب وصوّر تاني.": "No clear QR in the photo. Get closer and photograph again.",
+  "الصورة مش بتتفتح.": "The photo does not open."
+},isEn:function(){try{return localStorage.getItem('mtp_lang')==='en';}catch(e){return false;}},t:function(s){return (SC.isEn()&&SC.EN[s])?SC.EN[s]:s;}};
 var v=document.getElementById('v'),vw=document.getElementById('vw'),msg=document.getElementById('msg'),
 go=document.getElementById('go'),stop=document.getElementById('stop'),pic=document.getElementById('pic'),
 retry=document.getElementById('retry'),help=document.getElementById('help'),
@@ -58,8 +82,8 @@ function target(t){
 }
 function accept(t){
   var u=target(t);
-  if(!u){say('الكود ده مش كارت طالب من حصتي. جرّب كارت تاني.','err');return false}
-  done=true;halt();say('تم المسح، بفتح صفحة الطالب...','ok');
+  if(!u){say(SC.t('الكود ده مش كارت طالب من حصتي. جرّب كارت تاني.'),'err');return false}
+  done=true;halt();say(SC.t('تم المسح، بفتح صفحة الطالب...'),'ok');
   location.href=u;return true;
 }
 function halt(){running=false;started=false;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
@@ -78,12 +102,12 @@ function next(){if(running&&!done)setTimeout(function(){requestAnimationFrame(ti
 function start(){
   done=false;retry.style.display='none';help.style.display='none';
   if(!window.isSecureContext||location.protocol!=='https:'){
-    fail('الكاميرا مش مسموحة على اللينك ده. لازم تفتح المنصة من لينك https.',
-      'افتح المنصة من لينك https://mrtarekdawoud.com/scan/ وبعدين دوس الزرار تاني. أو استخدم زرار تصوير الكارت تحت.');return}
+    fail(SC.t('الكاميرا مش مسموحة على اللينك ده. لازم تفتح المنصة من لينك https.'),
+      SC.t('افتح المنصة من لينك https://mrtarekdawoud.com/scan/ وبعدين دوس الزرار تاني. أو استخدم زرار تصوير الكارت تحت.'));return}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    fail('المتصفح ده مش بيفتح الكاميرا من الصفحة.',
-      'جرّب تفتح اللينك من كروم أو سفاري، أو استخدم زرار تصوير الكارت تحت.');return}
-  say('بطلب إذن الكاميرا...');
+    fail(SC.t('المتصفح ده مش بيفتح الكاميرا من الصفحة.'),
+      SC.t('جرّب تفتح اللينك من كروم أو سفاري، أو استخدم زرار تصوير الكارت تحت.'));return}
+  say(SC.t('بطلب إذن الكاميرا...'));
   var tries=[{video:{facingMode:{ideal:'environment'}},audio:false},{video:true,audio:false}],i=0;
   function attempt(){
     return navigator.mediaDevices.getUserMedia(tries[i]).catch(function(e){
@@ -95,30 +119,30 @@ function start(){
     vw.style.display='block';stop.style.display='block';go.style.display='none';
     running=true;started=false;
     v.onloadedmetadata=function(){started=true};
-    setTimeout(function(){if(running&&!started&&!done)fail('الكاميرا اتفتحت بس مفيش صورة ظاهرة. اقفل أي تطبيق تاني شغّال الكاميرا وجرّب تاني.')},8000);
-    say('وجّه الكاميرا ناحية الـQR على كارت الطالب.');
+    setTimeout(function(){if(running&&!started&&!done)fail(SC.t('الكاميرا اتفتحت بس مفيش صورة ظاهرة. اقفل أي تطبيق تاني شغّال الكاميرا وجرّب تاني.'))},8000);
+    say(SC.t('وجّه الكاميرا ناحية الـQR على كارت الطالب.'));
     tick()
   }).catch(function(e){
     halt();
     var n=e&&e.name;
     if(n==='NotAllowedError'||n==='SecurityError')
-      fail('إذن الكاميرا مقفول للموقع ده.',
-        'دوس على علامة القفل جنب اللينك فوق ← إعدادات الموقع ← الكاميرا ← السماح، وبعدين دوس «جرّب تاني». أو استخدم زرار تصوير الكارت تحت.');
+      fail(SC.t('إذن الكاميرا مقفول للموقع ده.'),
+        SC.t('دوس على علامة القفل جنب اللينك فوق ← إعدادات الموقع ← الكاميرا ← السماح، وبعدين دوس «جرّب تاني». أو استخدم زرار تصوير الكارت تحت.'));
     else if(n==='NotFoundError'||n==='OverconstrainedError')
-      fail('مفيش كاميرا متاحة للمتصفح.','استخدم زرار تصوير الكارت تحت، أو افتح اللينك من الموبايل نفسه بدل الكمبيوتر.');
+      fail(SC.t('مفيش كاميرا متاحة للمتصفح.'),SC.t('استخدم زرار تصوير الكارت تحت، أو افتح اللينك من الموبايل نفسه بدل الكمبيوتر.'));
     else if(n==='NotReadableError'||n==='AbortError')
-      fail('الكاميرا مشغولة بتطبيق تاني.','اقفل التطبيق التاني (كاميرا/فيديو) وجرّب تاني.');
+      fail(SC.t('الكاميرا مشغولة بتطبيق تاني.'),SC.t('اقفل التطبيق التاني (كاميرا/فيديو) وجرّب تاني.'));
     else
-      fail('تعذر فتح الكاميرا'+(n?' ('+n+')':'')+'.','جرّب تاني، أو استخدم زرار تصوير الكارت تحت.')})}
+      fail(SC.t('تعذر فتح الكاميرا')+(n?' ('+n+')':'')+'.',SC.t('جرّب تاني، أو استخدم زرار تصوير الكارت تحت.'))})}
 go.onclick=start;
 retry.onclick=start;
-stop.onclick=function(){halt();say('اتقفلت الكاميرا.')};
+stop.onclick=function(){halt();say(SC.t('اتقفلت الكاميرا.'))};
 pic.onchange=function(){
-  var f=pic.files&&pic.files[0];if(!f)return;say('بقرأ الصورة...');
+  var f=pic.files&&pic.files[0];if(!f)return;say(SC.t('بقرأ الصورة...'));
   var im=new Image(),url=URL.createObjectURL(f);
   im.onload=function(){
     var tries=[1600,1000,600],found=null,i=0;
-    function fin(){URL.revokeObjectURL(url);if(found)accept(found);else say('مفيش QR واضح في الصورة. قرّب وصوّر تاني.','err');pic.value=''}
+    function fin(){URL.revokeObjectURL(url);if(found)accept(found);else say(SC.t('مفيش QR واضح في الصورة. قرّب وصوّر تاني.'),'err');pic.value=''}
     function step(){
       if(i>=tries.length)return fin();
       var s=Math.min(1,tries[i++]/Math.max(im.width,im.height));
@@ -127,10 +151,11 @@ pic.onchange=function(){
       if(d){found=d;return fin()}
       if(det){det.detect(cv).then(function(r){if(r&&r.length){found=r[0].rawValue;fin()}else step()}).catch(step)}else step()}
     step()};
-  im.onerror=function(){say('الصورة مش بتتفتح.','err')};
+  im.onerror=function(){say(SC.t('الصورة مش بتتفتح.'),'err')};
   im.src=url};
 window.addEventListener('pagehide',halt);
 document.addEventListener('visibilitychange',function(){if(document.hidden)halt()});
+window.addEventListener('mtp-lang',function(){ if(window.__mtpApplyLang)window.__mtpApplyLang(); });
 })();
-</script><script src="/ui.js?v=3" defer></script>
+</script><script src="/ui.js?v=6" defer></script>
 </body></html>

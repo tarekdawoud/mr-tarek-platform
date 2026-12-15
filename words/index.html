@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>كلمات تالتة ثانوي — الوحدات ١-٦ | منصة مستر طارق داود</title>
+<title data-en="3rd Secondary Words — Units 1–6 | Mr. Tarek Dawoud Platform">كلمات تالتة ثانوي — الوحدات ١-٦ | منصة مستر طارق داود</title>
 <meta name="theme-color" content="#1d4e89">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,31 +65,31 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:21px;font-weight:90
 </style><link rel="stylesheet" href="/ui.css?v=3">
 </head><body>
 <header>
-  <h1>كلمات تالتة ثانوي</h1>
-  <p>احفظ · اسمع · تدريبات — الوحدات ١-٦</p>
-  <p class="cr">منصة مستر طارق داود — خبير اللغة الإنجليزية وحاصل على شهادة CELTA من جامعة كامبريدج</p>
+  <h1 data-en="3rd Secondary Words">كلمات تالتة ثانوي</h1>
+  <p data-en="Memorize · Listen · Practice — Units 1–6">احفظ · اسمع · تدريبات — الوحدات ١-٦</p>
+  <p class="cr" data-en="Mr. Tarek Dawoud Platform — English language expert, CELTA holder from Cambridge University">منصة مستر طارق داود — خبير اللغة الإنجليزية وحاصل على شهادة CELTA من جامعة كامبريدج</p>
   <p class="ph"><a href="tel:+201005445395">01005445395</a></p>
 </header>
 <main>
   <section id="unitsView">
-    <h2 class="sec">اختار الوحدة</h2>
-    <select id="unitSel" class="usel" aria-label="اختار الوحدة"><option value="">— اختار الوحدة من القائمة —</option></select>
+    <h2 class="sec" data-en="Choose the unit">اختار الوحدة</h2>
+    <select id="unitSel" class="usel" aria-label="اختار الوحدة"><option value="" data-en="— Choose a unit from the list —">— اختار الوحدة من القائمة —</option></select>
     <div class="grid" id="unitGrid"></div>
-    <p class="note">الكلمات من جداول المفردات في كتاب تالتة ثانوي — الوحدات ١-٦.</p>
+    <p class="note" data-en="Words from the vocabulary tables in the 3rd secondary book — Units 1–6.">الكلمات من جداول المفردات في كتاب تالتة ثانوي — الوحدات ١-٦.</p>
   </section>
 
   <section id="unitView" class="hide">
-    <button class="back" id="backBtn">→ كل الوحدات</button>
+    <button class="back" id="backBtn" data-en="→ All units">→ كل الوحدات</button>
     <select id="unitSel2" class="usel" aria-label="غيّر الوحدة"></select>
     <h2 class="sec" id="uTitle"></h2>
     <div class="tabs">
-      <button class="tb on" data-t="save">احفظ الكلمات</button>
-      <button class="tb" data-t="listen">اسمع الكلمات</button>
-      <button class="tb" data-t="drill">تدريبات</button>
+      <button class="tb on" data-t="save" data-en="Memorize the words">احفظ الكلمات</button>
+      <button class="tb" data-t="listen" data-en="Listen to the words">اسمع الكلمات</button>
+      <button class="tb" data-t="drill" data-en="Practice">تدريبات</button>
     </div>
     <div id="panel"></div>
   </section>
-<p class="note"><a href="../smart/" style="color:#1d4e89">الطالب الذكي</a> · <a href="../" style="color:#1d4e89">الصفحة الرئيسية</a></p>
+<p class="note"><a href="../smart/" style="color:#1d4e89" data-en="Smart Student">الطالب الذكي</a> · <a href="../" style="color:#1d4e89" data-en="Home Page">الصفحة الرئيسية</a></p>
 </main>
 <script>
 var DATA = [
@@ -3975,6 +3975,39 @@ var DATA = [
 }
 ];
 var state = {unit:null, tab:'save', i:0, flipped:false, known:{}, review:{}, mode:'cards', quiz:null, qi:0, score:0};
+/* ---------- الترجمة (English toggle) ---------- */
+var WD={
+ EN:{
+  ' كلمة':' words',
+  '— اختار الوحدة من القائمة —':'— Choose a unit from the list —',
+  'دوس على البطاقة تشوف المعنى':'Tap the card to see the meaning',
+  'دوس ترجع للكلمة':'Tap to go back to the word',
+  'السابق':'Previous','التالي':'Next','أراجعها بعدين':'Review later','عرفتها':'I know it',
+  'رجوع للبطاقات':'Back to cards','اعرض الوحدة كقائمة':'Show the unit as a list',
+  'الصوت مش متاح على المتصفح ده — جرّب من Chrome.':'Audio is not available on this browser — try Chrome.',
+  'الصوت مش شغال — اتأكد إن صوت الوسائط مش مكتوم.':'Audio is not working — make sure media sound is not muted.',
+  'اسمع كل كلمات الوحدة':'Listen to all the unit words',
+  'الصوت بيتشغّل من ملفات المنصة. لو ملف الكلمة مش موجود، بيتشغّل نطق المتصفح كاحتياطي.':'Audio plays from the platform files. If a word file is missing, the browser pronunciation plays as a fallback.',
+  '١٠ أسئلة على كلمات الوحدة':'10 questions on the unit words',
+  'نص الأسئلة معنى الكلمة، ونصها كلمة من المعنى. كل سؤال له إجابة واحدة صح.':'Half the questions ask for the meaning of a word, and half ask for the word from its meaning. Each question has one correct answer.',
+  'ابدأ التدريب':'Start the practice',
+  'صح ✅':'Correct ✅',
+  'الإجابة الصح: ':'The correct answer: ',
+  'شوف النتيجة':'See the result',
+  'السؤال اللي بعده':'Next question',
+  'ممتاز، كلمات الوحدة ثابتة 👏':'Excellent, the unit words are solid 👏',
+  'كويس، راجع اللي غلط في البطاقات':'Good, review what you got wrong in the cards',
+  'محتاج مراجعة للكلمات — ارجع للبطاقات وجرب تاني':'You need to review the words — go back to the cards and try again',
+  'نتيجتك':'Your result',
+  'تدريب تاني':'Practice again',
+  'بطاقات الوحدة':'Unit cards'
+ },
+ isEn:function(){ try { return localStorage.getItem('mtp_lang') === 'en'; } catch(e){ return false; } },
+ t:function(s){ return (WD.isEn() && WD.EN[s]) ? WD.EN[s] : s; },
+ n:function(x){ return WD.isEn() ? String(x) : ar(x); },
+ u:function(x){ return WD.isEn() ? ('Unit '+x) : ('الوحدة '+ar(x)); }
+};
+
 
 function $(id){return document.getElementById(id);}
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
@@ -3984,10 +4017,10 @@ function unitObj(){ return DATA.filter(function(x){return x.unit===state.unit;})
 /* ---------- units ---------- */
 function renderUnits(){
   var g=$('unitGrid'); g.innerHTML='';
-  if(!DATA || !DATA.length){ var d=document.createElement('div'); d.className='note'; d.style.cssText='padding:14px;background:#fff3cd;border-radius:12px;color:#7a5b00;font-weight:700'; d.innerHTML='الصفحة محتاجة تحديث — <a href="javascript:location.reload(true)" style="color:#1d4e89">اضغط هنا للتحديث</a>'; g.appendChild(d); return; }
+  if(!DATA || !DATA.length){ var d=document.createElement('div'); d.className='note'; d.style.cssText='padding:14px;background:#fff3cd;border-radius:12px;color:#7a5b00;font-weight:700'; d.innerHTML=WD.isEn()?'The page needs a refresh — <a href="javascript:location.reload(true)" style="color:#1d4e89">click here to refresh</a>':'الصفحة محتاجة تحديث — <a href="javascript:location.reload(true)" style="color:#1d4e89">اضغط هنا للتحديث</a>'; g.appendChild(d); return; }
   DATA.forEach(function(u){
     var b=document.createElement('button'); b.className='ucard'; b.type='button';
-    b.innerHTML='<b>الوحدة '+ar(u.unit)+'</b><span>'+u.title+'</span><em>'+u.titleAr+' · '+ar(u.words.length)+' كلمة</em>';
+    b.innerHTML='<b>'+WD.u(u.unit)+'</b><span>'+u.title+'</span><em>'+u.titleAr+' · '+WD.n(u.words.length)+WD.t(' كلمة')+'</em>';
     b.onclick=function(){ openUnit(u.unit); };
     g.appendChild(b);
   });
@@ -3996,11 +4029,11 @@ function fillUnitSel(){
   ['unitSel','unitSel2'].forEach(function(id){
     var s=$(id); if(!s) return;
     var cur=(id==='unitSel2'&&state.unit)?state.unit:'';
-    s.innerHTML='<option value="">— اختار الوحدة من القائمة —</option>';
+    s.innerHTML='<option value="">'+WD.t('— اختار الوحدة من القائمة —')+'</option>';
     DATA.forEach(function(u){
       var o=document.createElement('option');
       o.value=u.unit;
-      o.textContent='الوحدة '+ar(u.unit)+' — '+u.title+' ('+u.titleAr+')';
+      o.textContent=WD.u(u.unit)+' — '+u.title+' ('+u.titleAr+')';
       s.appendChild(o);
     });
     s.value=cur;
@@ -4012,7 +4045,7 @@ function openUnit(n){
   fillUnitSel();
   try{ history.replaceState(null,'','?u='+n); }catch(e){}
   var u=unitObj();
-  $('uTitle').innerHTML='الوحدة '+ar(u.unit)+'<span style="display:block;direction:ltr;font-size:19px;margin-top:5px;font-family:Cairo,Tahoma,Arial,sans-serif;font-weight:900;word-spacing:normal">'+u.title+'</span><span style="display:block;font-size:15px;color:#33475f;margin-top:3px">'+u.titleAr+'</span>';
+  $('uTitle').innerHTML=WD.u(u.unit)+'<span style="display:block;direction:ltr;font-size:19px;margin-top:5px;font-family:Cairo,Tahoma,Arial,sans-serif;font-weight:900;word-spacing:normal">'+u.title+'</span><span style="display:block;font-size:15px;color:#33475f;margin-top:3px">'+u.titleAr+'</span>';
   setTab('save'); window.scrollTo({top:0,behavior:'smooth'});
 }
 function setTab(t){
@@ -4030,7 +4063,7 @@ function renderCards(){
   var knownN=Object.keys(state.known).length, revN=Object.keys(state.review).length;
   var html='';
   if(state.mode==='list'){
-    html+='<div class="row"><button class="btn ghost" id="toCards">رجوع للبطاقات</button></div>';
+    html+='<div class="row"><button class="btn ghost" id="toCards">'+WD.t('رجوع للبطاقات')+'</button></div>';
     html+='<div class="list">';
     ws.forEach(function(x,i){
       html+='<div class="li"><span class="w">'+x.w+'</span><span class="a">'+x.ar+'</span></div>';
@@ -4042,15 +4075,15 @@ function renderCards(){
   }
   html+='<div class="card" id="fc">';
   if(!state.flipped){
-    html+='<div class="en">'+w.w+'</div>'+(w.p?'<div class="pos">('+w.p+')</div>':'')+'<div class="hint">دوس على البطاقة تشوف المعنى</div>';
+    html+='<div class="en">'+w.w+'</div>'+(w.p?'<div class="pos">('+w.p+')</div>':'')+'<div class="hint">'+WD.t('دوس على البطاقة تشوف المعنى')+'</div>';
   }else{
-    html+='<div class="ar">'+w.ar+'</div><div class="pos">'+w.w+'</div><div class="hint">دوس ترجع للكلمة</div>';
+    html+='<div class="ar">'+w.ar+'</div><div class="pos">'+w.w+'</div><div class="hint">'+WD.t('دوس ترجع للكلمة')+'</div>';
   }
   html+='</div>';
-  html+='<div class="row"><button class="btn ghost" id="prev">السابق</button><button class="btn ghost" id="next">التالي</button></div>';
-  html+='<div class="row"><button class="btn warn" id="rev">أراجعها بعدين</button><button class="btn ok" id="knw">عرفتها</button></div>';
-  html+='<div class="stat">بطاقة '+ar(state.i+1)+' من '+ar(ws.length)+' · عرفت '+ar(knownN)+' · للمراجعة '+ar(revN)+'</div>';
-  html+='<div class="row"><button class="btn ghost" id="toList">اعرض الوحدة كقائمة</button></div>';
+  html+='<div class="row"><button class="btn ghost" id="prev">'+WD.t('السابق')+'</button><button class="btn ghost" id="next">'+WD.t('التالي')+'</button></div>';
+  html+='<div class="row"><button class="btn warn" id="rev">'+WD.t('أراجعها بعدين')+'</button><button class="btn ok" id="knw">'+WD.t('عرفتها')+'</button></div>';
+  html+='<div class="stat">'+(WD.isEn()?('Card '+(state.i+1)+' of '+ws.length+' · Know '+knownN+' · To review '+revN):('بطاقة '+ar(state.i+1)+' من '+ar(ws.length)+' · عرفت '+ar(knownN)+' · للمراجعة '+ar(revN)))+'</div>';
+  html+='<div class="row"><button class="btn ghost" id="toList">'+WD.t('اعرض الوحدة كقائمة')+'</button></div>';
   $('panel').innerHTML=html;
   $('fc').onclick=function(){ state.flipped=!state.flipped; renderCards(); };
   $('prev').onclick=function(){ if(state.i>0){state.i--;state.flipped=false;renderCards();} };
@@ -4116,13 +4149,13 @@ function speak(text, cb){
   function fallbackTTS(){
     try{
       var ss=window.speechSynthesis;
-      if(!ss||typeof SpeechSynthesisUtterance==='undefined'){ ttsHint('الصوت مش متاح على المتصفح ده — جرّب من Chrome.'); finish(); return; }
+      if(!ss||typeof SpeechSynthesisUtterance==='undefined'){ ttsHint(WD.t('الصوت مش متاح على المتصفح ده — جرّب من Chrome.')); finish(); return; }
       var vs=ss.getVoices()||[];
       var en=vs.filter(function(v){return /^en(-|_)/i.test(v.lang);});
       var pick=en.filter(function(v){return /en(-|_)US/i.test(v.lang);})[0]||en[0]||null;
       var u=new SpeechSynthesisUtterance(text);
       u.lang=pick?pick.lang:'en-US'; u.rate=0.85; u.volume=1; if(pick) u.voice=pick;
-      u.onend=finish; u.onerror=function(){ ttsHint('الصوت مش شغال — اتأكد إن صوت الوسائط مش مكتوم.'); finish(); };
+      u.onend=finish; u.onerror=function(){ ttsHint(WD.t('الصوت مش شغال — اتأكد إن صوت الوسائط مش مكتوم.')); finish(); };
       ss.speak(u);
       setTimeout(function(){ if(!ss.speaking&&!ss.pending) finish(); },2500);
     }catch(e){ finish(); }
@@ -4172,13 +4205,13 @@ function playWord(word,cb){
 }
 function renderListen(){
   var ws=words();
-  var html='<div class="row"><button class="btn" id="playAll">اسمع كل كلمات الوحدة</button></div>';
+  var html='<div class="row"><button class="btn" id="playAll">'+WD.t('اسمع كل كلمات الوحدة')+'</button></div>';
   html+='<div class="list" id="llist">';
   ws.forEach(function(x,i){
     html+='<div class="li" id="li'+i+'"><span class="w">'+x.w+'</span><span class="a">'+x.ar+'</span><button class="sp" data-i="'+i+'">🔊</button></div>';
   });
   html+='</div>';
-  html+='<p class="note">الصوت بيتشغّل من ملفات المنصة. لو ملف الكلمة مش موجود، بيتشغّل نطق المتصفح كاحتياطي.</p>';
+  html+='<p class="note">'+WD.t('الصوت بيتشغّل من ملفات المنصة. لو ملف الكلمة مش موجود، بيتشغّل نطق المتصفح كاحتياطي.')+'</p>';
   $('panel').innerHTML=html;
   var bs=$('panel').querySelectorAll('.sp');
   for(var i=0;i<bs.length;i++){
@@ -4222,9 +4255,9 @@ function buildQuiz(){
 }
 function renderDrill(){
   if(!state.quiz){
-    var html='<div class="q"><div class="qq">١٠ أسئلة على كلمات الوحدة</div>';
-    html+='<p style="font-size:15px;color:#5b6b85;margin:0 0 14px">نص الأسئلة معنى الكلمة، ونصها كلمة من المعنى. كل سؤال له إجابة واحدة صح.</p>';
-    html+='<button class="big" id="startQuiz">ابدأ التدريب</button></div>';
+    var html='<div class="q"><div class="qq">'+WD.t('١٠ أسئلة على كلمات الوحدة')+'</div>';
+    html+='<p style="font-size:15px;color:#5b6b85;margin:0 0 14px">'+WD.t('نص الأسئلة معنى الكلمة، ونصها كلمة من المعنى. كل سؤال له إجابة واحدة صح.')+'</p>';
+    html+='<button class="big" id="startQuiz">'+WD.t('ابدأ التدريب')+'</button></div>';
     $('panel').innerHTML=html;
     $('startQuiz').onclick=function(){ state.quiz=buildQuiz(); state.qi=0; state.score=0; renderDrill(); };
     return;
@@ -4232,9 +4265,9 @@ function renderDrill(){
   if(state.qi>=state.quiz.length){ renderScore(); return; }
   var q=state.quiz[state.qi];
   var html='<div class="q">';
-  html+='<div class="qt">سؤال '+ar(state.qi+1)+' من '+ar(state.quiz.length)+'</div>';
-  if(q.dir==='en2ar'){ html+='<div class="qq">إيه معنى <span>'+q.q+'</span>؟</div>'; }
-  else { html+='<div class="qq">اختار الكلمة الإنجليزية لمعنى: '+q.q+'</div>'; }
+  html+='<div class="qt">'+(WD.isEn()?('Question '+(state.qi+1)+' of '+state.quiz.length):('سؤال '+ar(state.qi+1)+' من '+ar(state.quiz.length)))+'</div>';
+  if(q.dir==='en2ar'){ html+='<div class="qq">'+(WD.isEn()?('What does <span>'+q.q+'</span> mean?'):('إيه معنى <span>'+q.q+'</span>؟'))+'</div>'; }
+  else { html+='<div class="qq">'+(WD.isEn()?('Choose the English word for the meaning: '+q.q):('اختار الكلمة الإنجليزية لمعنى: '+q.q))+'</div>'; }
   html+='<div id="opts">';
   q.opts.forEach(function(o,i){
     var cls='opt'; var ltr = (q.dir==='ar2en')?' style="direction:ltr;text-align:right"':'';
@@ -4252,9 +4285,9 @@ function renderDrill(){
       if(!good){ this.classList.add('wrong'); }
       else { state.score++; }
       $('fb').className='fb '+(good?'good':'bad');
-      $('fb').textContent = good ? 'صح ✅' : 'الإجابة الصح: '+q.ans;
+      $('fb').textContent = good ? WD.t('صح ✅') : WD.t('الإجابة الصح: ')+q.ans;
       var nb=document.createElement('button'); nb.className='big'; nb.style.marginTop='12px';
-      nb.textContent = (state.qi===state.quiz.length-1)?'شوف النتيجة':'السؤال اللي بعده';
+      nb.textContent = (state.qi===state.quiz.length-1)?WD.t('شوف النتيجة'):WD.t('السؤال اللي بعده');
       nb.onclick=function(){ state.qi++; renderDrill(); };
       $('panel').querySelector('.q').appendChild(nb);
     };
@@ -4263,9 +4296,9 @@ function renderDrill(){
 function renderScore(){
   var n=state.quiz.length, s=state.score;
   var pct=Math.round(s/n*100);
-  var msg = pct>=80?'ممتاز، كلمات الوحدة ثابتة 👏': pct>=50?'كويس، راجع اللي غلط في البطاقات':'محتاج مراجعة للكلمات — ارجع للبطاقات وجرب تاني';
-  var html='<div class="score"><div style="font-size:16px;color:#5b6b85">نتيجتك</div><b>'+s+' / '+n+'</b><div style="font-size:16px;color:#1d4e89">'+msg+'</div>';
-  html+='<div class="row"><button class="btn ghost" id="again">تدريب تاني</button><button class="btn" id="toCards2">بطاقات الوحدة</button></div></div>';
+  var msg = pct>=80?WD.t('ممتاز، كلمات الوحدة ثابتة 👏'): pct>=50?WD.t('كويس، راجع اللي غلط في البطاقات'):WD.t('محتاج مراجعة للكلمات — ارجع للبطاقات وجرب تاني');
+  var html='<div class="score"><div style="font-size:16px;color:#5b6b85">'+WD.t('نتيجتك')+'</div><b>'+s+' / '+n+'</b><div style="font-size:16px;color:#1d4e89">'+msg+'</div>';
+  html+='<div class="row"><button class="btn ghost" id="again">'+WD.t('تدريب تاني')+'</button><button class="btn" id="toCards2">'+WD.t('بطاقات الوحدة')+'</button></div></div>';
   $('panel').innerHTML=html;
   $('again').onclick=function(){ state.quiz=buildQuiz(); state.qi=0; state.score=0; renderDrill(); };
   $('toCards2').onclick=function(){ state.mode='cards'; setTab('save'); };
@@ -4282,6 +4315,11 @@ $('unitSel').onchange=function(){ if(this.value) openUnit(this.value); };
 $('unitSel2').onchange=function(){ if(this.value) openUnit(this.value); };
 if(_pu && DATA.some(function(x){return x.unit===_pu;})){ openUnit(_pu); }
 
+window.addEventListener('mtp-lang', function(){
+  if (window.__mtpApplyLang) window.__mtpApplyLang();
+  if (state.unit) { setTab(state.tab); }
+  else { renderUnits(); fillUnitSel(); }
+});
 </script>
-<script src="/ui.js?v=3" defer></script>
+<script src="/ui.js?v=6" defer></script>
 </body></html>

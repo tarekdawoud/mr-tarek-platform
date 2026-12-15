@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منهج تالتة ثانوي الترم الثاني — الوحدات ٧-١٢ + الإسلاميك</title>
+<title data-en="3rd Secondary Term 2 Curriculum — Units 7–12 + Islamic">منهج تالتة ثانوي الترم الثاني — الوحدات ٧-١٢ + الإسلاميك</title>
 <meta name="theme-color" content="#1d4e89">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,31 +36,41 @@ input:focus{outline:none;border-color:#1d4e89;background:#fff}
 </head>
 <body>
 <div class="card">
-  <div class="brand">منصة مستر طارق داود</div>
-  <h1 id="title">منهج تالتة ثانوي الترم الثاني — الوحدات ٧-١٢ + الإسلاميك</h1>
-  <p class="sub" id="note">اكتب الكود اللي وصلك من مستر طارق، والملف هيتفتحلك على طول.</p>
+  <div class="brand" data-en="Mr. Tarek Dawoud Platform">منصة مستر طارق داود</div>
+  <h1 id="title" data-en="3rd Secondary Term 2 Curriculum — Units 7–12 + Islamic">منهج تالتة ثانوي الترم الثاني — الوحدات ٧-١٢ + الإسلاميك</h1>
+  <p class="sub" id="note" data-en="Type the code you received from Mr. Tarek, and the file will open right away.">اكتب الكود اللي وصلك من مستر طارق، والملف هيتفتحلك على طول.</p>
 
   <div id="step1">
-    <label for="code">اكتب الكود اللي وصلك</label>
+    <label for="code" data-en="Type the code you received">اكتب الكود اللي وصلك</label>
     <input id="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX">
-    <button id="go" class="btn" type="button">افتح الملف</button>
-    <p class="hint">الكود بيشتغل <b>مرة واحدة بس</b>.</p>
-    <a id="sample" class="btn ghost sample" href="https://drive.google.com/file/d/1nsz-CZwcAnQ4FjsRCczWb1EMKBBYGYkJ/view" target="_blank" rel="noopener">عينة مجانية: الوحدة 7 كاملة (٣٧ صفحة)</a>
-    <p class="hint">العينة مجانية ومن غير كود — تشوف منها شكل المنهج قبل ما تشتري.</p>
+    <button id="go" class="btn" type="button" data-en="Open the file">افتح الملف</button>
+    <p class="hint"><span data-en="The code works ">الكود بيشتغل </span><b data-en="only once">مرة واحدة بس</b>.</p>
+    <a id="sample" class="btn ghost sample" href="https://drive.google.com/file/d/1nsz-CZwcAnQ4FjsRCczWb1EMKBBYGYkJ/view" target="_blank" rel="noopener" data-en="Free sample: Unit 7 complete (37 pages)">عينة مجانية: الوحدة 7 كاملة (٣٧ صفحة)</a>
+    <p class="hint" data-en="The sample is free and needs no code — see what the curriculum looks like before you buy.">العينة مجانية ومن غير كود — تشوف منها شكل المنهج قبل ما تشتري.</p>
   </div>
 
   <div id="step2" class="hide">
-    <p class="ok" id="okmsg">تمام ✅</p>
+    <p class="ok" id="okmsg" data-en="Done ✅">تمام ✅</p>
     <div id="files"></div>
-    <a id="open" class="btn ghost" target="_blank" rel="noopener">افتح الملف في المتصفح</a>
+    <a id="open" class="btn ghost" target="_blank" rel="noopener" data-en="Open the file in the browser">افتح الملف في المتصفح</a>
     <p class="hint" id="dlhint"></p>
   </div>
 
   <div id="err" class="err hide"></div>
 
-  <div class="foot">محتاج كود؟ <a id="wa" href="https://wa.me/201005445395" target="_blank" rel="noopener">اشتري كود من مستر طارق على واتساب</a></div>
+  <div class="foot"><span data-en="Need a code? ">محتاج كود؟ </span><a id="wa" href="https://wa.me/201005445395" target="_blank" rel="noopener" data-en="Buy a code from Mr. Tarek on WhatsApp">اشتري كود من مستر طارق على واتساب</a></div>
 </div>
 <script>
+/* ---------- الترجمة (English toggle) ---------- */
+const BU={EN:{
+  "اكتب الكود كامل.": "Type the full code.",
+  "بنتأكد من الكود…": "Checking the code…",
+  "حصلت مشكلة، جرّب تاني.": "Something went wrong, try again.",
+  "مشكلة في الاتصال. جرّب تاني بعد شوية.": "Connection problem. Try again in a bit.",
+  "افتح الملف": "Open the file",
+  "تحميل ": "Download ",
+  "تمام ✅": "Done ✅"
+},isEn:function(){try{return localStorage.getItem('mtp_lang')==='en';}catch(e){return false;}},t:function(s){return (BU.isEn()&&BU.EN[s])?BU.EN[s]:s;}};
 var API = 'https://script.google.com/macros/s/AKfycbxXYovcjkuBZRRPxRzPYXOgMmnfCx7qiY5MsrNDwZ5n5chZbNGettphGXKOEFEwdsXe5Q/exec';
 var WA_MSG = 'عايز أشتري كود منهج تالتة ثانوي الترم التاني نسخة الأزهر';
 
@@ -82,7 +92,7 @@ function jsonp(params, done, timeoutMs){
   var name = 'hasAPI_' + Math.floor(Math.random() * 1e9);
   var s = document.createElement('script');
   var finished = false;
-  var timer = setTimeout(function(){ finish({ ok:false, msg:'مشكلة في الاتصال. جرّب تاني بعد شوية.' }); }, timeoutMs || 40000);
+  var timer = setTimeout(function(){ finish({ ok:false, msg:BU.t('مشكلة في الاتصال. جرّب تاني بعد شوية.') }); }, timeoutMs || 40000);
   function finish(r){
     if (finished) return;
     finished = true;
@@ -92,7 +102,7 @@ function jsonp(params, done, timeoutMs){
     done(r);
   }
   window[name] = function(r){ finish(r); };
-  s.onerror = function(){ finish({ ok:false, msg:'مشكلة في الاتصال. جرّب تاني بعد شوية.' }); };
+  s.onerror = function(){ finish({ ok:false, msg:BU.t('مشكلة في الاتصال. جرّب تاني بعد شوية.') }); };
   var q = [];
   for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) q.push(k + '=' + encodeURIComponent(params[k]));
   s.src = API + '?' + q.join('&') + '&callback=' + name;
@@ -121,7 +131,7 @@ function fail(msg){
   el('err').textContent = msg;
   el('err').classList.remove('hide');
   el('go').disabled = false;
-  el('go').textContent = 'افتح الملف';
+  el('go').textContent = BU.t('افتح الملف');
   busy = false;
 }
 
@@ -129,13 +139,13 @@ el('go').addEventListener('click', function(){
   if (busy) return;
   el('err').classList.add('hide');
   var c = norm(el('code').value);
-  if (c.length < 6) { fail('اكتب الكود كامل.'); return; }
+  if (c.length < 6) { fail(BU.t('اكتب الكود كامل.')); return; }
   busy = true;
   el('go').disabled = true;
-  el('go').textContent = 'بنتأكد من الكود…';
+  el('go').textContent = BU.t('بنتأكد من الكود…');
 
   jsonp({ action:'redeem', code:c, ua:navigator.userAgent }, function(r){
-    if (!r || !r.ok) { fail((r && r.msg) || 'حصلت مشكلة، جرّب تاني.'); return; }
+    if (!r || !r.ok) { fail((r && r.msg) || BU.t('حصلت مشكلة، جرّب تاني.')); return; }
     var box = el('files');
     box.innerHTML = '';
     var first = null;
@@ -143,14 +153,14 @@ el('go').addEventListener('click', function(){
       var url = URL.createObjectURL(b64blob(f.b64, f.mime));
       var a = document.createElement('a');
       a.className = 'btn';
-      a.textContent = 'تحميل ' + f.label;
+      a.textContent = BU.t('تحميل ') + f.label;
       a.href = url;
       a.setAttribute('download', f.name);
       box.appendChild(a);
       if (!first) first = url;
     });
     if (first) el('open').href = first;
-    el('okmsg').textContent = r.msg || 'تمام ✅';
+    el('okmsg').textContent = r.msg || BU.t('تمام ✅');
     el('dlhint').textContent = r.hint || '';
     el('step1').classList.add('hide');
     el('step2').classList.remove('hide');
@@ -161,7 +171,8 @@ el('go').addEventListener('click', function(){
 el('code').addEventListener('keydown', function(e){
   if (e.key === 'Enter') el('go').click();
 });
+window.addEventListener('mtp-lang',function(){ if(window.__mtpApplyLang)window.__mtpApplyLang(); if(!busy) el('go').textContent=BU.t('افتح الملف'); });
 </script>
-<script src="/ui.js?v=3" defer></script>
+<script src="/ui.js?v=6" defer></script>
 </body>
 </html>
