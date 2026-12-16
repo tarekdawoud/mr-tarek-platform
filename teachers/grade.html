@@ -115,7 +115,7 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
   if(!GRADES[slug]){try{slug=localStorage.getItem(KEY)||'';}catch(e){}}
   if(!GRADES[slug])slug='';
   var g=GRADES[slug];
-  function isEn(){return document.documentElement.lang==='en';}
+  function isEn(){try{if(localStorage.getItem('mtp_lang')==='en')return true;}catch(e){}return document.documentElement.lang==='en';}
   var lastKind='',lastKey='';
   function paint(){
     var en=isEn();
@@ -128,6 +128,7 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
   if(g){try{localStorage.setItem(KEY,slug);}catch(e){}}
   paint();
   window.addEventListener('mtp-lang',paint);
+  if(window.MutationObserver){new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
 
   var input=document.getElementById('code'),msg=document.getElementById('msg'),go=document.getElementById('go');
   var T={
