@@ -167,6 +167,29 @@
   .primary-note a{color:var(--muted);font-weight:700;border-bottom:1px dotted var(--muted);padding-bottom:2px}
   .primary-note a:hover{color:var(--blue);border-color:var(--blue)}
 
+  /* ---------- اختار صفك: قائمة منسدلة ---------- */
+  .gp{max-width:520px;margin:26px auto 0}
+  .gp-box{position:relative}
+  .gp-select{
+    -webkit-appearance:none;appearance:none;width:100%;display:block;
+    font-family:inherit;font-weight:800;font-size:1.1rem;color:var(--ink);
+    background:var(--surface);border:2px solid var(--line);border-radius:16px;
+    padding:16px 18px;padding-inline-end:56px;min-height:62px;line-height:1.5;
+    box-shadow:var(--shadow);cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  .gp-select:hover{border-color:var(--blue)}
+  .gp-select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,99,195,.18)}
+  .gp-select option{background:var(--surface);color:var(--ink);font-weight:700}
+  .gp-box::after{
+    content:"";position:absolute;top:50%;inset-inline-end:20px;width:14px;height:9px;
+    transform:translateY(-50%);pointer-events:none;
+    background:no-repeat center/14px 9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231463c3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  @media (max-width:560px){
+    .gp{max-width:none;margin-top:20px}
+    .gp-select{font-size:1.02rem;min-height:58px}
+  }
+
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .card{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -475,53 +498,29 @@
         <h2 data-en="Choose your grade">اختار صفك</h2>
         <p data-en="Choose your grade and you will find everything about it: its exams, stories, revisions and school book.">اختار صفك وهتلاقي كل حاجة تخصه: امتحاناته وقصصه ومراجعاته وكتابه.</p>
       </div>
-      <div class="grid">
-        <a class="card reveal" href="/grades/1prep/">
-          <span class="ic c1" style="font-size:1.6rem;font-weight:900">١</span>
-          <b data-en="1st Preparatory">أولى إعدادي</b><span data-en="Exams, stories and revisions for 1st Preparatory">امتحانات وقصص ومراجعات أولى إعدادي</span>
-          <span class="go" data-en="Open the grade page →">افتح صفحة الصف ←</span>
-        </a>
-        <a class="card reveal" href="/grades/2prep/">
-          <span class="ic c2" style="font-size:1.6rem;font-weight:900">٢</span>
-          <b data-en="2nd Preparatory">تانية إعدادي</b><span data-en="Exams, stories and revisions for 2nd Preparatory">امتحانات وقصص ومراجعات تانية إعدادي</span>
-          <span class="go" data-en="Open the grade page →">افتح صفحة الصف ←</span>
-        </a>
-        <a class="card reveal" href="/grades/3prep/">
-          <span class="ic c3" style="font-size:1.6rem;font-weight:900">٣</span>
-          <b data-en="3rd Preparatory">تالتة إعدادي</b><span data-en="Exams, stories and revisions for 3rd Preparatory">امتحانات وقصص ومراجعات تالتة إعدادي</span>
-          <span class="go" data-en="Open the grade page →">افتح صفحة الصف ←</span>
-        </a>
-        <a class="card reveal" href="/grades/1sec/">
-          <span class="ic c4" style="font-size:1.6rem;font-weight:900">١</span>
-          <b data-en="1st Secondary">أولى ثانوي</b><span data-en="Exams, stories and revisions for 1st Secondary">امتحانات وقصص ومراجعات أولى ثانوي</span>
-          <span class="go" data-en="Open the grade page →">افتح صفحة الصف ←</span>
-        </a>
-        <a class="card reveal" href="/grades/2sec/">
-          <span class="ic c5" style="font-size:1.6rem;font-weight:900">٢</span>
-          <b data-en="2nd Secondary (General)">تانية ثانوي عام</b><span data-en="Exams, stories and revisions for 2nd Secondary (General)">امتحانات وقصص ومراجعات تانية ثانوي عام</span>
-          <span class="go" data-en="Open the grade page →">افتح صفحة الصف ←</span>
-        </a>
-        <a class="card reveal" href="/grades/2sec-azhar/">
-          <span class="ic c6" style="font-size:1.6rem;font-weight:900">٢</span>
-          <b data-en="2nd Secondary Azhar">تانية ثانوي أزهر</b><span data-en="Exams, stories and revisions for 2nd Secondary Azhar">امتحانات وقصص ومراجعات تانية ثانوي أزهر</span>
-          <span class="go" data-en="Open the grade page →">افتح صفحة الصف ←</span>
-        </a>
-        <a class="card reveal" href="/grades/3sec/">
-          <span class="ic c7" style="font-size:1.6rem;font-weight:900">٣</span>
-          <b data-en="3rd Secondary (General)">تالتة ثانوي عام</b><span data-en="Exams, stories and revisions for 3rd Secondary (General)">امتحانات وقصص ومراجعات تالتة ثانوي عام</span>
-          <span class="go" data-en="Open the grade page →">افتح صفحة الصف ←</span>
-        </a>
-        <a class="card reveal" href="/grades/3sec-azhar/">
-          <span class="ic c8" style="font-size:1.6rem;font-weight:900">٣</span>
-          <b data-en="3rd Secondary Azhar">تالتة ثانوي أزهر</b><span data-en="Exams, stories and revisions for 3rd Secondary Azhar">امتحانات وقصص ومراجعات تالتة ثانوي أزهر</span>
-          <span class="go" data-en="Open the grade page →">افتح صفحة الصف ←</span>
-        </a>
-        <a class="card reveal" href="/grades/bac2/">
-          <span class="ic c9" style="font-size:1.6rem;font-weight:900">٢</span>
-          <b data-en="2nd Secondary Baccalaureate">٢ بكالوريا</b><span data-en="Exams, stories and revisions for 2nd Secondary Baccalaureate">امتحانات وقصص ومراجعات ٢ بكالوريا</span>
-          <span class="go" data-en="Open the grade page →">افتح صفحة الصف ←</span>
-        </a>
+      <div class="gp reveal">
+        <div class="gp-box">
+          <select id="gradeSelect" class="gp-select">
+            <option value="" selected data-en="— Choose your grade —">— اختار صفك —</option>
+            <option value="/grades/1prep/" data-en="1st Preparatory">أولى إعدادي</option>
+            <option value="/grades/2prep/" data-en="2nd Preparatory">تانية إعدادي</option>
+            <option value="/grades/3prep/" data-en="3rd Preparatory">تالتة إعدادي</option>
+            <option value="/grades/1sec/" data-en="1st Secondary">أولى ثانوي</option>
+            <option value="/grades/2sec/" data-en="2nd Secondary (General)">تانية ثانوي عام</option>
+            <option value="/grades/3sec/" data-en="3rd Secondary (General)">تالتة ثانوي عام</option>
+            <option value="/grades/2sec-azhar/" data-en="2nd Secondary Azhar">تانية ثانوي أزهر</option>
+            <option value="/grades/3sec-azhar/" data-en="3rd Secondary Azhar">تالتة ثانوي أزهر</option>
+            <option value="/grades/bac2/" data-en="2nd Secondary Baccalaureate">٢ بكالوريا</option>
+          </select>
+        </div>
       </div>
+      <script>
+      (function(){
+        var gs=document.getElementById('gradeSelect');
+        if(!gs)return;
+        gs.addEventListener('change',function(){ if(gs.value){ window.location.href=gs.value; } });
+      })();
+      </script>
       <p class="primary-note reveal"><a href="/grades/primary/" data-en="Primary — a free service for primary students for now">🎒 الابتدائي — خدمة مجانية لطلاب الابتدائي حالياً</a></p>
     </div>
   </section>
