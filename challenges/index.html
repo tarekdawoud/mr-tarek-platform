@@ -1431,7 +1431,10 @@ function doLogin(code, silent){
   code=(code||'').trim();
   if(!/^\d{8}$/.test(code)){ if(!silent) showToast(CH.t('الكود ٨ أرقام')); return Promise.resolve(false); }
   if(!API_URL){ if(!silent) showToast(CH.t('سجّل بالكود الأول — الخدمة لسه محتاجة تفعيل')); return Promise.resolve(false); }
-  const btn=$('#loginBtn');
+  // الدخول الصامت عند فتح الصفحة (استعادة جلسة محفوظة) مايلمسش زرار الدخول الظاهر:
+  // الزرار يفضل "دخول" ومفعّل لحد ما الاستعادة تخلص، وإلا الطالب بيشوف "بيتحمّل…"
+  // معطّل على كل تحميل للصفحة لثواني. بس الدخول الصريح (ضغطة/Enter) هو اللي يوقف الزرار.
+  const btn=silent?null:$('#loginBtn');
   if(btn){ btn.disabled=true; btn.textContent=CH.t('بيتحمّل…'); }
   return jsonp(API_URL+'?action=login&code='+encodeURIComponent(code)).then(function(d){
     if(btn){ btn.disabled=false; btn.textContent=CH.t('دخول'); }
