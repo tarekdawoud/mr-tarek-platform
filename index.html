@@ -290,6 +290,18 @@
   .contact .num{font-size:1.9rem;font-weight:900;letter-spacing:.06em;direction:ltr;display:block;margin:4px 0 14px}
   .contact .box small{color:#bcd2f2;font-weight:700}
 
+
+  /* ---------- دعم المعلمين ---------- */
+  nav.main a.nav-teach{display:inline-flex;align-items:center;gap:6px}
+  nav.main a.nav-teach svg{width:18px;height:18px;flex:none}
+  .teach-card{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+  .teach-card .teach-tag{display:inline-block;background:#e6f5ee;color:#0f7b57;font-size:.8rem;font-weight:900;border-radius:999px;padding:5px 14px;margin-bottom:12px}
+  .teach-card h2{margin:0 0 10px;font-size:clamp(1.35rem,2.6vw,1.85rem);font-weight:900;color:var(--navy)}
+  .teach-card p{margin:0 0 18px;color:var(--muted);line-height:1.95;max-width:46rem}
+  .teach-card .teach-ic{width:104px;height:104px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;box-shadow:0 10px 24px rgba(10,42,94,.25)}
+  .teach-card .teach-ic svg{width:50px;height:50px}
+  @media (max-width:760px){.teach-card{grid-template-columns:1fr;padding:24px}.teach-card .teach-ic{display:none}}
+  @media (max-width:430px){nav.main a.nav-teach .lbl{display:none}nav.main a.nav-teach{padding:8px 11px}}
   footer{background:var(--navy);color:#c9dbf5;margin-top:64px}
   .foot-in{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:34px;padding-block:46px 30px}
   footer h3{color:#fff;margin:0 0 14px;font-size:1.05rem;font-weight:900}
@@ -382,6 +394,7 @@
       <a href="https://mrtarekdawoud.com/books/" data-en="School books">الكتب المدرسية</a>
       <a href="#parents" data-en="Parents">أولياء الأمور</a>
       <a href="#contact" data-en="Contact us">تواصل معنا</a>
+      <a class="nav-teach" href="/teachers/" aria-label="دعم المعلمين"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4"/><path d="M12 16v4"/><path d="M8 21l4-1 4 1"/></svg><span class="lbl" data-en="Teacher support">دعم المعلمين</span></a>
     </nav>
     <div class="top-cta">
       <a class="btn btn-ghost btn-sm" href="#login" data-en="Student login">دخول الطالب</a>
@@ -548,6 +561,21 @@
       })();
       </script>
       <p class="primary-note reveal"><a href="/grades/primary/" data-en="Primary — a free service for primary students for now">🎒 الابتدائي — خدمة مجانية لطلاب الابتدائي حالياً</a></p>
+    </div>
+  </section>
+
+  <!-- دعم المعلمين -->
+  <section class="block" id="teachers">
+    <div class="wrap">
+      <div class="teach-card">
+        <div>
+          <span class="teach-tag" data-en="For teachers">للمدرسين</span>
+          <h2 data-en="Teacher's Support — PowerPoint revisions ready for class">دعم المعلمين — مراجعات PowerPoint جاهزة للحصة</h2>
+          <p data-en="A ready PowerPoint for every unit: the question on the slide and the answer on one click. Built for the screen and the smart board in class. A free sample from the first unit of each grade, and the full version with a code.">عرض PowerPoint جاهز لكل وحدة: السؤال على السلايد والإجابة بكليك واحد، مظبوط للشاشة والسبورة الذكية في الفصل. عيّنة مجانية من أول وحدة في كل صف، والنسخة الكاملة بكود.</p>
+          <a class="btn btn-blue" href="/teachers/" data-en="Open Teacher's Support">ادخل على دعم المعلمين</a>
+        </div>
+        <div class="teach-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4"/><path d="M12 16v4"/><path d="M8 21l4-1 4 1"/></svg></div>
+      </div>
     </div>
   </section>
 
