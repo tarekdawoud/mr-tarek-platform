@@ -249,11 +249,11 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
       box.appendChild(note);
       var wrap=document.createElement('p');
       wrap.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin-top:12px';
-      var a=document.createElement('a'); a.className='btn blue'; a.href=u.sample; a.target='_blank'; a.rel='noopener';
+      var a=document.createElement('a'); a.className='btn blue'; a.href=u.sample; a.rel='noopener';
       a.textContent=en?'Download the PowerPoint':'نزّل الـ PowerPoint';
       wrap.appendChild(a);
       if(u.samplePdf){
-        var a2=document.createElement('a'); a2.className='btn ghost'; a2.href=u.samplePdf; a2.target='_blank'; a2.rel='noopener';
+        var a2=document.createElement('a'); a2.className='btn ghost'; a2.href=u.samplePdf; a2.rel='noopener';
         a2.textContent=en?'Read it as PDF':'اقرأها PDF';
         wrap.appendChild(a2);
       }
