@@ -518,7 +518,33 @@
       (function(){
         var gs=document.getElementById('gradeSelect');
         if(!gs)return;
-        gs.addEventListener('change',function(){ if(gs.value){ window.location.href=gs.value; } });
+        var KEY='mtp_grade';
+        function getGrade(){try{return localStorage.getItem(KEY)||'';}catch(e){return '';}}
+        function setGrade(v){try{if(v)localStorage.setItem(KEY,v);}catch(e){}}
+        function slugOf(v){var m=/\/grades\/([a-z0-9-]+)\/?$/.exec(v||'');return m?m[1]:'';}
+        function syncStoriesLinks(){
+          var g=getGrade(), as=document.querySelectorAll('a[href]');
+          for(var i=0;i<as.length;i++){
+            var a=as[i], u;
+            try{u=new URL(a.getAttribute('href')||'',location.href);}catch(e){continue;}
+            if(u.origin!==location.origin||!/^\/stories\/?$/.test(u.pathname))continue;
+            if(g){u.searchParams.set('g',g);}else{u.searchParams.delete('g');}
+            a.setAttribute('href',u.pathname+u.search);
+          }
+        }
+        function preselect(){
+          var g=getGrade();
+          if(!g)return;
+          for(var i=0;i<gs.options.length;i++){
+            if(slugOf(gs.options[i].value)===g){gs.value=gs.options[i].value;return;}
+          }
+        }
+        function boot(){preselect();syncStoriesLinks();}
+        if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot);}else{boot();}
+        gs.addEventListener('change',function(){
+          var s=slugOf(gs.value);
+          if(s){setGrade(s);syncStoriesLinks();window.location.href=gs.value;}
+        });
       })();
       </script>
       <p class="primary-note reveal"><a href="/grades/primary/" data-en="Primary — a free service for primary students for now">🎒 الابتدائي — خدمة مجانية لطلاب الابتدائي حالياً</a></p>
