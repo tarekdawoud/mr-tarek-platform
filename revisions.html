@@ -36,6 +36,7 @@ main{max-width:820px;margin:0 auto;padding:16px 16px 34px}
 <main>
 <p class="note" data-en="Files open directly. The answer key does not download — it is sent after approval; tap "Request the Answer Key".">الملفات بتفتح على طول. مفتاح الإجابة مش بيتحمّل — بيتبعت بعد الموافقة، دوس على «اطلب مفتاح الإجابة».</p>
 <div class="pills" id="grades"></div>
+<div id="allG" style="display:none;margin-bottom:14px"><a href="/revisions.html" style="color:#1d4e89;font-size:16px;font-weight:900;text-decoration:none" data-en="← Show all grades">← عرض كل الصفوف</a></div>
 <div class="tabs" id="tabs"></div>
 <input id="q" class="q" type="search" placeholder="ابحث باسم المراجعة أو المصدر" data-en-ph="Search by revision or source name">
 <div id="list"></div>
@@ -79,6 +80,10 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 var curG=qp("g")||GRADES[0].n, curT=qp("tab")||"rev";
 if(TYPES[curT]==null)curT="rev";
 if(!GRADES.some(function(g){return g.n===curG}))curG=GRADES[0].n;
+var GRADE_ALIAS={"G11A":"G11","G12A":"G12","بكالوريا":"BACC"};
+var _gp=qp("grade");
+if(_gp){var _ga=GRADE_ALIAS[_gp]||_gp;var _gf=GRADES.filter(function(g){return g.k===_ga});if(_gf.length)curG=_gf[0].n;}
+var FROM_PARAM=!!_gp||!!qp("g");
 function setUrl(){
  var p=[];
  if(curG!==GRADES[0].n)p.push("g="+encodeURIComponent(curG));
@@ -92,7 +97,7 @@ function drawGrades(){
   var b=el("button","pill"+(g.n===curG?" on":""),RV.nm(g.n));
   if(!n){b.appendChild(el("small",null,RV.t("لسه مفيش ملفات")))}
   b.type="button";
-  b.onclick=function(){curG=g.n;setUrl();drawGrades();drawTabs();drawList()};
+  b.onclick=function(){curG=g.n;var ag=q("allG");if(ag)ag.style.display="none";setUrl();drawGrades();drawTabs();drawList()};
   box.appendChild(b);
  });
 }
@@ -129,6 +134,7 @@ function drawList(){
 }
 q("q").oninput=drawList;
 drawGrades();drawTabs();drawList();
+if(FROM_PARAM){var ag=q("allG");if(ag)ag.style.display="block";}
 window.addEventListener('mtp-lang',function(){ if(window.__mtpApplyLang)window.__mtpApplyLang(); drawGrades(); drawTabs(); drawList(); });
 </script>
 <script src="ui.js?v=6"></script>
