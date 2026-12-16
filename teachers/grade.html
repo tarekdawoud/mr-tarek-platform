@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="cache-control" content="no-cache, must-revalidate">
+<meta http-equiv="pragma" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-en="Teacher's Support — Mr. Tarek Dawoud Platform">دعم المدرسين — منصة مستر طارق داود</title>
 <meta name="description" content="مراجعات PowerPoint للمدرسين على الشاشات والسبورات الذكية من منصة مستر طارق داود: عيّنة مجانية مفتوحة للجميع، والنسخة الكاملة بكود شراء.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -258,11 +260,11 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
       box.appendChild(wrap);
     }else{
       var ph2=document.createElement('span'); ph2.className='ph';
-      ph2.textContent=en?'The free sample for this grade will be added here.':'عيّنة الصف ده هتتحط هنا.';
+      ph2.textContent=en?'No free sample for this grade yet — it will be added here.':'لسه مفيش عيّنة مجانية للصف ده — هنحطها هنا أول ما تبقى جاهزة.';
       box.appendChild(ph2);
       var w2=document.createElement('p'); w2.style.marginTop='12px';
-      var b2=document.createElement('span'); b2.className='btn ghost'; b2.setAttribute('aria-disabled','true');
-      b2.textContent=en?'Open the sample — coming soon':'افتح العيّنة — قريبًا';
+      var b2=document.createElement('span'); b2.className='chip soon';
+      b2.textContent=en?'Sample coming soon':'العيّنة قريبًا';
       w2.appendChild(b2); box.appendChild(w2);
     }
   }
@@ -281,7 +283,13 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
     while(box.firstChild)box.removeChild(box.firstChild);
     if(!list.length){
       var e=document.createElement('div'); e.className='uempty';
-      e.textContent=en?'No units published for this grade yet — the first unit will appear here.':'مفيش وحدات منشورة لصفك لحد الآن — أول وحدة هتظهر هنا.';
+      if(['1prep','2prep','3prep','primary'].indexOf(slug)>=0){
+        e.textContent=en?'Your browser is showing an old saved copy of this page — tap here to refresh.':'الصفحة اللي عندك نسخة قديمة محفوظة في المتصفح — اضغط هنا للتحديث.';
+        e.style.cursor='pointer';
+        e.addEventListener('click',function(){ location.href=location.pathname+'?g='+encodeURIComponent(slug)+'&v='+Date.now(); });
+      }else{
+        e.textContent=en?'No units published for this grade yet — the first unit will appear here.':'مفيش وحدات منشورة لصفك لحد الآن — أول وحدة هتظهر هنا.';
+      }
       box.appendChild(e); return;
     }
     var lastG='';
