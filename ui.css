@@ -23,7 +23,7 @@ body.mtp-hasbar{padding-top:46px!important}
 #mtpbar .mtp-clock{display:flex;flex-direction:column;line-height:1.15;opacity:.98}
 #mtpbar .mtp-clock b{font-size:13px;font-weight:900}
 #mtpbar .mtp-clock span{font-size:11px;opacity:.85;font-weight:400}
-#mtpbar a,#mtpbar button{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 9px;border:1px solid #ffffff44;border-radius:9px;background:#ffffff1a;color:inherit;font-family:inherit;font-weight:900;font-size:12.5px;cursor:pointer}
+#mtpbar a,#mtpbar button{display:inline-flex;align-items:center;gap:5px;width:auto;height:32px;padding:0 9px;border:1px solid #ffffff44;border-radius:9px;background:#ffffff1a;color:inherit;font-family:inherit;font-weight:900;font-size:12.5px;cursor:pointer}
 #mtpbar a,#mtpbar button{text-decoration:none}
 #mtpbar a:active,#mtpbar button:active{transform:translateY(1px)}
 #mtpbar a svg,#mtpbar button svg{width:17px;height:17px;display:block}
