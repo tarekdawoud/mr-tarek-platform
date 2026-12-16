@@ -211,7 +211,7 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
       var t=document.createElement('div'); t.className='ut';
       var b=document.createElement('b'); b.textContent=(en?u.en:u.ar)+(u.title?' — '+u.title:'');
       t.appendChild(b);
-      if(u.title){var s=document.createElement('small'); s.textContent=u.title; t.appendChild(s);}
+      if(u.sections){var s=document.createElement('small'); s.textContent=u.sections; t.appendChild(s);}
       row.appendChild(t);
       var chip=document.createElement('span'); chip.className='chip '+(u.sample?'sample':'soon');
       chip.textContent=u.sample?(en?'Free sample':'عيّنة مجانية'):(en?'Coming soon':'قريبًا');
