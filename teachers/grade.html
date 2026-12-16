@@ -220,7 +220,7 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
   var T={
     short:{ar:'الكود قصير. راجعه وحاول تاني.',en:'That code is too short. Check it and try again.'},
     soon:{ar:'التحقق من أكواد المدرسين لسه بيتظبط. ابعتلنا على واتساب وهنبعتلك الكود أول ما يتفعّل.',en:'Teacher code checks are not live yet. Message us on WhatsApp and we will send your code once it is activated.'},
-    bad:{ar:'الكود مش صحيح أو مستخدم قبل كده.',en:'That code is not valid or has already been used.'},
+    bad:{ar:'الكود مش صح. راجعه وحاول تاني.',en:'That code is not right. Check it and try again.'},
     ok:{ar:'تمام! الكود صح — النسخة الكاملة اتفتحت.',en:'Done — the code is right and the full version is open.'},
     checking:{ar:'بنراجع الكود…',en:'Checking the code…'},
     other:{ar:'الكود ده بتاع صف تاني. اكتب كود الصف اللي انت بتدرّسه.',en:'That code is for a different grade. Use the code for the grade you teach.'},
@@ -335,8 +335,7 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
       .then(function(d){
         if(d&&d.ok&&d.url){
           say('ok','ok');
-          var w=window.open(d.url,'_blank','noopener');
-          if(!w){location.href=d.url;}
+          location.href=d.url;
         }
         else if(d&&d.error==='other_grade'){say('err','other');}
         else if(d&&d.error==='too_many'){say('err','many');}
