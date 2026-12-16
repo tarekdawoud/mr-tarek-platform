@@ -36,6 +36,8 @@ main{max-width:820px;margin:0 auto;padding:16px 16px 40px}
 .wa{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:900;color:var(--green);text-decoration:none}
 .ugh{font-size:14px;font-weight:900;color:var(--blue);margin:14px 0 8px;padding:0 2px}
 .ulist{font-size:14px;line-height:1.9;color:var(--muted);margin:10px 0 0}
+.uacts{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.btn.usm{min-height:40px;padding:7px 14px;font-size:14px;border-radius:9px}
 .urow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:#fafcff}
 .urow .ut{flex:1;min-width:160px}
 .urow .ut b{display:block;font-size:16px;font-weight:900;color:var(--blue);line-height:1.5}
@@ -139,48 +141,52 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
   // الوحدات المتاحة لكل صف: sample = رابط العيّنة المجانية (جزء من الوحدة)، full = رابط النسخة الكاملة (بتتفتح بكود).
   var UNITS={
     '1prep':[
-      {n:'١',ar:'الوحدة الأولى',en:'Unit 1',title:'Life in a Digital World',sample:'https://media.mrtarekdawoud.com/teachers/samples/1prep-u1-sample.pptx',samplePdf:'https://media.mrtarekdawoud.com/teachers/samples/1prep-u1-sample-answers.pdf',full:''},
-      {n:'٢',ar:'الوحدة الثانية',en:'Unit 2',title:'Learning to Learn',sample:'',full:''},
-      {n:'٣',ar:'الوحدة الثالثة',en:'Unit 3',title:'Role Models',sample:'',full:''},
-      {n:'ر١',ar:'مراجعة ١',en:'Review 1',title:'',sample:'',full:''},
-      {n:'٤',ar:'الوحدة الرابعة',en:'Unit 4',title:'Smart Choices',sample:'',full:''},
-      {n:'٥',ar:'الوحدة الخامسة',en:'Unit 5',title:'Future Dreams',sample:'',full:''},
-      {n:'٦',ar:'الوحدة السادسة',en:'Unit 6',title:'Global Citizens',sample:'',full:''},
-      {n:'ر٢',ar:'مراجعة ٢',en:'Review 2',title:'',sample:'',full:''}
+      {n:'١',ar:'الوحدة الأولى',en:'Unit 1',title:'Life in a Digital World',sample:'https://media.mrtarekdawoud.com/teachers/samples/1prep-u1-sample.pptx',full:1,samplePdf:'https://media.mrtarekdawoud.com/teachers/samples/1prep-u1-sample-answers.pdf'},
+      {n:'٢',ar:'الوحدة الثانية',en:'Unit 2',title:'Learning to Learn',sample:'',full:1},
+      {n:'٣',ar:'الوحدة الثالثة',en:'Unit 3',title:'Role Models',sample:'',full:1},
+      {n:'ر١',ar:'مراجعة ١',en:'Review 1',title:'',sample:'',full:1},
+      {n:'٤',ar:'الوحدة الرابعة',en:'Unit 4',title:'Smart Choices',sample:'',full:1},
+      {n:'٥',ar:'الوحدة الخامسة',en:'Unit 5',title:'Future Dreams',sample:'',full:1},
+      {n:'٦',ar:'الوحدة السادسة',en:'Unit 6',title:'Global Citizens',sample:'',full:1},
+      {n:'ر٢',ar:'مراجعة ٢',en:'Review 2',title:'',sample:'',full:1}
     ],
     '2prep':[
-      {n:'١',ar:'الوحدة الأولى',en:'Unit 1',title:'Gen Alpha',sample:'',full:''},
-      {n:'٢',ar:'الوحدة الثانية',en:'Unit 2',title:'My Digital Footprint',sample:'',full:''},
-      {n:'٣',ar:'الوحدة الثالثة',en:'Unit 3',title:'Facing Challenges',sample:'',full:''},
-      {n:'ر١',ar:'مراجعة ١',en:'Review 1',title:'',sample:'',full:''},
-      {n:'٤',ar:'الوحدة الرابعة',en:'Unit 4',title:'Art and Expression',sample:'',full:''},
-      {n:'٥',ar:'الوحدة الخامسة',en:'Unit 5',title:'Around the World',sample:'',full:''},
-      {n:'٦',ar:'الوحدة السادسة',en:'Unit 6',title:'Young Innovators',sample:'',full:''},
-      {n:'ر٢',ar:'مراجعة ٢',en:'Review 2',title:'',sample:'',full:''}
+      {n:'١',ar:'الوحدة الأولى',en:'Unit 1',title:'Gen Alpha',sample:'',full:1},
+      {n:'٢',ar:'الوحدة الثانية',en:'Unit 2',title:'My Digital Footprint',sample:'',full:1},
+      {n:'٣',ar:'الوحدة الثالثة',en:'Unit 3',title:'Facing Challenges',sample:'',full:1},
+      {n:'ر١',ar:'مراجعة ١',en:'Review 1',title:'',sample:'',full:1},
+      {n:'٤',ar:'الوحدة الرابعة',en:'Unit 4',title:'Art and Expression',sample:'',full:1},
+      {n:'٥',ar:'الوحدة الخامسة',en:'Unit 5',title:'Around the World',sample:'',full:1},
+      {n:'٦',ar:'الوحدة السادسة',en:'Unit 6',title:'Young Innovators',sample:'',full:1},
+      {n:'ر٢',ar:'مراجعة ٢',en:'Review 2',title:'',sample:'',full:1}
     ],
     '3prep':[
-      {n:'١',ar:'الوحدة الأولى',en:'Unit 1',title:'Personal Identity',sample:'',full:''},
-      {n:'٢',ar:'الوحدة الثانية',en:'Unit 2',title:'Communication with Family and Friends',sample:'',full:''},
-      {n:'٣',ar:'الوحدة الثالثة',en:'Unit 3',title:'Artificial Intelligence',sample:'',full:''},
-      {n:'ر١',ar:'مراجعة ١',en:'Review 1',title:'',sample:'',full:''},
-      {n:'٤',ar:'الوحدة الرابعة',en:'Unit 4',title:'Screen Time',sample:'',full:''},
-      {n:'٥',ar:'الوحدة الخامسة',en:'Unit 5',title:'Design Thinking',sample:'',full:''},
-      {n:'٦',ar:'الوحدة السادسة',en:'Unit 6',title:'Why Do We Like Stories?',sample:'',full:''},
-      {n:'ر٢',ar:'مراجعة ٢',en:'Review 2',title:'',sample:'',full:''}
+      {n:'١',ar:'الوحدة الأولى',en:'Unit 1',title:'Personal Identity',sample:'',full:1},
+      {n:'٢',ar:'الوحدة الثانية',en:'Unit 2',title:'Communication with Family and Friends',sample:'',full:1},
+      {n:'٣',ar:'الوحدة الثالثة',en:'Unit 3',title:'Artificial Intelligence',sample:'',full:1},
+      {n:'ر١',ar:'مراجعة ١',en:'Review 1',title:'',sample:'',full:1},
+      {n:'٤',ar:'الوحدة الرابعة',en:'Unit 4',title:'Screen Time',sample:'',full:1},
+      {n:'٥',ar:'الوحدة الخامسة',en:'Unit 5',title:'Design Thinking',sample:'',full:1},
+      {n:'٦',ar:'الوحدة السادسة',en:'Unit 6',title:'Why Do We Like Stories?',sample:'',full:1},
+      {n:'ر٢',ar:'مراجعة ٢',en:'Review 2',title:'',sample:'',full:1}
     ],
     'primary':[
-      {g:'سادس ابتدائي',gEn:'Primary 6',n:'١',ar:'الوحدة الأولى',en:'Unit 1',title:'Amazing Places in Egypt',sample:'',full:''},
-      {g:'سادس ابتدائي',gEn:'Primary 6',n:'٢',ar:'الوحدة الثانية',en:'Unit 2',title:'Our Nature',sample:'',full:''},
-      {g:'سادس ابتدائي',gEn:'Primary 6',n:'٣',ar:'الوحدة الثالثة',en:'Unit 3',title:'Community Builders',sample:'',full:''},
-      {g:'سادس ابتدائي',gEn:'Primary 6',n:'٤',ar:'الوحدة الرابعة',en:'Unit 4',title:'Resources Around Us',sample:'',full:''},
-      {g:'سادس ابتدائي',gEn:'Primary 6',n:'٥',ar:'الوحدة الخامسة',en:'Unit 5',title:'Made in Egypt',sample:'',full:''},
-      {g:'سادس ابتدائي',gEn:'Primary 6',n:'٦',ar:'الوحدة السادسة',en:'Unit 6',title:'Water Savers',sample:'',full:''},
-      {g:'خامس ابتدائي',gEn:'Primary 5',n:'١',ar:'الوحدة الأولى',en:'Unit 1',title:'Food, Nature and Culture',sample:'',full:''},
-      {g:'خامس ابتدائي',gEn:'Primary 5',n:'٢',ar:'الوحدة الثانية',en:'Unit 2',title:'',sample:'',full:''},
-      {g:'خامس ابتدائي',gEn:'Primary 5',n:'٣',ar:'الوحدة الثالثة',en:'Unit 3',title:'',sample:'',full:''},
-      {g:'خامس ابتدائي',gEn:'Primary 5',n:'٤',ar:'الوحدة الرابعة',en:'Unit 4',title:'',sample:'',full:''},
-      {g:'خامس ابتدائي',gEn:'Primary 5',n:'٥',ar:'الوحدة الخامسة',en:'Unit 5',title:'',sample:'',full:''},
-      {g:'خامس ابتدائي',gEn:'Primary 5',n:'٦',ar:'الوحدة السادسة',en:'Unit 6',title:'The Talking Earth',sample:'',full:''}
+      {n:'١',ar:'الوحدة الأولى',en:'Unit 1',title:'Amazing Places in Egypt',sample:'',full:1,g:'سادس ابتدائي',gEn:'Primary 6'},
+      {n:'٢',ar:'الوحدة الثانية',en:'Unit 2',title:'Our Nature',sample:'',full:1,g:'سادس ابتدائي',gEn:'Primary 6'},
+      {n:'٣',ar:'الوحدة الثالثة',en:'Unit 3',title:'Community Builders',sample:'',full:1,g:'سادس ابتدائي',gEn:'Primary 6'},
+      {n:'ر١',ar:'مراجعة ١',en:'Review 1',title:'',sample:'',full:1,g:'سادس ابتدائي',gEn:'Primary 6'},
+      {n:'٤',ar:'الوحدة الرابعة',en:'Unit 4',title:'Resources Around Us',sample:'',full:1,g:'سادس ابتدائي',gEn:'Primary 6'},
+      {n:'٥',ar:'الوحدة الخامسة',en:'Unit 5',title:'Made in Egypt',sample:'',full:1,g:'سادس ابتدائي',gEn:'Primary 6'},
+      {n:'٦',ar:'الوحدة السادسة',en:'Unit 6',title:'Water Savers',sample:'',full:1,g:'سادس ابتدائي',gEn:'Primary 6'},
+      {n:'ر٢',ar:'مراجعة ٢',en:'Review 2',title:'',sample:'',full:1,g:'سادس ابتدائي',gEn:'Primary 6'},
+      {n:'١',ar:'الوحدة الأولى',en:'Unit 1',title:'Food, Nature and Culture',sample:'',full:1,g:'خامس ابتدائي',gEn:'Primary 5'},
+      {n:'٢',ar:'الوحدة الثانية',en:'Unit 2',title:'My Healthy Body',sample:'',full:1,g:'خامس ابتدائي',gEn:'Primary 5'},
+      {n:'٣',ar:'الوحدة الثالثة',en:'Unit 3',title:'When Nature Changes',sample:'',full:1,g:'خامس ابتدائي',gEn:'Primary 5'},
+      {n:'ر١',ar:'مراجعة ١',en:'Review 1',title:'',sample:'',full:1,g:'خامس ابتدائي',gEn:'Primary 5'},
+      {n:'٤',ar:'الوحدة الرابعة',en:'Unit 4',title:'My Community',sample:'',full:1,g:'خامس ابتدائي',gEn:'Primary 5'},
+      {n:'٥',ar:'الوحدة الخامسة',en:'Unit 5',title:'Our World, Our Resources',sample:'',full:1,g:'خامس ابتدائي',gEn:'Primary 5'},
+      {n:'٦',ar:'الوحدة السادسة',en:'Unit 6',title:'The Talking Earth',sample:'',full:1,g:'خامس ابتدائي',gEn:'Primary 5'},
+      {n:'ر٢',ar:'مراجعة ٢',en:'Review 2',title:'',sample:'',full:1,g:'خامس ابتدائي',gEn:'Primary 5'}
     ]
   };
   // TODO: لما نظام أكواد المدرسين يبقى جاهز، حط رابط الـ Apps Script هنا (POST {code,grade} → {ok:true}).
@@ -287,12 +293,29 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
       t.appendChild(b);
       if(u.sections){var s=document.createElement('small'); s.textContent=u.sections; t.appendChild(s);}
       row.appendChild(t);
-      var chip=document.createElement('span'); chip.className='chip '+(u.sample?'sample':'soon');
-      chip.textContent=u.sample?(en?'Free sample':'عيّنة مجانية'):(en?'Coming soon':'قريبًا');
+      var chip=document.createElement('span');
+      if(u.sample){chip.className='chip sample';chip.textContent=en?'Free sample':'عيّنة مجانية';}
+      else if(u.full){chip.className='chip lock';chip.textContent=en?'With a code':'بكود';}
+      else{chip.className='chip soon';chip.textContent=en?'Coming soon':'قريبًا';}
       row.appendChild(chip);
-      var lk=document.createElement('span'); lk.className='chip lock';
-      lk.textContent=en?'Full: with a code':'الكاملة: بكود';
-      row.appendChild(lk);
+      if(u.full){
+        var acts=document.createElement('span'); acts.className='uacts';
+        [['نزّل الـPowerPoint','Download the PowerPoint'],['اقرأها PDF','Read it as PDF']].forEach(function(lbl){
+          var bt=document.createElement('button'); bt.type='button'; bt.className='btn ghost usm';
+          bt.textContent=en?lbl[1]:lbl[0];
+          bt.addEventListener('click',function(){
+            say('warn','soon');
+            var c=document.getElementById('code'); if(c){c.scrollIntoView({block:'center'});c.focus();}
+          });
+          acts.appendChild(bt);
+        });
+        row.appendChild(acts);
+      }
+      if(!u.full&&!u.sample){
+        var lk=document.createElement('span'); lk.className='chip lock';
+        lk.textContent=en?'Full: with a code':'الكاملة: بكود';
+        row.appendChild(lk);
+      }
       box.appendChild(row);
     });
   }
