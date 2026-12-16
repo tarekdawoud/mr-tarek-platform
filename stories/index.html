@@ -35,6 +35,19 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
  h2.sec{background:#16294a;color:#cfe0f7}
  .note{color:#a9bad4}
 }
+/* فلتر اختيار الصف */
+.gfilter{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #dbe6f4;border-radius:12px;padding:10px 14px;margin:0 0 16px;box-shadow:0 2px 10px #0000000f}
+.gfilter label{font-size:15px;font-weight:900;color:#1d4e89;white-space:nowrap}
+.gfilter select{flex:1;min-width:0;font-family:inherit;font-weight:700;font-size:16px;color:#1b2a41;background-color:#f7faff;border:2px solid #c9d9ee;border-radius:9px;padding:10px 12px;padding-left:34px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d4e89' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;background-size:12px 8px}
+.gfilter select:focus{outline:none;border-color:#1d4e89}
+@media (prefers-color-scheme: dark){
+ .gfilter{background:#17202e;border-color:#25344a}
+ .gfilter label{color:#9dc0f0}
+ .gfilter select{background-color:#0f1722;color:#e7edf6;border-color:#2b3d57}
+}
+html[data-theme="dark"] .gfilter{background:#17202e;border-color:#25344a}
+html[data-theme="dark"] .gfilter label{color:#9dc0f0}
+html[data-theme="dark"] .gfilter select{background-color:#0f1722;color:#e7edf6;border-color:#2b3d57}
 </style>
 <link rel="stylesheet" href="/ui.css?v=3">
 </head><body>
@@ -48,6 +61,13 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
 
 <main>
   <h2 class="sec" data-en="Available Stories">القصص المتاحة</h2>
+
+  <div class="gfilter">
+    <label for="gradeFilter" data-ar="الصف" data-en="Grade">الصف</label>
+    <select id="gradeFilter" aria-label="اختيار الصف">
+      <option value="" data-ar="كل الصفوف" data-en="All grades">كل الصفوف</option>
+    </select>
+  </div>
 
   <a class="story" href="the-old-man-and-the-sea/">
     <span class="cover"><img src="https://media.mrtarekdawoud.com/stories/the-old-man-and-the-sea/poster.jpg" alt="The Old Man and the Sea" loading="lazy"><span class="play"><span>&#9654;</span></span></span>
@@ -103,5 +123,42 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
   <a class="bk" href="../">رجوع للمنصة</a>
 </main>
 
+<script>
+(function(){
+  var sel=document.getElementById('gradeFilter');
+  var cards=[].slice.call(document.querySelectorAll('main a.story'));
+  if(!sel||!cards.length)return;
+  var seen={},grades=[];
+  cards.forEach(function(c){
+    var g=c.querySelector('.g'); if(!g)return;
+    var ar=g.getAttribute('data-ar')||g.textContent.trim();
+    var en=g.getAttribute('data-en')||ar;
+    c.setAttribute('data-grade',ar);
+    if(!seen[ar]){seen[ar]=1;grades.push({ar:ar,en:en});}
+  });
+  grades.forEach(function(g){
+    var o=document.createElement('option');
+    o.value=g.ar;o.setAttribute('data-ar',g.ar);o.setAttribute('data-en',g.en);o.textContent=g.ar;
+    sel.appendChild(o);
+  });
+  function label(){
+    var en=(document.documentElement.lang==='en');
+    for(var i=0;i<sel.options.length;i++){
+      var o=sel.options[i];
+      o.textContent=en?(o.getAttribute('data-en')||o.getAttribute('data-ar')):o.getAttribute('data-ar');
+    }
+  }
+  function apply(){
+    var v=sel.value;
+    cards.forEach(function(c){
+      c.style.display=(!v||c.getAttribute('data-grade')===v)?'':'none';
+    });
+  }
+  sel.addEventListener('change',apply);
+  window.addEventListener('mtp-lang',label);
+  if(window.MutationObserver){new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
+  label();
+})();
+</script>
 <script src="/ui.js?v=6" defer></script>
 </body></html>
