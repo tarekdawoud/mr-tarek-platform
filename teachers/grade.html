@@ -116,10 +116,14 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
   if(!GRADES[slug])slug='';
   var g=GRADES[slug];
   function isEn(){return document.documentElement.lang==='en';}
+  var lastKind='',lastKey='';
   function paint(){
-    document.getElementById('gName').textContent=g?(g.ar):'دعم المدرسين';
-    document.getElementById('gNameEn').textContent=g?(g.en+' — PowerPoint revisions'):'Teachers\' PowerPoint revisions';
+    var en=isEn();
+    document.getElementById('gName').textContent=g?(en?g.en:g.ar):(en?'Teacher\'s Support':'دعم المدرسين');
+    document.getElementById('gNameEn').textContent=g?(en?'Teachers\' PowerPoint revisions':g.en+' — PowerPoint revisions'):(en?'Ready-made PowerPoint revisions':'مراجعات PowerPoint جاهزة');
     document.title=(g?g.en+' — Teacher\'s Support':'Teacher\'s Support')+' | Mr. Tarek Dawoud Platform';
+    if(lastKey)say(lastKind,lastKey);
+    waLink();
   }
   if(g){try{localStorage.setItem(KEY,slug);}catch(e){}}
   paint();
@@ -133,6 +137,7 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
     ok:{ar:'تمام! النسخة الكاملة اتفتحت.',en:'Done — the full version is unlocked.'}
   };
   function say(kind,key){
+    lastKind=kind;lastKey=key;
     msg.className='msg on '+kind;
     msg.textContent=T[key][isEn()?'en':'ar'];
   }
