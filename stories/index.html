@@ -36,22 +36,32 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
  .note{color:#a9bad4}
 }
 /* فلتر اختيار الصف */
-.gfilter{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #dbe6f4;border-radius:12px;padding:10px 14px;margin:0 0 16px;box-shadow:0 2px 10px #0000000f}
-.gfilter label{font-size:15px;font-weight:900;color:#1d4e89;white-space:nowrap}
-.gfilter .selwrap{position:relative;flex:1;min-width:0}
-.gfilter select{width:100%;font-family:inherit;font-weight:700;font-size:16px;color:#1b2a41;background-color:#f7faff;border:2px solid #c9d9ee;border-radius:9px;padding:10px 12px;padding-inline-end:36px;appearance:none;-webkit-appearance:none}
-.gfilter select:focus{outline:none;border-color:#1d4e89}
-.gfilter .selwrap::after{content:"";position:absolute;top:50%;inset-inline-end:14px;width:9px;height:9px;margin-top:-5px;border-right:2px solid #1d4e89;border-bottom:2px solid #1d4e89;transform:rotate(45deg);pointer-events:none}
+.gfilter{display:block;max-width:100%;box-sizing:border-box;background:#fff;border:2px solid #dbe6f4;border-radius:16px;padding:14px 16px 16px;margin:0 0 16px;box-shadow:0 6px 18px rgba(10,42,94,.08)}
+.gfilter label{display:block;font-size:14px;font-weight:900;color:#1d4e89;margin:0 0 8px}
+.gfilter .selwrap{position:relative;display:block;max-width:100%}
+.gfilter select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;font-family:inherit;font-weight:800;font-size:1.02rem;line-height:1.5;color:#1b2a41;background-color:#f7faff;border:2px solid #c9d9ee;border-radius:14px;min-height:54px;padding:12px 14px;padding-inline-end:44px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.gfilter select:focus{outline:none;border-color:#1d4e89;box-shadow:0 0 0 4px rgba(29,78,137,.16)}
+.gfilter select option{background:#fff;color:#1b2a41}
+.gfilter .selwrap::after{content:"";position:absolute;top:50%;inset-inline-end:18px;width:14px;height:9px;transform:translateY(-50%);pointer-events:none;background:no-repeat center/14px 9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231d4e89' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.gempty{background:#fff;border:2px dashed #c9d9ee;border-radius:14px;padding:22px 18px;margin:0 0 16px;text-align:center}
+.gempty p{margin:0 0 12px;font-size:16px;font-weight:900;color:#1d4e89}
+.gempty a{display:inline-block;text-decoration:none;background:#1d4e89;color:#fff;border-radius:9px;padding:10px 18px;font-size:16px;font-weight:900}
 @media (prefers-color-scheme: dark){
  .gfilter{background:#17202e;border-color:#25344a}
  .gfilter label{color:#9dc0f0}
  .gfilter select{background-color:#0f1722;color:#e7edf6;border-color:#2b3d57}
- .gfilter .selwrap::after{border-color:#9dc0f0}
+ .gfilter select option{background:#0f1722;color:#e7edf6}
+ .gfilter .selwrap::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%239dc0f0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+ .gempty{background:#17202e;border-color:#2b3d57}
+ .gempty p{color:#9dc0f0}
 }
 html[data-theme="dark"] .gfilter{background:#17202e;border-color:#25344a}
 html[data-theme="dark"] .gfilter label{color:#9dc0f0}
 html[data-theme="dark"] .gfilter select{background-color:#0f1722;color:#e7edf6;border-color:#2b3d57}
-html[data-theme="dark"] .gfilter .selwrap::after{border-color:#9dc0f0}
+html[data-theme="dark"] .gfilter select option{background:#0f1722;color:#e7edf6}
+html[data-theme="dark"] .gfilter .selwrap::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%239dc0f0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html[data-theme="dark"] .gempty{background:#17202e;border-color:#2b3d57}
+html[data-theme="dark"] .gempty p{color:#9dc0f0}
 </style>
 <link rel="stylesheet" href="/ui.css?v=3">
 </head><body>
@@ -71,11 +81,20 @@ html[data-theme="dark"] .gfilter .selwrap::after{border-color:#9dc0f0}
     <span class="selwrap">
       <select id="gradeFilter" aria-label="اختيار الصف">
         <option value="" data-ar="كل الصفوف" data-en="All grades">كل الصفوف</option>
+        <option value="1prep" data-ar="أولى إعدادي" data-en="1st Preparatory">أولى إعدادي</option>
+        <option value="2prep" data-ar="تانية إعدادي" data-en="2nd Preparatory">تانية إعدادي</option>
+        <option value="3prep" data-ar="تالتة إعدادي" data-en="3rd Preparatory">تالتة إعدادي</option>
+        <option value="1sec" data-ar="أولى ثانوي" data-en="1st Secondary">أولى ثانوي</option>
+        <option value="2sec" data-ar="تانية ثانوي عام" data-en="2nd Secondary (General)">تانية ثانوي عام</option>
+        <option value="3sec" data-ar="تالتة ثانوي عام" data-en="3rd Secondary (General)">تالتة ثانوي عام</option>
+        <option value="2sec-azhar" data-ar="تانية ثانوي أزهر" data-en="2nd Secondary Azhar">تانية ثانوي أزهر</option>
+        <option value="3sec-azhar" data-ar="تالتة ثانوي أزهر" data-en="3rd Secondary Azhar">تالتة ثانوي أزهر</option>
+        <option value="bac2" data-ar="٢ بكالوريا" data-en="2nd Secondary Baccalaureate">٢ بكالوريا</option>
       </select>
     </span>
   </div>
 
-  <a class="story" href="the-old-man-and-the-sea/">
+  <a class="story" data-g="1sec" href="the-old-man-and-the-sea/">
     <span class="cover"><img src="https://media.mrtarekdawoud.com/stories/the-old-man-and-the-sea/poster.jpg" alt="The Old Man and the Sea" loading="lazy"><span class="play"><span>&#9654;</span></span></span>
     <span class="body">
       <h2>The Old Man and the Sea</h2>
@@ -85,7 +104,7 @@ html[data-theme="dark"] .gfilter .selwrap::after{border-color:#9dc0f0}
     </span>
   </a>
 
-  <a class="story" href="the-count-of-monte-cristo/">
+  <a class="story" data-g="3sec" href="the-count-of-monte-cristo/">
     <span class="cover"><img src="https://media.mrtarekdawoud.com/stories/the-count-of-monte-cristo/poster.jpg" alt="The Count of Monte Cristo" loading="lazy"><span class="play"><span>&#9654;</span></span></span>
     <span class="body">
       <h2>The Count of Monte Cristo</h2>
@@ -95,7 +114,7 @@ html[data-theme="dark"] .gfilter .selwrap::after{border-color:#9dc0f0}
     </span>
   </a>
 
-  <a class="story" href="the-little-inventor/">
+  <a class="story" data-g="2prep" href="the-little-inventor/">
     <span class="cover"><img src="https://media.mrtarekdawoud.com/stories/the-little-inventor/poster.jpg" alt="The Little Inventor" loading="lazy"><span class="play"><span>&#9654;</span></span></span>
     <span class="body">
       <h2>The Little Inventor</h2>
@@ -105,7 +124,7 @@ html[data-theme="dark"] .gfilter .selwrap::after{border-color:#9dc0f0}
     </span>
   </a>
 
-  <a class="story" href="the-adventure-of-the-hidden-island/">
+  <a class="story" data-g="2prep" href="the-adventure-of-the-hidden-island/">
     <span class="cover"><img src="https://media.mrtarekdawoud.com/stories/the-adventure-of-the-hidden-island/poster.jpg" alt="The Adventure of the Hidden Island" loading="lazy"><span class="play"><span>&#9654;</span></span></span>
     <span class="body">
       <h2>The Adventure of the Hidden Island</h2>
@@ -115,7 +134,7 @@ html[data-theme="dark"] .gfilter .selwrap::after{border-color:#9dc0f0}
     </span>
   </a>
 
-  <a class="story" href="the-lost-world/">
+  <a class="story" data-g="bac2" href="the-lost-world/">
     <span class="cover"><img src="https://media.mrtarekdawoud.com/stories/the-lost-world/poster.jpg" alt="The Lost World" loading="lazy"><span class="play"><span>&#9654;</span></span></span>
     <span class="body">
       <h2>The Lost World</h2>
@@ -125,6 +144,11 @@ html[data-theme="dark"] .gfilter .selwrap::after{border-color:#9dc0f0}
     </span>
   </a>
 
+  <div class="gempty" id="gEmpty" style="display:none">
+    <p data-en="No stories published for your grade yet.">مفيش قصص منشورة لصفك لحد الآن.</p>
+    <a href="#" id="gShowAll" data-en="Show all stories">شوف كل القصص</a>
+  </div>
+
   <p class="note" data-en="All episodes are open to everyone on the platform, no code needed.">كل الحلقات مفتوحة للجميع على المنصة، مفيش كود مطلوب.</p>
   <a class="bk" href="../">رجوع للمنصة</a>
 </main>
@@ -133,20 +157,14 @@ html[data-theme="dark"] .gfilter .selwrap::after{border-color:#9dc0f0}
 (function(){
   var sel=document.getElementById('gradeFilter');
   var cards=[].slice.call(document.querySelectorAll('main a.story'));
+  var empty=document.getElementById('gEmpty');
+  var showAll=document.getElementById('gShowAll');
   if(!sel||!cards.length)return;
-  var seen={},grades=[];
-  cards.forEach(function(c){
-    var g=c.querySelector('.g'); if(!g)return;
-    var ar=g.getAttribute('data-ar')||g.textContent.trim();
-    var en=g.getAttribute('data-en')||ar;
-    c.setAttribute('data-grade',ar);
-    if(!seen[ar]){seen[ar]=1;grades.push({ar:ar,en:en});}
-  });
-  grades.forEach(function(g){
-    var o=document.createElement('option');
-    o.value=g.ar;o.setAttribute('data-ar',g.ar);o.setAttribute('data-en',g.en);o.textContent=g.ar;
-    sel.appendChild(o);
-  });
+  var KEY='mtp_grade';
+  function stored(){try{return localStorage.getItem(KEY)||'';}catch(e){return '';}}
+  function remember(v){try{if(v)localStorage.setItem(KEY,v);}catch(e){}}
+  function hasOption(v){return !!(v&&sel.querySelector('option[value="'+v+'"]'));}
+  function hasStories(v){return cards.some(function(c){return c.getAttribute('data-g')===v;});}
   function label(){
     var en=(document.documentElement.lang==='en');
     for(var i=0;i<sel.options.length;i++){
@@ -155,15 +173,38 @@ html[data-theme="dark"] .gfilter .selwrap::after{border-color:#9dc0f0}
     }
   }
   function apply(){
-    var v=sel.value;
+    var v=sel.value, shown=0;
     cards.forEach(function(c){
-      c.style.display=(!v||c.getAttribute('data-grade')===v)?'':'none';
+      var ok=!v||c.getAttribute('data-g')===v;
+      c.style.display=ok?'':'none';
+      if(ok)shown++;
     });
+    if(empty)empty.style.display=(v&&!shown)?'block':'none';
+    try{
+      var u=new URL(location.href);
+      if(v)u.searchParams.set('g',v);else u.searchParams.delete('g');
+      history.replaceState(null,'',u.href);
+    }catch(e){}
   }
-  sel.addEventListener('change',apply);
+  function pick(){
+    var m=/[?&]g=([^&#]+)/.exec(location.search);
+    var p=m?decodeURIComponent(m[1]):'';
+    if(hasOption(p))return p;
+    var ref='';
+    try{var mm=/\/grades\/([a-z0-9-]+)\/?/.exec(document.referrer||'');ref=mm?mm[1]:'';}catch(e){}
+    if(hasOption(ref)&&hasStories(ref))return ref;
+    var s=stored();
+    if(hasOption(s)&&hasStories(s))return s;
+    return '';
+  }
+  sel.addEventListener('change',function(){apply();remember(sel.value);});
+  if(showAll)showAll.addEventListener('click',function(e){e.preventDefault();sel.value='';apply();});
   window.addEventListener('mtp-lang',label);
   if(window.MutationObserver){new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
   label();
+  var start=pick();
+  if(start){sel.value=start;remember(start);}
+  apply();
 })();
 </script>
 <script src="/ui.js?v=6" defer></script>
