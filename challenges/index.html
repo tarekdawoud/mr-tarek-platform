@@ -2114,6 +2114,7 @@ window.addEventListener('mtp-lang', function(){
   if (window.__mtpApplyLang) window.__mtpApplyLang();
   try {
     if (GRADE) selectGrade(GRADE);
+    $$('.gbtn').forEach(function(b){ b.textContent = CH.nm(BANK[b.dataset.g].name); });
     renderProfile();
     renderHist();
     ['sc','tt','on','hw'].forEach(function(p){
