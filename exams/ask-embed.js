@@ -1,11 +1,15 @@
 /* ask-embed.js — زر المساعدة «مشكلة في الامتحان» لصفحات الامتحانات
-   يحمّل embed.js من الـWorker، ويحمي عدّاد «الخروج من الصفحة» من الاحتساب
-   لما الطالب يفتح لوحة المساعدة أو يكتب جواها (التركيز على الـiframe كان بيتحسب خروج). */
+   - يحمّل embed.js من الـWorker (الزرار + اللوحة).
+   - بيحفظ كود الطالب في localStorage عشان اللوحة تفتح بكوده من غير ما يكتبه.
+   - عدّاد «الخروج من الصفحة» بيفضل شغال زي ما هو. الاستثناء الوحيد: ضغطة زرار
+     «ابعت للمستر على واتساب» جوه اللوحة — بتبعت رسالة postMessage، والاستثناء
+     بيغطي الخروج اللي بعدها بثواني (مرة واحدة لكل ضغطة). لو مفيش رسالة، مفيش استثناء. */
 (function(){
   if (window.__mtAskEmbedInstalled) return;
   window.__mtAskEmbedInstalled = 1;
 
   var BASE = 'https://mr-tarek-ask-preview.mrtarekdawoud.workers.dev';
+  var WA_WINDOW_MS = 15000;
 
   /* 1) كود الطالب في localStorage — اللوحة تفتح بكوده من غير ما يكتبه تاني */
   function rememberCode(v){
@@ -24,22 +28,30 @@
     }
   }, true);
 
-  /* 2) حماية عدّاد الخروج: طول ما لوحة المساعدة مفتوحة مفيش احتساب خروج
-        (اللوحة وزرار واتساب جواها جزء من مسار المساعدة، مش مغادرة الامتحان).
-        لما اللوحة تتقفل، العدّاد يرجع يشتغل عادي زي ما كان. */
-  function panelOpen(){
-    var kids = document.body ? document.body.children : [];
-    for (var i = 0; i < kids.length; i++){
-      var k = kids[i];
-      if (k.tagName === 'DIV' && k.querySelector && k.querySelector('iframe[src*="/panel"]')) return true;
-    }
-    return false;
+  /* 2) استثناء واحد بس: ضغطة واتساب من جوه اللوحة */
+  function panelFrame(){
+    var fr = document.querySelectorAll('iframe[src*="/panel"]');
+    return fr.length ? fr[fr.length - 1] : null;
   }
+  window.addEventListener('message', function(e){
+    try {
+      var fr = panelFrame();
+      if (!fr || e.source !== fr.contentWindow) return;
+      var d = e.data;
+      if (d && typeof d === 'object' && d.mtAsk === 'wa') window.__mtAskWaAt = Date.now();
+    } catch(err){}
+  }, false);
+
   function guardSwitches(){
     if (typeof window.onSwitch !== 'function' || window.onSwitch.__mtAskGuarded) return;
     var orig = window.onSwitch;
     var wrapped = function(){
-      try { if (panelOpen()) return; } catch(e){}
+      try {
+        if (window.__mtAskWaAt && (Date.now() - window.__mtAskWaAt) < WA_WINDOW_MS) {
+          window.__mtAskWaAt = 0;   /* استثناء واحد لكل ضغطة */
+          return;
+        }
+      } catch(e){}
       return orig.apply(this, arguments);
     };
     wrapped.__mtAskGuarded = 1;
