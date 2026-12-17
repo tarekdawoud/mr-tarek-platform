@@ -37,6 +37,7 @@
     try {
       var fr = panelFrame();
       if (!fr || e.source !== fr.contentWindow) return;
+      if (e.origin !== BASE) return;
       var d = e.data;
       if (d && typeof d === 'object' && d.mtAsk === 'wa') window.__mtAskWaAt = Date.now();
     } catch(err){}
