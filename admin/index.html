@@ -1143,7 +1143,7 @@ function pfRender(t){
   var d=S.pf; if(!d) return;
   var e=d.extra||{}, h='';
   if(t==='data'){
-    h='<div class="card"><h2>'+AD.t("بيانات الطالب")+'</h2>'+
+    h='<div style="margin:10px 0">'+waBtnHtml(d.name||'',d.code||'',d.phone)+'</div>'+h='<div class="card"><h2>'+AD.t("بيانات الطالب")+'</h2>'+
       pfRow(''+AD.t("المجموعة")+'',d.group)+pfRow(''+AD.t("رقم الهاتف")+'',d.phone)+pfRow(''+AD.t("المادة")+'',''+AD.t("اللغة الإنجليزية")+'')+
       pfRow(''+AD.t("النوع")+'',e.gender)+pfRow(''+AD.t("تاريخ الميلاد")+'',e.birth)+pfRow(''+AD.t("نوع الدفع")+'',e.paytype||d.sys)+
       pfRow(''+AD.t("المصاريف")+'',(d.amount?d.amount+''+AD.t(" جنيه")+'':'—'))+pfRow(''+AD.t("اسم المدرسة")+'',e.school)+
