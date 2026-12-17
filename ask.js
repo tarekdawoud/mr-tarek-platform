@@ -115,8 +115,11 @@
   }
 
   /* ---------- الزرار العائم ---------- */
+  /* الزرار في الأسفل يمين: زرار الواتساب الأخضر العائم في الرئيسية قاعد في
+     الأسفل شمال (inset-inline-end في RTL) فأي زرار شمال هيغطيه. اللوحة overlay
+     في نص الشاشة فمكانها مش مرتبط بمكان الزرار. */
   var btn = el('button',
-    'position:fixed;bottom:18px;left:18px;z-index:99999;background:' + BLUE + ';color:#fff;' +
+    'position:fixed;bottom:18px;right:18px;z-index:99999;background:' + BLUE + ';color:#fff;' +
     'border:0;border-radius:24px;padding:12px 18px;font:700 14px system-ui,Arial,sans-serif;' +
     'box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;width:auto;max-width:none;' +
     'margin:0;line-height:1.4;box-sizing:border-box;');
