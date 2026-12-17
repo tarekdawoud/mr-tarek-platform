@@ -38,6 +38,11 @@ window.RV={
  demo:function(){return /(^|[?&])demo=1(&|$)/.test(location.search)},
  items:function(){var a=(window.RV_ITEMS||[]).slice();if(window.RV_DEMO&&RV.demo())a=a.concat(window.RV_DEMO);return a},
  el:function(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e},
+ teacherHref:function(it){
+  var m={"الصف الأول الإعدادي":"1prep","الصف الثاني الإعدادي":"2prep","الصف الثالث الإعدادي":"3prep","الصف الأول الثانوي":"1sec","الصف الثاني الثانوي":"2sec","الصف الثالث الثانوي":"3sec","٢ بكالوريا":"bac2","الصف السادس الابتدائي":"primary","الصف الخامس الابتدائي":"primary","الصف الرابع الابتدائي":"primary"};
+  var g=m[it.g]||"";
+  return "../teachers/grade.html?from=ppt"+(g?"&g="+g:"")+"&t="+encodeURIComponent(it.t+(it.g?" - "+it.g:""));
+ },
  keyHref:function(it){return "../skills/key.html?src="+encodeURIComponent("مراجعات ونماذج العام")+"&t="+encodeURIComponent(it.t+(it.g?" - "+it.g:""))},
  itemRow:function(it){
   var c=RV.el("div","it");
@@ -50,8 +55,8 @@ window.RV={
   var b=RV.el("div","btns"), dm=RV.demo()&&it.dm;
   if(it.f&&it.f!=="#"&&!dm){var a=RV.el("a",null,RV.t("تحميل"));a.href=it.f;a.target="_blank";a.rel="noopener";b.appendChild(a)}
   else b.appendChild(RV.el("span","dis",RV.t("تحميل")));
-  if(it.ppt&&!dm){var pp=RV.el("a","ppt",RV.t("تحميل باوربوينت (بالإجابات)"));pp.href=it.ppt;pp.target="_blank";pp.rel="noopener";pp.style.background="#7a3fa0";b.appendChild(pp)}
-  if(it.view&&!dm){var vw=RV.el("a","vw",RV.t("اعرض في المتصفح"));vw.href="show.html?f="+encodeURIComponent(it.view)+"&t="+encodeURIComponent(it.t+(it.g?" - "+it.g:""));vw.style.background="#0b6ea8";b.appendChild(vw)}
+  if(it.ppt&&!dm){var pp=RV.el("a","ppt",RV.t("باوربوينت (للمدرسين — بكود)"));pp.href=RV.teacherHref(it);pp.rel="noopener";pp.style.background="#7a3fa0";b.appendChild(pp)}
+  if(it.view&&!dm){var vw=RV.el("a","vw",RV.t("اعرض في المتصفح"));vw.href=it.ppt?RV.teacherHref(it):("show.html?f="+encodeURIComponent(it.view)+"&t="+encodeURIComponent(it.t+(it.g?" - "+it.g:"")));vw.style.background="#0b6ea8";b.appendChild(vw)}
   if(it.key){if(dm)b.appendChild(RV.el("span","dis",RV.t("اطلب مفتاح الإجابة")));
    else{var k=RV.el("a","k",RV.t("اطلب مفتاح الإجابة"));k.href=RV.keyHref(it);b.appendChild(k)}}
   c.appendChild(b);
