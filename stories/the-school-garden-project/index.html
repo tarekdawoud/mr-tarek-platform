@@ -54,7 +54,7 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
 <header>
   <h1>The School Garden Project</h1>
   <div class="gr" data-en="3rd Preparatory Story">قصة الصف الثالث الإعدادي</div>
-  <p data-en="Episode 1 is out now, the rest of the chapters follow — English narration with Arabic translation">الحلقة الأولى متاحة دلوقتي، وباقي الفصول بتنزل تباعًا — بتعليق إنجليزي وترجمة عربية</p>
+  <p data-en="All six episodes are out now — English narration with Arabic translation">كل الحلقات الستة متاحة دلوقتي — بتعليق إنجليزي وترجمة عربية</p>
   <p class="cr" data-en="Mr. Tarek Dawoud Platform — English language expert, CELTA certified by Cambridge University">منصة مستر طارق داود - خبير اللغة الإنجليزية وحاصل على شهادة CELTA من جامعة كامبريدج</p>
   <p class="ph"><a href="tel:+201005445395">01005445395</a></p>
 </header>
@@ -80,7 +80,12 @@ const ST={EN:{
   "شاهد": "Watch"
 },isEn:function(){try{return localStorage.getItem('mtp_lang')==='en';}catch(e){return false;}},t:function(s){return (ST.isEn()&&ST.EN[s])?ST.EN[s]:s;}};
 var EPS=[
-  {n:1,ar:'تحدٍّ جديد',en:'A New Challenge',src:'https://media.mrtarekdawoud.com/stories/the-school-garden-project/ep1.mp4',dur:'1:58'}
+  {n:1,ar:'تحدٍّ جديد',en:'A New Challenge',src:'https://media.mrtarekdawoud.com/stories/the-school-garden-project/ep1.mp4',dur:'1:58'},
+  {n:2,ar:'أخذ المبادرة وبناء فريق',en:'Taking Initiative and Building a Team',src:'https://media.mrtarekdawoud.com/stories/the-school-garden-project/ep2.mp4',dur:'1:03'},
+  {n:3,ar:'مواجهة المشكلات بالإصرار',en:'Facing Problems with Determination',src:'https://media.mrtarekdawoud.com/stories/the-school-garden-project/ep3.mp4',dur:'1:23'},
+  {n:4,ar:'نجاح يكبُر',en:'Growing Success',src:'https://media.mrtarekdawoud.com/stories/the-school-garden-project/ep4.mp4',dur:'1:25'},
+  {n:5,ar:'أثر النمو',en:'The Impact of Growth',src:'https://media.mrtarekdawoud.com/stories/the-school-garden-project/ep5.mp4',dur:'1:25'},
+  {n:6,ar:'نظرة إلى الأمام',en:'Looking Forward',src:'https://media.mrtarekdawoud.com/stories/the-school-garden-project/ep6.mp4',dur:'1:29'}
 ];
 function ar(n){if(ST.isEn())return String(n);var d='٠١٢٣٤٥٦٧٨٩',s='';while(n>0){s=d[n%10]+s;n=Math.floor(n/10);}return s||'٠';}
 var v=document.getElementById('v'),nowEl=document.getElementById('now'),box=document.getElementById('eps'),cur=0;
