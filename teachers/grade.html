@@ -20,6 +20,10 @@ main{max-width:820px;margin:0 auto;padding:16px 16px 40px}
 .card .hd .tag{flex:none;font-size:12px;font-weight:900;border-radius:999px;padding:3px 12px}
 .card.free .tag{background:#e6f5ee;color:var(--green)}
 .card.full .tag{background:#fdf0d5;color:#8a5a00}
+.card.pptbanner{border-color:#7a3fa0;background:#faf5ff}
+.card.pptbanner .tag{background:#efe3fb;color:#7a3fa0}
+.card.pptbanner h2{color:#5c2d7a}
+.ppthint{font-weight:900;color:#5c2d7a!important}
 .card h2{margin:0;font-size:19px;font-weight:900;color:var(--blue);line-height:1.5}
 .card p{margin:0 0 12px;font-size:15px;color:var(--muted);line-height:1.7}
 .ph{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px 14px;text-align:center;font-size:15px;color:var(--muted);line-height:1.7;background:#fafcff}
@@ -96,6 +100,12 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
 </header>
 
 <main>
+  <div class="card pptbanner">
+    <div class="hd"><span class="tag" data-en="Teachers only">للمدرسين</span><h2 data-en="PowerPoint revisions — for interactive boards and projectors">مراجعات PowerPoint — للسبورة التفاعلية أو البروجكتور</h2></div>
+    <p data-en="These presentations are built to be explained on an interactive whiteboard or a projector, question by question. They are for teachers only, and they open with a purchase code.">المراجعات دي عروض PowerPoint معمولة تتشرح على السبورة التفاعلية أو البروجكتور، سؤال ورا سؤال. مخصّصة للمدرسين فقط، وبتتفتح بكود شراء.</p>
+    <p class="ppthint" data-en="Need a code? Message us on WhatsApp: 01005445395">محتاج كود؟ كلّمنا واتساب على 01005445395</p>
+  </div>
+
   <div class="card free">
     <div class="hd"><span class="tag" data-en="Free">مجاني</span><h2 data-en="Free sample — open to everyone">العيّنة المجانية — مفتوحة للجميع</h2></div>
     <p data-en="One unit from this grade as a PowerPoint presentation: a question on the slide and the answer on the next click. No code needed.">وحدة من الصف ده كعرض PowerPoint: السؤال في السلايد والإجابة بكليك. من غير أي كود.</p>
