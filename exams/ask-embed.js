@@ -57,10 +57,27 @@
     } catch(e){}
   }
 
-  /* 4) تحميل زر المساعدة نفسه */
+  /* 4) على الموبايل الزر بيبقى صغير عشان ميغطيش نص السؤال */
+  function compact(){
+    try {
+      if (window.innerWidth > 480) return;
+      var btns = document.querySelectorAll('button');
+      for (var i = 0; i < btns.length; i++){
+        var b = btns[i];
+        if (b.textContent.indexOf('مشكلة في الامتحان') >= 0){
+          b.textContent = '🛟 مساعدة';
+          b.style.padding = '10px 14px';
+          b.style.fontSize = '13px';
+          b.style.borderRadius = '20px';
+        }
+      }
+    } catch(e){}
+  }
+
+  /* 5) تحميل زر المساعدة نفسه */
   var s = document.createElement('script');
   s.src = BASE + '/embed.js';
   s.defer = true;
-  s.onload = pad;
+  s.onload = function(){ pad(); compact(); setTimeout(compact, 400); };
   (document.head || document.documentElement).appendChild(s);
 })();
