@@ -1,0 +1,35 @@
+name: exam ask button
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: add ask-help button to every exam page
+        run: |
+          echo 'LyogYXNrLWVtYmVkLmpzIOKAlCDYstixINin2YTZhdiz2KfYudiv2KkgwqvZhdi02YPZhNipINmB2Yog2KfZhNin2YXYqtit2KfZhsK7INmE2LXZgdit2KfYqiDYp9mE2KfZhdiq2K3Yp9mG2KfYqgogICDZitit2YXZkdmEIGVtYmVkLmpzINmF2YYg2KfZhNmAV29ya2Vy2Iwg2YjZitit2YXZiiDYudiv2ZHYp9ivIMKr2KfZhNiu2LHZiNisINmF2YYg2KfZhNi12YHYrdipwrsg2YXZhiDYp9mE2KfYrdiq2LPYp9ioCiAgINmE2YXYpyDYp9mE2LfYp9mE2Kgg2YrZgdiq2K0g2YTZiNit2Kkg2KfZhNmF2LPYp9i52K/YqSDYo9mIINmK2YPYqtioINis2YjYp9mH2KcgKNin2YTYqtix2YPZitiyINi52YTZiSDYp9mE2YBpZnJhbWUg2YPYp9mGINio2YrYqtit2LPYqCDYrtix2YjYrCkuICovCihmdW5jdGlvbigpewogIGlmICh3aW5kb3cuX19tdEFza0VtYmVkSW5zdGFsbGVkKSByZXR1cm47CiAgd2luZG93Ll9fbXRBc2tFbWJlZEluc3RhbGxlZCA9IDE7CgogIHZhciBCQVNFID0gJ2h0dHBzOi8vbXItdGFyZWstYXNrLXByZXZpZXcubXJ0YXJla2Rhd291ZC53b3JrZXJzLmRldic7CgogIC8qIDEpINmD2YjYryDYp9mE2LfYp9mE2Kgg2YHZiiBsb2NhbFN0b3JhZ2Ug4oCUINin2YTZhNmI2K3YqSDYqtmB2KrYrSDYqNmD2YjYr9mHINmF2YYg2LrZitixINmF2Kcg2YrZg9iq2KjZhyDYqtin2YbZiiAqLwogIGZ1bmN0aW9uIHJlbWVtYmVyQ29kZSh2KXsKICAgIHYgPSBTdHJpbmcodiA9PSBudWxsID8gJycgOiB2KS5yZXBsYWNlKC9ccy9nLCAnJyk7CiAgICB0cnkgeyBpZiAodi5sZW5ndGggPj0gNCkgbG9jYWxTdG9yYWdlLnNldEl0ZW0oJ3N0dWRlbnRDb2RlJywgdik7IH0gY2F0Y2goZSl7fQogIH0KICBkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCdpbnB1dCcsIGZ1bmN0aW9uKGUpewogICAgdmFyIGVsID0gZS50YXJnZXQ7CiAgICBpZiAoZWwgJiYgZWwuaWQgPT09ICdjb2RlSW5wJykgcmVtZW1iZXJDb2RlKGVsLnZhbHVlKTsKICB9LCB0cnVlKTsKICBkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsIGZ1bmN0aW9uKGUpewogICAgdmFyIGVsID0gZS50YXJnZXQ7CiAgICBpZiAoZWwgJiYgZWwuaWQgPT09ICdzdGFydEJ0bicpIHsKICAgICAgdmFyIGlucCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjb2RlSW5wJyk7CiAgICAgIGlmIChpbnApIHJlbWVtYmVyQ29kZShpbnAudmFsdWUpOwogICAgfQogIH0sIHRydWUpOwoKICAvKiAyKSDYrdmF2KfZitipINi52K/Zkdin2K8g2KfZhNiu2LHZiNisOiDYt9mI2YQg2YXYpyDZhNmI2K3YqSDYp9mE2YXYs9in2LnYr9ipINmF2YHYqtmI2K3YqSDZhdmB2YrYtCDYp9it2KrYs9in2Kgg2K7YsdmI2KwKICAgICAgICAo2KfZhNmE2YjYrdipINmI2LLYsdin2LEg2YjYp9iq2LPYp9ioINis2YjYp9mH2Kcg2KzYstihINmF2YYg2YXYs9in2LEg2KfZhNmF2LPYp9i52K/YqdiMINmF2LQg2YXYutin2K/YsdipINin2YTYp9mF2KrYrdin2YYpLgogICAgICAgINmE2YXYpyDYp9mE2YTZiNit2Kkg2KrYqtmC2YHZhNiMINin2YTYudiv2ZHYp9ivINmK2LHYrNi5INmK2LTYqti62YQg2LnYp9iv2Yog2LLZiiDZhdinINmD2KfZhi4gKi8KICBmdW5jdGlvbiBwYW5lbE9wZW4oKXsKICAgIHZhciBraWRzID0gZG9jdW1lbnQuYm9keSA/IGRvY3VtZW50LmJvZHkuY2hpbGRyZW4gOiBbXTsKICAgIGZvciAodmFyIGkgPSAwOyBpIDwga2lkcy5sZW5ndGg7IGkrKyl7CiAgICAgIHZhciBrID0ga2lkc1tpXTsKICAgICAgaWYgKGsudGFnTmFtZSA9PT0gJ0RJVicgJiYgay5xdWVyeVNlbGVjdG9yICYmIGsucXVlcnlTZWxlY3RvcignaWZyYW1lW3NyYyo9Ii9wYW5lbCJdJykpIHJldHVybiB0cnVlOwogICAgfQogICAgcmV0dXJuIGZhbHNlOwogIH0KICBmdW5jdGlvbiBndWFyZFN3aXRjaGVzKCl7CiAgICBpZiAodHlwZW9mIHdpbmRvdy5vblN3aXRjaCAhPT0gJ2Z1bmN0aW9uJyB8fCB3aW5kb3cub25Td2l0Y2guX19tdEFza0d1YXJkZWQpIHJldHVybjsKICAgIHZhciBvcmlnID0gd2luZG93Lm9uU3dpdGNoOwogICAgdmFyIHdyYXBwZWQgPSBmdW5jdGlvbigpewogICAgICB0cnkgeyBpZiAocGFuZWxPcGVuKCkpIHJldHVybjsgfSBjYXRjaChlKXt9CiAgICAgIHJldHVybiBvcmlnLmFwcGx5KHRoaXMsIGFyZ3VtZW50cyk7CiAgICB9OwogICAgd3JhcHBlZC5fX210QXNrR3VhcmRlZCA9IDE7CiAgICB3aW5kb3cub25Td2l0Y2ggPSB3cmFwcGVkOwogIH0KICBndWFyZFN3aXRjaGVzKCk7CgogIC8qIDMpINmH2KfZhdi0INiz2YHZhNmKINio2LPZiti3INi52LTYp9mGINin2YTYstixINin2YTYq9in2KjYqiDZhdmK2LrYt9mK2LQg2KLYrtixINit2KfYrNipINmB2Yog2KfZhNi12YHYrdipICovCiAgZnVuY3Rpb24gcGFkKCl7CiAgICB0cnkgewogICAgICBpZiAoIWRvY3VtZW50LmJvZHkuZGF0YXNldC5tdEFza1BhZCkgewogICAgICAgIGRvY3VtZW50LmJvZHkuZGF0YXNldC5tdEFza1BhZCA9ICcxJzsKICAgICAgICBkb2N1bWVudC5ib2R5LnN0eWxlLnBhZGRpbmdCb3R0b20gPSAnNzhweCc7CiAgICAgIH0KICAgIH0gY2F0Y2goZSl7fQogIH0KCiAgLyogNCkg2KrYrdmF2YrZhCDYstixINin2YTZhdiz2KfYudiv2Kkg2YbZgdiz2YcgKi8KICB2YXIgcyA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3NjcmlwdCcpOwogIHMuc3JjID0gQkFTRSArICcvZW1iZWQuanMnOwogIHMuZGVmZXIgPSB0cnVlOwogIHMub25sb2FkID0gcGFkOwogIChkb2N1bWVudC5oZWFkIHx8IGRvY3VtZW50LmRvY3VtZW50RWxlbWVudCkuYXBwZW5kQ2hpbGQocyk7Cn0pKCk7Cg==' | base64 -d > /tmp/ask-embed.js
+          python3 - <<'PY'
+          pages = ["1prep-u1u2","2prep-u1u2","2sec-azhar-u1u2","3prep-u1u2","3prep-u3u4","bac2-unit4","g5-u1u3","sec1-u1u2","sec1-u3u4"]
+          line = '<script src="/exams/ask-embed.js" defer></script>\n'
+          js = open('/tmp/ask-embed.js', encoding='utf-8').read()
+          assert 'ask-embed' in js and len(js) > 1000, 'js missing'
+          open('exams/ask-embed.js', 'w', encoding='utf-8').write(js)
+          for p in pages:
+              f = 'exams/%s/index.html' % p
+              s = open(f, encoding='utf-8').read()
+              if 'ask-embed.js' in s:
+                  print('skip', f)
+                  continue
+              assert s.count('</body>') == 1, f
+              s = s.replace('</body>', line + '</body>')
+              open(f, 'w', encoding='utf-8').write(s)
+              print('patched', f, len(s))
+          PY
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add exams
+          git commit -m "exams: ask-help button on all 9 exam pages" || echo "no changes"
+          git push
