@@ -201,6 +201,10 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
       {f:'primary5-r2',n:'ر٢',ar:'مراجعة ٢',en:'Review 2',title:'',sample:'',full:1,g:'خامس ابتدائي',gEn:'Primary 5'}
     ]
   };
+  // نماذج الامتحانات المحمية بنفس كود الصف (بتتقدم من الـWorker بلينك موقّع).
+  var MODELS={
+    '3prep':[{f:'3prep-t1-2027',ar:'نماذج استرشادية — ١١ نموذج (ترم أول ٢٠٢٧)',en:'Exam models — 11 models (Term 1 2027)'}]
+  };
   // بوابة أكواد المدرسين: Cloudflare Worker (يتحقق من الكود ويرجّع رابط موقّع صلاحيته ١٠ دقايق).
   var API='https://api.mrtarekdawoud.com';
   var TEACHER_CODES_API=API;
@@ -282,6 +286,26 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
     var box=document.getElementById('fullList'); if(!box)return;
     var en=isEn(), list=UNITS[slug]||[];
     while(box.firstChild)box.removeChild(box.firstChild);
+    (MODELS[slug]||[]).forEach(function(m){
+      var mh=document.createElement('div'); mh.className='ugh';
+      mh.textContent=en?'Exam models':'نماذج الامتحانات';
+      box.appendChild(mh);
+      var row=document.createElement('div'); row.className='urow';
+      var t=document.createElement('div'); t.className='ut';
+      var b=document.createElement('b'); b.textContent=en?m.en:m.ar; t.appendChild(b);
+      row.appendChild(t);
+      var chip=document.createElement('span'); chip.className='chip lock'; chip.textContent=en?'With a code':'بكود';
+      row.appendChild(chip);
+      var acts=document.createElement('span'); acts.className='uacts';
+      [['نزّل الـPowerPoint','Download the PowerPoint'],['اقرأها PDF','Read it as PDF']].forEach(function(lbl,idx){
+        var bt=document.createElement('button'); bt.type='button'; bt.className='btn ghost usm';
+        bt.textContent=en?lbl[1]:lbl[0];
+        bt.addEventListener('click',function(){ unlock(m.f, idx===0?'.pptx':'-slides.pdf'); });
+        acts.appendChild(bt);
+      });
+      row.appendChild(acts);
+      box.appendChild(row);
+    });
     if(!list.length){box.textContent=en?'The units will be listed here.':'الوحدات هتتكتب هنا.';return;}
     box.textContent=(en?'Units in this grade: ':'وحدات الصف: ')+list.map(function(u){
       return (en?u.en:u.ar)+(u.title?' — '+u.title:'');
