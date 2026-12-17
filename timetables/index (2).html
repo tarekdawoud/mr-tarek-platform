@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Exam Timetables | Mr. Tarek Dawoud Platform">جداول الامتحانات | منصة مستر طارق داود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:19px;background:#f4f7fb;color:#1b2a41}
+header{background:#1d4e89;color:#fff;text-align:center;padding:26px 16px}
+header h1{margin:0 0 6px;font-size:30px;font-weight:900}header p{margin:0;font-size:17px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:16px}
+h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:22px;font-weight:900;color:#1d4e89;margin:18px 0 10px;padding:8px 12px;background:#e3ecf7;border-radius:10px;text-align:center}
+.c{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 4px #0002;margin-bottom:14px}
+.c h3{margin:0 0 4px;font-size:21px;font-weight:900;color:#1d4e89}
+.c .meta{display:block;font-size:14px;color:#667;margin-bottom:10px}
+.shot{display:block;width:100%;height:auto;border:1px solid #dbe4f0;border-radius:10px;background:#fff}
+.acts{display:flex;gap:10px;margin-top:12px}
+.acts a,.acts button{flex:1;display:block;text-align:center;text-decoration:none;padding:12px;font-size:17px;font-weight:900;border-radius:8px;border:0;cursor:pointer;font-family:inherit}
+.dl{background:#1d4e89;color:#fff}
+.pr{background:#e3ecf7;color:#1d4e89}
+.note{font-size:15px;color:#667;margin:8px 0 0}
+.bk{display:block;text-align:center;text-decoration:none;padding:12px;margin-top:18px;font-size:18px;font-weight:900;background:#1d4e89;color:#fff;border-radius:8px}
+#ttToast{position:fixed;left:12px;right:12px;bottom:16px;background:#0f2b4d;color:#fff;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.55;box-shadow:0 6px 20px #0005;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:99}
+#ttToast.show{opacity:1;transform:none}
+.acts button:disabled{opacity:.65}
+@media print{
+ header,.acts,.bk,.note,h2.sec{display:none!important}
+ body{background:#fff}
+ main{max-width:none;padding:0;margin:0}
+ .c{box-shadow:none;padding:0;margin:0;border-radius:0}
+ .c h3,.c .meta{display:none}
+ body.print-one .c{display:none}
+ body.print-one .c.printing{display:block}
+ .shot{border:0;border-radius:0;width:100%;max-height:265mm;object-fit:contain}
+ @page{size:A4 portrait;margin:8mm}
+}
+
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
+table.tt{width:100%;min-width:520px;border-collapse:collapse;font-size:15px;line-height:1.5;background:#fff}
+table.tt th,table.tt td{border:1px solid #cfdcec;padding:6px 5px;text-align:center;vertical-align:middle}
+table.tt thead th{background:#e3ecf7;color:#1d4e89;font-weight:900;font-size:14px}
+table.tt tr.grp td{background:#f2f6fb;color:#1d4e89;font-weight:900;font-size:14px}
+table.tt td.subj{text-align:right}
+table.tt td.date{white-space:nowrap;font-weight:900}
+@media (max-width:520px){table.tt{font-size:13px;min-width:440px}table.tt th,table.tt td{padding:5px 3px}table.tt td.date{white-space:normal}}
+</style><link rel="stylesheet" href="/ui.css?v=3">
+</head><body>
+<header><h1 data-en="Exam Timetables">جداول الامتحانات</h1><p data-en="First-Term Exam Timetables 2026/2027">جداول امتحانات الفصل الأول ٢٠٢٦/٢٠٢٧</p></header>
+<main>
+<h2 class="sec" id="jan-2027" data-en="First-Term Exam Timetables — January 2027">جداول امتحانات الترم الأول — دور يناير ٢٠٢٧</h2>
+<p class="note" data-en="Issued by the Directorate of Education in Sharqia. Every table below is written out from its official image, and the official image sits under the table so you can check it.">الجداول دي صادرة من مديرية التربية والتعليم بالشرقية لامتحانات الفصل الدراسي الأول — دور يناير ٢٠٢٧. كل جدول مكتوب من الصورة الرسمية اللي تحته، وتقدر تراجع الصورة الأصلية بنفسك.</p>
+
+<div class="c" id="c-jan-p1">
+<h3 data-en="1st Primary — January 2027">الصف الأول الابتدائي</h3>
+<span class="meta" data-en="First Term · January 2027 session · Directorate of Sharqia">الفصل الأول · دور يناير ٢٠٢٧ · مديرية التربية والتعليم بالشرقية</span>
+<div class="tw">
+<table class="tt">
+<thead><tr><th data-en="Day &amp; date">اليوم والتاريخ</th><th data-en="Period">الفترة</th><th data-en="Subject">المادة</th><th data-en="Duration">زمن الامتحان</th><th data-en="From">من</th><th data-en="To">إلى</th><th data-en="Notes">ملاحظات</th></tr></thead>
+<tbody>
+<tr><td class="date">السبت ٢ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">التربية الدينية</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr class="grp"><td colspan="7" data-en="Third period">الفترة الثالثة</td></tr>
+<tr><td class="date">السبت ٩ يناير ٢٠٢٧</td><td>الثالثة</td><td class="subj">لغة أجنبية</td><td>ساعة ونصف</td><td>٩:٠٠</td><td>٢:٣٠ <sup>(*)</sup></td><td>—</td></tr>
+<tr><td class="date">الأحد ١٠ يناير ٢٠٢٧</td><td>الثالثة</td><td class="subj">الرياضيات</td><td>ساعة ونصف</td><td>١٢:٣٠</td><td>٢:٠٠</td><td>—</td></tr>
+<tr><td class="date">الاثنين ١١ يناير ٢٠٢٧</td><td>الثالثة</td><td class="subj">اللغة العربية والخط والإملاء</td><td>ساعتان</td><td>١٢:٣٠</td><td>٢:٣٠</td><td>ورقة واحدة</td></tr>
+</tbody></table>
+</div>
+<p class="note" data-en="Saturday 9 January row: the official document prints 2:30 in the “to” cell, but the printed duration is 1 hour 30 minutes and the start is 9:00, so the exam is expected to end at 10:30. Check with the school.">ملاحظة على صف السبت ٩ يناير: المستند الرسمي مكتوب في خانة «إلى» ٢:٣٠، لكن المدة المكتوبة ساعة ونصف والبداية ٩:٠٠، فالانتهاء المتوقع ١٠:٣٠. الأفضل تتأكد من المدرسة.</p>
+<a href="jan-2027/primary-1.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="jan-2027/primary-1.jpg" alt="جدول امتحان الصف الأول الابتدائي — الفصل الدراسي الأول دور يناير ٢٠٢٧ — مديرية التربية والتعليم بالشرقية"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="jan-2027/primary-1.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="jan-2027/primary-1.jpg" data-id="c-jan-p1" data-en="Print">طباعة</button>
+</div>
+</div>
+
+<div class="c" id="c-jan-p2">
+<h3 data-en="2nd Primary — January 2027">الصف الثاني الابتدائي</h3>
+<span class="meta" data-en="First Term · January 2027 session · Directorate of Sharqia">الفصل الأول · دور يناير ٢٠٢٧ · مديرية التربية والتعليم بالشرقية</span>
+<div class="tw">
+<table class="tt">
+<thead><tr><th data-en="Day &amp; date">اليوم والتاريخ</th><th data-en="Period">الفترة</th><th data-en="Subject">المادة</th><th data-en="Duration">زمن الامتحان</th><th data-en="From">من</th><th data-en="To">إلى</th><th data-en="Notes">ملاحظات</th></tr></thead>
+<tbody>
+<tr><td class="date">السبت ٢ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">التربية الدينية</td><td>ساعة ونصف</td><td>١٠:٣٠</td><td>١٢:٠٠</td><td>—</td></tr>
+<tr class="grp"><td colspan="7" data-en="Third period">الفترة الثالثة</td></tr>
+<tr><td class="date">السبت ٩ يناير ٢٠٢٧</td><td>الثالثة</td><td class="subj">الرياضيات</td><td>ساعة ونصف</td><td>٩:٠٠</td><td>٢:٣٠ <sup>(*)</sup></td><td>—</td></tr>
+<tr><td class="date">الأحد ١٠ يناير ٢٠٢٧</td><td>الثالثة</td><td class="subj">لغة أجنبية</td><td>ساعة ونصف</td><td>١٢:٣٠</td><td>٢:٠٠</td><td>—</td></tr>
+<tr><td class="date">الاثنين ١١ يناير ٢٠٢٧</td><td>الثالثة</td><td class="subj">اللغة العربية والخط والإملاء</td><td>ساعتان</td><td>١٢:٣٠</td><td>٢:٣٠</td><td>ورقة واحدة</td></tr>
+</tbody></table>
+</div>
+<p class="note" data-en="Saturday 9 January row: the official document prints 2:30 in the “to” cell, but the printed duration is 1 hour 30 minutes and the start is 9:00, so the exam is expected to end at 10:30. Check with the school.">ملاحظة على صف السبت ٩ يناير: المستند الرسمي مكتوب في خانة «إلى» ٢:٣٠، لكن المدة المكتوبة ساعة ونصف والبداية ٩:٠٠، فالانتهاء المتوقع ١٠:٣٠. الأفضل تتأكد من المدرسة.</p>
+<a href="jan-2027/primary-2.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="jan-2027/primary-2.jpg" alt="جدول امتحان الصف الثاني الابتدائي — الفصل الدراسي الأول دور يناير ٢٠٢٧ — مديرية التربية والتعليم بالشرقية"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="jan-2027/primary-2.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="jan-2027/primary-2.jpg" data-id="c-jan-p2" data-en="Print">طباعة</button>
+</div>
+</div>
+
+<div class="c" id="c-jan-p3">
+<h3 data-en="3rd Primary — January 2027">الصف الثالث الابتدائي</h3>
+<span class="meta" data-en="First Term · January 2027 session · Directorate of Sharqia">الفصل الأول · دور يناير ٢٠٢٧ · مديرية التربية والتعليم بالشرقية</span>
+<div class="tw">
+<table class="tt">
+<thead><tr><th data-en="Day &amp; date">اليوم والتاريخ</th><th data-en="Period">الفترة</th><th data-en="Subject">المادة</th><th data-en="Duration">زمن الامتحان</th><th data-en="From">من</th><th data-en="To">إلى</th><th data-en="Notes">ملاحظات</th></tr></thead>
+<tbody>
+<tr><td class="date">السبت ٢ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">التربية الدينية</td><td>ساعة ونصف</td><td>١٢:٣٠</td><td>٢:٠٠</td><td>—</td></tr>
+<tr class="grp"><td colspan="7" data-en="(Second period)">( الفترة الثانية )</td></tr>
+<tr><td class="date">السبت ٩ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">اللغة العربية والخط والإملاء</td><td>ساعتان ونصف</td><td>١٠:٣٠</td><td>١:٠٠</td><td>ورقة واحدة</td></tr>
+<tr><td class="date">الأحد ١٠ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">لغة أجنبية</td><td>ساعة ونصف</td><td>١٠:٣٠</td><td>١٢:٠٠</td><td>—</td></tr>
+<tr><td class="date">الاثنين ١١ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">الرياضيات</td><td>ساعة ونصف</td><td>١٠:٣٠</td><td>١٢:٠٠</td><td>—</td></tr>
+</tbody></table>
+</div>
+<p class="note" data-en="The “+12” bubble in the official image comes from the Facebook screenshot and covers part of the Saturday 9 January row. The values in the table match what is printed in the visible cells and the printed duration (2 hours 30 minutes).">ملاحظة: فقاعة «+12» في الصورة الرسمية من لقطة فيسبوك وبتغطي جزء من صف السبت ٩ يناير. القيم اللي في الجدول متطابقة مع الخانات الظاهرة والمدة المكتوبة (ساعتان ونصف).</p>
+<a href="jan-2027/primary-3.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="jan-2027/primary-3.jpg" alt="جدول امتحان الصف الثالث الابتدائي — الفصل الدراسي الأول دور يناير ٢٠٢٧ — مديرية التربية والتعليم بالشرقية"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="jan-2027/primary-3.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="jan-2027/primary-3.jpg" data-id="c-jan-p3" data-en="Print">طباعة</button>
+</div>
+</div>
+
+<div class="c" id="c-jan-p4">
+<h3 data-en="4th Primary — January 2027">الصف الرابع الابتدائي</h3>
+<span class="meta" data-en="First Term · January 2027 session · Directorate of Sharqia">الفصل الأول · دور يناير ٢٠٢٧ · مديرية التربية والتعليم بالشرقية</span>
+<div class="tw">
+<table class="tt">
+<thead><tr><th data-en="Day &amp; date">اليوم والتاريخ</th><th data-en="Period">الفترة</th><th data-en="Subject">المادة</th><th data-en="Duration">زمن الامتحان</th><th data-en="From">من</th><th data-en="To">إلى</th><th data-en="Notes">ملاحظات</th></tr></thead>
+<tbody>
+<tr><td class="date">الأحد ٣ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">تكنولوجيا ICT</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الأحد ٣ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">التربية الدينية</td><td>ساعة ونصف</td><td>١٠:٣٠</td><td>١٢:٠٠</td><td>—</td></tr>
+<tr class="grp"><td colspan="7" data-en="Second period">الفترة الثانية</td></tr>
+<tr><td class="date">السبت ٩ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">علوم</td><td>ساعة ونصف</td><td>١٠:٣٠</td><td>١٢:٠٠</td><td>—</td></tr>
+<tr><td class="date">الأحد ١٠ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">لغة أجنبية</td><td>ساعة ونصف</td><td>١٠:٣٠</td><td>١٢:٠٠</td><td>—</td></tr>
+<tr><td class="date">الاثنين ١١ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">دراسات اجتماعية</td><td>ساعة ونصف</td><td>١٠:٣٠</td><td>١٢:٠٠</td><td>—</td></tr>
+<tr><td class="date">الثلاثاء ١٢ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">اللغة العربية والخط والإملاء</td><td>ساعتان ونصف</td><td>١٠:٣٠</td><td>١:٠٠</td><td>ورقة واحدة</td></tr>
+<tr><td class="date">الأربعاء ١٣ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">الرياضيات</td><td>ساعة ونصف</td><td>١١:٣٠</td><td>١:٠٠</td><td>—</td></tr>
+</tbody></table>
+</div>
+<a href="jan-2027/primary-4.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="jan-2027/primary-4.jpg" alt="جدول امتحان الصف الرابع الابتدائي — الفصل الدراسي الأول دور يناير ٢٠٢٧ — مديرية التربية والتعليم بالشرقية"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="jan-2027/primary-4.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="jan-2027/primary-4.jpg" data-id="c-jan-p4" data-en="Print">طباعة</button>
+</div>
+</div>
+
+<div class="c" id="c-jan-p5">
+<h3 data-en="5th Primary — January 2027">الصف الخامس الابتدائي</h3>
+<span class="meta" data-en="First Term · January 2027 session · Directorate of Sharqia">الفصل الأول · دور يناير ٢٠٢٧ · مديرية التربية والتعليم بالشرقية</span>
+<div class="tw">
+<table class="tt">
+<thead><tr><th data-en="Day &amp; date">اليوم والتاريخ</th><th data-en="Period">الفترة</th><th data-en="Subject">المادة</th><th data-en="Duration">زمن الامتحان</th><th data-en="From">من</th><th data-en="To">إلى</th><th data-en="Notes">ملاحظات</th></tr></thead>
+<tbody>
+<tr><td class="date">الاثنين ٤ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">تكنولوجيا ICT</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الاثنين ٤ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">التربية الدينية</td><td>ساعة ونصف</td><td>١٠:٣٠</td><td>١٢:٠٠</td><td>—</td></tr>
+<tr class="grp"><td colspan="7">الفترة الأولى</td></tr>
+<tr><td class="date">السبت ٩ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">دراسات اجتماعية</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الأحد ١٠ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">علوم</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الاثنين ١١ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">لغة أجنبية</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الثلاثاء ١٢ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">الرياضيات</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الأربعاء ١٣ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">اللغة العربية والخط والإملاء</td><td>ساعتان ونصف</td><td>٨:٣٠</td><td>١١:٠٠</td><td>ورقة واحدة</td></tr>
+</tbody></table>
+</div>
+<a href="jan-2027/primary-5.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="jan-2027/primary-5.jpg" alt="الصف الخامس الابتدائي — الفصل الدراسي الأول دور يناير ٢٠٢٧ — مديرية التربية والتعليم بالشرقية"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="jan-2027/primary-5.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="jan-2027/primary-5.jpg" data-id="c-jan-p5" data-en="Print">طباعة</button>
+</div>
+</div>
+
+<div class="c" id="c-jan-p6">
+<h3 data-en="6th Primary — January 2027">الصف السادس الابتدائي</h3>
+<span class="meta" data-en="First Term · January 2027 session · Directorate of Sharqia">الفصل الأول · دور يناير ٢٠٢٧ · مديرية التربية والتعليم بالشرقية</span>
+<div class="tw">
+<table class="tt">
+<thead><tr><th data-en="Day &amp; date">اليوم والتاريخ</th><th data-en="Period">الفترة</th><th data-en="Subject">المادة</th><th data-en="Duration">زمن الامتحان</th><th data-en="From">من</th><th data-en="To">إلى</th><th data-en="Notes">ملاحظات</th></tr></thead>
+<tbody>
+<tr><td class="date">الثلاثاء ٥ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">التربية الدينية</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الثلاثاء ٥ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">تكنولوجيا ICT</td><td>ساعة ونصف</td><td>١٠:٣٠</td><td>١٢:٠٠</td><td>—</td></tr>
+<tr class="grp"><td colspan="7">الفترة الأولى</td></tr>
+<tr><td class="date">السبت ٩ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">علوم</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الأحد ١٠ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">الرياضيات</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الاثنين ١١ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">دراسات اجتماعية</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الثلاثاء ١٢ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">لغة أجنبية</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الأربعاء ١٣ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">اللغة العربية والخط والإملاء</td><td>ساعتان ونصف</td><td>٨:٣٠</td><td>١١:٠٠</td><td>ورقة واحدة</td></tr>
+</tbody></table>
+</div>
+<a href="jan-2027/primary-6.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="jan-2027/primary-6.jpg" alt="الصف السادس الابتدائي — الفصل الدراسي الأول دور يناير ٢٠٢٧ — مديرية التربية والتعليم بالشرقية"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="jan-2027/primary-6.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="jan-2027/primary-6.jpg" data-id="c-jan-p6" data-en="Print">طباعة</button>
+</div>
+</div>
+
+<div class="c" id="c-jan-prep1">
+<h3 data-en="1st Preparatory — January 2027">الصف الأول الإعدادي</h3>
+<span class="meta" data-en="First Term · January 2027 session · Directorate of Sharqia">الفصل الأول · دور يناير ٢٠٢٧ · مديرية التربية والتعليم بالشرقية</span>
+<div class="tw">
+<table class="tt">
+<thead><tr><th data-en="Day &amp; date">اليوم والتاريخ</th><th data-en="Period">الفترة</th><th data-en="Subject">المادة</th><th data-en="Duration">زمن الامتحان</th><th data-en="From">من</th><th data-en="To">إلى</th><th data-en="Notes">ملاحظات</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="7">( الفترة الثانية )</td></tr>
+<tr><td class="date">السبت ٢ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">التربية الفنية</td><td>ساعتان</td><td>١٠:٣٠</td><td>١٢:٣٠</td><td>—</td></tr>
+<tr><td class="date">الأحد ٣ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">التربية الدينية</td><td>ساعة ونصف</td><td>١٠:٠٠</td><td>١١:٣٠</td><td>—</td></tr>
+<tr><td class="date">الاثنين ٤ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">الكمبيوتر وتكنولوجيا المعلومات</td><td>ساعة</td><td>١١:٠٠</td><td>١٢:٠٠</td><td>—</td></tr>
+<tr><td class="date">السبت ٩ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">اللغة العربية والخط والإملاء</td><td>ساعتان ونصف</td><td>١١:٠٠</td><td>١:٣٠</td><td>ورقة واحدة</td></tr>
+<tr><td class="date">الأحد ١٠ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">لغة أجنبية</td><td>ساعتان</td><td>١١:٣٠</td><td>١:٣٠</td><td>—</td></tr>
+<tr><td class="date">الاثنين ١١ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">الرياضيات</td><td>ساعتان</td><td>١١:٠٠</td><td>١:٠٠</td><td>—</td></tr>
+<tr><td class="date">الثلاثاء ١٢ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">علوم</td><td>ساعتان</td><td>١١:٠٠</td><td>١:٠٠</td><td>—</td></tr>
+<tr><td class="date">الأربعاء ١٣ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">دراسات اجتماعية</td><td>ساعتان</td><td>١١:٠٠</td><td>١:٠٠</td><td>—</td></tr>
+</tbody></table>
+</div>
+<a href="jan-2027/prep-1.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="jan-2027/prep-1.jpg" alt="الصف الأول الإعدادي — الفصل الدراسي الأول دور يناير ٢٠٢٧ — مديرية التربية والتعليم بالشرقية"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="jan-2027/prep-1.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="jan-2027/prep-1.jpg" data-id="c-jan-prep1" data-en="Print">طباعة</button>
+</div>
+</div>
+
+<div class="c" id="c-jan-prep2">
+<h3 data-en="2nd Preparatory — January 2027">الصف الثاني الإعدادي</h3>
+<span class="meta" data-en="First Term · January 2027 session · Directorate of Sharqia">الفصل الأول · دور يناير ٢٠٢٧ · مديرية التربية والتعليم بالشرقية</span>
+<div class="tw">
+<table class="tt">
+<thead><tr><th data-en="Day &amp; date">اليوم والتاريخ</th><th data-en="Period">الفترة</th><th data-en="Subject">المادة</th><th data-en="Duration">زمن الامتحان</th><th data-en="From">من</th><th data-en="To">إلى</th><th data-en="Notes">ملاحظات</th></tr></thead>
+<tbody>
+<tr><td class="date">السبت ٢ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">التربية الدينية</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الأحد ٣ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">الكمبيوتر وتكنولوجيا المعلومات</td><td>ساعة</td><td>٨:٣٠</td><td>٩:٣٠</td><td>—</td></tr>
+<tr><td class="date">الاثنين ٤ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">التربية الفنية</td><td>ساعتان</td><td>٨:٣٠</td><td>١٠:٣٠</td><td>—</td></tr>
+<tr><td class="date">السبت ٩ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">لغة أجنبية</td><td>ساعتان</td><td>٨:٣٠</td><td>١٠:٣٠</td><td>—</td></tr>
+<tr><td class="date">الأحد ١٠ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">اللغة العربية والخط والإملاء</td><td>ساعتان ونصف</td><td>٨:٣٠</td><td>١١:٠٠</td><td>ورقة واحدة</td></tr>
+<tr><td class="date">الاثنين ١١ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">علوم</td><td>ساعتان</td><td>٨:٣٠</td><td>١٠:٣٠</td><td>—</td></tr>
+<tr><td class="date">الثلاثاء ١٢ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">الرياضيات</td><td>ساعتان</td><td>٨:٣٠</td><td>١٠:٣٠</td><td>—</td></tr>
+<tr><td class="date">الأربعاء ١٣ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">دراسات اجتماعية</td><td>ساعتان</td><td>٨:٣٠</td><td>١٠:٣٠</td><td>—</td></tr>
+</tbody></table>
+</div>
+<a href="jan-2027/prep-2.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="jan-2027/prep-2.jpg" alt="الصف الثاني الإعدادي — الفصل الدراسي الأول دور يناير ٢٠٢٧ — مديرية التربية والتعليم بالشرقية"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="jan-2027/prep-2.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="jan-2027/prep-2.jpg" data-id="c-jan-prep2" data-en="Print">طباعة</button>
+</div>
+</div>
+
+<div class="c" id="c-jan-prep3">
+<h3 data-en="3rd Preparatory (Preparatory Certificate) — January 2027">الصف الثالث الإعدادي — عام ورياضي</h3>
+<p class="note" data-en="This is the same timetable as the Basic Education Completion Certificate card further up; here it comes with the official document and a written table. From the timetable: no exams on Tuesday 19 January 2027 (Epiphany), and the last twenty minutes of the Arabic exam are for dictation.">ده نفس جدول «شهادة إتمام التعليم الأساسي» اللي فوق في الصفحة، وهنا مع المستند الرسمي وجدول مكتوب. ومن الجدول: مفيش امتحانات يوم الثلاثاء ١٩ يناير ٢٠٢٧ (عيد الغطاس)، والعشرين دقيقة الأخيرة من امتحان اللغة العربية للإملاء.</p>
+<span class="meta" data-en="First Term · January 2027 session · Directorate of Sharqia">الفصل الأول · دور يناير ٢٠٢٧ · مديرية التربية والتعليم بالشرقية</span>
+<div class="tw">
+<table class="tt">
+<thead><tr><th data-en="Day &amp; date">اليوم والتاريخ</th><th data-en="Period">الفترة</th><th data-en="Subject">المادة</th><th data-en="Duration">زمن الامتحان</th><th data-en="From">من</th><th data-en="To">إلى</th><th data-en="Notes">ملاحظات</th></tr></thead>
+<tbody>
+<tr><td class="date">الخميس ١٤ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">التربية الدينية</td><td>ساعة ونصف</td><td>٩:٠٠</td><td>١٠:٣٠</td><td>—</td></tr>
+<tr><td class="date">الخميس ١٤ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">التربية الفنية</td><td>ساعتان</td><td>١١:٠٠</td><td>١:٠٠</td><td>—</td></tr>
+<tr><td class="date">السبت ١٦ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">اللغة العربية والخط والإملاء</td><td>ساعتان ونصف</td><td>٩:٠٠</td><td>١١:٣٠</td><td>—</td></tr>
+<tr><td class="date">الأحد ١٧ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">دراسات اجتماعية</td><td>ساعتان</td><td>٩:٠٠</td><td>١١:٠٠</td><td>—</td></tr>
+<tr><td class="date">الاثنين ١٨ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">اللغة الأجنبية</td><td>ساعتان</td><td>٩:٠٠</td><td>١١:٠٠</td><td>—</td></tr>
+<tr><td class="date">الأربعاء ٢٠ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">الرياضيات</td><td>ساعتان</td><td>٩:٠٠</td><td>١١:٠٠</td><td>—</td></tr>
+<tr><td class="date">الأربعاء ٢٠ يناير ٢٠٢٧</td><td>الثانية</td><td class="subj">الكمبيوتر وتكنولوجيا المعلومات</td><td>ساعة</td><td>١١:٣٠</td><td>١٢:٣٠</td><td>—</td></tr>
+<tr><td class="date">الخميس ٢١ يناير ٢٠٢٧</td><td>الأولى</td><td class="subj">العلوم</td><td>ساعتان</td><td>٩:٠٠</td><td>١١:٠٠</td><td>—</td></tr>
+</tbody></table>
+</div>
+<a href="jan-2027/prep-3.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="jan-2027/prep-3.jpg" alt="الصف الثالث الإعدادي — عام ورياضي — الفصل الدراسي الأول دور يناير ٢٠٢٧ — مديرية التربية والتعليم بالشرقية"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="jan-2027/prep-3.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="jan-2027/prep-3.jpg" data-id="c-jan-prep3" data-en="Print">طباعة</button>
+</div>
+</div>
+
+<div class="c" id="c-jan-sec1">
+<h3 data-en="1st Secondary — January 2027">الصف الأول الثانوي</h3>
+<span class="meta" data-en="First Term · January 2027 session · Directorate of Sharqia">الفصل الأول · دور يناير ٢٠٢٧ · مديرية التربية والتعليم بالشرقية</span>
+<div class="tw">
+<table class="tt">
+<thead><tr><th data-en="Day &amp; date">اليوم والتاريخ</th><th data-en="Subject">المادة</th><th data-en="Duration">زمن الامتحان</th><th data-en="From">من</th><th data-en="To">إلى</th><th data-en="Notes">ملاحظات</th></tr></thead>
+<tbody>
+<tr><td class="date">السبت ٩ يناير ٢٠٢٧</td><td class="subj">الفلسفة والمنطق</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">السبت ٩ يناير ٢٠٢٧</td><td class="subj">تاريخ</td><td>ساعة ونصف</td><td>١٠:٣٠</td><td>١٢:٠٠</td><td>—</td></tr>
+<tr><td class="date">الأحد ١٠ يناير ٢٠٢٧</td><td class="subj">علوم متكاملة</td><td>ساعتان</td><td>٨:٣٠</td><td>١٠:٣٠</td><td>—</td></tr>
+<tr><td class="date">الاثنين ١١ يناير ٢٠٢٧</td><td class="subj">اللغة الأجنبية الأولى</td><td>ساعتان ونصف</td><td>٨:٣٠</td><td>١١:٠٠</td><td>—</td></tr>
+<tr><td class="date">الثلاثاء ١٢ يناير ٢٠٢٧</td><td class="subj">رياضيات</td><td>ثلاث ساعات</td><td>٨:٣٠</td><td>١١:٣٠</td><td>—</td></tr>
+<tr><td class="date">الأربعاء ١٣ يناير ٢٠٢٧</td><td class="subj">لغة عربية</td><td>ثلاث ساعات</td><td>٨:٣٠</td><td>١١:٣٠</td><td>—</td></tr>
+</tbody></table>
+</div>
+<a href="jan-2027/sec-1.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="jan-2027/sec-1.jpg" alt="الصف الأول الثانوي — الفصل الدراسي الأول دور يناير ٢٠٢٧ — مديرية التربية والتعليم بالشرقية"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="jan-2027/sec-1.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="jan-2027/sec-1.jpg" data-id="c-jan-sec1" data-en="Print">طباعة</button>
+</div>
+</div>
+
+<div class="c" id="c-jan-sec2">
+<h3 data-en="2nd Secondary (general) — January 2027">الصف الثاني الثانوي — عام</h3>
+<span class="meta" data-en="First Term · January 2027 session · Directorate of Sharqia">الفصل الأول · دور يناير ٢٠٢٧ · مديرية التربية والتعليم بالشرقية</span>
+<div class="tw">
+<table class="tt">
+<thead><tr><th data-en="Day &amp; date">اليوم والتاريخ</th><th data-en="Subject">المادة</th><th data-en="Duration">زمن الامتحان</th><th data-en="From">من</th><th data-en="To">إلى</th><th data-en="Notes">ملاحظات</th></tr></thead>
+<tbody>
+<tr><td class="date">السبت ٩ يناير ٢٠٢٧</td><td class="subj">اللغة العربية</td><td>ثلاث ساعات</td><td>٨:٣٠</td><td>١١:٣٠</td><td>عام</td></tr>
+<tr><td class="date">الأحد ١٠ يناير ٢٠٢٧</td><td class="subj">اللغة الأجنبية الأولى</td><td>ثلاث ساعات</td><td>٨:٣٠</td><td>١١:٣٠</td><td>عام</td></tr>
+<tr><td class="date">الاثنين ١١ يناير ٢٠٢٧</td><td class="subj">رياضة بحتة</td><td>ساعتان</td><td>٨:٣٠</td><td>١٠:٣٠</td><td>علمي</td></tr>
+<tr><td class="date">الاثنين ١١ يناير ٢٠٢٧</td><td class="subj">رياضة عامة</td><td>ثلاث ساعات</td><td>٨:٣٠</td><td>١١:٣٠</td><td>أدبي</td></tr>
+<tr><td class="date">الثلاثاء ١٢ يناير ٢٠٢٧</td><td class="subj">الفيزياء</td><td>ساعتان</td><td>٨:٣٠</td><td>١٠:٣٠</td><td>علمي</td></tr>
+<tr><td class="date">الثلاثاء ١٢ يناير ٢٠٢٧</td><td class="subj">علم نفس</td><td>ساعتان</td><td>٨:٣٠</td><td>١٠:٣٠</td><td>أدبي</td></tr>
+<tr><td class="date">الثلاثاء ١٢ يناير ٢٠٢٧</td><td class="subj">تاريخ</td><td>ساعتان</td><td>١١:٠٠</td><td>١:٠٠</td><td>عام</td></tr>
+<tr><td class="date">الأربعاء ١٣ يناير ٢٠٢٧</td><td class="subj">كيمياء</td><td>ساعتان</td><td>٨:٣٠</td><td>١٠:٣٠</td><td>علمي</td></tr>
+<tr><td class="date">الأربعاء ١٣ يناير ٢٠٢٧</td><td class="subj">جغرافيا</td><td>ساعتان</td><td>٨:٣٠</td><td>١٠:٣٠</td><td>أدبي</td></tr>
+<tr><td class="date">الأربعاء ١٣ يناير ٢٠٢٧</td><td class="subj">تطبيقات الرياضيات</td><td>ساعتان</td><td>١١:٠٠</td><td>١:٠٠</td><td>علمي</td></tr>
+</tbody></table>
+</div>
+<a href="jan-2027/sec-2.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="jan-2027/sec-2.jpg" alt="الصف الثاني الثانوي — عام — الفصل الدراسي الأول دور يناير ٢٠٢٧ — مديرية التربية والتعليم بالشرقية"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="jan-2027/sec-2.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="jan-2027/sec-2.jpg" data-id="c-jan-sec2" data-en="Print">طباعة</button>
+</div>
+</div>
+
+<div class="c" id="c-jan-sec12-nonexam">
+<h3 data-en="1st &amp; 2nd Secondary — non-added subjects">أولى وتانية ثانوي — المواد اللي مش بتضاف للمجموع</h3>
+<span class="meta" data-en="First Term · January 2027 session · Directorate of Sharqia">الفصل الأول · دور يناير ٢٠٢٧ · مديرية التربية والتعليم بالشرقية</span>
+<div class="tw">
+<table class="tt">
+<thead><tr><th data-en="Day &amp; date">اليوم والتاريخ</th><th data-en="Subject">المادة</th><th data-en="Duration">زمن الامتحان</th><th data-en="From">من</th><th data-en="To">إلى</th><th data-en="Notes">ملاحظات</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="6">الصف الأول الثانوي — المواد اللي مش بتضاف للمجموع</td></tr>
+<tr><td class="date">الثلاثاء ٢٩ ديسمبر ٢٠٢٦</td><td class="subj">التربية العسكرية — نظري</td><td>ساعة</td><td>٨:٣٠</td><td>٩:٣٠</td><td>—</td></tr>
+<tr><td class="date">الثلاثاء ٢٩ ديسمبر ٢٠٢٦</td><td class="subj">التربية العسكرية — عملي</td><td>باقي اليوم</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="date">الاثنين ٤ يناير ٢٠٢٧</td><td class="subj">التربية الدينية</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الثلاثاء ٥ يناير ٢٠٢٧</td><td class="subj">لغة أجنبية ثانية</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الثلاثاء ٥ يناير ٢٠٢٧</td><td class="subj">البرمجة والذكاء الاصطناعي</td><td>ساعة</td><td>١٠:٣٠</td><td>١١:٣٠</td><td>—</td></tr>
+<tr class="grp"><td colspan="6">الصف الثاني الثانوي (عام) — المواد اللي مش بتضاف للمجموع</td></tr>
+<tr><td class="date">الأربعاء ٣٠ ديسمبر ٢٠٢٦</td><td class="subj">التربية العسكرية — نظري</td><td>ساعة</td><td>٨:٣٠</td><td>٩:٣٠</td><td>—</td></tr>
+<tr><td class="date">الأربعاء ٣٠ ديسمبر ٢٠٢٦</td><td class="subj">التربية العسكرية — عملي</td><td>باقي اليوم</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="date">الاثنين ٤ يناير ٢٠٢٧</td><td class="subj">التربية الدينية</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الثلاثاء ٥ يناير ٢٠٢٧</td><td class="subj">لغة أجنبية ثانية</td><td>ساعة ونصف</td><td>٨:٣٠</td><td>١٠:٠٠</td><td>—</td></tr>
+<tr><td class="date">الثلاثاء ٥ يناير ٢٠٢٧</td><td class="subj">التربية الوطنية</td><td>ساعة ونصف</td><td>١٠:٣٠</td><td>١٢:٠٠</td><td>—</td></tr>
+</tbody></table>
+</div>
+<a href="jan-2027/sec-1-2-nonexam.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="jan-2027/sec-1-2-nonexam.jpg" alt="أولى وتانية ثانوي — المواد اللي مش بتضاف للمجموع — الفصل الدراسي الأول دور يناير ٢٠٢٧ — مديرية التربية والتعليم بالشرقية"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="jan-2027/sec-1-2-nonexam.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="jan-2027/sec-1-2-nonexam.jpg" data-id="c-jan-sec12-nonexam" data-en="Print">طباعة</button>
+</div>
+</div>
+
+<p class="note" data-en="Published in this section: 1st to 6th Primary, 1st to 3rd Preparatory, 1st and 2nd Secondary, and the non-added subjects of 1st and 2nd Secondary. Not published here: 3rd Secondary (its exams are not run by the directorate in January), the Baccalaureate (2nd Secondary — Bacc) and the Al-Azhar grades.">الصفوف المنشورة في القسم ده: من الأول للسادس الابتدائي، ومن الأول للثالث الإعدادي، والأول والثاني الثانوي، والمواد اللي مش بتضاف للمجموع لأولى وتانية ثانوي. مش منشور هنا: الثالث الثانوي (امتحاناته مش من المديرية في يناير)، والبكالوريا (تانية ثانوي بكالوريا)، وصفوف الأزهر.</p>
+
+<h2 class="sec" data-en="Basic Education Completion Certificate — General">شهادة إتمام التعليم الأساسي — عام</h2>
+<div class="c" id="c-3prep-general">
+<h3 data-en="3rd Preparatory — General">الصف الثالث الإعدادي — عام</h3>
+<span class="meta" data-en="First Term · School Year 2026/2027">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
+<a href="exam-3prep-general-f1-2026-27.jpg" target="_blank" rel="noopener"><img class="shot" src="exam-3prep-general-f1-2026-27.jpg" alt="جدول امتحان شهادة إتمام التعليم الأساسي — الصف الثالث الإعدادي عام — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="exam-3prep-general-f1-2026-27.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="exam-3prep-general-f1-2026-27.jpg" data-id="c-3prep-general" data-en="Print">طباعة</button>
+</div>
+</div>
+<h2 class="sec" id="azhar" data-en="Al-Azhar Timetables">جداول الأزهر الشريف</h2>
+<div class="c" id="c-azhar-primary-4">
+<h3 data-en="4th Primary — Azhar">الصف الرابع الابتدائي — أزهر</h3>
+<span class="meta" data-en="First Term · School Year 2026/2027">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
+<a href="azhar/azhar-primary-4.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-primary-4.jpg" alt="جدول امتحان الصف الرابع الابتدائي الأزهري — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-primary-4.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-primary-4.jpg" data-id="c-azhar-primary-4" data-en="Print">طباعة</button>
+</div>
+</div>
+<div class="c" id="c-azhar-primary-5">
+<h3 data-en="5th Primary — Azhar">الصف الخامس الابتدائي — أزهر</h3>
+<span class="meta" data-en="First Term · School Year 2026/2027">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
+<a href="azhar/azhar-primary-5.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-primary-5.jpg" alt="جدول امتحان الصف الخامس الابتدائي الأزهري — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-primary-5.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-primary-5.jpg" data-id="c-azhar-primary-5" data-en="Print">طباعة</button>
+</div>
+</div>
+<div class="c" id="c-azhar-primary-6">
+<h3 data-en="Primary Stage Completion (6th Primary) — Azhar">إتمام المرحلة الابتدائية (السادس الابتدائي) — أزهر</h3>
+<span class="meta" data-en="First Term · School Year 2026/2027">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
+<a href="azhar/azhar-primary-6.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-primary-6.jpg" alt="جدول امتحان إتمام المرحلة الابتدائية الأزهرية — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-primary-6.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-primary-6.jpg" data-id="c-azhar-primary-6" data-en="Print">طباعة</button>
+</div>
+</div>
+<div class="c" id="c-azhar-prep-1">
+<h3 data-en="1st Preparatory — Azhar">الصف الأول الإعدادي — أزهر</h3>
+<span class="meta" data-en="First Term · School Year 2026/2027">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
+<a href="azhar/azhar-prep-1.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-prep-1.jpg" alt="جدول امتحان الصف الأول الإعدادي الأزهري — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-prep-1.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-prep-1.jpg" data-id="c-azhar-prep-1" data-en="Print">طباعة</button>
+</div>
+</div>
+<div class="c" id="c-azhar-prep-2">
+<h3 data-en="2nd Preparatory — Azhar">الصف الثاني الإعدادي — أزهر</h3>
+<span class="meta" data-en="First Term · School Year 2026/2027">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
+<a href="azhar/azhar-prep-2.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-prep-2.jpg" alt="جدول امتحان الصف الثاني الإعدادي الأزهري — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-prep-2.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-prep-2.jpg" data-id="c-azhar-prep-2" data-en="Print">طباعة</button>
+</div>
+</div>
+<div class="c" id="c-azhar-prep-3">
+<h3 data-en="Preparatory Certificate (3rd Preparatory) — Azhar">الشهادة الإعدادية (الثالث الإعدادي) — أزهر</h3>
+<span class="meta" data-en="First Term · School Year 2026/2027">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
+<a href="azhar/azhar-prep-3.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-prep-3.jpg" alt="جدول امتحان الشهادة الإعدادية الأزهرية — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-prep-3.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-prep-3.jpg" data-id="c-azhar-prep-3" data-en="Print">طباعة</button>
+</div>
+</div>
+<div class="c" id="c-azhar-prep-3-qualifying">
+<h3 data-en="Qualifying Program for Preparatory Certificate Retakers — Azhar">البرنامج التأهيلي للملحقين على الشهادة الإعدادية — أزهر</h3>
+<span class="meta" data-en="First Term · School Year 2026/2027">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
+<a href="azhar/azhar-prep-3-qualifying.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-prep-3-qualifying.jpg" alt="جدول امتحان البرنامج التأهيلي للملحقين على الشهادة الإعدادية الأزهرية — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-prep-3-qualifying.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-prep-3-qualifying.jpg" data-id="c-azhar-prep-3-qualifying" data-en="Print">طباعة</button>
+</div>
+</div>
+<div class="c" id="c-azhar-sec-1-bacc">
+<h3 data-en="1st Secondary (Baccalaureate) — Azhar">الصف الأول الثانوي (بكالوريا) — أزهر</h3>
+<span class="meta" data-en="First Term · School Year 2026/2027">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
+<a href="azhar/azhar-sec-1-bacc.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-sec-1-bacc.jpg" alt="جدول امتحان الصف الأول الثانوي الأزهري بكالوريا — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-sec-1-bacc.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-sec-1-bacc.jpg" data-id="c-azhar-sec-1-bacc" data-en="Print">طباعة</button>
+</div>
+</div>
+<div class="c" id="c-azhar-sec-2-science">
+<h3 data-en="2nd Secondary — Scientific — Azhar">الصف الثاني الثانوي — علمي — أزهر</h3>
+<span class="meta" data-en="First Term · School Year 2026/2027">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
+<a href="azhar/azhar-sec-2-science.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-sec-2-science.jpg" alt="جدول امتحان الصف الثاني الثانوي الأزهري علمي — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-sec-2-science.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-sec-2-science.jpg" data-id="c-azhar-sec-2-science" data-en="Print">طباعة</button>
+</div>
+</div>
+<div class="c" id="c-azhar-sec-2-arts">
+<h3 data-en="2nd Secondary — Literary — Azhar">الصف الثاني الثانوي — أدبي — أزهر</h3>
+<span class="meta" data-en="First Term · School Year 2026/2027">الفصل الأول · العام الدراسي ٢٠٢٦/٢٠٢٧</span>
+<a href="azhar/azhar-sec-2-arts.jpg" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="azhar/azhar-sec-2-arts.jpg" alt="جدول امتحان الصف الثاني الثانوي الأزهري أدبي — الفصل الأول ٢٠٢٦/٢٠٢٧"></a>
+<div class="acts">
+<button class="dl" type="button" data-act="dl" data-src="azhar/azhar-sec-2-arts.jpg" data-en="Download the timetable">تحميل الجدول</button>
+<button class="pr" type="button" data-act="pr" data-src="azhar/azhar-sec-2-arts.jpg" data-id="c-azhar-sec-2-arts" data-en="Print">طباعة</button>
+</div>
+</div>
+<p class="note" data-en="Tap any image to view it full-size and zoom.">اضغط على أي صورة لعرضها بالحجم الكامل والزوم.</p>
+<a class="bk" href="../">الرجوع للصفحة الرئيسية</a>
+</main>
+<script>
+(function(){
+/* ---------- الترجمة (English toggle) ---------- */
+const TT={EN:{
+  "المتصفح منع نافذة الطباعة — اسمح بالنوافذ المنبثقة وحاول تاني": "The browser blocked the print window — allow pop-ups and try again",
+  "بيتجهّز…": "Preparing…",
+  "الملف اتجهّز — لو مش لقيته في التحميلات، افتح الصفحة في كروم أو اضغط على الصورة مطوّل واختار «حفظ»": "The file is ready — if you cannot find it in downloads, open the page in Chrome or long-press the image and choose \"Save\"",
+  "الجدول اتحمّل PDF": "The timetable downloaded as PDF",
+  "التحميل المباشر مش مدعوم في المتصفح ده — الصورة اتفتحت، اضغط عليها مطوّل واختار «حفظ الصورة»": "Direct download is not supported in this browser — the image opened; long-press it and choose \"Save image\"",
+  "اسمح بالنوافذ المنبثقة وحاول تاني": "Allow pop-ups and try again",
+  "جدول الامتحانات": "Exam Timetable",
+  "اطبع الجدول": "Print the timetable"
+},isEn:function(){try{return localStorage.getItem('mtp_lang')==='en';}catch(e){return false;}},t:function(s){return (TT.isEn()&&TT.EN[s])?TT.EN[s]:s;}};
+
+  var IN_APP=/WhatsApp|FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent);
+  var tEl=null,tT=null;
+  function toast(msg,ms){
+    if(!tEl){ tEl=document.createElement('div'); tEl.id='ttToast'; document.body.appendChild(tEl); }
+    tEl.textContent=msg; tEl.className='show';
+    clearTimeout(tT); tT=setTimeout(function(){ tEl.className=''; }, ms||4200);
+  }
+  function absUrl(u){ try{ return new URL(u,location.href).href; }catch(e){ return u; } }
+  function loadImg(src){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){res(i);}; i.onerror=function(){rej(new Error('img'));}; i.src=absUrl(src); }); }
+  function enc(s){ return new TextEncoder().encode(s); }
+  function buildPdf(jpg,iw,ih){
+    var PW=595.28,PH=841.89,M=14;
+    var k=Math.min((PW-2*M)/iw,(PH-2*M)/ih);
+    var w=iw*k,h=ih*k,x=(PW-w)/2,y=(PH-h)/2;
+    var content='q\n'+w.toFixed(2)+' 0 0 '+h.toFixed(2)+' '+x.toFixed(2)+' '+y.toFixed(2)+' cm\n/Im0 Do\nQ\n';
+    var cs=enc(content),parts=[],pos=0,offs=[];
+    function add(u){ var b=(typeof u==='string')?enc(u):u; parts.push(b); pos+=b.length; }
+    function obj(n,dict,data){
+      offs[n]=pos; add(n+' 0 obj\n<<'+dict);
+      if(data){ add(' /Length '+data.length+'>>\nstream\n'); add(data); add('\nendstream\nendobj\n'); }
+      else add('>>\nendobj\n');
+    }
+    add('%PDF-1.4\n');
+    obj(1,'/Type/Catalog/Pages 2 0 R',null);
+    obj(2,'/Type/Pages/Kids[3 0 R]/Count 1',null);
+    obj(3,'/Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources<</XObject<</Im0 5 0 R>>/ProcSet[/PDF/ImageC]>>/Contents 4 0 R',null);
+    obj(4,'',cs);
+    obj(5,'/Type/XObject/Subtype/Image/Width '+iw+'/Height '+ih+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode',jpg);
+    var xref=pos;
+    var t='xref\n0 6\n0000000000 65535 f \n';
+    for(var i=1;i<=5;i++){ t+=('0000000000'+offs[i]).slice(-10)+' 00000 n \n'; }
+    t+='trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+xref+'\n%%EOF\n';
+    add(t);
+    var total=0,j; for(j=0;j<parts.length;j++) total+=parts[j].length;
+    var out=new Uint8Array(total),o=0;
+    for(j=0;j<parts.length;j++){ out.set(parts[j],o); o+=parts[j].length; }
+    return out;
+  }
+  function saveBlob(blob,name){
+    var a=document.createElement('a'),url=URL.createObjectURL(blob);
+    a.href=url; a.download=name; a.style.display='none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); },12000);
+  }
+  function safeName(t){ return (t||TT.t('جدول الامتحانات')).replace(/[\\/:*?"<>|\n]+/g,' ').replace(/\s+/g,' ').trim().slice(0,70); }
+  function dl(btn,src,title){
+    var old=btn?btn.textContent:'';
+    if(btn){ btn.disabled=true; btn.textContent=TT.t('بيتجهّز…'); }
+    function done(){ if(btn){ btn.disabled=false; btn.textContent=old; } }
+    loadImg(src).then(function(img){
+      var iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+      var sc=Math.min(1,2600/Math.max(iw,ih));
+      var cv=document.createElement('canvas');
+      cv.width=Math.max(1,Math.round(iw*sc)); cv.height=Math.max(1,Math.round(ih*sc));
+      var ctx=cv.getContext('2d');
+      ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+      ctx.drawImage(img,0,0,cv.width,cv.height);
+      var b64=cv.toDataURL('image/jpeg',0.92).split(',')[1];
+      var bin=atob(b64),arr=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+      var pdf=buildPdf(arr,cv.width,cv.height);
+      saveBlob(new Blob([pdf],{type:'application/pdf'}),safeName(title)+'.pdf');
+      done();
+      toast(IN_APP?TT.t('الملف اتجهّز — لو مش لقيته في التحميلات، افتح الصفحة في كروم أو اضغط على الصورة مطوّل واختار «حفظ»'):TT.t('الجدول اتحمّل PDF'),IN_APP?8000:4000);
+    }).catch(function(){
+      done();
+      var w=window.open(absUrl(src),'_blank');
+      toast(w?TT.t('التحميل المباشر مش مدعوم في المتصفح ده — الصورة اتفتحت، اضغط عليها مطوّل واختار «حفظ الصورة»'):TT.t('اسمح بالنوافذ المنبثقة وحاول تاني'),8000);
+    });
+  }
+  function pr(src,title){
+    var url=absUrl(src);
+    var safe=(title||'').replace(/[<>&"]/g,' ');
+    var html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+      +'<meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safe+'</title>'
+      +'<style>@page{size:A4 portrait;margin:8mm}html,body{margin:0;padding:0;background:#fff;font-family:Tahoma,Arial,sans-serif}'
+      +'.bar{display:flex;gap:8px;padding:10px;background:#1d4e89}'
+      +'.bar button{flex:1;padding:13px;font-size:17px;font-weight:700;border:0;border-radius:8px;background:#fff;color:#1d4e89;font-family:inherit}'
+      +'.bar .x{flex:0 0 auto;background:transparent;color:#fff;font-size:22px;padding:4px 16px}'
+      +'img{display:block;width:100%;height:auto;margin:0 auto}'
+      +'@media print{.bar{display:none!important}img{width:100%;height:auto;max-height:281mm;object-fit:contain;page-break-after:avoid}}'
+      +'</style></head><body><div class="bar"><button onclick="window.print()">'+TT.t('اطبع الجدول')+'</button>'
+      +'<button class="x" onclick="window.close()">✕</button></div>'
+      +'<img src="'+url+'" alt="">'
+      +'<scr'+'ipt>window.addEventListener("load",function(){setTimeout(function(){try{window.print();}catch(e){}},450);});</scr'+'ipt>'
+      +'<script src="/ui.js?v=6" defer></scr'+'ipt>\n</body></html>';
+    var w=window.open('','_blank');
+    if(!w){ toast(TT.t('المتصفح منع نافذة الطباعة — اسمح بالنوافذ المنبثقة وحاول تاني'),7000); return; }
+    try{ w.document.open(); w.document.write(html); w.document.close(); }
+    catch(e){ w.location.href=url; }
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-act]'):null;
+    if(!b) return;
+    var card=b.closest('.c'),src=b.getAttribute('data-src');
+    var h=card?card.querySelector('h3'):null;
+    var title=h?h.textContent.trim():'';
+    if(b.getAttribute('data-act')==='dl') dl(b,src,title); else pr(src,title);
+  });
+  window.TTDownload=dl; window.TTPrint=pr;
+window.addEventListener('mtp-lang',function(){ if(window.__mtpApplyLang)window.__mtpApplyLang(); });
+})();
+</script>
+<script src="/ui.js?v=6" defer></script>
+</body></html>
