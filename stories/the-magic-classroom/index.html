@@ -54,7 +54,7 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
 <header>
   <h1>The Magic Classroom</h1>
   <div class="gr" data-en="1st Preparatory Story">قصة الصف الأول الإعدادي</div>
-  <p data-en="Episodes 1 and 2 are out now — English narration with Arabic translation">الحلقة الأولى والتانية متاحتين دلوقتي — بتعليق إنجليزي وترجمة عربية</p>
+  <p data-en="All three episodes are out now — English narration with Arabic translation">كل الحلقات الثلاثة متاحتين دلوقتي — بتعليق إنجليزي وترجمة عربية</p>
   <p class="cr" data-en="Mr. Tarek Dawoud Platform — English language expert, CELTA certified by Cambridge University">منصة مستر طارق داود - خبير اللغة الإنجليزية وحاصل على شهادة CELTA من جامعة كامبريدج</p>
   <p class="ph"><a href="tel:+201005445395">01005445395</a></p>
 </header>
@@ -81,7 +81,8 @@ const ST={EN:{
 },isEn:function(){try{return localStorage.getItem('mtp_lang')==='en';}catch(e){return false;}},t:function(s){return (ST.isEn()&&ST.EN[s])?ST.EN[s]:s;}};
 var EPS=[
   {n:1,ar:'التحدي الأول',en:'The First Challenge',src:'https://media.mrtarekdawoud.com/stories/the-magic-classroom/ep1.mp4',dur:'1:27'},
-  {n:2,ar:'قوة الاتحاد',en:'The Power of Unity',src:'https://media.mrtarekdawoud.com/stories/the-magic-classroom/ep2.mp4',dur:'1:40'}
+  {n:2,ar:'قوة الاتحاد',en:'The Power of Unity',src:'https://media.mrtarekdawoud.com/stories/the-magic-classroom/ep2.mp4',dur:'1:40'},
+  {n:3,ar:'أعظم الدروس',en:'The Greatest Lessons',src:'https://media.mrtarekdawoud.com/stories/the-magic-classroom/ep3.mp4',dur:'1:33'}
 ];
 function ar(n){if(ST.isEn())return String(n);var d='٠١٢٣٤٥٦٧٨٩',s='';while(n>0){s=d[n%10]+s;n=Math.floor(n/10);}return s||'٠';}
 var v=document.getElementById('v'),nowEl=document.getElementById('now'),box=document.getElementById('eps'),cur=0;
