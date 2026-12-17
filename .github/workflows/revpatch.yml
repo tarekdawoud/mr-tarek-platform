@@ -1,0 +1,32 @@
+name: revisions 3prep 5+6 link fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: point the 3prep 5+6 item at the interactive slides
+        run: |
+          python3 - <<'PY'
+          p = 'revisions.html'
+          s = open(p, encoding='utf-8').read()
+          old = '{"g": "الصف الثالث الإعدادي", "ty": "rev", "t": "الوحدات ٥+٦ — مراجعة مدمجة", "src": "مستر طارق", "f": "1Yos9um27IfIsgp1Rt9mdV5ePa0N-Z5pJ", "p": "1Uw6yTxLkKCp0aIrxp8RvGcAHvAAEueHl", "key": 1, "az": 0}'
+          new = '{"g": "الصف الثالث الإعدادي", "ty": "rev", "t": "الوحدات ٥+٦ — مراجعة مدمجة", "src": "مستر طارق", "f": "1Uw6yTxLkKCp0aIrxp8RvGcAHvAAEueHl", "key": 1, "az": 0}'
+          if old in s:
+              s = s.replace(old, new)
+              print('replaced')
+          elif new in s:
+              print('already done')
+          else:
+              raise SystemExit('anchor not found')
+          open(p, 'w', encoding='utf-8').write(s)
+          print('len', len(s))
+          PY
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add revisions.html
+          git commit -m "revisions: 3prep 5+6 item points at the interactive slides" || echo "no changes"
+          git push
