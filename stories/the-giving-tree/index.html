@@ -4,7 +4,7 @@
 <meta name="description" content="The Giving Tree لقصة الصف الخامس الابتدائي على منصة مستر طارق داود: حلقات فيديو بتعليق إنجليزي وترجمة عربية، مفتوحة للجميع بدون كود.">
 <meta property="og:title" content="The Giving Tree — قصة خامس ابتدائي">
 <meta property="og:description" content="حلقات قصة الصف الخامس الابتدائي بتعليق إنجليزي وترجمة عربية على منصة مستر طارق داود.">
-<meta property="og:image" content="https://mrtarekdawoud.com/stories/the-giving-tree/poster.jpg">
+<meta property="og:image" content="https://mrtarekdawoud.com/stories/the-giving-tree/poster.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts.css">
@@ -61,7 +61,7 @@ h2.sec{font-family:'Hamdeen Bold',Cairo,sans-serif;font-size:23px;font-weight:90
 
 <main>
   <div class="pbox">
-    <video id="v" controls playsinline preload="metadata" poster="https://media.mrtarekdawoud.com/stories/the-giving-tree/poster.jpg" src="https://media.mrtarekdawoud.com/stories/the-giving-tree/ep1.mp4" title="The Giving Tree"></video>
+    <video id="v" controls playsinline preload="metadata" poster="https://media.mrtarekdawoud.com/stories/the-giving-tree/poster.jpg?v=2" src="https://media.mrtarekdawoud.com/stories/the-giving-tree/ep1.mp4?v=2" title="The Giving Tree"></video>
   </div>
   <div class="now"><span class="lab" data-en="You are watching">بتتفرج على</span><span id="now" data-en="Episode 1 — The Giving Tree">الحلقة ١ — الشجرة المعطاءة</span></div>
 
@@ -80,13 +80,13 @@ const ST={EN:{
   "شاهد": "Watch"
 },isEn:function(){try{return localStorage.getItem('mtp_lang')==='en';}catch(e){return false;}},t:function(s){return (ST.isEn()&&ST.EN[s])?ST.EN[s]:s;}};
 var EPS=[
-  {n:1,ar:'الشجرة المعطاءة',en:'The Giving Tree',src:'https://media.mrtarekdawoud.com/stories/the-giving-tree/ep1.mp4',dur:'1:20'}
+  {n:1,ar:'الشجرة المعطاءة',en:'The Giving Tree',src:'https://media.mrtarekdawoud.com/stories/the-giving-tree/ep1.mp4?v=2',dur:'1:20'}
 ];
 function ar(n){if(ST.isEn())return String(n);var d='٠١٢٣٤٥٦٧٨٩',s='';while(n>0){s=d[n%10]+s;n=Math.floor(n/10);}return s||'٠';}
 var v=document.getElementById('v'),nowEl=document.getElementById('now'),box=document.getElementById('eps'),cur=0;
 function show(i,play){
   var e=EPS[i];if(!e)return;cur=i;
-  v.poster='https://media.mrtarekdawoud.com/stories/the-giving-tree/poster.jpg';v.src=e.src;
+  v.poster='https://media.mrtarekdawoud.com/stories/the-giving-tree/poster.jpg?v=2';v.src=e.src;
   if(play){var p=v.play();if(p&&p.catch)p.catch(function(){});}
   nowEl.textContent=ST.isEn()?('Episode '+e.n+' — '+e.en):('الحلقة '+ar(e.n)+' — '+e.ar);
   var bs=box.querySelectorAll('.ep');
