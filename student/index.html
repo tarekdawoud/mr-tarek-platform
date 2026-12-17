@@ -213,6 +213,7 @@ function go(){
     if(!d){ setErr('مفيش رد — اتأكد من النت وجرّب تاني','No response — check your connection and try again'); return }
     if(d.error){ setErr(d.error, d.error); return }
     el.textContent='';
+    try{ localStorage.setItem('studentCode', c) }catch(e){}
     show(d);
   });
 }
@@ -419,4 +420,5 @@ function hwRefresh(){
 }
 
 </script><script src="/ui.js?v=6" defer></script>
+<script src="https://mr-tarek-ask-preview.mrtarekdawoud.workers.dev/embed.js" defer></script>
 </body></html>
