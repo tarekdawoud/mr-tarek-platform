@@ -286,6 +286,15 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
     var box=document.getElementById('fullList'); if(!box)return;
     var en=isEn(), list=UNITS[slug]||[];
     while(box.firstChild)box.removeChild(box.firstChild);
+    if(!list.length){box.textContent=en?'The units will be listed here.':'الوحدات هتتكتب هنا.';return;}
+    box.textContent=(en?'Units in this grade: ':'وحدات الصف: ')+list.map(function(u){
+      return (en?u.en:u.ar)+(u.title?' — '+u.title:'');
+    }).join(en?' · ':' • ');
+  }
+  function renderUnits(){
+    var box=document.getElementById('units'); if(!box)return;
+    var en=isEn(), list=UNITS[slug]||[];
+    while(box.firstChild)box.removeChild(box.firstChild);
     (MODELS[slug]||[]).forEach(function(m){
       var mh=document.createElement('div'); mh.className='ugh';
       mh.textContent=en?'Exam models':'نماذج الامتحانات';
@@ -306,15 +315,6 @@ html[data-theme="dark"] .card.full .tag{background:#2a2110;color:#f0c680}
       row.appendChild(acts);
       box.appendChild(row);
     });
-    if(!list.length){box.textContent=en?'The units will be listed here.':'الوحدات هتتكتب هنا.';return;}
-    box.textContent=(en?'Units in this grade: ':'وحدات الصف: ')+list.map(function(u){
-      return (en?u.en:u.ar)+(u.title?' — '+u.title:'');
-    }).join(en?' · ':' • ');
-  }
-  function renderUnits(){
-    var box=document.getElementById('units'); if(!box)return;
-    var en=isEn(), list=UNITS[slug]||[];
-    while(box.firstChild)box.removeChild(box.firstChild);
     if(!list.length){
       var e=document.createElement('div'); e.className='uempty';
       if(['1prep','2prep','3prep','primary'].indexOf(slug)>=0){
