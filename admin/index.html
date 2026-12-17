@@ -783,6 +783,23 @@ function openStudent(code){
     S.cur=d; renderStudent(d); show('Stu');
   });
 }
+function waPhone(raw){
+  var p=String(raw||"").replace(/[^0-9]/g,"");
+  if(!p) return "";
+  if(p.slice(0,2)==="00") p=p.slice(2);
+  if(p.slice(0,2)==="20"){} else if(p.charAt(0)==="0") p="20"+p.slice(1); else p="20"+p;
+  return /^20(10|11|12|15)[0-9]{8}$/.test(p)?p:"";
+}
+function waMsg(name,code){
+  var head="\u0623\u0647\u0644\u0627\u064b \u064a\u0627 "+(name||"")+" \ud83d\udc4b\n";
+  if(!code) return head+"\u062f\u064a \u0645\u0646\u0635\u0629 \u0645\u0633\u062a\u0631 \u0637\u0627\u0631\u0642 \u062f\u0627\u0648\u062f: mrtarekdawoud.com\n\u0643\u0648\u062f \u0627\u0644\u062f\u062e\u0648\u0644 \u0647\u064a\u0648\u0635\u0644\u0643 \u0639\u0644\u0649 \u0627\u0644\u0648\u0627\u062a\u0633\u0627\u0628 \u0623\u0648\u0644 \u0645\u0627 \u064a\u062a\u0648\u0644\u062f.";
+  return head+"\u062a\u0633\u062c\u064a\u0644\u0643 \u0641\u064a \u0645\u0646\u0635\u0629 \u0645\u0633\u062a\u0631 \u0637\u0627\u0631\u0642 \u062f\u0627\u0648\u062f \u0627\u062a\u0642\u0628\u0644.\n\u0643\u0648\u062f \u0627\u0644\u062f\u062e\u0648\u0644 \u0628\u062a\u0627\u0639\u0643: "+code+"\n\u0627\u0641\u062a\u062d mrtarekdawoud.com \u0648\u0627\u0643\u062a\u0628\u0647 \u0641\u064a \u062e\u0627\u0646\u0629 \u00ab\u062f\u062e\u0648\u0644 \u0627\u0644\u0637\u0627\u0644\u0628\u00bb \u2014 \u0627\u0644\u0643\u0648\u062f \u0628\u064a\u0641\u062a\u062d \u062d\u0636\u0648\u0631\u0643 \u0648\u062f\u0631\u062c\u0627\u062a\u0643 \u0648\u0645\u0644\u0641\u0627\u062a \u0645\u062c\u0645\u0648\u0639\u062a\u0643.";
+}
+function waBtnHtml(name,code,phone){
+  var p=waPhone(phone), lbl="&#128241; "+AD.t("\u0648\u0627\u062a\u0633\u0627\u0628");
+  if(!p) return "<span class=\"btn sm\" style=\"opacity:.45;cursor:not-allowed\" title=\""+esc(AD.t("\u0631\u0642\u0645 \u0648\u0627\u062a\u0633\u0627\u0628 \u0645\u0634 \u0635\u062d\u064a\u062d"))+"\">"+lbl+"</span>";
+  return "<a class=\"btn sm\" style=\"display:inline-block;text-decoration:none\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/"+p+"?text="+encodeURIComponent(waMsg(name,code))+"\">"+lbl+"</a>";
+}
 function renderStudent(d){
   var ses='',i;
   for(i=0;i<d.sessions.length;i++){
@@ -802,6 +819,7 @@ function renderStudent(d){
     '<h2>'+esc(d.name)+'</h2>'+
     '<p class="small">'+esc(d.gradeName||d.grade)+' — '+esc(d.group||''+AD.t("بدون مجموعة")+'')+''+AD.t(" — تليفون: ")+''+esc(d.phone||'—')+
       (d.status?'<span class="tag red">'+esc(d.status)+'</span>':'')+'</p>'+
+    '<p style="margin:8px 0">'+waBtnHtml(d.name,d.code,d.phone)+'</p>'+
     '<p class="small">'+AD.t("نظام الحصص: <b>")+''+esc(d.sys||'شهري')+'</b>'+(d.amount?(''+AD.t(" — المبلغ: <b>")+''+d.amount+''+AD.t(" ج</b>")+''):'')+'</p>'+
     '<p class="small">'+AD.t("حضر ")+''+d.present+''+AD.t(" — غاب ")+''+d.absent+''+AD.t(" — الكود: <b>")+''+esc(d.code)+'</b></p>'+
     (d.planLimit?('<p class="small">'+AD.t("الشهر ده (")+''+esc(d.month)+'): <b>'+d.monthCount+''+AD.t(" من ")+''+d.planLimit+''+AD.t("</b> حصة</p>")+''):'<p class="small">'+AD.t("المجموعة دي من غير خطة شهرية.")+'</p>')+
@@ -1754,7 +1772,7 @@ function stuRender(d){
        '<button data-act="p" data-code="'+esc(x.code)+'" class="ok">'+AD.t("&#10003; حاضر")+'</button>'+
        '<button data-act="a" data-code="'+esc(x.code)+'" class="no">&#10005; '+AD.t("غائب")+'</button>'+
        '<button data-act="g" data-code="'+esc(x.code)+'">&#9734; '+AD.t("تسجيل الدرجات")+'</button>'+
-       '<button data-act="m" data-code="'+esc(x.code)+'">&#9636; '+AD.t("تسجيل مصاريف")+'</button>'+
+       '<button data-act="m" data-code="'+esc(x.code)+'">&#9636; '+AD.t("تسجيل مصاريف")+'</button>'+waBtnHtml(x.name,x.code,x.phone)+
        '</div></div>';
   }
   $('stList').innerHTML=h; if(window.__mtpApplyLang)window.__mtpApplyLang();
