@@ -104,7 +104,7 @@ input[type=file]{width:100%;padding:8px 0;font-size:14px}
       <div class="pane" id="p-hw"></div>
       <div class="pane" id="p-fil"></div>
     </div>
-    <button class="main" style="background:#5b6b85;margin:14px 0 30px" onclick="location.reload()" data-en="Log out">خروج</button>
+    <button class="main" style="background:#5b6b85;margin:14px 0 30px" onclick="logout()" data-en="Log out">خروج</button>
   </div>
 </div>
 <script>
@@ -234,13 +234,27 @@ function go(){
   });
 }
 document.getElementById('code').addEventListener('keydown',function(e){ if(e.key==='Enter') go() });
-var qm=(location.search||'').match(/[?&]code=([^&]+)/);
-if(qm){
-  var qc='';
-  try{ qc=decodeURIComponent(qm[1]) }catch(e){ qc=qm[1] }
-  qc=qc.replace(/\s/g,'');
-  if(qc){ document.getElementById('code').value=qc; go(); }
+function stripCodeFromUrl(){
+  try{
+    if(location.search && /[?&]code=/.test(location.search)){
+      history.replaceState(null, '', location.pathname + (location.hash || ''));
+    }
+  }catch(e){}
 }
+function takeHandoff(){
+  var c='';
+  try{ if(window.name && window.name.indexOf('mtpcode:')===0){ c=window.name.slice(8); window.name=''; } }catch(e){}
+  return c;
+}
+(function initCode(){
+  var hc=takeHandoff();
+  var qm=(location.search||'').match(/[?&]code=([^&]+)/);
+  var qc='';
+  if(qm){ try{ qc=decodeURIComponent(qm[1]) }catch(e){ qc=qm[1] } }
+  stripCodeFromUrl();
+  var c=(hc||qc||'').replace(/\s/g,'');
+  if(c){ document.getElementById('code').value=c; go(); }
+})();
 var GRADE_PAGES={G5:'/grades/primary/',G6:'/grades/primary/',G7:'/grades/1prep/',G8:'/grades/2prep/',G9:'/grades/3prep/',G10:'/grades/1sec/',G11:'/grades/2sec/',G11A:'/grades/2sec-azhar/',G12:'/grades/3sec/',G12A:'/grades/3sec-azhar/','بكالوريا':'/grades/bac2/',BACC:'/grades/bac2/'};
 function prefGet(){ try{ return localStorage.getItem('mtp_after')||'' }catch(e){ return '' } }
 function prefSet(v){ try{ localStorage.setItem('mtp_after', v) }catch(e){} }
@@ -270,6 +284,12 @@ function chooseHasti(e){ if(e) e.preventDefault(); prefSet('hasti'); document.ge
   if(m) m.addEventListener('click', chooseMaterials);
   if(h) h.addEventListener('click', chooseHasti);
 })();
+function logout(){
+  try{ localStorage.removeItem('studentCode') }catch(e){}
+  try{ document.getElementById('code').value='' }catch(e){}
+  try{ history.replaceState(null,'',location.pathname) }catch(e){}
+  location.reload();
+}
 function pick(p,btn){
   var ts=document.querySelectorAll('.tab');
   for(var i=0;i<ts.length;i++) ts[i].classList.remove('on');
