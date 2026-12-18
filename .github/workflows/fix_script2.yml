@@ -1,0 +1,46 @@
+name: fix-print-string
+on: push
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: repair broken print templates
+        run: |
+          python3 - <<'PY'
+          import re, subprocess
+          def fix(path, marker):
+              s=open(path,encoding='utf-8').read()
+              i=s.find(marker)
+              if i<0: return 'nomarker'
+              j=s.find("</body></html>';", i)
+              if j<0: return 'noend'
+              end=j+len("</body></html>';")
+              seg=s[i:end]
+              new=re.sub(r'\s*\n\s*','',seg).replace('<script src="/whoami.js?v=5" defer></script>','')
+              s=s[:i]+new+s[end:]
+              open(path,'w',encoding='utf-8').write(s)
+              return 'fixed'
+          print('admin', fix('admin/index.html','h+=\'<script>setTimeout(function(){window.print()},1800)'))
+          print('tt', fix('timetables/index.html','+\'<script src="/ui.js?v=6" defer></scr\''))
+          for p in ['admin/index.html','timetables/index.html']:
+              s=open(p,encoding='utf-8').read()
+              b=re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', s, re.S)
+              open('/tmp/chk.js','w',encoding='utf-8').write(b[0] if b else '')
+              print(p, subprocess.run(['node','--check','/tmp/chk.js']).returncode)
+              idx=s.rfind('</body>')
+              if '<script src="/whoami.js?v=5" defer></script>' not in s[idx-500:idx]:
+                  s=s[:idx]+'<script src="/whoami.js?v=5" defer></script>\n'+s[idx:]
+                  open(p,'w',encoding='utf-8').write(s)
+                  print('tag re-added', p)
+          PY
+          git config user.name gt-bot
+          git config user.email gt-bot@users.noreply.github.com
+          git add -A
+          git commit -m "fix: print template strings" || true
+          git push
