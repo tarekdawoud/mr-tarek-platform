@@ -37,7 +37,7 @@
       id: 'fees', label: '💰 المصاريف',
       keys: ['مصاريف', 'فلوس', 'دفع', 'ادفع', 'سعر', 'رسوم', 'بكالوريا', 'اشتراك شهري', 'بكام', 'التكلفة'],
       title: 'المصاريف',
-      body: 'إعدادي: 100 جنيه (وحدتين) / 200 جنيه (الترم كامل). ثانوي: 150 جنيه / 350 جنيه. 2 بكالوريا: 200 جنيه (وحدتين + مهارات) / 700 جنيه (المنهج كامل) / 1000 جنيه (كامل + مراجعة + مهارات). الدفع أونلاين هيتفعل قريب — ولحد ما يتفعل، اسأل المستر على واتساب عن طريقة الدفع.'
+      body: 'يرجي التواصل مع المستر لمعرفة المصاريف'
     },
     {
       id: 'grades', label: '📊 الدرجات والنتائج',
@@ -158,14 +158,21 @@
       'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.45);' +
       'display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;');
     overlay.setAttribute('dir', 'rtl');
+    /* اللوحة عمود flex: رأس ثابت + وسط قابل للتمرير (الإجابة + الشرائح) +
+       تذييل مثبّت (الخانة + اسأل + واتساب) فالخانة تفضل ظاهرة دايمًا.
+       أقصى ارتفاع مبني على dvh مع هامش 84px فوق وتحت، فاللوحة كلها —
+       بالخانة — تقعد فوق أزرار الموبايل العائمة (الواتساب الأخضر وزرار
+       المساعدة، آخرهم ~74px من أسفل الشاشة). المتصفحات القديمة اللي
+       متعرفش dvh بتقع على 90vh. */
     var card = el('div',
-      'width:min(560px,100%);max-height:90vh;overflow:auto;border:0;border-radius:18px;' +
+      'display:flex;flex-direction:column;' +
+      'width:min(560px,100%);max-height:90vh;max-height:calc(100dvh - 168px);overflow:hidden;border:0;border-radius:18px;' +
       'background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.3);padding:20px;box-sizing:border-box;' +
       'font-family:system-ui,Arial,sans-serif;color:#12233f;text-align:right;');
     overlay.appendChild(card);
     overlay.addEventListener('click', function (e) { if (e.target === overlay) closePanel(); });
 
-    var head = el('div', 'display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;');
+    var head = el('div', 'flex:none;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;');
     card.appendChild(head);
     var h = el('div', 'font-size:20px;font-weight:800;');
     h.textContent = '💬 مساعدة المنصة';
@@ -180,13 +187,18 @@
     head.appendChild(x);
 
     txt(card, 'اختار من الأسئلة الشائعة، أو اكتب سؤالك — ولو مش لاقي إجابة، ابعت للمستر على واتساب.',
-      'font-size:14px;color:#54657f;line-height:1.7;margin-bottom:14px;');
+      'flex:none;font-size:14px;color:#54657f;line-height:1.7;margin-bottom:14px;');
+
+    /* الوسط القابل للتمرير: الإجابة + الشرائح */
+    var mid = el('div', 'flex:1 1 auto;overflow-y:auto;min-height:0;');
+    card.appendChild(mid);
 
     var answerBox = el('div',
       'background:#f3f6fc;border:1px solid #dbe4f2;border-radius:12px;padding:14px;' +
       'font-size:15px;line-height:1.8;min-height:56px;margin-bottom:14px;box-sizing:border-box;');
+    answerBox.id = 'mtAskAnswer';
     answerBox.textContent = '👆 اختار سؤال من تحت، أو اكتب سؤالك في الخانة.';
-    card.appendChild(answerBox);
+    mid.appendChild(answerBox);
 
     function showFaq(item) {
       answerBox.textContent = '';
@@ -208,7 +220,7 @@
     }
 
     var chips = el('div', 'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;');
-    card.appendChild(chips);
+    mid.appendChild(chips);
     FAQ.forEach(function (item) {
       var c = el('button',
         'background:#eaf0fa;color:#0a2a5e;border:1px solid #c9d8f0;border-radius:20px;' +
@@ -220,18 +232,24 @@
       chips.appendChild(c);
     });
 
+    /* التذييل المثبّت: الخانة + اسأل + واتساب — مبيتحركش مع التمرير */
+    var foot = el('div', 'flex:none;border-top:1px solid #e8edf5;padding-top:12px;');
+    card.appendChild(foot);
+
     var input = el('textarea',
       'width:100%;min-height:64px;border:2px solid #c9d8f0;border-radius:12px;padding:10px 12px;' +
       'font-size:15px;font-family:inherit;line-height:1.6;box-sizing:border-box;resize:vertical;' +
       'color:#12233f;background:#fff;');
+    input.id = 'mtAskInput';
     input.placeholder = 'اكتب سؤالك هنا... مثال: الكود مش شغال';
-    card.appendChild(input);
+    foot.appendChild(input);
 
     var askBtn = el('button',
       'display:block;width:100%;background:' + BLUE + ';color:#fff;border:0;border-radius:12px;' +
       'padding:12px;font-size:16px;font-weight:800;cursor:pointer;margin:10px 0 0 0;' +
       'font-family:inherit;box-sizing:border-box;');
     askBtn.type = 'button';
+    askBtn.id = 'mtAskBtn';
     askBtn.textContent = 'اسأل';
     askBtn.addEventListener('click', function () {
       var q = input.value.trim();
@@ -239,7 +257,7 @@
       var item = findFaq(q);
       if (item) showFaq(item); else showNoMatch(q);
     });
-    card.appendChild(askBtn);
+    foot.appendChild(askBtn);
 
     var wa = el('a',
       'display:block;text-align:center;background:' + GREEN + ';color:#fff;border-radius:12px;' +
@@ -253,8 +271,8 @@
     }
     refreshWa();
     input.addEventListener('input', refreshWa);
-    card.appendChild(wa);
-    txt(card, 'لو كودك محفوظ على الجهاز، هيتبعت مع رسالتك للمستر.',
+    foot.appendChild(wa);
+    txt(foot, 'لو كودك محفوظ على الجهاز، هيتبعت مع رسالتك للمستر.',
       'font-size:12px;color:#54657f;text-align:center;margin-top:10px;line-height:1.6;');
 
     document.body.appendChild(overlay);
