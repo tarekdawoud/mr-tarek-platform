@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="My data | Mr. Tarek Dawoud">بياناتي | منصة مستر طارق داود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ui.css?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<style>
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;background:#f4f7fb;color:#1b2a41}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:22px;font-weight:900;color:#1d4e89;text-align:center;margin:12px 0 2px}
+.sub{text-align:center;color:#5b6b85;font-size:13.5px;margin:0 0 14px}
+.card{background:#fff;border:1px solid #e4ebf5;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+.card h2{font-size:16px;font-weight:900;color:#1d4e89;margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.kpi{background:#eef3fa;border-radius:12px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:22px;color:#1d4e89}
+.kpi span{font-size:12px;color:#5b6b85}
+.gems{background:linear-gradient(135deg,#fff4e0,#ffe6c7);border-color:#f3d3a4}
+.gems b{font-size:30px;color:#b26b00}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid #e4ebf5;padding:8px;text-align:center}
+th{background:#eef3fa;color:#1d4e89;font-weight:900}
+tr:nth-child(even) td{background:#fafcff}
+.msg{background:#fff;border:1px solid #e4ebf5;border-radius:14px;padding:18px;text-align:center;color:#5b6b85}
+.msg a{display:inline-block;margin-top:10px;background:#1d4e89;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px}
+.sess{display:flex;flex-wrap:wrap;gap:6px}
+.sess span{font-size:12px;padding:4px 9px;border-radius:999px;background:#e8f7ee;color:#1d7a3f}
+.sess span.a{background:#fdeaea;color:#b3261e}
+html[data-theme="dark"] body{background:#0f1726;color:#dbe4f0}
+html[data-theme="dark"] .card,html[data-theme="dark"] .msg{background:#16233a;border-color:#25324a}
+html[data-theme="dark"] .kpi{background:#1d2b44}
+html[data-theme="dark"] th{background:#1d2b44;color:#9fc0e8}
+html[data-theme="dark"] td{border-color:#25324a}
+html[data-theme="dark"] tr:nth-child(even) td{background:#1a2740}
+</style>
+</head><body>
+<div class="wrap">
+  <h1 id="ttl">بياناتي</h1>
+  <p class="sub" id="sub">ملفك الدراسي وماساتك في مكان واحد</p>
+  <div id="app"><div class="msg">بجيب بياناتك…</div></div>
+</div>
+<script>
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbygPKPMR9TFD0CnDU3U1oF1IHBzbYONdTj8wv0yD5ZVRTTrdSjoIeT-oFe4KjJYOxsZTA/exec';
+  var $=function(i){return document.getElementById(i)};
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var code=null,st=null;
+  try{ code=localStorage.getItem('studentCode'); var raw=localStorage.getItem('mtp_student'); st=raw?JSON.parse(raw):null }catch(e){}
+
+  if(!code||!st||!st.n){
+    $('app').innerHTML='<div class="msg">محتاج تدخل بكود الطالب الأول عشان تشوف بياناتك وماساتك.<br><a href="/student/">دخول بالكود</a></div>';
+    return;
+  }
+
+  function jsonp(url){
+    return new Promise(function(res,rej){
+      var n='cb'+Math.random().toString(36).slice(2),done=false;
+      var sc=document.createElement('script');
+      function fin(v,e){if(done)return;done=true;try{delete window[n]}catch(x){}if(sc.parentNode)sc.parentNode.removeChild(sc);e?rej(e):res(v)}
+      window[n]=function(d){fin(d)};sc.onerror=function(){fin(null,'net')};
+      sc.src=url+(url.indexOf('?')>-1?'&':'?')+'cb='+n;document.body.appendChild(sc);
+      setTimeout(function(){fin(null,'timeout')},20000);
+    });
+  }
+
+  jsonp(API+'?api=1&act=studentdash&id='+Math.random().toString(36).slice(2)+'&code='+encodeURIComponent(code))
+  .then(function(d){
+    if(!d||!d.name){ $('app').innerHTML='<div class="msg">مش لاقي بيانات للكود ده. جرّب تدخل تاني من <a href="/student/">صفحة الدخول</a>.</div>'; return; }
+    render(d);
+  }).catch(function(){ $('app').innerHTML='<div class="msg">مشكلة في النت — جرّب تحديث الصفحة.</div>' });
+
+  function render(d){
+    var att=d.att||{present:0,absent:0,total:0,sessions:[]};
+    var marks=0, rows='';
+    var groups=(d.grades&&d.grades.groups)||[];
+    groups.forEach(function(g){
+      (g.items||[]).forEach(function(it){
+        var v=(it.v==null?'':String(it.v)).trim();
+        if(v!=='') marks++;
+      });
+    });
+    var gems = marks*1 + (att.present||0)*5;
+
+    var html='';
+    html+='<div class="card"><h2>'+esc(d.name)+'</h2>'
+      +'<div class="kpis">'
+      +'<div class="kpi"><b>'+esc(d.grade||'—')+'</b><span>الصف</span></div>'
+      +'<div class="kpi"><b style="font-size:15px">'+esc(d.group||'—')+'</b><span>المجموعة</span></div>'
+      +'</div></div>';
+
+    html+='<div class="card gems"><h2>رصيد الماسات</h2><div class="kpis">'
+      +'<div class="kpi" style="background:transparent"><b>'+ar(gems)+'</b><span>ماسة</span></div>'
+      +'<div class="kpi" style="background:transparent"><b>'+ar(marks)+'</b><span>من الدرجات</span></div>'
+      +'<div class="kpi" style="background:transparent"><b>'+ar((att.present||0)*5)+'</b><span>من الحضور</span></div>'
+      +'</div><p class="sub" style="margin:8px 0 0;text-align:right">كل درجة مسجّلة = ١ ماسة · كل حصة حضور = ٥ ماسات</p></div>';
+
+    html+='<div class="card"><h2>الحضور والغياب</h2><div class="kpis">'
+      +'<div class="kpi"><b>'+ar(att.present||0)+'</b><span>حاضر</span></div>'
+      +'<div class="kpi"><b>'+ar(att.absent||0)+'</b><span>غايب</span></div>'
+      +'<div class="kpi"><b>'+ar(att.total||0)+'</b><span>إجمالي الحصص</span></div>'
+      +'</div>';
+    if((att.sessions||[]).length){
+      html+='<div class="sess" style="margin-top:10px">'+att.sessions.map(function(s){
+        var bad=(s.s==='absent');
+        return '<span class="'+(bad?'a':'')+'">'+esc(s.l||'')+(bad?' ✗':' ✓')+'</span>';
+      }).join('')+'</div>';
+    }
+    html+='</div>';
+
+    html+='<div class="card"><h2>درجاتي</h2>';
+    if(!groups.length){ html+='<p class="sub">مفيش درجات مسجّلة لحد دلوقتي.</p>'; }
+    else{
+      html+='<table><thead><tr><th>البند</th><th>الدرجة</th></tr></thead><tbody>';
+      groups.forEach(function(g){
+        (g.items||[]).forEach(function(it){
+          var v=(it.v==null?'':String(it.v)).trim();
+          html+='<tr><td>'+esc(it.h||g.title)+'</td><td>'+(v===''?'—':esc(v))+'</td></tr>';
+        });
+      });
+      html+='</tbody></table>';
+    }
+    html+='</div>';
+
+    $('app').innerHTML=html;
+    document.title='بياناتي — '+d.name;
+  }
+})();
+</script>
+<script src="/ui.js?v=6" defer></script>
+<script src="/whoami.js?v=6" defer></script>
+</body></html>
