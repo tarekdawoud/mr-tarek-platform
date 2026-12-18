@@ -1,7 +1,10 @@
 /* ask-grade.js — مساعد الصف على منصة مستر طارق داود
-   بيفتح زر «اسأل عن الدرس» في صفحة كل صف، وبيجاوب من محتوى الصفحة نفسها
-   (المراجعات والامتحانات والكتب والقصص والجداول اللي في صف الطالب) — مفيش إنترنت ومفيش أي API خارجي.
-   لو السؤال مش موجود في محتوى الصف، بيحوّله للمستر على واتساب. */
+   زر «اسأل عن الدرس» في صفحة كل صف.
+   الترتيب: البوت (مذكرات المستر) → البحث المحلي في محتوى الصف → أزرار سريعة → تحويل واتساب.
+   - البوت بيتبعت له: السؤال + اسم الصف + كود الصف + كود الطالب (لحد ١٥ سؤال في اليوم بس).
+     مفيش أي بيانات درجات أو حضور بتتبعت للبوت.
+   - لو البوت مش مربوط (زي دلوقتي) أو مالوش إجابة، اللوحة بتشتغل محلي بالكامل من محتوى الصفحة.
+   - مفيش إنترنت غير نداء البوت نفسه؛ البحث المحلي كله في المتصفح. */
 (function () {
   if (window.__mtGradeAsk) return;
   window.__mtGradeAsk = 1;
@@ -9,9 +12,65 @@
   var G = window.MT_GRADE || null;
   if (!G || !G.cards || !G.cards.length) return;
 
-  var BLUE = '#1d4e89', BLUE2 = '#123b6b', AMBER = '#d49a1f', WA = '#1faa55';
+  var BLUE = '#1d4e89', AMBER = '#d49a1f', WA = '#1faa55';
   var WA_NUM = '201005445395';
+  var DAILY_LIMIT = 15;
 
+  /* ============================================================
+     إعداد البوت (خطوة الربط الأخيرة):
+     window.MT_ASK_BOT = { url: 'https://<worker-base>/ask', mode: 'json' };
+     الطلب: POST JSON { q, grade, gradeKey, code }
+     الرد:  { answer: 'نص الإجابة', sources: [ { t: 'اسم الملف', u: 'لينك' } ] }
+     ============================================================ */
+  var BOT = window.MT_ASK_BOT || null;
+  var QUOTA_KEY = 'mtg_quota_' + (G.key || G.name || 'g');
+
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function quotaLeft() {
+    try {
+      var raw = localStorage.getItem(QUOTA_KEY);
+      if (!raw) return DAILY_LIMIT;
+      var o = JSON.parse(raw);
+      if (!o || o.d !== today()) return DAILY_LIMIT;
+      return Math.max(0, DAILY_LIMIT - (o.n || 0));
+    } catch (e) { return DAILY_LIMIT; }
+  }
+  function useQuota() {
+    try {
+      var o = { d: today(), n: 0 }, raw = localStorage.getItem(QUOTA_KEY);
+      if (raw) { var p = JSON.parse(raw); if (p && p.d === today()) o = p; }
+      o.n = (o.n || 0) + 1;
+      localStorage.setItem(QUOTA_KEY, JSON.stringify(o));
+    } catch (e) {}
+  }
+  function studentCode() {
+    try { return (localStorage.getItem('studentCode') || '').replace(/\s/g, ''); } catch (e) { return ''; }
+  }
+
+  function askBot(q) {
+    return new Promise(function (resolve) {
+      if (!BOT || !BOT.url) { resolve({ skip: true }); return; }
+      if (quotaLeft() <= 0) { resolve({ quota: true }); return; }
+      var done = false, ctl = null;
+      function fin(v) { if (done) return; done = true; resolve(v); }
+      var t = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) {} fin({ skip: true }); }, 25000);
+      try { ctl = new AbortController(); } catch (e) { ctl = null; }
+      fetch(BOT.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ q: q, grade: G.name || '', gradeKey: G.key || '', code: studentCode() }),
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) { return r.json(); })
+        .then(function (d) {
+          clearTimeout(t);
+          if (d && (d.answer || (d.sources && d.sources.length))) { useQuota(); fin(d); }
+          else fin({ skip: true });
+        })
+        .catch(function () { clearTimeout(t); fin({ skip: true }); });
+    });
+  }
+
+  /* ---------- البحث المحلي ---------- */
   function norm(s) {
     s = String(s == null ? '' : s);
     s = s.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
@@ -19,34 +78,24 @@
     s = s.replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
     return s.toLowerCase().replace(/[^\u0621-\u064Aa-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
   }
-
-  var STOP = ('من في على عن الى الي مع ايه ايه هو هي ازاي ازاى فين فيه فيهو اريد عايز عاوزه محتاج ممكن هل ليه لية لاني عشان علشان بخصوص بشان لو ولا و او ثم كمان بس ده دي دا شكرا لو سمحت ممكن حضرتك').split(' ');
-
+  var STOP = ('من في على عن الى الي مع ايه هو هي ازاي ازاى فين فيه فيهو اريد عايز عاوزه محتاج ممكن هل ليه لية لاني عشان علشان بخصوص بشان لو ولا و او ثم كمان بس ده دي دا شكرا سمحت حضرتك').split(' ');
   var SYN = {
-    'جدول': 'جداول', 'جداول': 'جدول',
-    'كتاب': 'كتب', 'كتب': 'كتاب',
-    'قصه': 'قصص', 'قصص': 'قصه',
-    'مراجعه': 'مراجع', 'مراجع': 'مراجعه',
-    'امتحان': 'امتحانات', 'امتحانات': 'امتحان',
-    'تحدي': 'تحدى', 'تحدى': 'تحدي',
-    'ملف': 'ملفات', 'ملفات': 'ملف',
-    'واجب': 'واجبات', 'واجبات': 'واجب',
-    'درس': 'دروس', 'دروس': 'درس'
+    'جدول': 'جداول', 'جداول': 'جدول', 'كتاب': 'كتب', 'كتب': 'كتاب',
+    'قصه': 'قصص', 'قصص': 'قصه', 'مراجعه': 'مراجع', 'مراجع': 'مراجعه',
+    'امتحان': 'امتحانات', 'امتحانات': 'امتحان', 'تحدي': 'تحدى', 'تحدى': 'تحدي',
+    'ملف': 'ملفات', 'ملفات': 'ملف', 'واجب': 'واجبات', 'واجبات': 'واجب',
+    'درس': 'دروس', 'دروس': 'درس', 'فيديو': 'فيديوهات', 'فيديوهات': 'فيديو'
   };
-
   function stem(w) {
     var x = w.replace(/^ال/, '');
     x = x.replace(/(ات|ين|ون|ها|هم|ه|ي|ا)$/, '');
     return x.length >= 3 ? x : w;
   }
-
   function terms(q) {
     var out = [], seen = {};
     norm(q).split(' ').forEach(function (w) {
-      if (!w || w.length < 2) return;
-      if (STOP.indexOf(w) !== -1) return;
-      var forms = [w];
-      var bare = w.replace(/^ال/, '');
+      if (!w || w.length < 2 || STOP.indexOf(w) !== -1) return;
+      var forms = [w], bare = w.replace(/^ال/, '');
       if (bare !== w && bare.length >= 2) forms.push(bare);
       var st = stem(w);
       if (forms.indexOf(st) === -1) forms.push(st);
@@ -59,64 +108,53 @@
     });
     return out;
   }
-
-  function score(card, ts) {
-    var hay = norm(card.t + ' ' + (card.d || '') + ' ' + (card.s || ''));
-    var title = norm(card.t);
-    var sc = 0;
-    ts.forEach(function (forms) {
-      var best = 0;
-      forms.forEach(function (f) {
-        if (f.length < 2) return;
-        if (title.indexOf(f) !== -1) best = Math.max(best, 3);
-        else if (hay.indexOf(f) !== -1) best = Math.max(best, 1);
-      });
-      sc += best;
-    });
-    return sc;
-  }
-
   function find(q) {
     var ts = terms(q);
     if (!ts.length) return [];
-    var res = G.cards.map(function (c) { return { c: c, s: score(c, ts) }; })
-      .filter(function (x) { return x.s > 0; })
-      .sort(function (a, b) { return b.s - a.s; });
-    return res.slice(0, 3);
+    return G.cards.map(function (c) {
+      var hay = norm(c.t + ' ' + (c.d || '') + ' ' + (c.s || '')), title = norm(c.t), sc = 0;
+      ts.forEach(function (forms) {
+        var best = 0;
+        forms.forEach(function (f) {
+          if (f.length < 2) return;
+          if (title.indexOf(f) !== -1) best = Math.max(best, 3);
+          else if (hay.indexOf(f) !== -1) best = Math.max(best, 1);
+        });
+        sc += best;
+      });
+      return { c: c, s: sc };
+    }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 3);
   }
 
-  /* ---------- واجهة ---------- */
+  /* ---------- الواجهة ---------- */
   var css = ''
-    + '#mtgBtn{position:fixed;bottom:16px;left:16px;z-index:99998;display:flex;align-items:center;gap:8px;'
-    + 'background:' + BLUE + ';color:#fff;border:0;border-radius:999px;padding:13px 18px;font:700 15px Tahoma,Arial,sans-serif;'
-    + 'box-shadow:0 8px 22px rgba(18,59,107,.32);cursor:pointer;direction:rtl}'
+    + '#mtgBtn{position:fixed;bottom:16px;left:16px;z-index:99998;display:flex;align-items:center;gap:8px;background:' + BLUE + ';color:#fff;border:0;border-radius:999px;padding:13px 18px;font:700 15px Tahoma,Arial,sans-serif;box-shadow:0 8px 22px rgba(18,59,107,.32);cursor:pointer;direction:rtl}'
     + '#mtgBtn:active{transform:translateY(1px)}'
-    + '#mtgBtn .ic{font-size:17px;line-height:1}'
     + '#mtgWrap{position:fixed;inset:0;z-index:99999;display:none;background:rgba(10,25,45,.45)}'
     + '#mtgWrap.on{display:block}'
-    + '#mtgSheet{position:absolute;left:0;right:0;bottom:0;max-height:82vh;background:#f4f7fb;border-radius:18px 18px 0 0;'
-    + 'display:flex;flex-direction:column;direction:rtl;font-family:Tahoma,Arial,sans-serif;color:#1b2a41;'
-    + 'box-shadow:0 -10px 30px rgba(0,0,0,.18);animation:mtgUp .18s ease-out}'
-    + '@keyframes mtgUp{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}'
-    + '#mtgHead{background:' + BLUE + ';color:#fff;padding:14px 16px;border-radius:18px 18px 0 0;display:flex;align-items:center;justify-content:space-between}'
+    + '#mtgSheet{position:absolute;left:0;right:0;bottom:0;height:80vh;max-height:80vh;background:#eef3fa;border-radius:18px 18px 0 0;display:flex;flex-direction:column;direction:rtl;font-family:Tahoma,Arial,sans-serif;color:#1b2a41;box-shadow:0 -10px 30px rgba(0,0,0,.18)}'
+    + '#mtgHead{background:' + BLUE + ';color:#fff;padding:13px 16px;border-radius:18px 18px 0 0;display:flex;align-items:center;justify-content:space-between;flex:none}'
     + '#mtgHead b{font-size:16px}'
     + '#mtgHead small{display:block;opacity:.85;font-size:12px;margin-top:2px;font-weight:400}'
     + '#mtgClose{background:rgba(255,255,255,.16);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:17px;cursor:pointer}'
-    + '#mtgBody{padding:12px 14px 18px;overflow:auto}'
-    + '#mtgChips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}'
-    + '.mtgChip{background:#fff;border:1px solid #dbe4f0;color:' + BLUE + ';border-radius:999px;padding:7px 12px;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}'
-    + '#mtgRow{display:flex;gap:8px}'
-    + '#mtgQ{flex:1;padding:12px;border:1px solid #dbe4f0;border-radius:10px;font:400 15px Tahoma,Arial,sans-serif;background:#fff}'
-    + '#mtgGo{background:' + AMBER + ';color:#fff;border:0;border-radius:10px;padding:0 18px;font:700 15px Tahoma,Arial,sans-serif;cursor:pointer}'
-    + '#mtgOut{margin-top:12px}'
-    + '.mtgCard{display:block;text-decoration:none;background:#fff;border:1px solid #dbe4f0;border-radius:12px;padding:12px;margin-bottom:8px;color:#1b2a41}'
-    + '.mtgCard b{display:block;color:' + BLUE + ';font-size:15px}'
+    + '#mtgMsgs{flex:1;overflow:auto;padding:12px 14px 4px}'
+    + '.mtgMsg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.65;margin-bottom:8px;white-space:pre-wrap;word-wrap:break-word}'
+    + '.mtgMe{background:' + BLUE + ';color:#fff;margin-inline-start:auto;border-bottom-left-radius:5px}'
+    + '.mtgBot{background:#fff;border:1px solid #dbe4f0;border-bottom-right-radius:5px}'
+    + '.mtgSys{background:#fff8e6;border:1px solid #f0dfae;color:#6b5320;font-size:13px}'
+    + '.mtgCard{display:block;text-decoration:none;background:#fff;border:1px solid #dbe4f0;border-radius:12px;padding:11px;margin:6px 0;color:#1b2a41}'
+    + '.mtgCard b{display:block;color:' + BLUE + ';font-size:14.5px}'
     + '.mtgCard span{display:block;font-size:12.5px;color:#5b6b85;margin-top:3px}'
-    + '.mtgCard i{display:block;font-style:normal;font-size:12px;color:#0f7b57;margin-top:6px;font-weight:700}'
-    + '.mtgHint{font-size:13px;color:#5b6b85;line-height:1.7}'
-    + '.mtgWa{display:inline-block;margin-top:8px;background:' + WA + ';color:#fff;text-decoration:none;border-radius:10px;padding:11px 16px;font-weight:700;font-size:14px}'
-    + '@media(min-width:760px){#mtgSheet{left:auto;right:16px;bottom:16px;width:420px;border-radius:16px}'
-    + '#mtgHead{border-radius:16px 16px 0 0}#mtgBtn{bottom:16px;left:16px}}';
+    + '.mtgCard i{display:block;font-style:normal;font-size:12px;color:#0f7b57;margin-top:5px;font-weight:700}'
+    + '.mtgSrc{font-size:12.5px;color:#5b6b85;margin:6px 0 2px}'
+    + '.mtgWa{display:inline-block;margin-top:8px;background:' + WA + ';color:#fff;text-decoration:none;border-radius:10px;padding:10px 15px;font-weight:700;font-size:13.5px}'
+    + '#mtgChips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px 0;flex:none}'
+    + '.mtgChip{background:#fff;border:1px solid #dbe4f0;color:' + BLUE + ';border-radius:999px;padding:6px 11px;font:700 12.5px Tahoma,Arial,sans-serif;cursor:pointer}'
+    + '#mtgRow{display:flex;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));flex:none;background:#eef3fa}'
+    + '#mtgQ{flex:1;padding:11px;border:1px solid #dbe4f0;border-radius:10px;font:400 15px Tahoma,Arial,sans-serif;background:#fff}'
+    + '#mtgGo{background:' + AMBER + ';color:#fff;border:0;border-radius:10px;padding:0 18px;font:700 15px Tahoma,Arial,sans-serif;cursor:pointer}'
+    + '#mtgGo[disabled]{opacity:.6}'
+    + '@media(min-width:760px){#mtgSheet{left:auto;right:16px;bottom:16px;width:430px;height:600px;max-height:80vh;border-radius:16px}#mtgHead{border-radius:16px 16px 0 0}}';
 
   var st = document.createElement('style');
   st.textContent = css;
@@ -125,7 +163,7 @@
   var btn = document.createElement('button');
   btn.id = 'mtgBtn';
   btn.type = 'button';
-  btn.innerHTML = '<span class="ic">💬</span><span>اسأل عن الدرس</span>';
+  btn.innerHTML = '<span>💬</span><span>اسأل عن الدرس</span>';
   document.body.appendChild(btn);
 
   var wrap = document.createElement('div');
@@ -133,25 +171,33 @@
   wrap.innerHTML = ''
     + '<div id="mtgSheet" role="dialog" aria-modal="true" aria-label="مساعد الصف">'
     + '  <div id="mtgHead"><div><b>اسأل عن الدرس</b><small></small></div><button id="mtgClose" type="button" aria-label="إغلاق">✕</button></div>'
-    + '  <div id="mtgBody">'
-    + '    <div id="mtgChips"></div>'
-    + '    <div id="mtgRow"><input id="mtgQ" type="text" placeholder="اكتب سؤالك… مثال: مراجعة الوحدة ٢" autocomplete="off"><button id="mtgGo" type="button">اسأل</button></div>'
-    + '    <div id="mtgOut"></div>'
-    + '  </div>'
+    + '  <div id="mtgMsgs"></div>'
+    + '  <div id="mtgChips"></div>'
+    + '  <div id="mtgRow"><input id="mtgQ" type="text" placeholder="اكتب سؤالك… مثال: مراجعة الوحدة ٢" autocomplete="off"><button id="mtgGo" type="button">اسأل</button></div>'
     + '</div>';
   document.body.appendChild(wrap);
 
-  wrap.querySelector('#mtgHead small').textContent = G.name || '';
-  var out = wrap.querySelector('#mtgOut');
+  var msgs = wrap.querySelector('#mtgMsgs');
   var input = wrap.querySelector('#mtgQ');
+  var goBtn = wrap.querySelector('#mtgGo');
+  wrap.querySelector('#mtgHead small').textContent = G.name || '';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function add(html, cls) {
+    var d = document.createElement('div');
+    d.className = 'mtgMsg ' + cls;
+    if (cls === 'mtgBot' || cls === 'mtgSys') d.innerHTML = html; else d.textContent = html;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+  function waLink(q) {
+    return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent('سؤال في ' + (G.name || '') + ': ' + q);
+  }
 
   var CHIPS = [
-    { k: 'المراجعات', q: 'مراجعات' },
-    { k: 'الامتحانات', q: 'امتحانات' },
-    { k: 'الكتب', q: 'كتب' },
-    { k: 'القصص', q: 'قصص' },
-    { k: 'الجداول', q: 'جداول' },
-    { k: 'التحدي', q: 'تحدي' }
+    { k: 'المراجعات', q: 'مراجعات' }, { k: 'الامتحانات', q: 'امتحانات' }, { k: 'الكتب', q: 'كتب' },
+    { k: 'القصص', q: 'قصص' }, { k: 'الجداول', q: 'جداول' }, { k: 'التحدي', q: 'تحدي' }
   ];
   var chips = wrap.querySelector('#mtgChips');
   CHIPS.forEach(function (c) {
@@ -163,36 +209,66 @@
     chips.appendChild(b);
   });
 
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-
-  function ask() {
-    var q = (input.value || '').trim();
-    if (!q) { input.focus(); return; }
+  function localAnswer(q) {
     var hits = find(q);
     if (!hits.length) {
-      out.innerHTML = '<div class="mtgHint">مالقيتش حاجة بالاسم ده في محتوى ' + esc(G.name) + '. جرّب كلمة تانية (مثال: مراجعة، امتحان، كتاب، قصة، جدول)، أو اسأل المستر على واتساب.</div>'
-        + '<a class="mtgWa" target="_blank" rel="noopener" href="https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent('سؤال في ' + (G.name || '') + ': ' + q) + '">اسأل المستر على واتساب</a>';
-      return;
+      add('<div>مالقيتش حاجة بالاسم ده في محتوى ' + esc(G.name) + '. جرّب كلمة تانية، أو اسأل المستر على واتساب.</div>'
+        + '<a class="mtgWa" target="_blank" rel="noopener" href="' + waLink(q) + '">اسأل المستر على واتساب</a>', 'mtgBot');
+      return false;
     }
     var h = '';
     hits.forEach(function (x) {
-      var c = x.c;
-      h += '<a class="mtgCard" href="' + esc(c.u) + '"><b>' + esc(c.t) + '</b>'
-        + (c.d ? '<span>' + esc(c.d) + '</span>' : '')
-        + '<i>افتح ←</i></a>';
+      h += '<a class="mtgCard" href="' + esc(x.c.u) + '"><b>' + esc(x.c.t) + '</b>'
+        + (x.c.d ? '<span>' + esc(x.c.d) + '</span>' : '') + '<i>افتح ←</i></a>';
     });
-    if (hits.length === 1) h += '<div class="mtgHint">لو ده مش اللي بتدور عليه، جرّب كلمة تانية أو اسأل المستر على واتساب.</div>';
-    out.innerHTML = h;
+    if (hits.length === 1) h += '<div class="mtgSrc">لو ده مش اللي بتدور عليه، جرّب كلمة تانية أو اسأل المستر.</div>';
+    add(h, 'mtgBot');
+    return true;
   }
 
-  wrap.querySelector('#mtgGo').onclick = ask;
+  var busy = false;
+  function ask() {
+    var q = (input.value || '').trim();
+    if (!q || busy) return;
+    input.value = '';
+    add(q, 'mtgMe');
+    busy = true; goBtn.disabled = true;
+    var thinking = null;
+    if (BOT && BOT.url) thinking = add('بيدور في مذكرات ' + esc(G.name) + '…', 'mtgSys');
+
+    askBot(q).then(function (res) {
+      if (thinking && thinking.parentNode) thinking.parentNode.removeChild(thinking);
+      if (res && res.answer) {
+        var h = '<div>' + esc(res.answer) + '</div>';
+        if (res.sources && res.sources.length) {
+          h += '<div class="mtgSrc">المصادر:</div>';
+          res.sources.slice(0, 4).forEach(function (s) {
+            if (s && s.u) h += '<a class="mtgCard" href="' + esc(s.u) + '"><b>' + esc(s.t || s.u) + '</b><i>افتح ←</i></a>';
+            else if (s && s.t) h += '<div class="mtgSrc">• ' + esc(s.t) + '</div>';
+          });
+        }
+        add(h, 'mtgBot');
+        var left = quotaLeft();
+        if (left <= 5) add('فاضل لك ' + left + ' سؤال النهاردة.', 'mtgSys');
+        busy = false; goBtn.disabled = false;
+        return;
+      }
+      if (res && res.quota) {
+        add('خلص عدد أسئلتك النهاردة (' + DAILY_LIMIT + ' سؤال في اليوم). تحت نفس السؤال من محتوى صفك، أو اسأل المستر على واتساب.', 'mtgSys');
+      }
+      localAnswer(q);
+      busy = false; goBtn.disabled = false;
+    });
+  }
+
+  goBtn.onclick = ask;
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(); });
   wrap.querySelector('#mtgClose').onclick = function () { wrap.classList.remove('on'); };
   wrap.addEventListener('click', function (e) { if (e.target === wrap) wrap.classList.remove('on'); });
   btn.onclick = function () {
     wrap.classList.add('on');
-    if (!out.innerHTML) {
-      out.innerHTML = '<div class="mtgHint">اكتب سؤالك، أو اختار من اللي فوق. المساعد بيجاوب من محتوى ' + esc(G.name) + ' على المنصة (مراجعاتك وامتحاناتك وكتبك وقصصك)، ومش بيدخل على الإنترنت.</div>';
+    if (!msgs.children.length) {
+      add('أهلًا 👋 أنا مساعد ' + esc(G.name) + '. اسألني عن أي حاجة في درسك: مراجعة، امتحان، كتاب، قصة، جدول — وهجاوبك من مذكرات المستر ومحتوى صفك على المنصة. مفيش إنترنت ومفيش بيانات تانية بتتبعت.', 'mtgBot');
     }
     setTimeout(function () { try { input.focus(); } catch (e) {} }, 120);
   };
