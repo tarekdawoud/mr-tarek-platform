@@ -1,0 +1,47 @@
+name: practice-blocks
+on: push
+permissions:
+  contents: write
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: swap reading blocks
+        env:
+          B: 'eyJ1bml0IjoxLCJ0eXBlIjoicmVhZGluZyIsInRpdGxlIjoiR2VuIEFscGhhOiBUaGUgWW91bmcgRGlnaXRhbCBOYXRpdmVzIiwicGFzc2FnZSI6IkdlbiBBbHBoYTogVGhlIFlvdW5nIERpZ2l0YWwgTmF0aXZlcy4gRG8geW91IGtub3cgdGhhdCB5b3UgYXJlIG9uZSBvZiBHZW4gQWxwaGEsIHdobyB3ZXJlIGJvcm4gZnJvbSBhcm91bmQgMjAxMCB0byB0aGUgbWlkLTIwMjBzPyBUb2RheSdzIHlvdW5nIGdlbmVyYXRpb24sIEdlbiBBbHBoYSwgaXMgY2hhbmdpbmcgdGhlIHdheSB3ZSBsaXZlIGFuZCBjb21tdW5pY2F0ZS4gVGhleSBhcmUgZGlnaXRhbCBuYXRpdmVzLCBiZWNhdXNlIHRoZXkgbGVhcm4gdG8gdXNlIHRlY2hub2xvZ3kgYmVmb3JlIHRoZXkgY2FuIHJlYWQsIGFuZCB0aGV5IHVzdWFsbHkgc3BlbmQgYSBsb3Qgb2YgdGltZSBvbmxpbmUsIGV4cGxvcmluZyB0aGUgbGF0ZXN0IHRyZW5kcy4gVGhleSBsaWtlIGNyZWF0aW5nIHNob3J0IHZpZGVvcyB0byBzaG93IHRoZWlyIGhvYmJpZXMgb3Igb3BpbmlvbnMuIEF0IHRoZSBtb21lbnQsIG1hbnkgR2VuIEFscGhhIGNoaWxkcmVuIGFyZSB1c2luZyBzb2NpYWwgbWVkaWEgdG8gbGVhcm4gYWJvdXQgdGhlIHdvcmxkIGFuZCB0byBjb25uZWN0IHdpdGggb3RoZXJzLiBUaGV5IGFyZSBjb25zdGFudGx5IGRpc2NvdmVyaW5nIG5ldyB0cmVuZHMgdGhhdCBxdWlja2x5IHNwcmVhZCBhY3Jvc3MgdGhlaXIgZGlnaXRhbCBjb21tdW5pdGllcy4gRm9yIGV4YW1wbGUsIHRoZXkgc2hhcmUgbWVtZXMgYW5kIHNvbWV0aW1lcyBzZW5kIGVtb2ppcyBpbnN0ZWFkIG9mIHdvcmRzIGJlY2F1c2UgdGhleSBsaWtlIHNob3dpbmcgZW1vdGlvbnMgaW4gYSBjcmVhdGl2ZSwgZnVuIHdheS4gVGVhY2hlcnMgYW5kIHBhcmVudHMgb2Z0ZW4gd29uZGVyIGhvdyB0aGlzIGdlbmVyYXRpb24gd2lsbCBncm93IHVwIHdpdGggc28gbXVjaCB0ZWNobm9sb2d5IGFyb3VuZCB0aGVtLiBSaWdodCBub3csIG1hbnkgcGFyZW50cyBhcmUgdHJ5aW5nIHRvIGxpbWl0IHNjcmVlbiB0aW1lIHdoaWxlIGFsc28gZW5jb3VyYWdpbmcgdXNlZnVsIGRpZ2l0YWwgc2tpbGxzLiBHZW4gQWxwaGEgcmFyZWx5IHNwZW5kcyBhIGRheSB3aXRob3V0IHVzaW5nIHRlY2hub2xvZ3ksIGJ1dCB0aGV5IGFyZSBhbHNvIGxlYXJuaW5nIHRvIGJhbGFuY2Ugb25saW5lIGFjdGl2aXRpZXMgd2l0aCByZWFsLWxpZmUgY29ubmVjdGlvbnMuIFRoaXMgZ2VuZXJhdGlvbiByZXByZXNlbnRzIGEgcG93ZXJmdWwgdHJlbmQgdGhhdCBpcyBzaGFwaW5nIHRoZSBmdXR1cmUuIEdlbiBBbHBoYSBhbHdheXMgbG9va3MgZm9yIG5ldyB3YXlzIHRvIGV4cHJlc3MgdGhlbXNlbHZlcyBhbmQgbGlrZXMgdXNpbmcgZGlnaXRhbCB0b29scyB0byBjcmVhdGUgdGhlaXIgaWRlbnRpdHkgaW4gdGhlIG1vZGVybiB3b3JsZC4iLCJxIjpbWyJHZW4gQWxwaGEgd2VyZSBib3JuIGZyb20gYXJvdW5kIiwiMjAxMCB0byB0aGUgbWlkLTIwMjBzIiwiMTk5MCB0byAyMDAwIiwiMjAwMCB0byAyMDA1IiwiMTk4MCB0byAxOTkwIl0sWyJXaHkgYXJlIEdlbiBBbHBoYSBjYWxsZWQgZGlnaXRhbCBuYXRpdmVzPyIsIlRoZXkgbGVhcm4gdG8gdXNlIHRlY2hub2xvZ3kgYmVmb3JlIHRoZXkgY2FuIHJlYWQiLCJUaGV5IHJlYWQgYm9va3MgYmVmb3JlIHVzaW5nIHBob25lcyIsIlRoZXkgbmV2ZXIgdXNlIHRoZSBpbnRlcm5ldCIsIlRoZXkgb25seSB1c2UgdGVjaG5vbG9neSBhdCBzY2hvb2wiXSxbIldoYXQgZG8gR2VuIEFscGhhIGxpa2UgY3JlYXRpbmc/IiwiU2hvcnQgdmlkZW9zIHRvIHNob3cgdGhlaXIgaG9iYmllcyBvciBvcGluaW9ucyIsIkxvbmcgc2Nob29sIHByb2plY3RzIiwiUGFwZXIgcG9zdGVycyIsIlJhZGlvIHByb2dyYW1tZXMiXSxbIkhvdyBkbyB0aGV5IHNvbWV0aW1lcyBzaG93IGVtb3Rpb25zIG9ubGluZT8iLCJUaGV5IHNlbmQgZW1vamlzIGluc3RlYWQgb2Ygd29yZHMiLCJUaGV5IHNlbmQgbGV0dGVycyIsIlRoZXkgbWFrZSBwaG9uZSBjYWxscyIsIlRoZXkgZHJhdyBwaWN0dXJlcyBvbiBwYXBlciJdLFsiV2hhdCBhcmUgbWFueSBwYXJlbnRzIHRyeWluZyB0byBkbyByaWdodCBub3c/IiwiTGltaXQgc2NyZWVuIHRpbWUgYW5kIGVuY291cmFnZSB1c2VmdWwgZGlnaXRhbCBza2lsbHMiLCJTdG9wIHRoZWlyIGNoaWxkcmVuIHVzaW5nIGJvb2tzIiwiQnV5IG1vcmUgc2NyZWVucyIsIlN0b3AgYWxsIGhvbWV3b3JrIl0sWyJBY2NvcmRpbmcgdG8gdGhlIHRleHQsIHdoYXQgZG9lcyBHZW4gQWxwaGEgcmFyZWx5IGRvPyIsIlNwZW5kIGEgZGF5IHdpdGhvdXQgdXNpbmcgdGVjaG5vbG9neSIsIlVzZSBzb2NpYWwgbWVkaWEiLCJXYXRjaCB2aWRlb3MiLCJFeHByZXNzIHRoZW1zZWx2ZXMiXV19LHsidW5pdCI6MiwidHlwZSI6InJlYWRpbmciLCJ0aXRsZSI6IkdlbiBBbHBoYSBvbmxpbmUiLCJwYXNzYWdlIjoiR2VuIEFscGhhIHNwZW5kcyBhIGxvdCBvZiB0aW1lIG9ubGluZS4gVGhleSBsaWtlIHdhdGNoaW5nIHZpZGVvcywgY3JlYXRpbmcgY29udGVudCwgYW5kIGNoYXR0aW5nIHdpdGggZnJpZW5kcy4gVGhleSBhbHNvIHVzZSBlbW9qaXMgYW5kIG1lbWVzIHRvIHNob3cgaG93IHRoZXkgZmVlbC4gTWFueSBwYXJlbnRzIHRyeSB0byBsaW1pdCBzY3JlZW4gdGltZSBidXQgYWxzbyB3YW50IGtpZHMgdG8gbGVhcm4gaW1wb3J0YW50IGRpZ2l0YWwgc2tpbGxzLiIsInEiOltbIldoYXQgZG8gR2VuIEFscGhhIGxpa2UgZG9pbmcgb25saW5lPyIsIldhdGNoaW5nIHZpZGVvcywgY3JlYXRpbmcgY29udGVudCBhbmQgY2hhdHRpbmcgd2l0aCBmcmllbmRzIiwiU2xlZXBpbmcgYW5kIHJlYWRpbmcgcGFwZXIgYm9va3MiLCJQbGF5aW5nIG91dHNpZGUgYWxsIGRheSIsIldyaXRpbmcgbGV0dGVycyB0byBmcmllbmRzIl0sWyJIb3cgZG8gdGhleSBzaG93IGhvdyB0aGV5IGZlZWw/IiwiQnkgdXNpbmcgZW1vamlzIGFuZCBtZW1lcyIsIkJ5IHNlbmRpbmcgZW1haWxzIiwiQnkgbWFraW5nIHBob25lIGNhbGxzIiwiQnkgd3JpdGluZyBkaWFyaWVzIl0sWyJXaGF0IGRvIG1hbnkgcGFyZW50cyB0cnkgdG8gZG8/IiwiTGltaXQgc2NyZWVuIHRpbWUiLCJTdG9wIGNoaWxkcmVuIGxlYXJuaW5nIGRpZ2l0YWwgc2tpbGxzIiwiQmFuIGFsbCB0ZWNobm9sb2d5IiwiQnV5IG5ldyBkZXZpY2VzIl0sWyJXaGF0IGRvIHBhcmVudHMgYWxzbyB3YW50IGZvciB0aGVpciBjaGlsZHJlbj8iLCJUbyBsZWFybiBpbXBvcnRhbnQgZGlnaXRhbCBza2lsbHMiLCJUbyBzdG9wIHVzaW5nIGNvbXB1dGVycyIsIlRvIGZvcmdldCB0ZWNobm9sb2d5IiwiVG8gc3R1ZHkgb25seSBib29rcyJdLFsiV2hhdCBkb2VzIHRoZSB3b3JkIHNjcmVlbiB0aW1lIG1lYW4/IiwiVGhlIGFtb3VudCBvZiB0aW1lIHNwZW50IHVzaW5nIGEgZGV2aWNlIiwiVGhlIGJyaWdodG5lc3Mgb2YgdGhlIHNjcmVlbiIsIlRoZSBwcmljZSBvZiBhIGRldmljZSIsIlRoZSBudW1iZXIgb2YgYXBwcyBvbiBhIHBob25lIl0sWyJBIGRpZ2l0YWwgbmF0aXZlIGlzIHNvbWVvbmUgd2hvIiwiZ3Jvd3MgdXAgdXNpbmcgdGVjaG5vbG9neSIsIm5ldmVyIHVzZXMgYSBjb21wdXRlciIsIm9ubHkgcmVhZHMgcHJpbnRlZCBib29rcyIsImF2b2lkcyB0aGUgaW50ZXJuZXQiXV19'
+        run: |
+          cat > /tmp/rep.py <<'PY'
+import base64, os, re
+p='exams/2prep-u1u2-practice/index.html'
+s=open(p,encoding='utf-8').read()
+new=base64.b64decode(os.environ['B']).decode('utf-8')
+idxs=[m.start() for m in re.finditer(r'\{"unit":\d+,"type":"reading"', s)]
+def block_end(start):
+    depth=0; i=start
+    while i<len(s):
+        c=s[i]
+        if c=='{': depth+=1
+        elif c=='}':
+            depth-=1
+            if depth==0: return i+1
+        elif c=='"':
+            i+=1
+            while i<len(s) and s[i]!='"':
+                if s[i]=='\\': i+=1
+                i+=1
+        i+=1
+    return -1
+spans=[(i,block_end(i)) for i in idxs]
+assert len(spans)==4, spans
+s2=s[:spans[0][0]]+new+s[spans[-1][1]:]
+open(p,'w',encoding='utf-8').write(s2)
+print('replaced', len(spans), 'blocks; new len', len(s2))
+
+          PY
+          python3 /tmp/rep.py
+          git config user.name gt-bot
+          git config user.email gt-bot@users.noreply.github.com
+          git add -A
+          git commit -m "practice: book passages for units 1-2" || true
+          git push
