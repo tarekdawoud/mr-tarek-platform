@@ -83,7 +83,7 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
 
 <script>
 (function(){
-  var API='https://script.google.com/macros/s/AKfycbyiO0g_dWbomc6hB7Wu6f9pyTH00tr4RICKj39R8hm63scNzqTiEgLyQR97NVaGuQNpqA/exec';
+  var API='https://script.google.com/macros/s/AKfycbygPKPMR9TFD0CnDU3U1oF1IHBzbYONdTj8wv0yD5ZVRTTrdSjoIeT-oFe4KjJYOxsZTA/exec';
   var DATA=null, GROUPS=[], HEADERS=[];
   var $=function(id){return document.getElementById(id)};
 
@@ -92,15 +92,15 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
       {id:'students', n:'تقرير بيانات كل الطلاب', ic:'👥'},
       {id:'top', n:'تقرير أوائل الطلاب خلال فترة', ic:'🏆', off:'قيد التفعيل'},
       {id:'gradesStudent', n:'تقرير درجات طالب خلال فترة', ic:'⭐', off:'قيد التفعيل'},
-      {id:'attStudent', n:'تقرير حضور طالب خلال فترة', ic:'✅'},
+      {id:'attStudent', off:'قيد التفعيل',  n:'تقرير حضور طالب خلال فترة', ic:'✅'},
       {id:'moneyStudent', n:'تقرير مصاريف طالب خلال فترة', ic:'💳', off:'قيد التفعيل'},
       {id:'notesPay', n:'تقرير دفع المذكرات', ic:'📒', off:'قيد التفعيل'},
-      {id:'fullStudent', n:'تقرير شامل لطالب (PDF)', ic:'📄'},
-      {id:'waStudent', n:'إرسال التقرير الشامل للطالب على واتساب', ic:'💬'}
+      {id:'fullStudent', off:'قيد التفعيل',  n:'تقرير شامل لطالب (PDF)', ic:'📄'},
+      {id:'waStudent', off:'قيد التفعيل',  n:'إرسال التقرير الشامل للطالب على واتساب', ic:'💬'}
     ]},
     {t:'تقارير الحصص', items:[
       {id:'gradesSessions', n:'تقرير درجات حصص خلال فترة', ic:'📈', off:'قيد التفعيل'},
-      {id:'attSessions', n:'تقرير حضور حصص خلال فترة', ic:'🗓️'},
+      {id:'attSessions', off:'قيد التفعيل',  n:'تقرير حضور حصص خلال فترة', ic:'🗓️'},
       {id:'moneySessions', n:'تقرير مصاريف حصص خلال فترة', ic:'💰', off:'قيد التفعيل'},
       {id:'salaries', n:'تقرير رواتب مشرف خلال فترة', ic:'🪪', off:'قيد التفعيل'}
     ]},
@@ -133,22 +133,35 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
     });
   }
 
-  function load(){
-    var k=($('key').value||'').trim();
-    if(!k){$('state').textContent='اكتب مفتاح اللوحة الأول.';return}
-    try{localStorage.setItem('mtp_admin_key',k)}catch(e){}
-    $('state').textContent='بيجيب البيانات…'; $('loadBtn').disabled=true;
-    jsonp(API+'?api=all&key='+encodeURIComponent(k)).then(function(d){
-      $('loadBtn').disabled=false;
-      if(!d||!d.ok){$('state').textContent='المفتاح مش مقبول أو مفيش رد.';return}
-      DATA=d; HEADERS=d.headers||[]; GROUPS=d.groups||[];
-      $('state').textContent='البيانات محمّلة: '+ar(GROUPS.length)+' مجموعة، '+ar(countStudents())+' طالب — آخر تحديث '+ (d.updated?new Date(d.updated).toLocaleString('ar-EG'):'—');
-      $('key').value='';
-      buildSections();
-    }).catch(function(e){ $('loadBtn').disabled=false; $('state').textContent = e==='timeout'?'مفيش رد من السيرفر — جرّب تاني.':'مش عارف أجيب البيانات — اتأكد إنك داخل بحساب جوجل.' });
+  function api2(params){
+    var q = Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&');
+    return fetch(API+'?api=2&'+q, {credentials:'omit'}).then(function(r){return r.json()});
   }
 
-  function countStudents(){var n=0;GROUPS.forEach(function(g){n+=(g.students||[]).length});return n}
+  function load(){
+    var k=($('key').value||'').trim();
+    if(!k){$('state').textContent='اكتب كود الأدمن أو كود المساعد.';return}
+    $('state').textContent='بيدخل…'; $('loadBtn').disabled=true;
+    api2({act:'login', code:k}).then(function(l){
+      if(!l || !l.token){ $('loadBtn').disabled=false; $('state').textContent=(l&&l.error)?l.error:'الكود مش مقبول.'; return }
+      var tok=l.token;
+      $('state').textContent='بيجيب البيانات…';
+      return Promise.all([api2({act:'students',token:tok}), api2({act:'meta',token:tok})]).then(function(res){
+        var st=res[0]||{}, meta=res[1]||{};
+        if(!st || st.error){ $('loadBtn').disabled=false; $('state').textContent=st.error||'مش قادر أجيب الطلاب.'; return }
+        DATA={students:st.list||[], groupsMap:st.groups||{}, meta:meta, month:st.month, today:st.today};
+        GROUPS=[];
+        HEADERS=(meta.grades&&meta.grades[0]&&meta.grades[0].sessions)||[];
+        try{ localStorage.setItem('mtp_admin_key',k) }catch(e){}
+        $('key').value='';
+        $('loadBtn').disabled=false;
+        $('state').textContent='أهلاً '+((l.name)||'')+' — '+ar((st.list||[]).length)+' طالب، '+ar(Object.keys(st.groups||{}).length)+' صف.';
+        buildSections();
+      });
+    }).catch(function(){ $('loadBtn').disabled=false; $('state').textContent='مشكلة في النت — جرّب تاني.' });
+  }
+
+  function countStudents(){ return (DATA&&DATA.students)?DATA.students.length:0 }
 
   function buildSections(){
     var h='';
@@ -165,8 +178,16 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
     });
   }
 
-  function gradeOptions(){var s={};GROUPS.forEach(function(g){s[g.grade]=1});return Object.keys(s).sort()}
-  function groupsOf(grade){return GROUPS.filter(function(g){return !grade||g.grade===grade})}
+  function gradeOptions(){ return DATA? Object.keys(DATA.groupsMap||{}).sort():[] }
+  function groupsOf(grade){
+    if(!DATA) return [];
+    var out=[];
+    Object.keys(DATA.groupsMap||{}).forEach(function(g){
+      if(grade && g!==grade) return;
+      (DATA.groupsMap[g]||[]).forEach(function(n){ out.push({grade:g, group:n}) });
+    });
+    return out;
+  }
 
   function openReport(id){
     var meta=null; SECTIONS.forEach(function(s){s.items.forEach(function(i){if(i.id===id)meta=i})});
@@ -233,59 +254,25 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
 
   function render(id){
     var out='';
+    var gradeSel=($('fGrade')||{}).value||'';
+    var list=(DATA?DATA.students:[]).filter(function(s){return !gradeSel || s.grade===gradeSel});
     if(id==='students'){
-      var list=[]; groupsOf(($('fGrade')||{}).value||'').forEach(function(g){(g.students||[]).forEach(function(s){list.push({n:s.name,g:g.grade,gr:g.group})})});
-      out='<div class="kpis"><div class="kpi"><b>'+ar(list.length)+'</b><span>طالب</span></div><div class="kpi"><b>'+ar(groupsOf(($('fGrade')||{}).value||'').length)+'</b><span>مجموعة</span></div></div>';
-      out+='<table class="rep"><thead><tr><th>#</th><th>اسم الطالب</th><th>الصف</th><th>المجموعة</th></tr></thead><tbody>';
-      list.forEach(function(s,i){out+='<tr><td>'+ar(i+1)+'</td><td style="text-align:right">'+esc(s.n)+'</td><td>'+esc(s.g)+'</td><td>'+esc(s.gr)+'</td></tr>'});
+      out='<div class="kpis"><div class="kpi"><b>'+ar(list.length)+'</b><span>طالب</span></div>'
+        +'<div class="kpi"><b>'+ar(Object.keys(DATA.groupsMap||{}).length)+'</b><span>صف</span></div></div>';
+      out+='<table class="rep"><thead><tr><th>#</th><th>اسم الطالب</th><th>الصف</th><th>المجموعة</th><th>الهاتف</th><th>الكود</th></tr></thead><tbody>';
+      list.forEach(function(s,i){out+='<tr><td>'+ar(i+1)+'</td><td style="text-align:right">'+esc(s.name)+'</td><td>'+esc(s.grade)+'</td><td>'+esc(s.group)+'</td><td>'+esc(s.phone||'—')+'</td><td>'+esc(s.code||'—')+'</td></tr>'});
       out+='</tbody></table>';
     }
     if(id==='groupsRep'){
-      var gs2=groupsOf(($('fGrade')||{}).value||'');
+      var gs=groupsOf(gradeSel);
       out='<table class="rep"><thead><tr><th>#</th><th>المجموعة</th><th>الصف</th><th>عدد الطلاب</th></tr></thead><tbody>';
-      gs2.forEach(function(g,i){out+='<tr><td>'+ar(i+1)+'</td><td style="text-align:right">'+esc(g.group)+'</td><td>'+esc(g.grade)+'</td><td>'+ar((g.students||[]).length)+'</td></tr>'});
+      gs.forEach(function(g,i){
+        var n=(DATA.students||[]).filter(function(s){return s.grade===g.grade&&s.group===g.group}).length;
+        out+='<tr><td>'+ar(i+1)+'</td><td style="text-align:right">'+esc(g.group)+'</td><td>'+esc(g.grade)+'</td><td>'+ar(n)+'</td></tr>';
+      });
       out+='</tbody></table>';
     }
-    if(id==='attStudent'||id==='fullStudent'){
-      var g=currentGroup(); if(!g){out='<p class="hint">اختار مجموعة.</p>'}
-      else{
-        var si=+($('fStudent')||{}).value||0; var st=(g.students||[])[si];
-        if(!st){out='<p class="hint">مفيش طالب في المجموعة دي.</p>'}
-        else{
-          var r=selectedRange(), p=0,a=0,empty=0;
-          var cells='';
-          for(var i=r[0];i<=r[1];i++){var v=(st.vals||[])[i]||''; if(v==='p')p++; else if(v==='a')a++; else empty++;
-            cells+='<td>'+(v==='p'?'✓':(v==='a'?'✗':'—'))+'</td>';}
-          out='<div class="kpis"><div class="kpi"><b>'+esc(st.name)+'</b><span>'+esc(g.group)+'</span></div>'
-             +'<div class="kpi"><b>'+ar(p)+'</b><span>حاضر</span></div><div class="kpi"><b>'+ar(a)+'</b><span>غايب</span></div>'
-             +'<div class="kpi"><b>'+pct(p,p+a)+'</b><span>نسبة الحضور</span></div></div>';
-          out+='<table class="rep"><thead><tr>'+HEADERS.slice(r[0],r[1]+1).map(function(h){return '<th>'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody><tr>'+cells+'</tr></tbody></table>';
-          if(id==='fullStudent') out+='<p class="hint">الدرجات والمصاريف هتتضاف للتقرير الشامل أول ما مصدرها يتوصل.</p>';
-        }
-      }
-    }
-    if(id==='attSessions'){
-      var r2=selectedRange(); var rows=[];
-      for(var i=r2[0];i<=r2[1];i++){
-        var p2=0,a2=0,t2=0;
-        groupsOf(($('fGrade')||{}).value||'').forEach(function(g){(g.students||[]).forEach(function(s){t2++;var v=(s.vals||[])[i]||''; if(v==='p')p2++; else if(v==='a')a2++})});
-        rows.push({h:HEADERS[i],p:p2,a:a2,t:t2});
-      }
-      out='<table class="rep"><thead><tr><th>الحصة</th><th>حاضر</th><th>غايب</th><th>الإجمالي</th><th>نسبة الحضور</th></tr></thead><tbody>';
-      rows.forEach(function(x){out+='<tr><td>'+esc(x.h)+'</td><td>'+ar(x.p)+'</td><td>'+ar(x.a)+'</td><td>'+ar(x.t)+'</td><td>'+pct(x.p,x.p+x.a)+'</td></tr>'});
-      out+='</tbody></table><p class="hint">المصدر الحالي بيرجّع أرقام الحصص من غير تواريخ — الفلتر بالحصة بدل التاريخ.</p>';
-    }
-    if(id==='waStudent'){
-      var g3=currentGroup(); var si3=+($('fStudent')||{}).value||0; var st3=g3?(g3.students||[])[si3]:null;
-      if(!st3){out='<p class="hint">اختار الطالب الأول.</p>'}
-      else{
-        var r3=selectedRange(), p3=0,a3=0;
-        for(var j=r3[0];j<=r3[1];j++){var v3=(st3.vals||[])[j]||''; if(v3==='p')p3++; else if(v3==='a')a3++}
-        var msg='تقرير '+st3.name+' — '+g3.group+'\nحضور: '+p3+' حاضر، '+a3+' غايب ('+pct(p3,p3+a3)+')\nالتقرير الكامل: https://mrtarekdawoud.com/parents/';
-        out='<p class="hint">ده بيفتح واتساب برسالة جاهزة فيها ملخص الطالب ولينك صفحة ولي الأمر — مفيش إرسال تلقائي.</p>'
-          +'<a class="btn alt" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">افتح واتساب بالرسالة</a>';
-      }
-    }
+    if(!out) out='<p class="hint">التقرير ده قيد التفعيل.</p>';
     $('rep').innerHTML=out;
     $('printBody').innerHTML=out;
     $('phTitle').textContent=($('view').querySelector('b')||{}).textContent||'تقرير';
@@ -304,5 +291,5 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
 })();
 </script>
 <script src="/ui.js?v=6" defer></script>
-<script src="/whoami.js?v=5" defer></script>
+<script src="/whoami.js?v=6" defer></script>
 </body></html>
