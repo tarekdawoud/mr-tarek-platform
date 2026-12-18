@@ -22,7 +22,7 @@
      الطلب: POST JSON { q, grade, gradeKey, code }
      الرد:  { answer: 'نص الإجابة', sources: [ { t: 'اسم الملف', u: 'لينك' } ] }
      ============================================================ */
-  var BOT = window.MT_ASK_BOT || null;
+  var BOT = window.MT_ASK_BOT || { url: 'https://mr-tarek-lesson.mrtarekdawoud.workers.dev/ask' };
   var QUOTA_KEY = 'mtg_quota_' + (G.key || G.name || 'g');
 
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -35,14 +35,6 @@
       return Math.max(0, DAILY_LIMIT - (o.n || 0));
     } catch (e) { return DAILY_LIMIT; }
   }
-  function useQuota() {
-    try {
-      var o = { d: today(), n: 0 }, raw = localStorage.getItem(QUOTA_KEY);
-      if (raw) { var p = JSON.parse(raw); if (p && p.d === today()) o = p; }
-      o.n = (o.n || 0) + 1;
-      localStorage.setItem(QUOTA_KEY, JSON.stringify(o));
-    } catch (e) {}
-  }
   function studentCode() {
     try { return (localStorage.getItem('studentCode') || '').replace(/\s/g, ''); } catch (e) { return ''; }
   }
@@ -50,23 +42,26 @@
   function askBot(q) {
     return new Promise(function (resolve) {
       if (!BOT || !BOT.url) { resolve({ skip: true }); return; }
-      if (quotaLeft() <= 0) { resolve({ quota: true }); return; }
+      var code = studentCode();
+      if (!code) { resolve({ nocode: true }); return; }   /* مش داخل بكوده: بحث محلي بس */
       var done = false, ctl = null;
       function fin(v) { if (done) return; done = true; resolve(v); }
-      var t = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) {} fin({ skip: true }); }, 25000);
+      var t = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) {} fin({ skip: true }); }, 30000);
       try { ctl = new AbortController(); } catch (e) { ctl = null; }
       fetch(BOT.url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ q: q, grade: G.name || '', gradeKey: G.key || '', code: studentCode() }),
+        body: JSON.stringify({ code: code, q: q, grade: G.key || '' }),
         signal: ctl ? ctl.signal : undefined
-      }).then(function (r) { return r.json(); })
-        .then(function (d) {
-          clearTimeout(t);
-          if (d && (d.answer || (d.sources && d.sources.length))) { useQuota(); fin(d); }
-          else fin({ skip: true });
-        })
-        .catch(function () { clearTimeout(t); fin({ skip: true }); });
+      }).then(function (r) {
+        if (r.status === 429) { clearTimeout(t); fin({ quota: true }); return null; }
+        if (!r.ok) { clearTimeout(t); fin({ skip: true }); return null; }   /* 401/403/400/503/500 → محلي */
+        return r.json();
+      }).then(function (d) {
+        if (d === null || done) return;
+        clearTimeout(t);
+        if (d && d.answer) fin(d); else fin({ skip: true });
+      }).catch(function () { clearTimeout(t); fin({ skip: true }); });
     });
   }
 
@@ -241,15 +236,17 @@
       if (res && res.answer) {
         var h = '<div>' + esc(res.answer) + '</div>';
         if (res.sources && res.sources.length) {
-          h += '<div class="mtgSrc">المصادر:</div>';
-          res.sources.slice(0, 4).forEach(function (s) {
-            if (s && s.u) h += '<a class="mtgCard" href="' + esc(s.u) + '"><b>' + esc(s.t || s.u) + '</b><i>افتح ←</i></a>';
-            else if (s && s.t) h += '<div class="mtgSrc">• ' + esc(s.t) + '</div>';
+          h += '<div class="mtgSrc">من مذكرات المستر:</div>';
+          res.sources.slice(0, 5).forEach(function (s) {
+            var name = (s && (s.file || s.t)) || '';
+            var pg = (s && (s.page || s.p)) || '';
+            h += '<div class="mtgSrc">• ' + esc(name) + (pg ? ' — صفحة ' + esc(pg) : '') + '</div>';
           });
         }
         add(h, 'mtgBot');
-        var left = quotaLeft();
-        if (left <= 5) add('فاضل لك ' + left + ' سؤال النهاردة.', 'mtgSys');
+        if (typeof res.left === 'number') {
+          add('فاضل لك ' + res.left + ' سؤال النهاردة.', 'mtgSys');
+        }
         busy = false; goBtn.disabled = false;
         return;
       }
