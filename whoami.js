@@ -29,7 +29,7 @@
   function render() {
     var d = data();
     if (!d) return;
-    var header = document.querySelector('header') || document.querySelector('.hero');
+    var header = document.querySelector('header') || document.querySelector('.hero') || document.querySelector('.topbar');
     if (!header) return;
     if (document.getElementById('mtWho')) return;
 

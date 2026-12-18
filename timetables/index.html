@@ -561,7 +561,8 @@ const TT={EN:{
       +'<button class="x" onclick="window.close()">✕</button></div>'
       +'<img src="'+url+'" alt="">'
       +'<scr'+'ipt>window.addEventListener("load",function(){setTimeout(function(){try{window.print();}catch(e){}},450);});</scr'+'ipt>'
-      +'<script src="/ui.js?v=6" defer></scr'+'ipt>\n</body></html>';
+      +'<script src="/ui.js?v=6" defer></scr'+'ipt>\n<script src="/whoami.js?v=5" defer></script>
+</body></html>';
     var w=window.open('','_blank');
     if(!w){ toast(TT.t('المتصفح منع نافذة الطباعة — اسمح بالنوافذ المنبثقة وحاول تاني'),7000); return; }
     try{ w.document.open(); w.document.write(html); w.document.close(); }
