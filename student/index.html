@@ -230,6 +230,7 @@ function go(){
     if(d.error){ setErr(d.error, d.error); return }
     el.textContent='';
     try{ localStorage.setItem('studentCode', c) }catch(e){}
+    try{ localStorage.setItem('mtp_student', JSON.stringify({n:(d&&d.name)||'', g:(d&&d.grade)||'', gk:(d&&d.gk)||'', grp:(d&&d.group)||''})) }catch(e){}
     route(d);
   });
 }
@@ -286,6 +287,7 @@ function chooseHasti(e){ if(e) e.preventDefault(); prefSet('hasti'); document.ge
 })();
 function logout(){
   try{ localStorage.removeItem('studentCode') }catch(e){}
+  try{ localStorage.removeItem('mtp_student') }catch(e){}
   try{ document.getElementById('code').value='' }catch(e){}
   try{ history.replaceState(null,'',location.pathname) }catch(e){}
   location.reload();

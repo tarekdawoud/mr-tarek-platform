@@ -1,0 +1,67 @@
+/* whoami.js — سطر ترحيب باسم الطالب تحت الهيدر في صفحات الصفوف
+   - الاسم والصف بيتخزنوا وقت الدخول بالكود في /student/ (localStorage: mtp_student).
+   - لو مفيش بيانات دخول، مفيش أي حاجة بتظهر خالص.
+   - عربي/إنجليزي حسب لغة الصفحة (mtp_lang). */
+(function () {
+  if (window.__mtWhoami) return;
+  window.__mtWhoami = 1;
+
+  var EN = {
+    'G5': 'Primary', 'G7': '1st Preparatory', 'G8': '2nd Preparatory', 'G9': '3rd Preparatory',
+    'G10': '1st Secondary', 'G11': '2nd Secondary (General)', 'G11A': '2nd Secondary Azhar',
+    'G12': '3rd Secondary (General)', 'G12A': '3rd Secondary Azhar', 'BACC': '2nd Secondary Baccalaureate'
+  };
+
+  function data() {
+    try {
+      var raw = localStorage.getItem('mtp_student');
+      if (!raw) return null;
+      var d = JSON.parse(raw);
+      if (!d || !d.n) return null;
+      return d;
+    } catch (e) { return null; }
+  }
+
+  function lang() {
+    try { return localStorage.getItem('mtp_lang') === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; }
+  }
+
+  function render() {
+    var d = data();
+    if (!d) return;
+    var header = document.querySelector('header') || document.querySelector('.hero');
+    if (!header) return;
+    if (document.getElementById('mtWho')) return;
+
+    var en = lang() === 'en';
+    var grade = en ? (EN[d.gk] || d.g || '') : (d.g || '');
+    var line = document.createElement('div');
+    line.id = 'mtWho';
+    line.setAttribute('dir', en ? 'ltr' : 'rtl');
+    line.style.cssText = [
+      'background:#e8eff9', 'color:#1d4e89', 'text-align:center',
+      'font:700 15px Tahoma,Arial,sans-serif', 'padding:9px 14px',
+      'border-bottom:1px solid #cfdcf0', 'line-height:1.5'
+    ].join(';');
+    var nameSpan = document.createElement('span');
+    nameSpan.textContent = (en ? 'Welcome, ' : 'أهلاً، ') + d.n + (grade ? ' — ' + grade : '');
+    nameSpan.style.cssText = 'display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle';
+    line.appendChild(nameSpan);
+    header.insertAdjacentElement('afterend', line);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+  else render();
+
+  /* لو الطالب غيّر اللغة، السطر بيتحدّث */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t) return;
+    var txt = (t.textContent || '').trim();
+    if (/^(English|عربي|العربية)$/.test(txt)) setTimeout(function () {
+      var old = document.getElementById('mtWho');
+      if (old) old.parentNode.removeChild(old);
+      render();
+    }, 260);
+  }, true);
+})();
