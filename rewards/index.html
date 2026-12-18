@@ -51,7 +51,7 @@ html[data-theme="dark"] td{border-color:#25324a}
   var $=function(i){return document.getElementById(i)};
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  var code=null,st=null,balance=0,prizes=[],reqs=[],busy=false,note='';
+  var code=null,st=null,balance=0,examPts=0,prizes=[],reqs=[],busy=false,note='';
   try{ code=localStorage.getItem('studentCode'); var raw=localStorage.getItem('mtp_student'); st=raw?JSON.parse(raw):null }catch(e){}
   if(!code||!st||!st.n){
     $('app').innerHTML='<div class="msg">محتاج تدخل بكود الطالب الأول عشان تشوف ماساتك وجوايزك.<br><a href="/student/">دخول بالكود</a></div>';
@@ -72,7 +72,7 @@ html[data-theme="dark"] td{border-color:#25324a}
   function draw(){
     var h='';
     if(note) h+='<div class="'+(note.ok?'ok':'err')+'">'+esc(note.t)+'</div>';
-    h+='<div class="card gems"><b>'+ar(balance)+'</b><span>ماسة</span></div>';
+    h+='<div class="card gems"><b>'+ar(balance)+'</b><span>ماسة</span>'+(examPts?'<div style="font-size:12px;color:#8a6320;margin-top:6px">منها '+ar(examPts)+' من الامتحانات</div>':'')+'</div>';
     h+='<div class="card"><h2>الجوايز المتاحة</h2><div class="grid">';
     if(!prizes.length) h+='<p class="sub">مفيش جوايز متاحة دلوقتي.</p>';
     prizes.forEach(function(p){
@@ -98,7 +98,7 @@ html[data-theme="dark"] td{border-color:#25324a}
   function load(){
     return jsonp(API+'?api=7&act=log&code='+encodeURIComponent(code)).then(function(d){
       if(!d||d.error){ note={ok:0,t:(d&&d.error)||'مش قادر أجيب البيانات'}; draw(); return }
-      balance=Number(d.balance||0); prizes=d.prizes||[]; reqs=d.requests||[]; draw();
+      balance=Number(d.balance||0); examPts=Number(d.examPts||0); prizes=d.prizes||[]; reqs=d.requests||[]; draw();
     }).catch(function(){ note={ok:0,t:'النت واقع — جرّب تاني'}; draw() });
   }
   function redeem(k){
