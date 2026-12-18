@@ -38,22 +38,26 @@
     var line = document.createElement('div');
     line.id = 'mtWho';
     line.setAttribute('dir', en ? 'ltr' : 'rtl');
-    line.style.cssText = [
-      'background:#e8eff9', 'color:#1d4e89', 'text-align:center',
-      'font:700 15px Tahoma,Arial,sans-serif', 'padding:9px 14px',
-      'border-bottom:1px solid #cfdcf0', 'line-height:1.6', 'word-break:break-word'
-    ].join(';');
+    if (!document.getElementById('mtWhoCss')) {
+      var st = document.createElement('style');
+      st.id = 'mtWhoCss';
+      st.textContent = ''
+        + '#mtWho{background:#e8eff9!important;color:#1d4e89!important;text-align:center;font:700 15px Tahoma,Arial,sans-serif;padding:9px 14px;border-bottom:1px solid #cfdcf0;line-height:1.6;word-break:break-word}'
+        + '#mtWho .mtn{color:#C62828!important;font-size:1.15rem;font-weight:900;line-height:1.45}'
+        + 'html[data-theme="dark"] #mtWho{background:#16233a!important;color:#c9d6e8!important;border-bottom-color:#25324a}'
+        + 'html[data-theme="dark"] #mtWho .mtn{color:#FF7A7A!important}';
+      document.head.appendChild(st);
+    }
     function bdi(t, style) {
       var e = document.createElement('bdi');
       e.textContent = t;
       if (style) e.style.cssText = style;
       return e;
     }
-    var dark = false;
-    try { dark = document.documentElement.getAttribute('data-theme') === 'dark'; } catch (e) {}
-    var nameStyle = 'color:' + (dark ? '#FF6B6B' : '#C62828') + ';font-size:1.15rem;font-weight:900;line-height:1.45';
     line.appendChild(document.createTextNode(en ? 'Welcome, ' : 'أهلاً، '));
-    line.appendChild(bdi(d.n, nameStyle));
+    var nameEl = bdi(d.n, null);
+    nameEl.className = 'mtn';
+    line.appendChild(nameEl);
     if (grade) {
       line.appendChild(document.createTextNode(' — '));
       line.appendChild(bdi(grade));
