@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Rewards | Mr. Tarek Dawoud">الجوايز | منصة مستر طارق داود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ui.css?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<style>
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;background:#f4f7fb;color:#1b2a41}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:22px;font-weight:900;color:#1d4e89;text-align:center;margin:12px 0 2px}
+.sub{text-align:center;color:#5b6b85;font-size:13.5px;margin:0 0 14px}
+.card{background:#fff;border:1px solid #e4ebf5;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+.card h2{font-size:16px;font-weight:900;color:#1d4e89;margin:0 0 10px}
+.gems{background:linear-gradient(135deg,#fff4e0,#ffe6c7);border-color:#f3d3a4;text-align:center}
+.gems b{display:block;font-size:34px;color:#b26b00;line-height:1.1}
+.gems span{font-size:13px;color:#8a6320}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.prize{border:1px solid #e4ebf5;border-radius:14px;padding:10px;text-align:center;background:#fff}
+.prize img{width:100%;height:90px;object-fit:cover;border-radius:10px;background:#eef3fa}
+.prize .ph{width:100%;height:90px;border-radius:10px;background:#eef3fa;display:flex;align-items:center;justify-content:center;font-size:30px}
+.prize h3{font-size:14px;margin:8px 0 2px;color:#1d4e89}
+.prize p{font-size:11.5px;color:#5b6b85;margin:0 0 6px;min-height:16px}
+.prize .c{font-size:13px;color:#b26b00;font-weight:900}
+.prize button{margin-top:8px;width:100%;border:0;border-radius:999px;padding:9px;background:#1d4e89;color:#fff;font-family:inherit;font-weight:900;font-size:13px}
+.prize button:disabled{background:#c8d3e3;color:#5b6b85}
+.prize .need{font-size:11px;color:#b3261e;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #e4ebf5;padding:8px;text-align:center}
+th{background:#eef3fa;color:#1d4e89;font-weight:900}
+.msg{background:#fff;border:1px solid #e4ebf5;border-radius:14px;padding:18px;text-align:center;color:#5b6b85}
+.msg a{display:inline-block;margin-top:10px;background:#1d4e89;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px}
+.ok{background:#e8f7ee;color:#1d7a3f;border:1px solid #b7e2c8;border-radius:12px;padding:10px;font-size:13px;margin-bottom:10px;text-align:center}
+.err{background:#fdeaea;color:#b3261e;border:1px solid #f3c3c3;border-radius:12px;padding:10px;font-size:13px;margin-bottom:10px;text-align:center}
+html[data-theme="dark"] body{background:#0f1726;color:#dbe4f0}
+html[data-theme="dark"] .card,html[data-theme="dark"] .msg,html[data-theme="dark"] .prize{background:#16233a;border-color:#25324a}
+html[data-theme="dark"] th{background:#1d2b44;color:#9fc0e8}
+html[data-theme="dark"] td{border-color:#25324a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>الجوايز</h1>
+  <p class="sub">حوّل ماساتك لجوايز من المنصة</p>
+  <div id="app"><div class="msg">بجيب بياناتك…</div></div>
+</div>
+<script>
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbygPKPMR9TFD0CnDU3U1oF1IHBzbYONdTj8wv0yD5ZVRTTrdSjoIeT-oFe4KjJYOxsZTA/exec';
+  var $=function(i){return document.getElementById(i)};
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var code=null,st=null,balance=0,prizes=[],reqs=[],busy=false,note='';
+  try{ code=localStorage.getItem('studentCode'); var raw=localStorage.getItem('mtp_student'); st=raw?JSON.parse(raw):null }catch(e){}
+  if(!code||!st||!st.n){
+    $('app').innerHTML='<div class="msg">محتاج تدخل بكود الطالب الأول عشان تشوف ماساتك وجوايزك.<br><a href="/student/">دخول بالكود</a></div>';
+    return;
+  }
+  function jsonp(url){
+    return new Promise(function(res,rej){
+      var n='cb'+Math.random().toString(36).slice(2),done=false;
+      var sc=document.createElement('script');
+      function fin(v,e){if(done)return;done=true;try{delete window[n]}catch(x){}if(sc.parentNode)sc.parentNode.removeChild(sc);e?rej(e):res(v)}
+      window[n]=function(d){fin(d)};sc.onerror=function(){fin(null,'net')};
+      sc.src=url+(url.indexOf('?')>-1?'&':'?')+'callback='+n;
+      document.body.appendChild(sc);
+      setTimeout(function(){fin(null,'timeout')},15000);
+    });
+  }
+  function rid(){ return 'r'+Date.now()+Math.random().toString(36).slice(2,7) }
+  function draw(){
+    var h='';
+    if(note) h+='<div class="'+(note.ok?'ok':'err')+'">'+esc(note.t)+'</div>';
+    h+='<div class="card gems"><b>'+ar(balance)+'</b><span>ماسة</span></div>';
+    h+='<div class="card"><h2>الجوايز المتاحة</h2><div class="grid">';
+    if(!prizes.length) h+='<p class="sub">مفيش جوايز متاحة دلوقتي.</p>';
+    prizes.forEach(function(p){
+      var can=balance>=p.c && !busy;
+      h+='<div class="prize">'+(p.img?'<img src="'+esc(p.img)+'" alt="">':'<div class="ph">🎁</div>')+
+         '<h3>'+esc(p.n)+'</h3><p>'+esc(p.d||'')+'</p><div class="c">'+ar(p.c)+' ماسة</div>'+
+         '<button data-k="'+esc(p.k)+'" '+(can?'':'disabled')+'>'+(balance>=p.c?'استبدال':'ناقصك '+ar(p.c-balance)+' ماسة')+'</button></div>';
+    });
+    h+='</div></div>';
+    h+='<div class="card"><h2>طلباتي</h2>';
+    if(!reqs.length) h+='<p class="sub">لسه مفيش طلبات.</p>';
+    else{
+      h+='<table><thead><tr><th>التاريخ</th><th>الجائزة</th><th>السعر</th><th>الحالة</th></tr></thead><tbody>';
+      reqs.forEach(function(r){ h+='<tr><td>'+esc(r.t)+'</td><td>'+esc(r.prize)+'</td><td>'+ar(r.cost)+'</td><td>'+esc(r.status)+'</td></tr>' });
+      h+='</tbody></table>';
+    }
+    h+='</div>';
+    $('app').innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('.prize button[data-k]'),function(b){
+      b.onclick=function(){ redeem(b.getAttribute('data-k')) };
+    });
+  }
+  function load(){
+    return jsonp(API+'?api=7&act=log&code='+encodeURIComponent(code)).then(function(d){
+      if(!d||d.error){ note={ok:0,t:(d&&d.error)||'مش قادر أجيب البيانات'}; draw(); return }
+      balance=Number(d.balance||0); prizes=d.prizes||[]; reqs=d.requests||[]; draw();
+    }).catch(function(){ note={ok:0,t:'النت واقع — جرّب تاني'}; draw() });
+  }
+  function redeem(k){
+    if(busy) return;
+    var p=null; prizes.forEach(function(x){ if(x.k===k) p=x });
+    if(!p) return;
+    if(balance<p.c){ note={ok:0,t:'ناقصك '+ar(p.c-balance)+' ماسة'}; draw(); return }
+    busy=true; note={ok:1,t:'بنفّذ الطلب…'}; draw();
+    var myRid=rid();
+    jsonp(API+'?api=7&act=req&code='+encodeURIComponent(code)+'&prize='+encodeURIComponent(k)+'&rid='+encodeURIComponent(myRid)).then(function(d){
+      busy=false;
+      if(!d||d.error){ note={ok:0,t:(d&&d.error)||'الطلب متمّش'}; load(); return }
+      note={ok:1,t:'تم استبدال «'+p.n+'» — رصيدك بقى '+ar(d.balance)+' ماسة، والطلب بانتظار التسليم.'};
+      load();
+    }).catch(function(){ busy=false; note={ok:0,t:'النت واقع — جرّب تاني'}; load() });
+  }
+  load();
+})();
+</script>
+</body></html>
