@@ -63,11 +63,26 @@ input[type=file]{width:100%;padding:8px 0;font-size:14px}
     <div class="small" style="margin-top:4px" data-en="Each student sees only their own data.">كل طالب بيشوف بياناته هو بس.</div>
     <a href="https://tarekdawoud.github.io/mr-tarek-parents/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px;padding:13px;font-size:17px;background:#1b4d7f;color:#fff;border-radius:10px;font-weight:bold" data-en="Parents Follow-up App">تطبيق متابعة أولياء الأمور</a>
   </div>
+  <div id="choose" class="card hide">
+    <h2 data-en="What do you want to open?">تحب تفتح إيه؟</h2>
+    <div class="nm" id="chName" style="margin:0 0 2px"></div>
+    <div class="mt" id="chMeta" style="margin:0 0 14px"></div>
+    <a id="chMat" href="#" style="display:block;text-decoration:none;text-align:center;background:#1d4e89;color:#fff;border-radius:12px;padding:16px;margin-bottom:10px;font-weight:bold">
+      <span style="display:block;font-size:19px" data-en="📚 My grade materials">📚 مواد صفي</span>
+      <span style="display:block;font-size:13px;opacity:.92;margin-top:5px;font-weight:normal" data-en="Exams, videos, stories and revisions for your grade">امتحانات وفيديوهات وقصص ومراجعات صفك</span>
+    </a>
+    <a id="chHs" href="#" style="display:block;text-decoration:none;text-align:center;background:#fff;color:#1d4e89;border:2px solid #1d4e89;border-radius:12px;padding:16px;font-weight:bold">
+      <span style="display:block;font-size:19px" data-en="🗓️ My attendance &amp; grades">🗓️ حصتي</span>
+      <span style="display:block;font-size:13px;opacity:.85;margin-top:5px;font-weight:normal" data-en="Your attendance, grades and homework">حضورك ودرجاتك وواجباتك</span>
+    </a>
+    <div class="small" style="margin-top:12px;text-align:center" data-en="We'll remember your choice — you can change it any time.">هنفتكر اختيارك، وتقدر تغيّره في أي وقت.</div>
+  </div>
   <div id="app" class="hide">
     <div class="who">
       <div class="nm" id="nm"></div>
       <div class="mt" id="mt"></div>
       <div class="chips" id="chips"></div>
+      <a href="#" id="sw" onclick="openChooser();return false" style="display:inline-block;margin-top:8px;font-size:13px;color:#1b4d7f" data-en="Change choice">تغيير الاختيار</a>
       <a href="https://tarekdawoud.github.io/mr-tarek-parents/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px;padding:13px;font-size:17px;background:#1b4d7f;color:#fff;border-radius:10px;font-weight:bold" data-en="Parents Follow-up App">تطبيق متابعة أولياء الأمور</a>
     </div>
     <div id="qlinks" class="card hide"><h2 data-en="🔗 Quick Links">🔗 روابط سريعة</h2><div id="qlinksBody"></div></div>
@@ -215,7 +230,7 @@ function go(){
     if(d.error){ setErr(d.error, d.error); return }
     el.textContent='';
     try{ localStorage.setItem('studentCode', c) }catch(e){}
-    show(d);
+    route(d);
   });
 }
 document.getElementById('code').addEventListener('keydown',function(e){ if(e.key==='Enter') go() });
@@ -226,6 +241,35 @@ if(qm){
   qc=qc.replace(/\s/g,'');
   if(qc){ document.getElementById('code').value=qc; go(); }
 }
+var GRADE_PAGES={G5:'/grades/primary/',G6:'/grades/primary/',G7:'/grades/1prep/',G8:'/grades/2prep/',G9:'/grades/3prep/',G10:'/grades/1sec/',G11:'/grades/2sec/',G11A:'/grades/2sec-azhar/',G12:'/grades/3sec/',G12A:'/grades/3sec-azhar/','بكالوريا':'/grades/bac2/',BACC:'/grades/bac2/'};
+function prefGet(){ try{ return localStorage.getItem('mtp_after')||'' }catch(e){ return '' } }
+function prefSet(v){ try{ localStorage.setItem('mtp_after', v) }catch(e){} }
+function gradePage(d){ var k=String((d&&d.gk)||'').trim(); return GRADE_PAGES[k]||'' }
+function route(d){
+  D=d;
+  var p=prefGet();
+  if(p==='hasti'){ show(d); return }
+  if(p==='materials'){ var u=gradePage(d); if(u){ location.href=u; return } }
+  openChooser(d);
+}
+function openChooser(d){
+  if(d) D=d;
+  if(!D) return;
+  document.getElementById('login').classList.add('hide');
+  document.getElementById('app').classList.add('hide');
+  var box=document.getElementById('choose'); if(box) box.classList.remove('hide');
+  document.getElementById('chName').textContent=D.name||'';
+  document.getElementById('chMeta').textContent=(D.grade||'')+(D.group?' \u2022 '+D.group:'');
+  var u=gradePage(D), mat=document.getElementById('chMat');
+  if(u){ mat.href=u; mat.classList.remove('hide') } else { mat.classList.add('hide') }
+  window.scrollTo(0,0);
+}
+function chooseMaterials(e){ if(e) e.preventDefault(); var u=gradePage(D); if(!u) return; prefSet('materials'); location.href=u; }
+function chooseHasti(e){ if(e) e.preventDefault(); prefSet('hasti'); document.getElementById('choose').classList.add('hide'); show(D); }
+(function(){ var m=document.getElementById('chMat'), h=document.getElementById('chHs');
+  if(m) m.addEventListener('click', chooseMaterials);
+  if(h) h.addEventListener('click', chooseHasti);
+})();
 function pick(p,btn){
   var ts=document.querySelectorAll('.tab');
   for(var i=0;i<ts.length;i++) ts[i].classList.remove('on');
