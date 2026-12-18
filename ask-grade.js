@@ -22,23 +22,56 @@
 
   var STOP = ('من في على عن الى الي مع ايه ايه هو هي ازاي ازاى فين فيه فيهو اريد عايز عاوزه محتاج ممكن هل ليه لية لاني عشان علشان بخصوص بشان لو ولا و او ثم كمان بس ده دي دا شكرا لو سمحت ممكن حضرتك').split(' ');
 
+  var SYN = {
+    'جدول': 'جداول', 'جداول': 'جدول',
+    'كتاب': 'كتب', 'كتب': 'كتاب',
+    'قصه': 'قصص', 'قصص': 'قصه',
+    'مراجعه': 'مراجع', 'مراجع': 'مراجعه',
+    'امتحان': 'امتحانات', 'امتحانات': 'امتحان',
+    'تحدي': 'تحدى', 'تحدى': 'تحدي',
+    'ملف': 'ملفات', 'ملفات': 'ملف',
+    'واجب': 'واجبات', 'واجبات': 'واجب',
+    'درس': 'دروس', 'دروس': 'درس'
+  };
+
+  function stem(w) {
+    var x = w.replace(/^ال/, '');
+    x = x.replace(/(ات|ين|ون|ها|هم|ه|ي|ا)$/, '');
+    return x.length >= 3 ? x : w;
+  }
+
   function terms(q) {
     var out = [], seen = {};
     norm(q).split(' ').forEach(function (w) {
       if (!w || w.length < 2) return;
       if (STOP.indexOf(w) !== -1) return;
-      if (seen[w]) return;
-      seen[w] = 1;
-      out.push(w);
+      var forms = [w];
+      var bare = w.replace(/^ال/, '');
+      if (bare !== w && bare.length >= 2) forms.push(bare);
+      var st = stem(w);
+      if (forms.indexOf(st) === -1) forms.push(st);
+      var sy = SYN[st] || SYN[w];
+      if (sy && forms.indexOf(sy) === -1) forms.push(sy);
+      var key = forms.join('|');
+      if (seen[key]) return;
+      seen[key] = 1;
+      out.push(forms);
     });
     return out;
   }
 
   function score(card, ts) {
     var hay = norm(card.t + ' ' + (card.d || '') + ' ' + (card.s || ''));
+    var title = norm(card.t);
     var sc = 0;
-    ts.forEach(function (w) {
-      if (hay.indexOf(w) !== -1) sc += (norm(card.t).indexOf(w) !== -1 ? 3 : 1);
+    ts.forEach(function (forms) {
+      var best = 0;
+      forms.forEach(function (f) {
+        if (f.length < 2) return;
+        if (title.indexOf(f) !== -1) best = Math.max(best, 3);
+        else if (hay.indexOf(f) !== -1) best = Math.max(best, 1);
+      });
+      sc += best;
     });
     return sc;
   }
