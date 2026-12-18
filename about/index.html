@@ -41,6 +41,10 @@ ul.plain li:last-child{margin-bottom:0}
 .tag b{font-weight:900}
 .bk{display:block;text-align:center;text-decoration:none;padding:13px;margin-top:24px;font-size:18px;font-weight:900;background:#1d4e89;color:#fff;border-radius:10px}
 .note{font-size:14px;color:#5b6b85;text-align:center;margin-top:14px}
+.vidsec{margin-top:4px}
+.vwrap{background:#0b1b2e;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px #0003}
+.vwrap video{display:block;width:100%;height:auto;background:#0b1b2e}
+.vcap{font-size:14px;color:#5b6b85;text-align:center;margin:8px 0 0}
 @media(max-width:420px){.hero h1{font-size:26px}body{font-size:17px}}
 </style>
 </head><body>
@@ -90,6 +94,17 @@ ul.plain li:last-child{margin-bottom:0}
   <div class="card">
     <p data-en="Participation in English-language teaching conferences and meetings for teachers in Egypt, including a talk on using artificial intelligence in English assessment (ELT conference, September 2023).">مشاركات في مؤتمرات ولقاءات تعليم اللغة الإنجليزية للمعلمين في مصر، منها محاضرة عن استخدام الذكاء الاصطناعي في تقييم اللغة الإنجليزية (مؤتمر ELT — سبتمبر ٢٠٢٣).</p>
   </div>
+
+  <section id="video" class="vidsec" hidden>
+    <h2 class="sec" data-en="My video">فيديوي</h2>
+    <div class="vwrap">
+      <video id="aboutVideo" controls preload="none" playsinline poster="/about/photo.jpg" width="1280" height="720">
+        <source src="https://media.mrtarekdawoud.com/about/profile.mp4" type="video/mp4">
+        <span data-en="Your browser does not support video.">متصفحك مش بيدعم الفيديو.</span>
+      </video>
+    </div>
+    <p class="vcap" data-en="Intro video — professional portfolio">فيديو تعريفي — ملف إنجاز مهني</p>
+  </section>
 
   <a class="bk" href="/" data-en="← Back to the homepage">← الرجوع للصفحة الرئيسية</a>
   <p class="note" data-en="Mr. Tarek Dawoud Platform — English for Al-Azhar and general grades">منصة مستر طارق داود — إنجليزي الأزهر والعام</p>
