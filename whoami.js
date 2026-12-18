@@ -43,13 +43,17 @@
       'font:700 15px Tahoma,Arial,sans-serif', 'padding:9px 14px',
       'border-bottom:1px solid #cfdcf0', 'line-height:1.6', 'word-break:break-word'
     ].join(';');
-    function bdi(t) {
+    function bdi(t, style) {
       var e = document.createElement('bdi');
       e.textContent = t;
+      if (style) e.style.cssText = style;
       return e;
     }
+    var dark = false;
+    try { dark = document.documentElement.getAttribute('data-theme') === 'dark'; } catch (e) {}
+    var nameStyle = 'color:' + (dark ? '#FF6B6B' : '#C62828') + ';font-size:1.15rem;font-weight:900;line-height:1.45';
     line.appendChild(document.createTextNode(en ? 'Welcome, ' : 'أهلاً، '));
-    line.appendChild(bdi(d.n));
+    line.appendChild(bdi(d.n, nameStyle));
     if (grade) {
       line.appendChild(document.createTextNode(' — '));
       line.appendChild(bdi(grade));
