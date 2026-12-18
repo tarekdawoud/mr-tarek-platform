@@ -23,6 +23,8 @@
      الرد:  { answer: 'نص الإجابة', sources: [ { t: 'اسم الملف', u: 'لينك' } ] }
      ============================================================ */
   var BOT = window.MT_ASK_BOT || { url: 'https://mr-tarek-lesson.mrtarekdawoud.workers.dev/ask' };
+  var BASE = BOT && BOT.url ? BOT.url.replace(/\/ask\/?$/, '') : '';
+  var BOT_OK = true;   /* لو /who رجّع 401 الكود مش معروف للبوت → بحث محلي بس */
   var QUOTA_KEY = 'mtg_quota_' + (G.key || G.name || 'g');
 
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -43,7 +45,7 @@
     return new Promise(function (resolve) {
       if (!BOT || !BOT.url) { resolve({ skip: true }); return; }
       var code = studentCode();
-      if (!code) { resolve({ nocode: true }); return; }   /* مش داخل بكوده: بحث محلي بس */
+      if (!code || !BOT_OK) { resolve({ nocode: true }); return; }   /* مش داخل بكوده أو الكود مش معروف: بحث محلي بس */
       var done = false, ctl = null;
       function fin(v) { if (done) return; done = true; resolve(v); }
       var t = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) {} fin({ skip: true }); }, 30000);
@@ -63,6 +65,15 @@
         if (d && d.answer) fin(d); else fin({ skip: true });
       }).catch(function () { clearTimeout(t); fin({ skip: true }); });
     });
+  }
+
+  /* تسخين الكاش: نداء /who في الخلفية أول ما الصفحة تفتح (أول سؤال بياخد وقت أطول) */
+  function warm() {
+    var code = studentCode();
+    if (!code || !BASE) return;
+    fetch(BASE + '/who?code=' + encodeURIComponent(code), { cache: 'no-store' })
+      .then(function (r) { BOT_OK = (r.status !== 401); })
+      .catch(function () {});
   }
 
   /* ---------- البحث المحلي ---------- */
@@ -229,7 +240,7 @@
     add(q, 'mtgMe');
     busy = true; goBtn.disabled = true;
     var thinking = null;
-    if (BOT && BOT.url) thinking = add('بيدور في مذكرات ' + esc(G.name) + '…', 'mtgSys');
+    if (BOT && BOT.url) thinking = add('بيدور في ملفات المستر…', 'mtgSys');
 
     askBot(q).then(function (res) {
       if (thinking && thinking.parentNode) thinking.parentNode.removeChild(thinking);
@@ -262,6 +273,8 @@
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(); });
   wrap.querySelector('#mtgClose').onclick = function () { wrap.classList.remove('on'); };
   wrap.addEventListener('click', function (e) { if (e.target === wrap) wrap.classList.remove('on'); });
+  setTimeout(warm, 800);
+
   btn.onclick = function () {
     wrap.classList.add('on');
     if (!msgs.children.length) {
