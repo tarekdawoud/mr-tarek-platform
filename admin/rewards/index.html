@@ -190,7 +190,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #d7e1ee;border-ra
           var chip = r.status==='تم التسليم' ? '<span class="chip ok">تم الاستلام</span>' : (r.pts>=pz.cost?'<span class="chip">مؤهل – لم يُستلم</span>':'<span class="chip no">'+ar(Math.max(0,pz.cost-r.pts))+' ناقصة</span>');
           h+='<div class="stu"><div class="ava">'+esc((r.name||'?').slice(0,1))+'</div><div class="grow"><div class="nm">'+esc(r.name)+'</div><div class="mt">'+ar(r.pts)+' / '+ar(pz.cost)+' نقطة في الفترة</div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
              '<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">'+chip+
-             (r.status==='تم التسليم'?'':(r.pts>=pz.cost?'<button class="btn" style="padding:8px 12px;font-size:12.5px" data-del="'+esc(r.code)+'">تأكيد التسليم</button>':'<button class="btn ghost" disabled style="padding:8px 12px;font-size:12.5px">غير مؤهل</button>'))+'</div></div>';
+             (r.status==='تم التسليم'?'':'<button class="btn" style="padding:8px 12px;font-size:12.5px" data-del="'+esc(r.code)+'">تأكيد التسليم</button>')+'</div></div>';
         });
         d.querySelector('#res').innerHTML=h;
         Array.prototype.forEach.call(d.querySelectorAll('[data-del]'),function(b){
