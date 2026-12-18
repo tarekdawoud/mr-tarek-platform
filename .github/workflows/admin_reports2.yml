@@ -1,0 +1,28 @@
+name: admin-reports-link
+on: push
+permissions:
+  contents: write
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: add reports link to admin
+        run: |
+          python3 - <<'PY'
+          p='admin/index.html'
+          s=open(p,encoding='utf-8').read()
+          if 'mtReportsLink' not in s:
+              btn='<a id="mtReportsLink" href="/reports/" style="position:fixed;bottom:16px;left:16px;z-index:9999;background:#1d4e89;color:#fff;text-decoration:none;padding:11px 16px;border-radius:999px;font:700 14px Cairo,sans-serif;box-shadow:0 4px 14px #0003">\u0627\u0644\u062a\u0642\u0627\u0631\u064a\u0631 \U0001F4C4</a>\n'
+              i=s.rfind('</body>')
+              s=s[:i]+btn+s[i:]
+              open(p,'w',encoding='utf-8').write(s)
+              print('inserted')
+          else:
+              print('already there')
+          PY
+          git config user.name gt-bot
+          git config user.email gt-bot@users.noreply.github.com
+          git add -A
+          git commit -m "admin: link to the reports page" || true
+          git push
