@@ -61,7 +61,7 @@ html[data-theme="dark"] tr:nth-child(even) td{background:#1a2740}
       var sc=document.createElement('script');
       function fin(v,e){if(done)return;done=true;try{delete window[n]}catch(x){}if(sc.parentNode)sc.parentNode.removeChild(sc);e?rej(e):res(v)}
       window[n]=function(d){fin(d)};sc.onerror=function(){fin(null,'net')};
-      sc.src=url+(url.indexOf('?')>-1?'&':'?')+'callback='+n;document.body.appendChild(sc);
+      sc.src=url+(url.indexOf('?')>-1?'&':'?')+'cb='+n;document.body.appendChild(sc);
       setTimeout(function(){fin(null,'timeout')},20000);
     });
   }
