@@ -1,0 +1,20 @@
+name: about-nav
+on: push
+permissions:
+  contents: write
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: link the About page
+        env:
+          PY: 'aW1wb3J0IHJlLCBvcwoKUCA9ICdpbmRleC5odG1sJwpzID0gb3BlbihQLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKaWYgJy9hYm91dC8nIGluIHM6CiAgICBwcmludCgnYWxyZWFkeSBsaW5rZWQnKTsgcmFpc2UgU3lzdGVtRXhpdAoKbmF2X29sZCA9ICc8YSBocmVmPSIjcGFyZW50cyIgZGF0YS1lbj0iUGFyZW50cyI+2KPZiNmE2YrYp9ihINin2YTYo9mF2YjYsTwvYT4nCmlmIG5hdl9vbGQgbm90IGluIHM6CiAgICBwcmludCgnTkFWIFBBVFRFUk4gTUlTU0lORycpOyByYWlzZSBTeXN0ZW1FeGl0Cm5hdl9uZXcgPSAnPGEgaHJlZj0iL2Fib3V0LyIgZGF0YS1lbj0iQWJvdXQgbWUiPtmF2YYg2KPZhtinPC9hPlxuICAgICAgJyArIG5hdl9vbGQKcyA9IHMucmVwbGFjZShuYXZfb2xkLCBuYXZfbmV3LCAxKQoKZm9vdF9vbGQgPSAnPGEgaHJlZj0iaHR0cHM6Ly9tcnRhcmVrZGF3b3VkLmNvbS90ZWFjaGVycy8iIGRhdGEtZW49IlRlYWNoZXJcJ3MgU3VwcG9ydCDigJQgZm9yIHRlYWNoZXJzIj7Yr9i52YUg2KfZhNmF2K/Ysdiz2YrZhiAoVGVhY2hlclwncyBTdXBwb3J0KTwvYT4nCmlmIGZvb3Rfb2xkIGluIHM6CiAgICBzID0gcy5yZXBsYWNlKGZvb3Rfb2xkLCBmb290X29sZCArICdcbiAgICAgIDxhIGhyZWY9Ii9hYm91dC8iIGRhdGEtZW49IkFib3V0IG1lIj7ZhdmGINij2YbYpzwvYT4nLCAxKQogICAgcHJpbnQoJ2Zvb3RlciBsaW5rZWQnKQplbHNlOgogICAgcHJpbnQoJ0ZPT1RFUiBQQVRURVJOIE1JU1NJTkcnKQoKb3BlbihQLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnByaW50KCduYXYgbGlua2VkJykK'
+        run: |
+          printf '%s' "$PY" | base64 -d > /tmp/aboutnav.py
+          python3 /tmp/aboutnav.py
+          git config user.name gt-bot
+          git config user.email gt-bot@users.noreply.github.com
+          git add -A
+          git commit -m "home: link the About page in the menu and footer" || true
+          git push
