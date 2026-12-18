@@ -41,12 +41,19 @@
     line.style.cssText = [
       'background:#e8eff9', 'color:#1d4e89', 'text-align:center',
       'font:700 15px Tahoma,Arial,sans-serif', 'padding:9px 14px',
-      'border-bottom:1px solid #cfdcf0', 'line-height:1.5'
+      'border-bottom:1px solid #cfdcf0', 'line-height:1.6', 'word-break:break-word'
     ].join(';');
-    var nameSpan = document.createElement('span');
-    nameSpan.textContent = (en ? 'Welcome, ' : 'أهلاً، ') + d.n + (grade ? ' — ' + grade : '');
-    nameSpan.style.cssText = 'display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle';
-    line.appendChild(nameSpan);
+    function bdi(t) {
+      var e = document.createElement('bdi');
+      e.textContent = t;
+      return e;
+    }
+    line.appendChild(document.createTextNode(en ? 'Welcome, ' : 'أهلاً، '));
+    line.appendChild(bdi(d.n));
+    if (grade) {
+      line.appendChild(document.createTextNode(' — '));
+      line.appendChild(bdi(grade));
+    }
     header.insertAdjacentElement('afterend', line);
   }
 
