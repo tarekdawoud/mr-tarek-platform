@@ -1,0 +1,32 @@
+name: revisions add bac2 unit4
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch revisions.html
+        run: |
+          python3 - <<'PY'
+          p = 'revisions.html'
+          s = open(p, encoding='utf-8').read()
+          fid = '1rj77aG23YquZaojbCP1Xj6dU28S5Z6YX'
+          if fid in s:
+              print('already present')
+              raise SystemExit(0)
+          anchor = '{"g": "٢ بكالوريا", "ty": "rev", "t": "تسميع البكالوريا ٢٠٢٧ — الوحدتان ١+٢", "src": "العمالقة", "f": "1gdZvJBoWoQuUDzu-y2iP6SO63qBl0-wp", "key": 0, "az": 0}, '
+          entry = '{"g": "٢ بكالوريا", "ty": "rev", "t": "الوحدة ٤ — مراجعة (نسخة موسعة)", "src": "مستر طارق", "f": "1rj77aG23YquZaojbCP1Xj6dU28S5Z6YX", "key": 1, "az": 0}, '
+          if anchor not in s:
+              print('anchor missing')
+              raise SystemExit(1)
+          s = s.replace(anchor, anchor + entry, 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched')
+          PY
+          git config user.name 'gt-bot'
+          git config user.email 'gt-bot@users.noreply.github.com'
+          git add revisions.html
+          git commit -m 'revisions: add bac2 unit 4 expanded sheet' || echo 'no changes'
+          git push
