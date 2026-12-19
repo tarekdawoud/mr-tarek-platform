@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تشخيص صفحة الامتحان | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#1d4e89">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#1b2a41;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:16px}
+header{background:#1d4e89;color:#fff;text-align:center;padding:14px 12px 12px}
+header h1{margin:0 0 4px;font-size:19px;font-weight:900}
+header p{margin:0;font-size:12px;opacity:.92;line-height:1.6;direction:ltr}
+main{max-width:780px;margin:0 auto;padding:10px 12px 30px}
+.card{background:#fff;border-radius:14px;box-shadow:0 4px 14px #1d4e8922;padding:14px;margin-bottom:10px}
+.hide{display:none}
+.btn{display:block;width:100%;background:#1d4e89;color:#fff;border:0;border-radius:12px;padding:13px;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ok{background:#0f7b57}
+.btn.ghost{background:#fff;color:#1d4e89;border:2px solid #cfdcee}
+.cnt{display:flex;gap:8px;text-align:center;margin-bottom:8px}
+.cnt div{flex:1;background:#eef4fc;border-radius:10px;padding:8px 4px;font-size:12px;color:#1d4e89}
+.cnt b{display:block;font-size:20px;line-height:1.3}
+.q{margin-bottom:14px}
+.q .stem{font-size:17px;font-weight:900;color:#1d4e89;line-height:1.8;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfdcee;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;font-weight:700;color:#1d4e89;cursor:pointer;margin-bottom:8px}
+.opt.sel{background:#1d4e89;border-color:#1d4e89;color:#fff}
+.opt .k{display:inline-block;min-width:24px;font-weight:900}
+#log{background:#0e1a2b;color:#9ff0c4;border-radius:10px;padding:8px;font-family:monospace;font-size:11px;line-height:1.5;max-height:200px;overflow:auto;direction:ltr;text-align:left;white-space:pre-wrap}
+#log b{color:#ffd479}
+.hint{font-size:12px;color:#7b8aa3;line-height:1.7;margin:6px 0 0}
+.ans{font-family:monospace;font-size:12px;color:#b0543a;direction:ltr;text-align:left;word-break:break-all}
+</style>
+</head><body>
+<header>
+  <h1>تشخيص صفحة الامتحان — نسخة ١</h1>
+  <p id="dev">…</p>
+</header>
+<main>
+
+  <div class="card">
+    <div class="cnt">
+      <div>خروج (blur)<b id="cBlur">0</b></div>
+      <div>إخفاء (visibility)<b id="cVis">0</b></div>
+      <div>لمسات مسجّلة<b id="cTap">0</b></div>
+      <div>اختيارات<b id="cAns">0</b></div>
+    </div>
+    <button class="btn" id="testBtn">زرار تجربة — اضغط عليه</button>
+    <p class="hint">لو الزرار ده بقى أخضر ورقمه زاد، يبقى اللمس والضغط شغالين على الجهاز.</p>
+    <div class="ans" id="ansBox">S.answers = {}</div>
+  </div>
+
+  <div class="card">
+    <div id="log">جاهز…</div>
+    <button class="btn ghost" id="clrBtn" style="margin-top:8px">امسح اللوج</button>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:17px;color:#1d4e89;margin:0 0 10px;text-align:center">أسئلة تجربة (زي الامتحان بالظبط)</h2>
+    <div id="qBox"></div>
+    <button class="btn" id="nextBtn">التالي ←</button>
+    <p class="hint" id="progLbl">سؤال ١ من ٢</p>
+  </div>
+
+</main>
+<script>
+var V='diag-v1';
+var D=new Date();
+document.getElementById('dev').textContent = V+' | '+innerWidth+'x'+innerHeight+' | dpr '+devicePixelRatio+' | '+navigator.userAgent.slice(0,90);
+
+/* ---------- اللوج ---------- */
+var logEl=document.getElementById('log'), n=0, t0=Date.now();
+function lg(s,hl){
+  n++;
+  var dt=((Date.now()-t0)/1000).toFixed(1);
+  var line=(n<10?'0':'')+n+'  +'+dt+'s  '+s;
+  var b=document.createElement('b');
+  b.textContent=line+'\n';
+  if(hl) b.style.color='#ffd479';
+  logEl.appendChild(b);
+  logEl.scrollTop=logEl.scrollHeight;
+}
+document.getElementById('clrBtn').onclick=function(){ logEl.textContent=''; n=0; t0=Date.now(); lg('cleared'); };
+
+/* ---------- عدّادات الخروج ---------- */
+var nBlur=0,nVis=0,nTap=0;
+function setC(id,v){ document.getElementById(id).textContent=v; }
+window.addEventListener('blur', function(){ nBlur++; setC('cBlur',nBlur); lg('WINDOW BLUR  #'+nBlur, 1); });
+document.addEventListener('visibilitychange', function(){ if(document.hidden){ nVis++; setC('cVis',nVis); lg('VISIBILITY HIDDEN #'+nVis, 1); } });
+
+/* ---------- تسجيل كل لمسة/ضغطة ---------- */
+function desc(el){
+  if(!el) return 'null';
+  var t=el.tagName||'?';
+  var c=(el.className&&el.className.toString)?el.className.toString().split(' ')[0]:'';
+  return t+(c?'.'+c:'');
+}
+function at(x,y){
+  var el=document.elementFromPoint(x,y);
+  return desc(el)+(el&&el.getAttribute&&el.getAttribute('data-val')?' ['+el.getAttribute('data-val')+']':'');
+}
+document.addEventListener('touchstart', function(e){
+  var t=e.touches[0]||{}; nTap++; setC('cTap',nTap);
+  lg('touchstart @'+Math.round(t.clientX)+','+Math.round(t.clientY)+'  on '+desc(e.target)+'  top='+at(t.clientX,t.clientY));
+}, true);
+document.addEventListener('touchend', function(e){
+  var t=e.changedTouches[0]||{};
+  lg('touchend   @'+Math.round(t.clientX)+','+Math.round(t.clientY));
+}, true);
+document.addEventListener('click', function(e){
+  lg('CLICK on '+desc(e.target)+'  @'+Math.round(e.clientX)+','+Math.round(e.clientY), 1);
+}, true);
+document.addEventListener('touchmove', function(e){ }, {passive:true});
+
+/* ---------- زرار التجربة ---------- */
+var tb=document.getElementById('testBtn'), tbN=0;
+tb.onclick=function(){ tbN++; tb.textContent='تم الضغط '+tbN+' مرة ✓'; tb.classList.add('ok'); lg('TEST BUTTON HANDLER FIRED #'+tbN, 1); };
+
+/* ---------- محاكاة منطق صفحة الامتحان ---------- */
+var S={answers:{}, i:0, sections:[
+  {n:1,title:'تجربة ١',marks:1,type:'mcq',items:[{id:'t1',prompt:'The opposite of "ancient" is …',options:[{text:'modern'},{text:'old'},{text:'huge'},{text:'quiet'}]}]},
+  {n:2,title:'تجربة ٢',marks:1,type:'mcq',items:[{id:'t2',prompt:'She is good … maths.',options:[{text:'at'},{text:'in'},{text:'on'},{text:'for'}]}]}
+]};
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function renderItem(sec,it){
+  var h='<div class="q">';
+  if(it.prompt) h+='<div class="stem">'+esc(it.prompt)+'</div>';
+  var L=['a','b','c','d'];
+  it.options.forEach(function(o,k){
+    var sel=(S.answers[it.id]===o.text)?' sel':'';
+    h+='<button type="button" class="opt'+sel+'" data-item="'+it.id+'" data-val="'+esc(o.text)+'"><span class="k">'+L[k]+')</span> '+esc(o.text)+'</button>';
+  });
+  h+='</div>';
+  return h;
+}
+function renderSection(){
+  var sec=S.sections[S.i], h='';
+  sec.items.forEach(function(it){ h+=renderItem(sec,it); });
+  document.getElementById('qBox').innerHTML=h;
+  document.getElementById('progLbl').textContent='سؤال '+(S.i+1)+' من '+S.sections.length;
+  document.getElementById('nextBtn').textContent=(S.i===S.sections.length-1)?'خلاص ✓':'التالي ←';
+  bindItems(sec);
+  lg('renderSection #'+(S.i+1)+' opts='+document.querySelectorAll('#qBox button.opt').length);
+}
+function bindItems(sec){
+  var box=document.getElementById('qBox');
+  box.querySelectorAll('button.opt').forEach(function(b){
+    b.onclick=function(){
+      box.querySelectorAll('button.opt[data-item="'+b.getAttribute('data-item')+'"]').forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+      S.answers[b.getAttribute('data-item')]=b.getAttribute('data-val');
+      setC('cAns',Object.keys(S.answers).length);
+      document.getElementById('ansBox').textContent='S.answers = '+JSON.stringify(S.answers);
+      lg('ANSWER '+b.getAttribute('data-item')+'='+b.getAttribute('data-val')+'  sel='+box.querySelectorAll('button.opt.sel').length, 1);
+    };
+  });
+}
+document.getElementById('nextBtn').onclick=function(){
+  if(S.i<S.sections.length-1){ S.i++; renderSection(); return; }
+  lg('DONE  answers='+JSON.stringify(S.answers), 1);
+  alert('تم — الإجابات: '+JSON.stringify(S.answers));
+};
+renderSection();
+lg('page ready '+V, 1);
+</script>
+</body></html>
