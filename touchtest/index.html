@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار اللمس — منصة مستر طارق داود</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;background:#f4f7fb;color:#1b2a41;font-size:17px}
+header{background:#1d4e89;color:#fff;text-align:center;padding:18px 12px}
+header h1{margin:0;font-size:22px}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #1d4e8922}
+.info{font-size:13px;color:#5b6b82;line-height:1.9;word-break:break-word}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfdcee;border-radius:10px;padding:14px;font-family:inherit;font-size:17px;font-weight:800;color:#1d4e89;margin-bottom:8px}
+.opt.sel{background:#1d4e89;border-color:#1d4e89;color:#fff}
+.btn{display:block;width:100%;background:#1d4e89;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;margin-top:8px}
+.btn.alt{background:#fff;color:#1d4e89;border:2px solid #cfdcee}
+.log{font-size:12px;line-height:1.7;background:#0f172a;color:#a7f3d0;border-radius:10px;padding:10px;max-height:190px;overflow:auto;direction:ltr;text-align:left;font-family:monospace}
+.ans{font-size:13px;background:#eef4fc;border-radius:10px;padding:10px;direction:ltr;text-align:left;font-family:monospace;word-break:break-all}
+h2{font-size:17px;margin:0 0 8px;color:#1d4e89}
+.big{font-size:19px;font-weight:900}
+</style></head>
+<body>
+<header><h1>اختبار اللمس — الاختيارات</h1></header>
+<main>
+<div class="card">
+  <h2>١) معلومات الجهاز</h2>
+  <div class="info" id="info"></div>
+</div>
+
+<div class="card">
+  <h2>٢) دوّس على أي اختيار</h2>
+  <div id="qBox"></div>
+  <div class="big" id="state">مفيش اختيار لسه</div>
+  <button class="btn alt" id="reset">امسح الاختيار</button>
+</div>
+
+<div class="card">
+  <h2>٣) اللي اتسجل فعلًا</h2>
+  <div class="ans" id="ans">{}</div>
+</div>
+
+<div class="card">
+  <h2>٤) سجل الأحداث (كل لمسة بتتسجل هنا)</h2>
+  <div class="log" id="log"></div>
+</div>
+</main>
+<script>
+(function(){
+  var logEl=document.getElementById('log'), ansEl=document.getElementById('ans'),
+      stateEl=document.getElementById('state'), infoEl=document.getElementById('info');
+  var answers={};
+  function now(){ var d=new Date(); return ('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2)+'.'+('00'+d.getMilliseconds()).slice(-3); }
+  function log(s){ logEl.innerHTML='<div>['+now()+'] '+s+'</div>'+logEl.innerHTML; }
+  function paintAns(){ ansEl.textContent=JSON.stringify(answers); }
+  infoEl.innerHTML =
+    'UA: '+navigator.userAgent+'<br>'+
+    'المقاس: '+innerWidth+'×'+innerHeight+' · DPR: '+window.devicePixelRatio+'<br>'+
+    'لمس مدعوم: '+('ontouchstart' in window)+' · أقصى نقاط لمس: '+(navigator.maxTouchPoints||0)+'<br>'+
+    'PointerEvent: '+(typeof window.PointerEvent)+' · TouchEvent: '+(typeof window.TouchEvent);
+
+  var ITEMS=[{id:'t1',text:'heritage'},{id:'t2',text:'civilization'},{id:'t3',text:'hieroglyphs'}];
+  var box=document.getElementById('qBox');
+  var h='';
+  ITEMS.forEach(function(it){
+    h+='<button type="button" class="opt'+(answers[it.id]===it.text?' sel':'')+'" data-item="'+it.id+'" data-val="'+it.text+'">'+it.text+'</button>';
+  });
+  box.innerHTML=h;
+
+  // نفس طريقة صفحة الامتحان بالحرف
+  box.querySelectorAll('button.opt').forEach(function(b){
+    b.onclick=function(){
+      box.querySelectorAll('button.opt[data-item="'+b.getAttribute('data-item')+'"]').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel');
+      answers[b.getAttribute('data-item')]=b.getAttribute('data-val');
+      stateEl.textContent='اتسجل: '+b.getAttribute('data-val');
+      log('CLICK fired on '+b.getAttribute('data-val'));
+      paintAns();
+    };
+  });
+
+  ['touchstart','touchend','pointerdown','pointerup','click'].forEach(function(ev){
+    document.addEventListener(ev,function(e){
+      var t=e.target&&e.target.tagName?e.target.tagName:'?';
+      log(ev+' → '+t+(e.target&&e.target.className?('.'+String(e.target.className).split(' ')[0]):''));
+    },true);
+  });
+  document.addEventListener('contextmenu',function(e){ e.preventDefault(); log('contextmenu (prevented)'); });
+
+  document.getElementById('reset').onclick=function(){
+    answers={}; box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel');});
+    stateEl.textContent='مفيش اختيار لسه'; paintAns(); log('reset');
+  };
+  paintAns();
+  log('الصفحة جاهزة');
+})();
+</script>
+</body></html>
