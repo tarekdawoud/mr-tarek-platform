@@ -3086,14 +3086,19 @@ function rpForRow_(row){
   var x=exFind_(row);
   if(x) rpOpen_([x]);
 }
-if($('rpPrint')) $('rpPrint').onclick=function(){
-  var q='?exam='+encodeURIComponent(_rpCtx.exam||'');
-  if(_rpCtx.code) q+='&code='+encodeURIComponent(_rpCtx.code);
-  var w=null;
-  try{ w=window.open('report.html'+q,'_blank') }catch(e){}
-  if(!w){ try{ window.print() }catch(e){} }
-};
-if($('rpClose')) $('rpClose').onclick=rpClose_;
+function rpWire_(){
+  var pb=$('rpPrint');
+  if(pb) pb.onclick=function(){
+    var q='?exam='+encodeURIComponent(_rpCtx.exam||'');
+    if(_rpCtx.code) q+='&code='+encodeURIComponent(_rpCtx.code);
+    var w=null;
+    try{ w=window.open('report.html'+q,'_blank') }catch(e){}
+    if(!w){ try{ window.print() }catch(e){} }
+  };
+  var cb=$('rpClose'); if(cb) cb.onclick=rpClose_;
+}
+/* الأزرار دي جوه ماركب الأوفرلاي اللي في آخر الصفحة — لازم نربطها بعد ما الصفحة تتحمل */
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',rpWire_); else rpWire_();
 if($('exRep')) $('exRep').addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('.exRepAll,.exRepRow'):null;
   if(!b) return;
