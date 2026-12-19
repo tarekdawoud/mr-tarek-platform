@@ -1,0 +1,40 @@
+name: revisions add g7 exam models 5-9
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch revisions.html
+        run: |
+          python3 - <<'PY'
+          p = 'revisions.html'
+          s = open(p, encoding='utf-8').read()
+          if '1RE8dW7MHQ6RDOxeYyIXqirYT50lO4TdO' in s:
+              print('already present')
+              raise SystemExit(0)
+          anchor = '{"g": "الصف الأول الإعدادي", "ty": "exam", "t": "نموذج امتحان الوحدتين ١+٢ — نموذج ٤", "src": "مستر طارق", "f": "1LpflXysmLBPDgn-3bT_iOuVrI_71_dC_", "key": 1, "az": 0}, '
+          if anchor not in s:
+              print('anchor missing')
+              raise SystemExit(1)
+          rows = [
+            ('نموذج ٥', '1RE8dW7MHQ6RDOxeYyIXqirYT50lO4TdO'),
+            ('نموذج ٦', '16SyN9sl2xFGgcfqtnVOGAe2C5aQvBch7'),
+            ('نموذج ٧', '1zHgci8wTrSYJYsr3auajW2xCXZ6EGJ7Z'),
+            ('نموذج ٨', '1mVdvCQToRJzHlUACTF-Y7tInOut_VPp-'),
+            ('نموذج ٩', '1p6sLBsLtIjuDq2AjDZ7erqCxWf1CvzcS'),
+          ]
+          add = ''
+          for title, fid in rows:
+              add += '{"g": "الصف الأول الإعدادي", "ty": "exam", "t": "امتحان الوحدتين ١+٢ — %s (مواصفات العام)", "src": "مستر طارق", "f": "%s", "key": 1, "az": 0}, ' % (title, fid)
+          s = s.replace(anchor, anchor + add, 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched')
+          PY
+          git config user.name 'gt-bot'
+          git config user.email 'gt-bot@users.noreply.github.com'
+          git add revisions.html
+          git commit -m 'revisions: add grade 7 exam models 5-9' || echo 'no changes'
+          git push
