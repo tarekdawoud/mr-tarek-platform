@@ -1,0 +1,23 @@
+name: writing trainer fix
+on:
+  push:
+    paths:
+      - '.github/workflows/writing2.yml'
+permissions:
+  contents: write
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack
+        run: |
+          set -e
+          base64 -d writing-fix.b64 > /tmp/p.tgz
+          tar -xzf /tmp/p.tgz -C .
+          rm -f writing-fix.b64
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          git commit -m "writing: final card layout fix" || echo "no changes"
+          git push
