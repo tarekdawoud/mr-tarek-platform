@@ -1,0 +1,28 @@
+name: azhar sec1 unit1 review card
+on:
+  workflow_dispatch:
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: insert card
+        run: |
+          cat > /tmp/card.html <<'HTMLEOF'
+<div class="it"><div class="itt" data-en="Unit 1 Review — The Conquest of Fear" data-ar="مراجعة موسعة — الوحدة الأولى (The Conquest of Fear)">مراجعة موسعة — الوحدة الأولى (The Conquest of Fear)</div><div class="itm"><span class="chip g" data-en="1st Secondary" data-ar="الصف الأول الثانوي الأزهري">الصف الأول الثانوي الأزهري</span><span class="chip ty" data-en="Review" data-ar="مراجعة">مراجعة</span><span class="chip" data-en="Advanced Level" data-ar="المستوى الرفيع">المستوى الرفيع</span></div><div class="btns"><a href="../../reviews/view.html?id=1gJ7qzVLGTXvBcsIdIYo91i00kPAMBAoJ&amp;t=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D9%85%D9%88%D8%B3%D8%B9%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D9%88%D8%AD%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89%20%28The%20Conquest%20of%20Fear%29&amp;g=%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%20%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1%D9%8A" data-en="Download" data-ar="تحميل">تحميل</a><a class="k" href="../../skills/key.html?src=%D9%82%D8%B3%D9%85%20%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1&amp;t=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D9%85%D9%88%D8%B3%D8%B9%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D9%88%D8%AD%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89%20%28The%20Conquest%20of%20Fear%29&amp;g=%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%20%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1%D9%8A" data-en="Request the answer key" data-ar="اطلب مفتاح الإجابة">اطلب مفتاح الإجابة</a></div></div>
+HTMLEOF
+          if grep -q 1gJ7qzVLGTXvBcsIdIYo91i00kPAMBAoJ azhar/reviews/index.html; then
+            echo "already there"
+          else
+            awk 'NR==FNR{c=c $0 "\n"; next} /<main>/{print; printf "%s", c; next} {print}' /tmp/card.html azhar/reviews/index.html > /tmp/out.html
+            mv /tmp/out.html azhar/reviews/index.html
+            echo inserted
+          fi
+      - name: commit
+        run: |
+          git config user.name "mtp-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing"; else git commit -m "azhar sec1 unit1 review card" && git push; fi
