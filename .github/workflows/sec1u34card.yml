@@ -1,0 +1,21 @@
+name: sec1 units 3+4 revision card
+on:
+  push:
+    paths:
+      - ".github/workflows/sec1u34card.yml"
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        run: |
+          echo 'IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KcCA9ICdyZXZpc2lvbnMuaHRtbCcKcyA9IG9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCk5FV19JRCA9ICcxQVdUa3c1dlJJdVFjWGFTMUdVZDhZQjFvNm1iNUN4VmInCmlmIE5FV19JRCBpbiBzOgogICAgcHJpbnQoJ2FscmVhZHkgcHJlc2VudCcpCiAgICByYWlzZSBTeXN0ZW1FeGl0KDApCmFuY2hvciA9ICci2KfZhNmI2K3Yr9in2Kog2aEr2aIg4oCUINin2YTYtNmK2KoiLCAic3JjIjogItmF2LPYqtixINi32KfYsdmCIiwgImYiOiAiMWpqUGk0TVNORTRMZFpJNTZ1bTlsT0R3blFfNXZWc2ZVIiwgImtleSI6IDEsICJheiI6IDB9JwpuID0gcy5jb3VudChhbmNob3IpCmlmIG4gIT0gMToKICAgIHJhaXNlIFN5c3RlbUV4aXQoJ2FuY2hvciBjb3VudCAlZCcgJSBuKQpuZXcgPSAnLCB7ImciOiAi2KfZhNi12YEg2KfZhNij2YjZhCDYp9mE2KvYp9mG2YjZiiIsICJ0eSI6ICJyZXYiLCAidCI6ICLYp9mE2YjYrdiv2KfYqiDZoyvZpCDigJQg2YXYsdin2KzYudipICjZhtiz2K7YqSDZhdmI2LPYudipKSIsICJzcmMiOiAi2YXYs9iq2LEg2LfYp9ix2YIiLCAiZiI6ICInICsgTkVXX0lEICsgJyIsICJrZXkiOiAxLCAiYXoiOiAwfScKcyA9IHMucmVwbGFjZShhbmNob3IsIGFuY2hvciArIG5ldykKb3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnByaW50KCdjYXJkIGFkZGVkJykK' | base64 -d > /tmp/p.py
+          python3 /tmp/p.py
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          git commit -m "revisions: 1st secondary units 3+4 review card" || echo "no changes"
+          git push
