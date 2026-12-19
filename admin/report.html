@@ -261,6 +261,7 @@ function rpHtml_(x,bank,idx,cnt){
   h+='<div class="rp-top"><span class="rp-brand">منصة مستر طارق داود — English</span><span class="rp-kind">'+AD.t("تقرير امتحان")+(cnt>1?' · '+idx+' / '+cnt:'')+'</span></div>';
   h+='<div class="rp-title">'+esc(x.name||'—')+'</div>';
   h+='<div class="rp-sub">'+esc(bank&&bank.title?bank.title:(x.exam||''))+'</div>';
+  if(x.status&&String(x.status)!=='submitted') h+='<div class="rp-sub" style="color:#b91c1c;font-weight:700">'+AD.t("محاولة ملغية — مش محسوبة")+' ('+esc(String(x.status))+')</div>';
   h+=rpMetaHtml_(x,bank,tot,mx,pct);
   h+=bank?(rpSumHtml_(x,bank,dm)+rpSectionsHtml_(x,bank,dm)):rpNoBank_(x,dm);
   h+='<div class="rp-foot"><span>mrtarekdawoud.com</span><span>'+esc(String(x.code||''))+' · '+esc(x.exam||'')+'</span></div>';
@@ -354,11 +355,12 @@ function boot(){
     var list=L.filter(function(x){
       var ex=x.exam||x.ex||'';
       if(exam&&ex!==exam) return false;
-      if(code) return String(x.code||'')===String(code);
       if(row) return String(x.row||'')===String(row);
+      if(code) return String(x.code||'')===String(code)&&x.status==='submitted';
       return x.status==='submitted';
     });
-    if(!list.length){ msg_('مفيش محاولة مطابقة للامتحان/الكود ده.<br><a href="/admin/">رجوع للوحة</a>'); return }
+    if(code&&!row&&list.length>1) list=[list[0]];
+    if(!list.length){ msg_((code&&!row?AD.t("مفيش محاولة مسلَّمة للكود ده — افتح المحاولة من اللوحة."):AD.t("مفيش محاولة مطابقة للامتحان/الكود ده."))+'<br><a href="/admin/">'+AD.t("رجوع للوحة")+'</a>'); return }
     var exId=list[0].exam||list[0].ex||exam;
     get('exambank',{exam:exId}).then(function(b){
       render_(list,(b&&b.ok&&b.bank)?b.bank:null);
