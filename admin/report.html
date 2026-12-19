@@ -160,10 +160,12 @@ function rpDir_(t){
 }
 function rpNorm_(s){ return String(s==null?'':s).replace(/[\u064B-\u0652]/g,'').replace(/\s+/g,' ').trim().toLowerCase(); }
 function rpItemHtml_(x,it,dm,no){
+  var known=!!dm[String(it.id)];
   var st=dm[String(it.id)]||{got:0,max:Number(it.marks||0)};
   var ans=rpAns_(x,it), corr=rpCorr_(it), pending=!!it.pending;
   var cls,tag;
-  if(pending){ cls='pend'; tag='<span class="rp-tag pend">'+AD.t("تصحيح يدوي")+' '+st.got+'/'+st.max+'</span>'; }
+  if(!known){ cls=''; tag='<span class="rp-tag">\u2014</span>'; }
+  else if(pending){ cls='pend'; tag='<span class="rp-tag pend">'+AD.t("تصحيح يدوي")+' '+st.got+'/'+st.max+'</span>'; }
   else { var ok=(st.max>0&&st.got>=st.max); cls=ok?'ok':'bad'; tag=ok?'<span class="rp-tag ok">\u2713</span>':'<span class="rp-tag bad">\u2717</span>'; }
   var h='<div class="rp-q '+cls+'">'+tag+'<div class="rp-qn">'+no+'.</div><div class="rp-qb">';
   if(it.stem){ var sd=rpDir_(it.stem); h+='<div class="rp-stem" dir="'+sd+'" style="text-align:'+(sd==='ltr'?'left':'right')+'">'+it.stem+'</div>'; }
@@ -180,7 +182,9 @@ function rpItemHtml_(x,it,dm,no){
     }
     h+='</ul>';
   }
-  if(!pending){
+  if(!known){
+    h+='<div class="rp-ans">'+AD.t("تفاصيل إجابة الطالب مش مسجلة في المحاولة دي")+(corr?' &nbsp;|&nbsp; '+AD.t("الإجابة الصح:")+' <b dir="auto" class="ok">'+esc(corr)+'</b>':'')+'</div>';
+  } else if(!pending){
     h+='<div class="rp-ans">'+AD.t("إجابة الطالب:")+' <b dir="auto" class="'+(cls==='ok'?'ok':'bad')+'">'+(ans?esc(ans):AD.t("بدون إجابة"))+'</b>';
     if(cls!=='ok'&&corr) h+=' &nbsp;|&nbsp; '+AD.t("الإجابة الصح:")+' <b dir="auto" class="ok">'+esc(corr)+'</b>';
     h+='</div>';
