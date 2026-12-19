@@ -227,6 +227,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
   .rp-bar button{font-size:13px;padding:8px 10px}
 }
 @media print{
+  html,body{overflow:visible!important;height:auto!important;max-height:none!important}
   body.rp-open>*{display:none!important}
   #repOv{display:block!important;position:static!important;background:#fff!important;overflow:visible!important;inset:auto!important}
   .rp-bar{display:none!important}
@@ -3060,9 +3061,11 @@ function rpCover_(ex,list,bank){
   h+='</table></div>';
   return h;
 }
+var _rpCtx={exam:'',code:''};
 function rpOpen_(list){
   if(!list||!list.length) return;
   var ex=list[0].exam||list[0].ex||'';
+  _rpCtx.exam=ex; _rpCtx.code=(list.length===1?String(list[0].code||''):'');
   var ov=$('repOv'); if(!ov) return;
   $('repBody').innerHTML='<div class="rp-page"><div class="rp-sub">'+AD.t("بيجيب بنك الأسئلة…")+'</div></div>';
   $('repTitle').textContent=ex;
@@ -3083,7 +3086,13 @@ function rpForRow_(row){
   var x=exFind_(row);
   if(x) rpOpen_([x]);
 }
-if($('rpPrint')) $('rpPrint').onclick=function(){ try{ window.print() }catch(e){} };
+if($('rpPrint')) $('rpPrint').onclick=function(){
+  var q='?exam='+encodeURIComponent(_rpCtx.exam||'');
+  if(_rpCtx.code) q+='&code='+encodeURIComponent(_rpCtx.code);
+  var w=null;
+  try{ w=window.open('report.html'+q,'_blank') }catch(e){}
+  if(!w){ try{ window.print() }catch(e){} }
+};
 if($('rpClose')) $('rpClose').onclick=rpClose_;
 if($('exRep')) $('exRep').addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('.exRepAll,.exRepRow'):null;
