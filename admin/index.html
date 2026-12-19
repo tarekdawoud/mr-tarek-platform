@@ -2206,7 +2206,7 @@ function exDevTxt_(d){
   return {sum:sum,raw:ua};
 }
 function exDur_(s){ var n=parseFloat(String(s||'').replace(/[^\d.\-]/g,'')); if(isNaN(n)||n<0) return '—'; var m=Math.floor(n/60), ss=Math.round(n%60); return m+''+AD.t(" دقيقة")+''+(ss?' '+ss+''+AD.t(" ث")+'':''); }
-var EX_MAX={'3prep-u1u2-model1':30,'sec1-u1u2-model1':25,'bac2-unit4-model1':25,'2sec-azhar-u1u2-model3':20};
+var EX_MAX={'3prep-u1u2-model1':30,'sec1-u1u2-model1':25,'bac2-unit4-model1':25,'2sec-azhar-u1u2-model3':20,'1prep-u1u2-model1':80,'2prep-u1u2-model1':80,'2prep-azhar-u1u2-model1':80,'3prep-u3u4-model1':100,'bac2-unit4-model1':25,'g12-u7u8':60,'g5-u1u3-model1':100,'sec1-u3u4-model1':100,'g6-unit1':40,'g7-u1u4':80,'g11a-u1u2-wg':100};
 function exTot_(x){
   var a=Number(String(x.auto==null?'':x.auto).replace(/[^0-9.\-]/g,''));
   var p=Number(String(x.pending==null?'':x.pending).replace(/[^0-9.\-]/g,''));
@@ -2622,6 +2622,9 @@ if($('hwStatus')) $('hwStatus').onchange=function(){ hwRenderList(); };
 
 /* ---------- exam settings ---------- */
 var KNOWN_EXAMS_=[
+  {id:'g11a-u1u2-wg',label:'٢ ثانوي أزهر — الوحدتين ١+٢ — كلمات وجرامر (٥٠ سؤال)'},
+  {id:'g6-unit1',label:'٦ ابتدائي — الوحدة الأولى'},
+  {id:'g7-u1u4',label:'١ إعدادي — الوحدات ١-٤'},
   {id:'2sec-azhar-u1u2-model3',label:'٢ ثانوي أزهر — الوحدتين ١+٢ — نموذج ٣'},
   {id:'3prep-u1u2-model1',label:'٣ إعدادي — الوحدتين ١+٢ — نموذج ١'}
 ];
@@ -3061,11 +3064,11 @@ function rpCover_(ex,list,bank){
   h+='</table></div>';
   return h;
 }
-var _rpCtx={exam:'',code:''};
+var _rpCtx={exam:'',code:'',row:''};
 function rpOpen_(list){
   if(!list||!list.length) return;
   var ex=list[0].exam||list[0].ex||'';
-  _rpCtx.exam=ex; _rpCtx.code=(list.length===1?String(list[0].code||''):'');
+  _rpCtx.exam=ex; _rpCtx.code=''; _rpCtx.row=(list.length===1?String(list[0].row||''):'');
   var ov=$('repOv'); if(!ov) return;
   $('repBody').innerHTML='<div class="rp-page"><div class="rp-sub">'+AD.t("بيجيب بنك الأسئلة…")+'</div></div>';
   $('repTitle').textContent=ex;
@@ -3090,7 +3093,7 @@ function rpWire_(){
   var pb=$('rpPrint');
   if(pb) pb.onclick=function(){
     var q='?exam='+encodeURIComponent(_rpCtx.exam||'');
-    if(_rpCtx.code) q+='&code='+encodeURIComponent(_rpCtx.code);
+    if(_rpCtx.row) q+='&row='+encodeURIComponent(_rpCtx.row);
     var w=null;
     try{ w=window.open('report.html'+q,'_blank') }catch(e){}
     if(!w){ try{ window.print() }catch(e){} }
