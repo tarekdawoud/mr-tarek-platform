@@ -105,6 +105,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
 // مثال: var API_URL = 'https://script.google.com/macros/s/<YOUR_DEPLOYMENT_ID>/exec';
 // ============================================================
 var API_URL = 'https://script.google.com/macros/s/AKfycbw3YgLZNqud6ViyYqiCUEmmEjsLrfMkP-PV9d00aCzeMekzCIDGpnbhEr1QH8oIz_tSww/exec';
+var P01_URL = 'https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec';
 
 var MAX_SWITCHES = 5;
 var TIME_LIMIT_MIN = 60;
@@ -129,17 +130,74 @@ function apiPost(obj){
 }
 
 /* ---------- الدخول وبدء الامتحان ---------- */
+/* ---------- قفل الجهاز: الكود يشتغل من جهاز واحد بس ---------- */
+function mtpDid(){
+  try{
+    var d = localStorage.getItem('mtp_did');
+    if(d) return d;
+    var a = new Uint8Array(16);
+    if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+    else { for(var i=0;i<16;i++) a[i]=Math.floor(Math.random()*256); }
+    d = 'd-' + Array.prototype.map.call(a, function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
+    localStorage.setItem('mtp_did', d);
+    return d;
+  }catch(e){
+    try{
+      var s = navigator.userAgent + '|' + (navigator.platform || '') + '|' + screen.width + 'x' + screen.height + '|' + (navigator.language || '');
+      var h = 0; for(var j=0;j<s.length;j++){ h = ((h << 5) - h + s.charCodeAt(j)) | 0; }
+      return 'f-' + (h >>> 0).toString(16);
+    }catch(e2){ return 'f-unknown'; }
+  }
+}
+function mtpExamSlug(){
+  try{ return location.pathname.replace(/\/+$/, '').split('/').pop() || ''; }catch(e){ return ''; }
+}
+function checkDevice(code, devJson, onOk){
+  var done = false;
+  var name = 'dcb' + Math.random().toString(36).slice(2);
+  var sc = document.createElement('script');
+  function fin(d, err){
+    if(done) return; done = true;
+    try{ delete window[name]; }catch(e){ window[name] = null; }
+    if(sc.parentNode) sc.parentNode.removeChild(sc);
+    if(err){ try{ console.log('device check unreachable, proceeding'); }catch(e){} onOk(); return; }
+    if(d && d.ok === false){
+      say('loginMsg', (d.error) || L('الكود ده اتفتح من جهاز تاني — كلّم المستر', 'This code was opened from another device — talk to your teacher'), 'err');
+      $('startBtn').disabled = false;
+      return;
+    }
+    onOk();
+  }
+  window[name] = function(d){ fin(d); };
+  sc.onerror = function(){ fin(null, 'net'); };
+  sc.src = P01_URL + '?api=1&act=checkdevice&id=' + encodeURIComponent(mtpDid()) + '&code=' + encodeURIComponent(code) + '&did=' + encodeURIComponent(mtpDid()) + '&device=' + encodeURIComponent(devJson) + '&exam=' + encodeURIComponent(mtpExamSlug()) + '&callback=' + name;
+  document.body.appendChild(sc);
+  setTimeout(function(){ fin(null, 'timeout'); }, 15000);
+}
+function confirmDevice(code, devJson){
+  try{
+    var name = 'cfb' + Math.random().toString(36).slice(2);
+    var sc = document.createElement('script');
+    window[name] = function(d){ try{ delete window[name]; }catch(e){ window[name] = null; } if(sc.parentNode) sc.parentNode.removeChild(sc); };
+    sc.onerror = function(){ try{ delete window[name]; }catch(e){} if(sc.parentNode) sc.parentNode.removeChild(sc); };
+    sc.src = P01_URL + '?api=1&act=confirmdevice&id=' + encodeURIComponent(mtpDid()) + '&code=' + encodeURIComponent(code) + '&did=' + encodeURIComponent(mtpDid()) + '&device=' + encodeURIComponent(devJson) + '&exam=' + encodeURIComponent(mtpExamSlug()) + '&callback=' + name;
+    document.body.appendChild(sc);
+    setTimeout(function(){ try{ delete window[name]; }catch(e){} if(sc.parentNode) sc.parentNode.removeChild(sc); }, 15000);
+  }catch(e){}
+}
 $('startBtn').onclick = function(){
   var code = $('codeInp').value.replace(/\s/g, '');
   if (code.length < 4) { say('loginMsg', L('اكتب الكود كاملا', 'Enter the full code'), 'err'); return; }
   if (API_URL.indexOf('PASTE_EXEC_URL') >= 0) { say('loginMsg', L('صفحة الامتحان لم تُربط بعد — راجع المعلم', 'This exam page is not linked yet — ask your teacher'), 'err'); return; }
   say('loginMsg', L('جارٍ التحقق من الكود...', 'Checking your code...'), '');
   $('startBtn').disabled = true;
-  var dev = JSON.stringify({ua: navigator.userAgent, platform: navigator.platform || '', screen: (screen.width + 'x' + screen.height), lang: navigator.language || '', tz: -new Date().getTimezoneOffset()/60});
+  var dev = JSON.stringify({ua: navigator.userAgent, platform: navigator.platform || '', screen: (screen.width + 'x' + screen.height), lang: navigator.language || '', tz: -new Date().getTimezoneOffset()/60, did: mtpDid()});
+  checkDevice(code, dev, function(){
   apiGet('action=start&code=' + encodeURIComponent(code) + '&device=' + encodeURIComponent(dev)).then(function(d){
     $('startBtn').disabled = false;
     if (!d || d.ok === false) { say('loginMsg', (d && d.error) || L('حصل خطأ، جرّب تاني', 'Something went wrong, try again'), 'err'); return; }
     S.token = d.token; S.name = d.name || '';
+    confirmDevice(code, dev);
     S.sections = d.sections || [];
     S.timeLimit = d.timeLimitMin || TIME_LIMIT_MIN;
     S.maxSwitches = d.maxSwitches || MAX_SWITCHES;
@@ -154,6 +212,7 @@ $('startBtn').onclick = function(){
   }).catch(function(){
     $('startBtn').disabled = false;
     say('loginMsg', L('مشكلة في النت، جرّب تاني', 'Connection problem, try again'), 'err');
+  });
   });
 };
 $('codeInp').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('startBtn').click(); });

@@ -317,6 +317,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
     <div class="shead"><button class="icbtn" id="exBack">&#8250;</button><div class="ttl" data-en="Exam results">نتائج الامتحانات</div><span style="width:42px"></span></div>
     <div style="margin:10px 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" id="exGoSettings">&#9881; <span data-en="Exam settings">إعدادات الامتحان</span></button><button class="btn alt" id="exGoReport">&#128202; <span data-en="Exam report">تقرير الامتحانات</span></button></div>
     <div class="msg" id="exMsg"></div>
+    <div id="exAlerts"></div>
     <div id="exRep" class="hide"></div>
     <div id="exList"><div class="empty" data-en="Loading results…">بيجيب النتائج…</div></div>
   </section>
@@ -548,7 +549,7 @@ function store(){try{localStorage.setItem('hasti_admin',JSON.stringify({token:S.
 function unstore(){try{localStorage.removeItem('hasti_admin')}catch(e){}}
 
 /* ---------- أوفلاين: IndexedDB + طابور مزامنة ---------- */
-var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1,'statspanel':1,'regs':1,'examresults':1,'examsettings':1,'hwsubs':1};
+var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1,'statspanel':1,'regs':1,'examresults':1,'devicealerts':1,'examsettings':1,'hwsubs':1};
 function uid_(){ return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
 function idb_(){
   return new Promise(function(res,rej){
@@ -2159,6 +2160,7 @@ function exPct_(tot,mx){
 }
 function loadExams(){
   var gs=$('exGoSettings'); if(gs) gs.style.display=(S.role==='admin')?'':'none';
+  loadDeviceAlerts_();
   $('exList').innerHTML='<div class="empty">'+AD.t("بيجيب النتائج…")+'</div>'; say('exMsg','');
   api('examresults',{},function(r){
     if(!r||r.error){ $('exList').innerHTML=''; say('exMsg',r&&r.error?r.error:''+AD.t("مشكلة في النت، جرّب تاني")+'','err'); return; }
@@ -2206,6 +2208,10 @@ function exRenderDet_(card,x){
   var dv=exDevTxt_(x.device);
   h+='<div class="mt" style="margin-top:8px"><b>'+AD.t("الجهاز:")+'</b> '+(dv?esc(dv.sum):'—')+'</div>';
   if(dv&&dv.raw) h+='<div style="font-size:11px;color:#888;word-break:break-all;direction:ltr;text-align:left">'+esc(dv.raw)+'</div>';
+  if(S.role==='admin'&&x.code){
+    h+='<div class="mt" style="margin-top:8px"><button class="exUnbind" data-code="'+esc(String(x.code))+'" style="background:#fff;color:#b91c1c;border:1px solid #b91c1c;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:800;font-family:inherit">\u{1F513} '+AD.t("فك ربط الجهاز")+'</button></div>'
+      +'<div class="msg exUnbindMsg"></div>';
+  }
   var det=x.det||[];
   if(det.length&&x.answers){
     h+='<div class="mt" style="margin-top:8px"><b>'+AD.t("إجابات الطالب")+'</b></div>';
@@ -2317,6 +2323,13 @@ if($('exList')) $('exList').addEventListener('click',function(e){
     });
     return;
   }
+  var ub=e.target.closest?e.target.closest('.exUnbind'):null;
+  if(ub){
+    var codeU=ub.getAttribute('data-code'); if(!codeU) return;
+    var bodyU=ub.closest('.exBody');
+    doUnbind_(ub, codeU, bodyU?bodyU.querySelector('.exUnbindMsg'):null);
+    return;
+  }
   var sv=e.target.closest?e.target.closest('.exSave'):null;
   if(sv){
     var card2=sv.closest('.scard'); if(!card2) return;
@@ -2354,6 +2367,59 @@ if($('exList')) $('exList').addEventListener('click',function(e){
       loadExams();
     });
   }
+});
+
+/* ---------- device lock: alerts + unbind ---------- */
+function loadDeviceAlerts_(){
+  var box=$('exAlerts'); if(!box) return;
+  if(S.role!=='admin'){ box.innerHTML=''; return; }
+  api('devicealerts',{},function(r){
+    if(!r||r.error||!r.list||!r.list.length){ box.innerHTML=''; return; }
+    var h='<div class="card" style="margin:10px 0;border:1px solid #f59e0b;background:#fffbeb">'
+      +'<div class="nm" style="font-size:15px">\u26A0\uFE0F '+AD.t("تنبيهات الأجهزة")+' ('+r.list.length+')</div>'
+      +'<div class="mt">'+AD.t("جهاز واحد فتح أكتر من كود — ممكن يكون إخوات بيشاركوا نفس التليفون، وممكن يكون كود منشور. راجع قبل ما تفك الربط.")+'</div>';
+    for(var i=0;i<r.list.length;i++){
+      var a=r.list[i];
+      h+='<div class="exAlertDev" style="border-top:1px solid #fde68a;margin-top:8px;padding-top:8px">'
+        +'<div class="mt"><b>'+esc(a.label||a.did)+'</b></div>'
+        +'<div class="mt" style="font-size:12px;color:#888;direction:ltr;text-align:left">'+esc(a.did)+'</div>'
+        +'<div class="mt">'+AD.t("أول ظهور: ")+esc(a.first||'—')+' · '+AD.t("آخر ظهور: ")+esc(a.last||'—')+'</div>';
+      for(var j=0;j<a.codes.length;j++){
+        var c=a.codes[j];
+        h+='<div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><span style="flex:1">'+esc(c.name||'؟')+' · '+esc(c.grade||'')+' · '+AD.t("الكود")+': '+esc(c.code)+'</span>'
+          +'<button class="exUnbind" data-code="'+esc(c.code)+'" style="background:#fff;color:#b91c1c;border:1px solid #b91c1c;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:800;font-family:inherit">\u{1F513} '+AD.t("فك الربط")+'</button></div>';
+      }
+      h+='<div class="msg exUnbindMsg"></div></div>';
+    }
+    h+='</div>';
+    box.innerHTML=h;
+  });
+}
+function doUnbind_(btn, code, msgEl){
+  var armed=btn.getAttribute('data-armed');
+  if(!armed||(Date.now()-Number(armed))>30000){
+    btn.setAttribute('data-armed', String(Date.now()));
+    btn.setAttribute('data-txt', btn.textContent);
+    btn.textContent=''+AD.t("اضغط تاني للتأكيد")+'';
+    return;
+  }
+  btn.removeAttribute('data-armed');
+  btn.disabled=true; btn.textContent=''+AD.t("بيفك الربط…")+'';
+  api('unbinddevice',{code:code},function(r){
+    btn.disabled=false;
+    btn.textContent=btn.getAttribute('data-txt')||''+AD.t("فك ربط الجهاز")+'';
+    if(!r||r.error){ if(msgEl){ msgEl.textContent=(r&&r.error)?r.error:''+AD.t("مشكلة في النت، جرّب تاني")+''; msgEl.className='msg exUnbindMsg err'; } return; }
+    if(r.queued){ if(msgEl){ msgEl.textContent=''+AD.t("اتسجل على الجهاز، هيتزامن أول ما النت يرجع")+''; msgEl.className='msg exUnbindMsg'; } return; }
+    if(msgEl){ msgEl.textContent=r.hadBinding?''+AD.t("اتفك الربط — الكود يقدر يفتح من جهاز جديد")+'':''+AD.t("مفيش ربط مسجل للكود ده")+''; msgEl.className='msg exUnbindMsg'; }
+    loadDeviceAlerts_(); loadExams();
+  });
+}
+if($('exAlerts')) $('exAlerts').addEventListener('click',function(e){
+  var ub=e.target.closest?e.target.closest('.exUnbind'):null;
+  if(!ub) return;
+  var codeU=ub.getAttribute('data-code'); if(!codeU) return;
+  var devU=ub.closest('.exAlertDev');
+  doUnbind_(ub, codeU, devU?devU.querySelector('.exUnbindMsg'):null);
 });
 
 /* ---------- homework submissions ---------- */
