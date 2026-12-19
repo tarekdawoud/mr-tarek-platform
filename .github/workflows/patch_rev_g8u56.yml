@@ -1,0 +1,32 @@
+name: revisions add g8 u5-6
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch revisions.html
+        run: |
+          python3 - <<'PY'
+          p = 'revisions.html'
+          s = open(p, encoding='utf-8').read()
+          fid = '1FnTFIRJxMI5Ttv2vEfVWox57lYVwcCdq'
+          if fid in s:
+              print('already present')
+              raise SystemExit(0)
+          anchor = '{"g": "الصف الثاني الإعدادي", "ty": "rev", "t": "الوحدات ٤+٥+٦ — مراجعة", "src": "مستر طارق", "f": "1vb0G6KEsbgcKg5PoK2mu8Hj3AWnI9EPD", "key": 1, "az": 0}, '
+          entry = '{"g": "الصف الثاني الإعدادي", "ty": "rev", "t": "الوحدات ٥+٦ — مراجعة (نسخة موسعة)", "src": "مستر طارق", "f": "1FnTFIRJxMI5Ttv2vEfVWox57lYVwcCdq", "key": 1, "az": 0}, '
+          if anchor not in s:
+              print('anchor missing')
+              raise SystemExit(1)
+          s = s.replace(anchor, anchor + entry, 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched')
+          PY
+          git config user.name 'gt-bot'
+          git config user.email 'gt-bot@users.noreply.github.com'
+          git add revisions.html
+          git commit -m 'revisions: add 2nd prep units 5+6 expanded sheet' || echo 'no changes'
+          git push
