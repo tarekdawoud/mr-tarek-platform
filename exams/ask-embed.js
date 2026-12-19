@@ -87,10 +87,31 @@
     } catch(e){}
   }
 
+  /* 4b) في صفحات الامتحانات: الزر العائم بيختفي أثناء الامتحان عشان ميجيش فوق آخر اختيار */
+  function examGuard(){
+    try {
+      var ev = document.getElementById('examView');
+      if (!ev) return;
+      function sync(){
+        var inExam = !ev.classList.contains('hide');
+        var bs = document.querySelectorAll('button');
+        for (var i = 0; i < bs.length; i++){
+          var b = bs[i], t = b.textContent || '';
+          if (t.indexOf('🛟') >= 0 || t.indexOf('مشكلة في الامتحان') >= 0){
+            b.style.display = inExam ? 'none' : '';
+          }
+        }
+      }
+      sync();
+      try { new MutationObserver(sync).observe(ev, {attributes:true, attributeFilter:['class']}); } catch(e){}
+      setTimeout(sync, 700);
+    } catch(e){}
+  }
+
   /* 5) تحميل زر المساعدة نفسه */
   var s = document.createElement('script');
   s.src = BASE + '/embed.js';
   s.defer = true;
-  s.onload = function(){ pad(); compact(); setTimeout(compact, 400); };
+  s.onload = function(){ pad(); compact(); examGuard(); setTimeout(compact, 400); setTimeout(examGuard, 400); };
   (document.head || document.documentElement).appendChild(s);
 })();

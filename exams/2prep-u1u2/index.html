@@ -70,7 +70,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
         <b data-en="Score:">الدرجة:</b> <span data-en="80 marks — one mark per question, fully automatic instant grading (multiple choice).">٨٠ درجة — درجة لكل سؤال، تصحيح آلي فوري بالكامل (اختيار من متعدد).</span><br>
         <b data-en="Only one attempt">محاولة واحدة فقط</b> <span data-en="per student — you cannot retake the exam.">لكل طالب — لا يمكن إعادة الامتحان.</span><br>
         <b data-en="Questions go from easy to hard">الأسئلة متدرجة من السهل للصعب</b> <span data-en="— a group of questions per screen, with no going back to the previous screen.">— مجموعة أسئلة على كل شاشة، ومن غير رجوع للشاشة السابقة.</span><br>
-        <b data-en="Leaving the page or switching apps">الخروج من الصفحة أو تبديل التطبيق</b> <span data-en="counts — after 5 times the exam is submitted automatically.">يُحسب — بعد ٥ مرات يُسلَّم الامتحان تلقائيا.</span><br>
+        <b data-en="Leaving the page or switching apps">الخروج من الصفحة أو تبديل التطبيق</b> <span data-en="counts — after 10 times the exam is submitted automatically.">يُحسب — بعد ١٠ مرات يُسلَّم الامتحان تلقائيا.</span><br>
         <b data-en="🚪 Exit &amp; Save:">🚪 خروج وحفظ:</b> <span data-en="You can exit and save your answers and remaining time 3 times, then re-enter with the same code and continue from where you stopped.">تقدر تخرج وتحفظ إجاباتك والوقت المتبقي ٣ مرات، وتدخل تاني بنفس الكود وتكمل من نفس المكان.</span><br>
         <b data-en="Revision of vocabulary &amp; grammar">المراجعة على الكلمات والجرامر</b> <span data-en="— Units 1+2, general curriculum (Unit 1: Gen Alpha — Unit 2: My Digital Footprint)">— الوحدتان ١+٢، المنهج العام (Unit 1: Gen Alpha — Unit 2: My Digital Footprint)</span>
       </div>
@@ -111,7 +111,7 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyri6G06aODdp8JsdprZG0Psm
 var P01_URL = 'https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec';
 var EXAM_KEY = '2prep-u1u2-model1';
 
-var MAX_SWITCHES = 5;
+var MAX_SWITCHES = 10;
 var TIME_LIMIT_MIN = 60;
 
 var MAX_PAUSES = 3;
@@ -206,7 +206,7 @@ $('startBtn').onclick = function(){
     confirmDevice(code, dev);
     S.sections = d.sections || [];
     S.timeLimit = d.timeLimitMin || TIME_LIMIT_MIN;
-    S.maxSwitches = d.maxSwitches || MAX_SWITCHES;
+    S.maxSwitches = Math.max(MAX_SWITCHES, parseInt(d.maxSwitches, 10) || 0);
     S.startedAt = Date.now();
     S.pausesUsed = d.pausesUsed || 0;
     S.pausesLeft = (typeof d.pausesLeft === 'number') ? d.pausesLeft : MAX_PAUSES;
@@ -266,20 +266,26 @@ function armAntiCheat(){
   document.addEventListener('visibilitychange', function(){
     if (document.hidden) onSwitch();
   });
-  window.addEventListener('blur', function(){ onSwitch(); });
   document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   document.addEventListener('copy', function(e){ e.preventDefault(); });
   document.addEventListener('cut', function(e){ e.preventDefault(); });
   $('examView').addEventListener('selectstart', function(e){ e.preventDefault(); });
 }
+var SWITCH_GAP_MS = 2000, lastSwitchAt = 0;
 function onSwitch(){
   if (S.submitted || S.pausing || $('examView').classList.contains('hide')) return;
+  var nowSw = Date.now();
+  if (lastSwitchAt && (nowSw - lastSwitchAt) < SWITCH_GAP_MS) return;   /* الخروج الواحد يتعدّ مرة واحدة بس */
+  lastSwitchAt = nowSw;
   S.switches++;
   var w = $('switchWarn');
   w.classList.remove('hide');
+  w.style.position = 'sticky'; w.style.top = '0'; w.style.zIndex = '50';
   if (S.switches >= S.maxSwitches) {
-    w.textContent = L('تم تجاوز عدد مرات الخروج المسموح — يُسلَّم الامتحان الآن.', 'You exceeded the allowed number of exits — the exam will be submitted now.');
+    w.textContent = L('تم تجاوز عدد مرات الخروج المسموح (' + ar(S.maxSwitches) + ') — يُسلَّم الامتحان الآن.', 'You exceeded the allowed number of exits (' + S.maxSwitches + ') — the exam will be submitted now.');
     setTimeout(function(){ submitExam(true); }, 800);
+  } else if (S.switches >= S.maxSwitches - 1) {
+    w.textContent = L('تحذير أخير: خرجت من صفحة الامتحان (' + ar(S.switches) + ' من ' + ar(S.maxSwitches) + ') — الخروج مرة كمان هيسلّم الامتحان تلقائياً.', 'Final warning: you left the exam page (' + S.switches + ' of ' + S.maxSwitches + ') — one more exit will submit the exam automatically.');
   } else {
     w.textContent = L('تنبيه: خرجت من صفحة الامتحان (' + ar(S.switches) + ' من ' + ar(S.maxSwitches) + ') — تكرار الخروج يسلّم الامتحان تلقائيا.', 'Warning: you left the exam page (' + S.switches + ' of ' + S.maxSwitches + ') — leaving again will submit the exam automatically.');
   }
