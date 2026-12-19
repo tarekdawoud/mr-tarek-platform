@@ -1,0 +1,23 @@
+name: writing trainer deploy
+on:
+  push:
+    paths:
+      - '.github/workflows/writing.yml'
+permissions:
+  contents: write
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack payload
+        run: |
+          set -e
+          base64 -d writing-payload.b64 > /tmp/p.tgz
+          tar -xzf /tmp/p.tgz -C .
+          rm -f writing-payload.b64
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          git commit -m "writing: interactive writing trainer for prep grades 7-9 (Unit 1)" || echo "no changes"
+          git push
