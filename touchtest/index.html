@@ -57,7 +57,8 @@ h2{font-size:17px;margin:0 0 8px;color:#1d4e89}
     'UA: '+navigator.userAgent+'<br>'+
     'المقاس: '+innerWidth+'×'+innerHeight+' · DPR: '+window.devicePixelRatio+'<br>'+
     'لمس مدعوم: '+('ontouchstart' in window)+' · أقصى نقاط لمس: '+(navigator.maxTouchPoints||0)+'<br>'+
-    'PointerEvent: '+(typeof window.PointerEvent)+' · TouchEvent: '+(typeof window.TouchEvent);
+    'PointerEvent: '+(typeof window.PointerEvent)+' · TouchEvent: '+(typeof window.TouchEvent)+'<br>'+
+    'داخل تطبيق (in-app): '+(/wv|WebView|FBAN|FBAV|Instagram|WhatsApp/i.test(navigator.userAgent)?'غالبًا آه':'لا');
 
   var ITEMS=[{id:'t1',text:'heritage'},{id:'t2',text:'civilization'},{id:'t3',text:'hieroglyphs'}];
   var box=document.getElementById('qBox');
@@ -86,6 +87,9 @@ h2{font-size:17px;margin:0 0 8px;color:#1d4e89}
     },true);
   });
   document.addEventListener('contextmenu',function(e){ e.preventDefault(); log('contextmenu (prevented)'); });
+  window.addEventListener('blur',function(){ log('WINDOW BLUR ⚠'); });
+  window.addEventListener('focus',function(){ log('window focus'); });
+  document.addEventListener('visibilitychange',function(){ log('visibilitychange hidden='+document.hidden); });
 
   document.getElementById('reset').onclick=function(){
     answers={}; box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel');});
