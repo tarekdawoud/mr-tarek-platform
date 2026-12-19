@@ -38,6 +38,7 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
 .kpi{flex:1;min-width:120px;background:#eef3fa;border-radius:10px;padding:10px;text-align:center}
 .kpi b{display:block;font-size:20px;color:#1d4e89}
 .kpi span{font-size:12px;color:#5b6b85}
+.tbl{overflow-x:auto}
 .hint{font-size:12.5px;color:#7b8aa3;margin-top:8px}
 .printhead{display:none}
 @media print{
@@ -84,7 +85,7 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
 <script>
 (function(){
   var API='https://script.google.com/macros/s/AKfycbygPKPMR9TFD0CnDU3U1oF1IHBzbYONdTj8wv0yD5ZVRTTrdSjoIeT-oFe4KjJYOxsZTA/exec';
-  var DATA=null, GROUPS=[], HEADERS=[];
+  var DATA=null, GROUPS=[], HEADERS=[], TOK=null, RQ=0;
   var $=function(id){return document.getElementById(id)};
 
   var SECTIONS=[
@@ -92,11 +93,11 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
       {id:'students', n:'تقرير بيانات كل الطلاب', ic:'👥'},
       {id:'top', n:'تقرير أوائل الطلاب خلال فترة', ic:'🏆', off:'قيد التفعيل'},
       {id:'gradesStudent', n:'تقرير درجات طالب خلال فترة', ic:'⭐', off:'قيد التفعيل'},
-      {id:'attStudent', off:'قيد التفعيل',  n:'تقرير حضور طالب خلال فترة', ic:'✅'},
-      {id:'moneyStudent', n:'تقرير مصاريف طالب خلال فترة', ic:'💳', off:'قيد التفعيل'},
+      {id:'attStudent', n:'تقرير حضور طالب خلال فترة', ic:'✅'},
+      {id:'moneyStudent', n:'تقرير مصاريف طالب خلال فترة', ic:'💳'},
       {id:'notesPay', n:'تقرير دفع المذكرات', ic:'📒', off:'قيد التفعيل'},
-      {id:'fullStudent', off:'قيد التفعيل',  n:'تقرير شامل لطالب (PDF)', ic:'📄'},
-      {id:'waStudent', off:'قيد التفعيل',  n:'إرسال التقرير الشامل للطالب على واتساب', ic:'💬'}
+      {id:'fullStudent', n:'تقرير شامل لطالب (PDF)', ic:'📄'},
+      {id:'waStudent', n:'إرسال التقرير الشامل للطالب على واتساب', ic:'💬'}
     ]},
     {t:'تقارير الحصص', items:[
       {id:'gradesSessions', n:'تقرير درجات حصص خلال فترة', ic:'📈', off:'قيد التفعيل'},
@@ -105,7 +106,7 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
       {id:'salaries', n:'تقرير رواتب مشرف خلال فترة', ic:'🪪', off:'قيد التفعيل'}
     ]},
     {t:'تقارير المنصة', items:[
-      {id:'examGrades', n:'تقرير درجات الامتحان', ic:'📝', off:'قيد التفعيل'},
+      {id:'examGrades', n:'تقرير درجات الامتحان', ic:'📝'},
       {id:'courseRev', n:'تقرير إيرادات الكورسات', ic:'🎓', off:'قيد التفعيل'}
     ]},
     {t:'تقارير أخرى', items:[
@@ -144,7 +145,7 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
     $('state').textContent='بيدخل…'; $('loadBtn').disabled=true;
     api2({act:'login', code:k}).then(function(l){
       if(!l || !l.token){ $('loadBtn').disabled=false; $('state').textContent=(l&&l.error)?l.error:'الكود مش مقبول.'; return }
-      var tok=l.token;
+      var tok=l.token; TOK=tok;
       $('state').textContent='بيجيب البيانات…';
       return Promise.all([api2({act:'students',token:tok}), api2({act:'meta',token:tok})]).then(function(res){
         var st=res[0]||{}, meta=res[1]||{};
@@ -199,10 +200,18 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
     if(id==='students'||id==='groupsRep'||id==='attSessions'||id==='attGroup'){
       f+='<label>الصف<select id="fGrade"><option value="">كل الصفوف</option>'+g.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select></label>';
     }
-    if(id==='attStudent'||id==='fullStudent'||id==='waStudent'){
+    if(id==='attStudent'||id==='fullStudent'||id==='waStudent'||id==='moneyStudent'){
       f+='<label>الصف<select id="fGrade"><option value="">كل الصفوف</option>'+g.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select></label>';
       f+='<label>المجموعة<select id="fGroup"></select></label>';
       f+='<label>الطالب<select id="fStudent"></select></label>';
+    }
+    if(id==='moneyStudent'){
+      f+='<label>من شهر<input type="month" id="fFromM"></label><label>إلى شهر<input type="month" id="fToM"></label>';
+    }
+    if(id==='examGrades'){
+      f+='<label>الصف<select id="fGrade"><option value="">كل الصفوف</option>'+g.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select></label>';
+      f+='<label>الامتحان<select id="fExam"><option value="">كل الامتحانات</option></select></label>';
+      f+='<label>من تاريخ<input type="date" id="fFromD"></label><label>إلى تاريخ<input type="date" id="fToD"></label>';
     }
     if(id==='attStudent'||id==='attSessions'||id==='attGroup'||id==='fullStudent'){
       f+='<label>من حصة<select id="fFrom"></select></label><label>إلى حصة<select id="fTo"></select></label>';
@@ -224,24 +233,77 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
       var list=groupsOf(gs.value);
       sel.innerHTML=list.map(function(g,i){return '<option value="'+i+'">'+esc(g.group)+'</option>'}).join('');
       fillStudents();
+      fillSessions();
     }
     function fillStudents(){
       var sel=$('fStudent'); if(!sel)return;
       var gi=+($('fGroup')||{}).value||0; var list=groupsOf(gs.value); var g=list[gi];
-      sel.innerHTML=(g?g.students:[]).map(function(s,i){return '<option value="'+i+'">'+esc(s.name)+'</option>'}).join('');
+      var arr=(DATA.students||[]).filter(function(s){
+        return s.code && (!g || (s.grade===g.grade&&s.group===g.group));
+      });
+      sel.innerHTML=arr.map(function(s){return '<option value="'+esc(s.code)+'">'+esc(s.name)+'</option>'}).join('');
+    }
+    function fillSessions(){
+      var from=$('fFrom'),to=$('fTo');
+      if(!from||!to)return;
+      var sess=sessionsFor(gs.value);
+      var opts=sess.map(function(h,i){return '<option value="'+i+'">'+esc(h)+'</option>'}).join('');
+      from.innerHTML=opts; to.innerHTML=opts;
+      to.value=String(sess.length-1);
     }
     gs.onchange=fillGroups; fillGroups();
     if($('fGroup')) $('fGroup').onchange=fillStudents;
-    var from=$('fFrom'),to=$('fTo');
-    if(from&&to){
-      var opts=HEADERS.map(function(h,i){return '<option value="'+i+'">'+esc(h)+'</option>'}).join('');
-      from.innerHTML=opts; to.innerHTML=opts;
-      to.value=String(HEADERS.length-1);
+    fillSessions();
+  }
+
+  function sessionsFor(grade){
+    if(DATA&&DATA.meta&&DATA.meta.grades){
+      for(var i=0;i<DATA.meta.grades.length;i++){
+        var gr=DATA.meta.grades[i];
+        if(gr.k===grade&&gr.sessions&&gr.sessions.length) return gr.sessions;
+      }
     }
+    return HEADERS;
+  }
+
+  function selectedStudent(){
+    var sel=$('fStudent'); if(!sel||!sel.value) return null;
+    var code=sel.value;
+    var arr=DATA.students||[];
+    for(var i=0;i<arr.length;i++){ if(arr[i].code===code) return arr[i]; }
+    return null;
+  }
+
+  function normWaPhone(p){
+    var d=String(p||'').replace(/[^0-9]/g,'');
+    if(!d) return '';
+    if(d.indexOf('20')===0) return d;
+    if(d.charAt(0)==='0') return '20'+d.slice(1);
+    if(d.length===10) return '20'+d;
+    return d;
+  }
+
+  function sheetDate(s){
+    var t=String(s||'').trim(); if(!t) return '';
+    var m=t.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(m) return m[1]+'-'+m[2]+'-'+m[3];
+    m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if(m) return m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);
+    return '';
+  }
+
+  function num_(x){ var v=Number(String(x==null?'':x).replace(/[^0-9.\-]/g,'')); return isNaN(v)?0:v; }
+
+  function showRep(html){
+    $('rep').innerHTML=html;
+    $('printBody').innerHTML=html;
+    $('phTitle').textContent=($('view').querySelector('b')||{}).textContent||'تقرير';
+    $('phDate').textContent='تاريخ الطباعة: '+new Date().toLocaleString('ar-EG');
   }
 
   function selectedRange(){
-    var a=+($('fFrom')?$('fFrom').value:0), b=+($('fTo')?$('fTo').value:HEADERS.length-1);
+    var sess=sessionsFor(($('fGrade')||{}).value||'');
+    var a=+($('fFrom')?$('fFrom').value:0), b=+($('fTo')?$('fTo').value:sess.length-1);
     if(b<a){var t=a;a=b;b=t}
     return [a,b];
   }
@@ -259,24 +321,214 @@ table.rep tbody tr:nth-child(even){background:#fafcff}
     if(id==='students'){
       out='<div class="kpis"><div class="kpi"><b>'+ar(list.length)+'</b><span>طالب</span></div>'
         +'<div class="kpi"><b>'+ar(Object.keys(DATA.groupsMap||{}).length)+'</b><span>صف</span></div></div>';
-      out+='<table class="rep"><thead><tr><th>#</th><th>اسم الطالب</th><th>الصف</th><th>المجموعة</th><th>الهاتف</th><th>الكود</th></tr></thead><tbody>';
+      out+='<div class="tbl"><table class="rep"><thead><tr><th>#</th><th>اسم الطالب</th><th>الصف</th><th>المجموعة</th><th>الهاتف</th><th>الكود</th></tr></thead><tbody>';
       list.forEach(function(s,i){out+='<tr><td>'+ar(i+1)+'</td><td style="text-align:right">'+esc(s.name)+'</td><td>'+esc(s.grade)+'</td><td>'+esc(s.group)+'</td><td>'+esc(s.phone||'—')+'</td><td>'+esc(s.code||'—')+'</td></tr>'});
-      out+='</tbody></table>';
+      out+='</tbody></table></div>';
     }
     if(id==='groupsRep'){
       var gs=groupsOf(gradeSel);
-      out='<table class="rep"><thead><tr><th>#</th><th>المجموعة</th><th>الصف</th><th>عدد الطلاب</th></tr></thead><tbody>';
+      out='<div class="tbl"><table class="rep"><thead><tr><th>#</th><th>المجموعة</th><th>الصف</th><th>عدد الطلاب</th></tr></thead><tbody>';
       gs.forEach(function(g,i){
         var n=(DATA.students||[]).filter(function(s){return s.grade===g.grade&&s.group===g.group}).length;
         out+='<tr><td>'+ar(i+1)+'</td><td style="text-align:right">'+esc(g.group)+'</td><td>'+esc(g.grade)+'</td><td>'+ar(n)+'</td></tr>';
       });
-      out+='</tbody></table>';
+      out+='</tbody></table></div>';
     }
+    if(id==='attStudent'){ renderAtt(); return; }
+    if(id==='moneyStudent'){ renderMoney(); return; }
+    if(id==='examGrades'){ renderExam(); return; }
+    if(id==='fullStudent'){ renderFull(); return; }
+    if(id==='waStudent'){ renderWa(); return; }
     if(!out) out='<p class="hint">التقرير ده قيد التفعيل.</p>';
-    $('rep').innerHTML=out;
-    $('printBody').innerHTML=out;
-    $('phTitle').textContent=($('view').querySelector('b')||{}).textContent||'تقرير';
-    $('phDate').textContent='تاريخ الطباعة: '+new Date().toLocaleString('ar-EG');
+    showRep(out);
+  }
+
+  function renderAtt(){
+    var st=selectedStudent();
+    if(!st){ showRep('<p class="hint">اختار الطالب الأول من القوائم فوق.</p>'); return; }
+    var rq=++RQ;
+    showRep('<p class="hint">بيجيب حضور '+esc(st.name)+'…</p>');
+    api2({act:'student',token:TOK,code:st.code}).then(function(r){
+      if(rq!==RQ) return;
+      if(!r||r.error){ showRep('<p class="hint">'+esc((r&&r.error)||'مش قادر أجيب بيانات الطالب.')+'</p>'); return; }
+      var rg=selectedRange();
+      var sess=(r.sessions||[]).slice(rg[0],rg[1]+1);
+      var pres=0,abs=0;
+      sess.forEach(function(x){ if(x.v==='حاضر')pres++; else if(x.v==='غائب')abs++; });
+      var out='<div class="kpis">'
+        +'<div class="kpi"><b>'+ar(pres)+'</b><span>حاضر (في الفترة)</span></div>'
+        +'<div class="kpi"><b>'+ar(abs)+'</b><span>غائب (في الفترة)</span></div>'
+        +'<div class="kpi"><b>'+pct(pres,pres+abs)+'</b><span>نسبة الحضور في الفترة</span></div>'
+        +'<div class="kpi"><b>'+ar(r.present)+'</b><span>حاضر (كل الحصص)</span></div>'
+        +'<div class="kpi"><b>'+ar(r.absent)+'</b><span>غائب (كل الحصص)</span></div></div>';
+      out+='<p style="margin:0 0 10px"><b>'+esc(r.name)+'</b> — '+esc(r.gradeName||r.grade)+' · '+esc(r.group||'—')+' · '+esc(r.phone||'')+'</p>';
+      out+='<div class="tbl"><table class="rep"><thead><tr><th>#</th><th>الحصة</th><th>الحالة</th></tr></thead><tbody>';
+      sess.forEach(function(x,i){ out+='<tr><td>'+ar(i+1)+'</td><td>'+esc(x.l)+'</td><td>'+(x.v?esc(x.v):'—')+'</td></tr>'; });
+      out+='</tbody></table></div>';
+      showRep(out);
+    }).catch(function(){ if(rq===RQ) showRep('<p class="hint">مشكلة في النت — جرّب تاني.</p>'); });
+  }
+
+  function renderMoney(){
+    var st=selectedStudent();
+    if(!st){ showRep('<p class="hint">اختار الطالب الأول من القوائم فوق.</p>'); return; }
+    var rq=++RQ;
+    showRep('<p class="hint">بيجيب مصاريف '+esc(st.name)+'…</p>');
+    var fm=($('fFromM')||{}).value||'', tm=($('fToM')||{}).value||'';
+    api2({act:'profile',token:TOK,code:st.code}).then(function(r){
+      if(rq!==RQ) return;
+      if(!r||r.error){ showRep('<p class="hint">'+esc((r&&r.error)||'مش قادر أجيب بيانات الطالب.')+'</p>'); return; }
+      var pays=(r.pays||[]).filter(function(p){
+        var m=String(p.month||'').slice(0,7);
+        if(fm&&m&&m<fm) return false;
+        if(tm&&m&&m>tm) return false;
+        return true;
+      });
+      var paid=0,due=0;
+      pays.forEach(function(p){ paid+=num_(p.paid); due+=num_(p.due); });
+      var out='<div class="kpis">'
+        +'<div class="kpi"><b>'+ar(paid)+' ج</b><span>المدفوع (في الفترة)</span></div>'
+        +'<div class="kpi"><b>'+ar(due)+' ج</b><span>المتبقي (في الفترة)</span></div>'
+        +'<div class="kpi"><b>'+ar(pays.length)+'</b><span>عدد الدفعات</span></div>'
+        +'<div class="kpi"><b>'+ar(num_(st.paid))+' ج</b><span>مدفوع (الشهر الحالي)</span></div>'
+        +'<div class="kpi"><b>'+ar(num_(st.due))+' ج</b><span>عليه (الشهر الحالي)</span></div></div>';
+      out+='<p style="margin:0 0 10px"><b>'+esc(r.name)+'</b> — '+esc(r.gradeName||r.grade)+' · '+esc(r.group||'—')+' · '+esc(r.phone||'')+' · النظام: '+esc(r.sys||'—')+' · المطلوب: '+ar(num_(r.amount))+' ج</p>';
+      if(!pays.length){ out+='<p class="hint">مفيش مدفوعات مسجلة للطالب ده في الفترة دي.</p>'; }
+      else{
+        out+='<div class="tbl"><table class="rep"><thead><tr><th>#</th><th>التاريخ</th><th>الشهر</th><th>المطلوب</th><th>المدفوع</th><th>الخصم</th><th>المتبقي</th><th>الحالة</th></tr></thead><tbody>';
+        pays.forEach(function(p,i){
+          out+='<tr><td>'+ar(i+1)+'</td><td>'+esc(p.date||'—')+'</td><td>'+esc(p.month||'—')+'</td><td>'+ar(num_(p.amount))+'</td><td>'+ar(num_(p.paid))+'</td><td>'+ar(num_(p.disc))+'</td><td>'+ar(num_(p.due))+'</td><td>'+esc(p.status||'—')+'</td></tr>';
+        });
+        out+='</tbody></table></div>';
+      }
+      showRep(out);
+    }).catch(function(){ if(rq===RQ) showRep('<p class="hint">مشكلة في النت — جرّب تاني.</p>'); });
+  }
+
+  function fillExamSelect(){
+    var sel=$('fExam'); if(!sel) return;
+    var cur=sel.value||'';
+    var seen={}, exams=[];
+    (DATA.examResults||[]).forEach(function(x){ var e=x.exam||'—'; if(!seen[e]){seen[e]=1;exams.push(e);} });
+    exams.sort();
+    sel.innerHTML='<option value="">كل الامتحانات</option>'+exams.map(function(e){return '<option'+(e===cur?' selected':'')+'>'+esc(e)+'</option>'}).join('');
+  }
+
+  function renderExam(){
+    var rq=++RQ;
+    if(!DATA.examResults){
+      showRep('<p class="hint">بيجيب نتائج الامتحانات…</p>');
+      api2({act:'examresults',token:TOK}).then(function(r){
+        if(rq!==RQ) return;
+        if(!r||r.error){ showRep('<p class="hint">'+esc((r&&r.error)||'مش قادر أجيب النتائج.')+'</p>'); return; }
+        DATA.examResults=r.list||[];
+        fillExamSelect();
+        renderExamTable();
+      }).catch(function(){ if(rq===RQ) showRep('<p class="hint">مشكلة في النت — جرّب تاني.</p>'); });
+      return;
+    }
+    renderExamTable();
+  }
+
+  function renderExamTable(){
+    var gradeSel=($('fGrade')||{}).value||'';
+    var exSel=($('fExam')||{}).value||'';
+    var fd=($('fFromD')||{}).value||'', td=($('fToD')||{}).value||'';
+    var rows=(DATA.examResults||[]).filter(function(x){
+      if(gradeSel&&x.grade!==gradeSel) return false;
+      if(exSel&&(x.exam||'—')!==exSel) return false;
+      var d=sheetDate(x.submit);
+      if(fd&&d&&d<fd) return false;
+      if(td&&d&&d>td) return false;
+      return true;
+    });
+    var sub=rows.filter(function(x){return x.status==='submitted'});
+    var tot=0, mx=0, cnt=0;
+    sub.forEach(function(x){ var v=num_(x.total); tot+=v; cnt++; if(v>mx)mx=v; });
+    var out='<div class="kpis">'
+      +'<div class="kpi"><b>'+ar(rows.length)+'</b><span>محاولة</span></div>'
+      +'<div class="kpi"><b>'+ar(sub.length)+'</b><span>مسلّمة</span></div>'
+      +'<div class="kpi"><b>'+(cnt?ar(Math.round(tot/cnt*10)/10):'—')+'</b><span>متوسط الدرجة</span></div>'
+      +'<div class="kpi"><b>'+ar(mx)+'</b><span>أعلى درجة</span></div></div>';
+    if(!rows.length){ out+='<p class="hint">مفيش نتائج مطابقة للفلاتر دي.</p>'; }
+    else{
+      out+='<div class="tbl"><table class="rep"><thead><tr><th>#</th><th>الطالب</th><th>الصف</th><th>المجموعة</th><th>الامتحان</th><th>وقت التسليم</th><th>الدرجة</th><th>الحالة</th><th>الخروج</th><th>المدة</th></tr></thead><tbody>';
+      rows.forEach(function(x,i){
+        var dur=x.dur?Math.round(num_(x.dur)/60)+' د':'—';
+        out+='<tr><td>'+ar(i+1)+'</td><td style="text-align:right">'+esc(x.name)+'</td><td>'+esc(x.grade)+'</td><td>'+esc(x.group||'—')+'</td><td>'+esc(x.exam||'—')+'</td><td>'+esc(x.submit||'—')+'</td><td>'+((x.total!==''&&x.total!=null)?esc(x.total):'—')+'</td><td>'+esc(x.status||'—')+'</td><td>'+esc(x.sw||'0')+'</td><td>'+dur+'</td></tr>';
+      });
+      out+='</tbody></table></div>';
+    }
+    showRep(out);
+  }
+
+  function renderFull(){
+    var st=selectedStudent();
+    if(!st){ showRep('<p class="hint">اختار الطالب الأول من القوائم فوق.</p>'); return; }
+    var rq=++RQ;
+    showRep('<p class="hint">بيجهّز التقرير الشامل لـ '+esc(st.name)+'…</p>');
+    Promise.all([
+      api2({act:'student',token:TOK,code:st.code}),
+      api2({act:'profile',token:TOK,code:st.code}),
+      api2({act:'report',token:TOK,code:st.code})
+    ]).then(function(res){
+      if(rq!==RQ) return;
+      var s=res[0]||{}, p=res[1]||{}, rp=res[2]||{};
+      if(s.error||p.error){ showRep('<p class="hint">'+esc((s.error||p.error)||'مش قادر أجيب بيانات الطالب.')+'</p>'); return; }
+      var rg=selectedRange();
+      var sess=(s.sessions||[]).slice(rg[0],rg[1]+1);
+      var pres=0,abs=0;
+      sess.forEach(function(x){ if(x.v==='حاضر')pres++; else if(x.v==='غائب')abs++; });
+      var out='<h3 style="margin:0 0 8px;color:#1d4e89">'+esc(s.name)+'</h3>'
+        +'<p style="margin:0 0 12px">'+esc(s.gradeName||s.grade)+' · '+esc(s.group||'—')+' · '+esc(s.phone||'—')+' · النظام: '+esc(s.sys||'—')+' · المطلوب: '+ar(num_(s.amount))+' ج</p>';
+      out+='<div class="kpis">'
+        +'<div class="kpi"><b>'+ar(pres)+'</b><span>حاضر (في الفترة)</span></div>'
+        +'<div class="kpi"><b>'+ar(abs)+'</b><span>غائب (في الفترة)</span></div>'
+        +'<div class="kpi"><b>'+pct(pres,pres+abs)+'</b><span>نسبة الحضور</span></div>'
+        +'<div class="kpi"><b>'+ar(num_(st.paid))+' ج</b><span>مدفوع (الشهر الحالي)</span></div>'
+        +'<div class="kpi"><b>'+ar(num_(st.due))+' ج</b><span>عليه (الشهر الحالي)</span></div></div>';
+      out+='<h4 style="color:#1d4e89;margin:14px 0 6px">الدرجات</h4>';
+      if(!(s.grades||[]).length){ out+='<p class="hint">لسه مفيش درجات مسجلة.</p>'; }
+      else{
+        out+='<div class="tbl"><table class="rep"><thead><tr><th>البند</th><th>الدرجة</th></tr></thead><tbody>';
+        (s.grades||[]).forEach(function(g){ out+='<tr><td style="text-align:right">'+esc(g.l)+'</td><td>'+(g.v?esc(g.v):'—')+'</td></tr>'; });
+        out+='</tbody></table></div>';
+      }
+      out+='<h4 style="color:#1d4e89;margin:14px 0 6px">الحضور في الفترة</h4>';
+      out+='<div class="tbl"><table class="rep"><thead><tr><th>#</th><th>الحصة</th><th>الحالة</th></tr></thead><tbody>';
+      sess.forEach(function(x,i){ out+='<tr><td>'+ar(i+1)+'</td><td>'+esc(x.l)+'</td><td>'+(x.v?esc(x.v):'—')+'</td></tr>'; });
+      out+='</tbody></table></div>';
+      var pays=p.pays||[];
+      out+='<h4 style="color:#1d4e89;margin:14px 0 6px">المصاريف</h4>';
+      if(!pays.length){ out+='<p class="hint">مفيش مدفوعات مسجلة.</p>'; }
+      else{
+        var paid=0,due=0; pays.forEach(function(pp){ paid+=num_(pp.paid); due+=num_(pp.due); });
+        out+='<p style="margin:0 0 8px">إجمالي المدفوع: <b>'+ar(paid)+' ج</b> · إجمالي المتبقي: <b>'+ar(due)+' ج</b></p>';
+        out+='<div class="tbl"><table class="rep"><thead><tr><th>#</th><th>التاريخ</th><th>الشهر</th><th>المدفوع</th><th>المتبقي</th><th>الحالة</th></tr></thead><tbody>';
+        pays.forEach(function(pp,i){ out+='<tr><td>'+ar(i+1)+'</td><td>'+esc(pp.date||'—')+'</td><td>'+esc(pp.month||'—')+'</td><td>'+ar(num_(pp.paid))+'</td><td>'+ar(num_(pp.due))+'</td><td>'+esc(pp.status||'—')+'</td></tr>'; });
+        out+='</tbody></table></div>';
+      }
+      if(rp.text){ out+='<h4 style="color:#1d4e89;margin:14px 0 6px">رسالة ولي الأمر</h4><p style="background:#eef3fa;border-radius:10px;padding:10px">'+esc(rp.text)+'</p>'; }
+      showRep(out);
+    }).catch(function(){ if(rq===RQ) showRep('<p class="hint">مشكلة في النت — جرّب تاني.</p>'); });
+  }
+
+  function renderWa(){
+    var st=selectedStudent();
+    if(!st){ showRep('<p class="hint">اختار الطالب الأول من القوائم فوق.</p>'); return; }
+    var rq=++RQ;
+    showRep('<p class="hint">بيجهّز رسالة '+esc(st.name)+'…</p>');
+    api2({act:'report',token:TOK,code:st.code}).then(function(r){
+      if(rq!==RQ) return;
+      if(!r||r.error){ showRep('<p class="hint">'+esc((r&&r.error)||'مش قادر أجيب التقرير.')+'</p>'); return; }
+      var wa=normWaPhone(r.phone);
+      var out='<p style="margin:0 0 10px"><b>'+esc(r.name||st.name)+'</b> — واتساب: '+esc(r.phone||'—')+'</p>'
+        +'<p style="background:#eef3fa;border-radius:10px;padding:12px;white-space:pre-wrap">'+esc(r.text||'')+'</p>';
+      if(wa){ out+='<a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/'+wa+'?text='+encodeURIComponent(r.text||'')+'" target="_blank" rel="noopener">ابعتها واتساب 💬</a>'; }
+      else{ out+='<p class="hint">مفيش رقم واتساب صحيح للطالب ده.</p>'; }
+      out+='<p class="hint">هيفتح واتساب والرسالة جاهزة — دوس إرسال من هناك. مفيش إرسال تلقائي.</p>';
+      showRep(out);
+    }).catch(function(){ if(rq===RQ) showRep('<p class="hint">مشكلة في النت — جرّب تاني.</p>'); });
   }
 
   function printReport(title){
