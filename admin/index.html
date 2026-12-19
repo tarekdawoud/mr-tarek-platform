@@ -170,6 +170,74 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
 .frac{margin:6px 0 4px;font-size:30px;font-weight:900;color:#d32f2f;line-height:1.1;direction:ltr;text-align:right}
 .frac b{font-size:34px}
 .frac .pc{font-size:15px;color:#0f7b57;font-weight:800;background:#e8f6ef;border-radius:20px;padding:2px 10px;margin-right:6px}
+/* ===== تقرير الامتحان (إجابات + أخطاء) ===== */
+#repOv{position:fixed;inset:0;background:#eef2f7;z-index:200;overflow:auto;-webkit-overflow-scrolling:touch}
+#repOv.hide{display:none}
+.rp-bar{position:sticky;top:0;background:#1d4e89;color:#fff;display:flex;gap:8px;align-items:center;padding:9px 10px;z-index:6}
+.rp-bar .t{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-bar button{background:#ffffff2b;color:#fff;border:0;border-radius:9px;padding:9px 12px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.rp-bar button.pri{background:#d49a1f}
+.rp-wrap{max-width:840px;margin:0 auto;padding:12px}
+.rp-page{background:#fff;border-radius:12px;padding:16px 14px;margin:0 0 12px;box-shadow:0 2px 10px #1d4e8914}
+.rp-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1d4e89;padding-bottom:7px;margin-bottom:9px;gap:8px}
+.rp-brand{font-size:12px;color:#1d4e89;font-weight:900}
+.rp-kind{font-size:11px;color:#7b8aa3;white-space:nowrap}
+.rp-title{font-size:19px;font-weight:900;color:#1b2a41}
+.rp-sub{font-size:13px;color:#465a75;margin-top:3px;line-height:1.7}
+.rp-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.rp-meta>div{border:1px solid #e3eaf3;border-radius:8px;padding:6px 8px}
+.rp-meta span{display:block;color:#7b8aa3;font-size:10px;line-height:1.4}
+.rp-meta b{font-size:13px;color:#1b2a41;word-break:break-word}
+.rp-meta .rp-score b{color:#1d4e89;font-size:16px}
+.rp-sum{background:#f4f7fb;border-radius:10px;padding:9px 11px;margin:10px 0;font-size:13px;line-height:1.9}
+.rp-sum b{color:#1d4e89}
+.rp-chip{display:inline-block;margin:2px 3px 0 0;padding:3px 8px;border-radius:20px;background:#fff;border:1px solid #dde5f0;font-size:11.5px}
+.rp-chip.bad{border-color:#f3c0c0;background:#fdecec;color:#b91c1c}
+.rp-sec{margin-top:12px}
+.rp-sech{background:#e3ecf7;color:#1d4e89;border-radius:9px;padding:7px 10px;font-size:14px;font-weight:900;line-height:1.6}
+.rp-sech small{display:block;font-weight:700;font-size:11.5px;color:#465a75;margin-top:2px}
+.rp-q{display:flex;gap:6px;padding:5px 6px;border-radius:8px;margin-top:4px;border:1px solid transparent}
+.rp-q.bad{background:#fdecec;border-color:#f6d4d4}
+.rp-q.ok{background:#f8fcf9;border-color:#e2f0e7}
+.rp-q.pend{background:#fffbeb;border-color:#fde68a}
+.rp-qn{font-weight:900;color:#1d4e89;min-width:20px;font-size:13px}
+.rp-qb{flex:1;min-width:0}
+.rp-stem{line-height:1.7;word-wrap:break-word;font-size:13.5px}
+.rp-opts{list-style:none;padding:0;margin:4px 0 0;font-size:13px;line-height:1.85;text-align:left;direction:ltr}
+.rp-opts li{padding:1px 7px;border-radius:6px;display:inline-block;margin:1px 10px 1px 0}
+.rp-opts li.c{background:#e7f6ec;color:#0f7b57;font-weight:900}
+.rp-opts li.s{outline:1.5px dashed #b91c1c;outline-offset:-1px}
+.rp-ans{margin-top:3px;font-size:12.5px;color:#33475f;line-height:1.6}
+.rp-ans b.ok{color:#0f7b57}
+.rp-ans b.bad{color:#b91c1c;text-decoration:line-through}
+.rp-tag{flex:0 0 auto;font-weight:900;font-size:11px;padding:1px 6px;border-radius:20px;height:18px;line-height:17px}
+.rp-tag.ok{background:#e7f6ec;color:#0f7b57}
+.rp-tag.bad{background:#fdecec;color:#b91c1c}
+.rp-tag.pend{background:#fef3c7;color:#92400e;white-space:nowrap}
+.rp-foot{margin-top:14px;border-top:1px solid #e3eaf3;padding-top:6px;font-size:10.5px;color:#93a1b5;display:flex;justify-content:space-between;gap:8px}
+.rp-tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.rp-tbl th{background:#e3ecf7;color:#1d4e89;padding:6px;text-align:right}
+.rp-tbl td{border-top:1px solid #eef2f7;padding:6px}
+@media(max-width:560px){
+  .rp-meta{grid-template-columns:repeat(2,1fr)}
+  .rp-wrap{padding:8px}
+  .rp-page{padding:12px 10px;border-radius:10px}
+  .rp-title{font-size:17px}
+  .rp-bar .t{font-size:12px}
+  .rp-bar button{font-size:13px;padding:8px 10px}
+}
+@media print{
+  body>*{display:none!important}
+  #repOv{display:block!important;position:static!important;background:#fff!important;overflow:visible!important;inset:auto!important}
+  .rp-bar{display:none!important}
+  .rp-wrap{max-width:none!important;margin:0!important;padding:0!important}
+  .rp-page{box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;page-break-after:always;break-after:page}
+  .rp-page:last-child{page-break-after:auto;break-after:auto}
+  .rp-q,.rp-sech,.rp-meta,.rp-tbl tr{break-inside:avoid;page-break-inside:avoid}
+  @page{size:A4;margin:11mm}
+  body{background:#fff}
+  .rp-meta{grid-template-columns:repeat(4,1fr)}
+}
 </style><link rel="stylesheet" href="/ui.css?v=3">
 </head><body>
 
@@ -549,7 +617,7 @@ function store(){try{localStorage.setItem('hasti_admin',JSON.stringify({token:S.
 function unstore(){try{localStorage.removeItem('hasti_admin')}catch(e){}}
 
 /* ---------- أوفلاين: IndexedDB + طابور مزامنة ---------- */
-var READ_ACTS={'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1,'statspanel':1,'regs':1,'examresults':1,'devicealerts':1,'examsettings':1,'hwsubs':1};
+var READ_ACTS={'exambank':1,'meta':1,'student':1,'search':1,'report':1,'stats':1,'assistants':1,'plans':1,'sessions':1,'dayboard':1,'log':1,'whoami':1,'groupcodes':1,'students':1,'paylist':1,'payhist':1,'statspanel':1,'regs':1,'examresults':1,'devicealerts':1,'examsettings':1,'hwsubs':1};
 function uid_(){ return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
 function idb_(){
   return new Promise(function(res,rej){
@@ -2205,6 +2273,7 @@ function exRenderDet_(card,x){
     +'<div class="mt">'+AD.t("الكود")+': '+esc(String(x.code||'—'))+' · '+esc(x.grade)+' · '+esc(x.group)+'</div>'
     +'<div class="mt">'+AD.t("وقت البدء: ")+''+esc(x.start||'—')+(x.submit?''+AD.t(" · وقت التسليم: ")+''+esc(x.submit):'')+'</div>'
     +'<div class="mt">'+AD.t("المدة: ")+''+exDur_(x.dur)+''+AD.t(" · الخروج: ")+''+esc(String(x.sw))+''+AD.t(" مرات")+''+(x.late==='نعم'?''+AD.t(" · متأخر")+'':'')+(x.exam?''+AD.t(" · الامتحان: ")+''+esc(x.exam):'')+'</div>';
+  if(S.role==='admin') h+='<div class="mt" style="margin-top:10px"><button class="exRepBtn" data-row="'+esc(String(x.row))+'" style="background:#1d4e89;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:800;font-family:inherit">\u{1F4C4} '+AD.t("تقرير الطالب — الإجابات والأخطاء")+'</button></div>';
   var dv=exDevTxt_(x.device);
   h+='<div class="mt" style="margin-top:8px"><b>'+AD.t("الجهاز:")+'</b> '+(dv?esc(dv.sum):'—')+'</div>';
   if(dv&&dv.raw) h+='<div style="font-size:11px;color:#888;word-break:break-all;direction:ltr;text-align:left">'+esc(dv.raw)+'</div>';
@@ -2278,17 +2347,18 @@ function exReport_(){
     var avg=done.length?Math.round(sum*100/done.length)/100:null;
     h+='<div class="card" style="margin:10px 0">'
       +'<div class="nm" style="font-size:15px">'+esc(exLabel_(exId))+'</div>'
+      +(S.role==='admin'?'<div style="margin:8px 0"><button class="exRepAll" data-exam="'+esc(exId)+'" style="background:#1d4e89;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:800;font-family:inherit">\u{1F5A8}\u{FE0F} '+AD.t("تقرير الامتحان كله (كل الطلاب)")+'</button></div>':'')
       +'<div class="mt">'+AD.t("الدرجة النهائية: <b>")+''+esc(String(mx||'—'))+''+AD.t("</b> · سلّموا: <b>")+''+done.length+''+AD.t("</b> · لسه شغالين: ")+''+pend.length+''+AD.t(" · متوقف مؤقتًا: ")+''+paus.length+''+AD.t(" · ملغي: ")+''+canc.length+'</div>'
       +(done.length?('<div class="mt">'+AD.t("المتوسط: <b>")+''+avg+''+AD.t("</b> · أعلى: <b>")+''+hi+''+AD.t("</b> · أقل: <b>")+''+lo+'</b></div>'):'')
       +'<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="width:100%;min-width:520px;border-collapse:collapse;margin-top:8px;font-size:13px">'
-      +'<tr style="color:#1d4e89"><th style="text-align:right;padding:6px">#</th><th style="text-align:right;padding:6px">'+AD.t("الطالب")+'</th><th style="text-align:right;padding:6px">'+AD.t("الكود")+'</th><th style="text-align:right;padding:6px">'+AD.t("الدرجة")+'</th><th style="text-align:right;padding:6px">'+AD.t("النسبة")+'</th><th style="text-align:right;padding:6px">'+AD.t("المدة")+'</th><th style="text-align:right;padding:6px">'+AD.t("الحالة")+'</th></tr>';
+      +'<tr style="color:#1d4e89"><th style="text-align:right;padding:6px">#</th><th style="text-align:right;padding:6px">'+AD.t("الطالب")+'</th><th style="text-align:right;padding:6px">'+AD.t("الكود")+'</th><th style="text-align:right;padding:6px">'+AD.t("الدرجة")+'</th><th style="text-align:right;padding:6px">'+AD.t("النسبة")+'</th><th style="text-align:right;padding:6px">'+AD.t("المدة")+'</th><th style="text-align:right;padding:6px">'+AD.t("الحالة")+'</th>'+(S.role==='admin'?'<th style="text-align:right;padding:6px"></th>':'')+'</tr>';
     var all=done.concat(pend).concat(paus).concat(canc);
     for(var z=0;z<all.length;z++){
       var y=all[z], yt=exTot_(y), pc=exPct_(yt,mx);
       var stat=(y.status==='submitted'?''+AD.t("سلّم")+'':(y.status==='started'?''+AD.t("لسه شغال")+'':(y.status==='متوقف'?''+AD.t("متوقف مؤقتًا")+'':''+AD.t("ملغي")+'')));
       h+='<tr style="border-top:1px solid #eef2f7"><td style="padding:6px">'+(z+1)+'</td><td style="padding:6px">'+esc(y.name)+'</td><td style="padding:6px">'+esc(String(y.code||''))+'</td>'
         +'<td style="padding:6px"><b>'+esc(String(yt))+' / '+esc(String(mx||'—'))+'</b></td>'
-        +'<td style="padding:6px">'+(pc==null?'—':pc+''+AD.t("٪")+'')+'</td><td style="padding:6px;white-space:nowrap">'+exDur_(y.dur)+'</td><td style="padding:6px;white-space:nowrap">'+stat+'</td></tr>';
+        +'<td style="padding:6px">'+(pc==null?'—':pc+''+AD.t("٪")+'')+'</td><td style="padding:6px;white-space:nowrap">'+exDur_(y.dur)+'</td><td style="padding:6px;white-space:nowrap">'+stat+'</td>'+(S.role==='admin'?'<td style="padding:6px"><button class="exRepRow" data-row="'+esc(String(y.row))+'" style="background:#eef3fa;color:#1d4e89;border:0;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:800;font-family:inherit">\u{1F4C4}</button></td>':'')+'</tr>';
     }
     h+='</table></div></div>';
   }
@@ -2308,6 +2378,13 @@ if($('exList')) $('exList').addEventListener('click',function(e){
     var body=card.querySelector('.exBody');
     if(body.classList.contains('hide')){ exRenderDet_(card,x); body.classList.remove('hide'); d.textContent=''+AD.t("إخفاء التفاصيل")+''; }
     else { body.classList.add('hide'); d.textContent=''+AD.t("التفاصيل والتصحيح")+''; }
+    return;
+  }
+  var rpb=e.target.closest?e.target.closest('.exRepBtn'):null;
+  if(rpb){
+    var cardR=rpb.closest('.scard');
+    var rowR=cardR?cardR.getAttribute('data-row'):rpb.getAttribute('data-row');
+    if(rowR) rpForRow_(rowR);
     return;
   }
   var dl=e.target.closest?e.target.closest('.exDel'):null;
@@ -2825,9 +2902,214 @@ window.addEventListener('mtp-lang',function(){
     if(window.__mtpApplyLang)window.__mtpApplyLang();
   }catch(e){}
 });
+/* ================= تقرير الامتحان — الإجابات والأخطاء (طباعة/PDF) ================= */
+var _rpEN={"تقرير الطالب — الإجابات والأخطاء":"Student report — answers & mistakes","تقرير الامتحان كله (كل الطلاب)":"Full exam report (all students)","تقرير امتحان":"Exam report","طباعة / PDF":"Print / PDF","إغلاق":"Close","ملخص الأخطاء":"Mistakes summary","إجابة الطالب:":"Student answer:","الإجابة الصح:":"Correct answer:","بدون إجابة":"No answer","أخطاء":"wrong","اختيار الطالب":"student's choice","بنك أسئلة الامتحان ده مش متسجل — الأخطاء معلّمة، لكن الإجابة الصح مش متاحة.":"The question bank for this exam isn't stored — mistakes are marked, but the correct answer isn't available.","بيجيب بنك الأسئلة…":"Loading the question bank…","تصحيح يدوي":"Manual grading","أعلى درجة":"Highest","أقل درجة":"Lowest","ترتيب":"Rank","عدد الطلاب":"Students","ملخص الامتحان":"Exam summary","تقرير":"Report","السؤال":"Question","صفحة":"Page","تقرير الطالب":"Student report"};
+for(var _rk in _rpEN){ if(_rpEN.hasOwnProperty(_rk)&&!AD.EN[_rk]) AD.EN[_rk]=_rpEN[_rk]; }
+
+function rpBank_(examId,cb){
+  S.banks=S.banks||{};
+  if(Object.prototype.hasOwnProperty.call(S.banks,examId)) return cb(S.banks[examId]);
+  api('exambank',{exam:examId},function(r){
+    var b=(r&&r.ok&&r.bank)?r.bank:null;
+    S.banks[examId]=b; cb(b);
+  });
+}
+function rpDet_(x){ var m={},d=x.det||[]; for(var i=0;i<d.length;i++){ if(d[i]&&d[i].id!=null) m[String(d[i].id)]={got:Number(d[i].marks||0),max:Number(d[i].max||0)}; } return m; }
+function rpAns_(x,it){
+  var a=(x.answers||{})[it.id];
+  if(a!=null&&String(a).trim()!=='') return String(a);
+  if(it.id==='q6t'&&x.w) return String(x.w);
+  if(it.id==='q7a'&&x.ta) return String(x.ta);
+  if(it.id==='q7b'&&x.tb) return String(x.tb);
+  return '';
+}
+function rpCorr_(it){
+  if(it.options&&typeof it.correct==='number'&&it.options[it.correct]!=null) return String(it.options[it.correct]);
+  if(it.accept&&it.accept.length){
+    var o=[];
+    for(var i=0;i<it.accept.length;i++){
+      var a=it.accept[i];
+      o.push(Object.prototype.toString.call(a)==='[object Array]'?a.join(' + '):String(a));
+    }
+    return o.join(' / ');
+  }
+  return '';
+}
+function rpDir_(t){
+  var v=String(t==null?'':t), ar=(v.match(/[\u0600-\u06FF]/g)||[]).length, la=(v.match(/[A-Za-z]/g)||[]).length;
+  return la>=ar?'ltr':'rtl';
+}
+function rpNorm_(s){ return String(s==null?'':s).replace(/[\u064B-\u0652]/g,'').replace(/\s+/g,' ').trim().toLowerCase(); }
+function rpItemHtml_(x,it,dm,no){
+  var st=dm[String(it.id)]||{got:0,max:Number(it.marks||0)};
+  var ans=rpAns_(x,it), corr=rpCorr_(it), pending=!!it.pending;
+  var cls,tag;
+  if(pending){ cls='pend'; tag='<span class="rp-tag pend">'+AD.t("تصحيح يدوي")+' '+st.got+'/'+st.max+'</span>'; }
+  else { var ok=(st.max>0&&st.got>=st.max); cls=ok?'ok':'bad'; tag=ok?'<span class="rp-tag ok">\u2713</span>':'<span class="rp-tag bad">\u2717</span>'; }
+  var h='<div class="rp-q '+cls+'">'+tag+'<div class="rp-qn">'+no+'.</div><div class="rp-qb">';
+  if(it.stem){ var sd=rpDir_(it.stem); h+='<div class="rp-stem" dir="'+sd+'" style="text-align:'+(sd==='ltr'?'left':'right')+'">'+it.stem+'</div>'; }
+  if(it.label) h+='<div class="rp-stem" dir="auto" style="text-align:right">'+esc(it.label)+'</div>';
+  if(it.prompt) h+='<div class="rp-stem" dir="'+(it.dir==='ar'?'rtl':'ltr')+'" style="text-align:'+(it.dir==='ar'?'right':'left')+'">'+esc(it.prompt)+'</div>';
+  if(it.options&&it.options.length){
+    h+='<ul class="rp-opts" dir="'+rpDir_(it.options.join(' '))+'">';
+    var ansN=rpNorm_(ans);
+    for(var i=0;i<it.options.length;i++){
+      var o=String(it.options[i]);
+      var isC=(i===it.correct);
+      var isS=(ansN!==''&&rpNorm_(o)===ansN);
+      h+='<li class="'+(isC?'c':(isS?'s':''))+'">'+'abcd'.charAt(i)+') '+esc(o)+(isC?' \u2713':'')+(isS&&!isC?' \u2190 '+AD.t("اختيار الطالب"):'')+'</li>';
+    }
+    h+='</ul>';
+  }
+  if(!pending){
+    h+='<div class="rp-ans">'+AD.t("إجابة الطالب:")+' <b dir="auto" class="'+(cls==='ok'?'ok':'bad')+'">'+(ans?esc(ans):AD.t("بدون إجابة"))+'</b>';
+    if(cls!=='ok'&&corr) h+=' &nbsp;|&nbsp; '+AD.t("الإجابة الصح:")+' <b dir="auto" class="ok">'+esc(corr)+'</b>';
+    h+='</div>';
+  } else {
+    h+='<div class="rp-ans" dir="auto" style="white-space:pre-wrap;background:#fff;border:1px solid #fde68a;border-radius:8px;padding:8px;margin-top:5px">'+(ans?esc(ans):AD.t("بدون إجابة"))+'</div>';
+    h+='<div class="rp-ans">'+AD.t("تصحيح يدوي")+': <b>'+st.got+' / '+st.max+'</b></div>';
+  }
+  h+='</div></div>';
+  return h;
+}
+function rpSectionsHtml_(x,bank,dm){
+  var secs=bank.sections||[], h='';
+  for(var s=0;s<secs.length;s++){
+    var sec=secs[s], its=sec.items||[];
+    var got=0,max=0,bad=0,pend=0,no=0;
+    for(var i=0;i<its.length;i++){
+      var st=dm[String(its[i].id)];
+      if(st){ got+=st.got; max+=st.max; if(its[i].pending){ pend++; } else if(!(st.max>0&&st.got>=st.max)){ bad++; } }
+    }
+    h+='<div class="rp-sec"><div class="rp-sech"><span>'+AD.t("السؤال")+' '+esc(String(sec.n||(s+1)))+' — '+esc(sec.title||sec.titleAr||'')+'</span><small><span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+got+' / '+max+'</span>'+(bad?' · '+bad+' '+AD.t("أخطاء"):'')+(pend?' · '+pend+' '+AD.t("تصحيح يدوي"):'')+'</small></div>';
+    for(var j=0;j<its.length;j++){ h+=rpItemHtml_(x,its[j],dm,++no); }
+    h+='</div>';
+  }
+  return h;
+}
+function rpSumHtml_(x,bank,dm){
+  var secs=bank.sections||[], chips=[], wrong=0, pend=0;
+  for(var s=0;s<secs.length;s++){
+    var sec=secs[s], its=sec.items||[], got=0,max=0,bad=0,pd=0;
+    for(var i=0;i<its.length;i++){
+      var st=dm[String(its[i].id)];
+      if(!st) continue;
+      got+=st.got; max+=st.max;
+      if(its[i].pending){ pd++; } else if(!(st.max>0&&st.got>=st.max)){ bad++; }
+    }
+    wrong+=bad; pend+=pd;
+    chips.push('<span class="rp-chip'+(bad?' bad':'')+'">'+AD.t("السؤال")+' '+esc(String(sec.n||(s+1)))+' · <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+got+'/'+max+'</span>'+(bad?' · '+bad+' \u2717':'')+(pd?' · '+pd+' '+AD.t("تصحيح يدوي"):'')+'</span>');
+  }
+  return '<div class="rp-sum"><b>'+AD.t("ملخص الأخطاء")+':</b> '+wrong+' \u2717'+(pend?' · '+pend+' '+AD.t("تصحيح يدوي"):'')+'<div>'+chips.join(' ')+'</div></div>';
+}
+function rpNoBank_(x,dm){
+  var det=x.det||[];
+  var h='<div class="rp-sum" style="border:1px solid #fde68a;background:#fffbeb;color:#92400e">'+AD.t("بنك أسئلة الامتحان ده مش متسجل — الأخطاء معلّمة، لكن الإجابة الصح مش متاحة.")+'</div>';
+  h+='<div class="rp-sec">';
+  for(var i=0;i<det.length;i++){
+    var it=det[i], st=dm[String(it.id)]||{got:0,max:Number(it.max||0)}, ok=(st.max>0&&st.got>=st.max);
+    var ans=(x.answers||{})[it.id];
+    h+='<div class="rp-q '+(ok?'ok':'bad')+'"><span class="rp-tag '+(ok?'ok':'bad')+'">'+(ok?'\u2713':'\u2717')+'</span><div class="rp-qn">'+(i+1)+'.</div><div class="rp-qb"><div class="rp-ans">'+esc(String(it.id))+' — '+AD.t("إجابة الطالب:")+' <b class="'+(ok?'ok':'bad')+'">'+(ans?esc(String(ans)):AD.t("بدون إجابة"))+'</b> · '+st.got+'/'+st.max+'</div></div></div>';
+  }
+  h+='</div>';
+  return h;
+}
+function rpMetaHtml_(x,bank,tot,mx,pct){
+  function cell(l,v,cls,ltr){ return '<div'+(cls?' class="'+cls+'"':'')+'><span>'+l+'</span><b'+(ltr?' dir="ltr" style="unicode-bidi:isolate;display:inline-block"':'')+'>'+v+'</b></div>'; }
+  var h='<div class="rp-meta">';
+  h+=cell(AD.t("الكود"),esc(String(x.code||'—')),'',1);
+  h+=cell(AD.t("الصف"),esc(x.grade||'—'));
+  h+=cell(AD.t("المجموعة"),esc(x.group||'—'));
+  h+=cell(AD.t("الدرجة"),esc(String(tot))+' / '+esc(String(mx||'—')),'rp-score',1);
+  h+=cell(AD.t("النسبة"),(pct==null?'—':pct+'%'),'',1);
+  h+=cell(AD.t("وقت البدء"),esc(x.start||'—'));
+  h+=cell(AD.t("وقت التسليم"),esc(x.submit||'—'));
+  h+=cell(AD.t("المدة"),exDur_(x.dur));
+  h+=cell(AD.t("الخروج"),esc(String(x.sw||0)),'',1);
+  h+=cell(AD.t("الامتحان"),esc(x.exam||'—'),'',1);
+  h+='</div>';
+  return h;
+}
+function rpHtml_(x,bank,idx,cnt){
+  var dm=rpDet_(x);
+  var mx=exMax_(x)||(bank&&bank.totalMarks)||0;
+  var tot=exTot_(x), pct=exPct_(tot,mx);
+  var h='<div class="rp-page">';
+  h+='<div class="rp-top"><span class="rp-brand">منصة مستر طارق داود — English</span><span class="rp-kind">'+AD.t("تقرير امتحان")+(cnt>1?' · '+idx+' / '+cnt:'')+'</span></div>';
+  h+='<div class="rp-title">'+esc(x.name||'—')+'</div>';
+  h+='<div class="rp-sub">'+esc(bank&&bank.title?bank.title:(x.exam||''))+'</div>';
+  h+=rpMetaHtml_(x,bank,tot,mx,pct);
+  h+=bank?(rpSumHtml_(x,bank,dm)+rpSectionsHtml_(x,bank,dm)):rpNoBank_(x,dm);
+  h+='<div class="rp-foot"><span>mrtarekdawoud.com</span><span>'+esc(String(x.code||''))+' · '+esc(x.exam||'')+'</span></div>';
+  h+='</div>';
+  return h;
+}
+function rpCover_(ex,list,bank){
+  var mx=exMax_(list[0])||0, sum=0,hi=null,lo=null;
+  var arr=list.slice().sort(function(a,b){ return (Number(exTot_(b))||0)-(Number(exTot_(a))||0); });
+  for(var i=0;i<arr.length;i++){ var v=Number(exTot_(arr[i]))||0; sum+=v; if(hi===null||v>hi)hi=v; if(lo===null||v<lo)lo=v; }
+  var avg=arr.length?Math.round(sum*100/arr.length)/100:0;
+  var h='<div class="rp-page"><div class="rp-top"><span class="rp-brand">منصة مستر طارق داود — English</span><span class="rp-kind">'+AD.t("ملخص الامتحان")+'</span></div>';
+  h+='<div class="rp-title">'+esc(bank&&bank.title?bank.title:ex)+'</div>';
+  h+='<div class="rp-sub">'+AD.t("عدد الطلاب")+': '+arr.length+' · '+AD.t("المتوسط")+': <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+avg+' / '+mx+'</span> · '+AD.t("أعلى درجة")+': '+(hi==null?'—':hi)+' · '+AD.t("أقل درجة")+': '+(lo==null?'—':lo)+'</div>';
+  h+='<table class="rp-tbl"><tr><th>'+AD.t("ترتيب")+'</th><th>'+AD.t("الطالب")+'</th><th>'+AD.t("الكود")+'</th><th>'+AD.t("الدرجة")+'</th><th>'+AD.t("النسبة")+'</th></tr>';
+  for(var j=0;j<arr.length;j++){
+    var y=arr[j], t=exTot_(y), pc=exPct_(t,mx);
+    h+='<tr><td>'+(j+1)+'</td><td>'+esc(y.name||'')+'</td><td>'+esc(String(y.code||''))+'</td><td><b dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+esc(String(t))+' / '+esc(String(mx||'—'))+'</b></td><td dir="ltr">'+(pc==null?'—':pc+'%')+'</td></tr>';
+  }
+  h+='</table></div>';
+  return h;
+}
+function rpOpen_(list){
+  if(!list||!list.length) return;
+  var ex=list[0].exam||list[0].ex||'';
+  var ov=$('repOv'); if(!ov) return;
+  $('repBody').innerHTML='<div class="rp-page"><div class="rp-sub">'+AD.t("بيجيب بنك الأسئلة…")+'</div></div>';
+  $('repTitle').textContent=ex;
+  ov.classList.remove('hide'); ov.scrollTop=0; document.body.style.overflow='hidden';
+  rpBank_(ex,function(bank){
+    var sorted=list.slice().sort(function(a,b){ return String(a.name||'').localeCompare(String(b.name||''),'ar'); });
+    var h='';
+    if(!bank) h+='<div class="rp-page"><div class="rp-sum" style="border:1px solid #fde68a;background:#fffbeb;color:#92400e">'+AD.t("بنك أسئلة الامتحان ده مش متسجل — الأخطاء معلّمة، لكن الإجابة الصح مش متاحة.")+'</div></div>';
+    if(sorted.length>1) h+=rpCover_(ex,sorted,bank);
+    for(var i=0;i<sorted.length;i++) h+=rpHtml_(sorted[i],bank,i+1,sorted.length);
+    $('repBody').innerHTML=h;
+    $('repTitle').textContent=(bank&&bank.title?bank.title:ex)+' — '+sorted.length+' '+AD.t("طالب");
+    ov.scrollTop=0;
+  });
+}
+function rpClose_(){ var ov=$('repOv'); if(ov) ov.classList.add('hide'); document.body.style.overflow=''; }
+function rpForRow_(row){
+  var x=exFind_(row);
+  if(x) rpOpen_([x]);
+}
+if($('rpPrint')) $('rpPrint').onclick=function(){ try{ window.print() }catch(e){} };
+if($('rpClose')) $('rpClose').onclick=rpClose_;
+if($('exRep')) $('exRep').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.exRepAll,.exRepRow'):null;
+  if(!b) return;
+  var ex=b.getAttribute('data-exam');
+  if(ex){
+    var list=(S.exams||[]).filter(function(y){ return (y.exam||y.ex)===ex && y.status==='submitted'; });
+    if(!list.length){ alert(''+AD.t("مفيش محاولات مسلَّمة للامتحان ده")); return; }
+    rpOpen_(list);
+    return;
+  }
+  var row=b.getAttribute('data-row');
+  if(row) rpForRow_(row);
+});
+
 })();
 </script>
 <script src="../scan/jsQR.min.js"></script>
 <script src="/ui.js?v=6" defer></script>
 <script src="/whoami.js?v=6" defer></script>
+<div id="repOv" class="hide">
+  <div class="rp-bar">
+    <button class="pri" id="rpPrint">&#128424;&#65039; <span data-en="Print / PDF">طباعة / PDF</span></button>
+    <div class="t" id="repTitle"></div>
+    <button id="rpClose">&#10005; <span data-en="Close">إغلاق</span></button>
+  </div>
+  <div class="rp-wrap" id="repBody"></div>
+</div>
 </body></html>
