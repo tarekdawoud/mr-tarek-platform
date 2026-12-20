@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Search the platform | Mr. Tarek Dawoud">بحث في المنصة | منصة مستر طارق داود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:19px;background:#f4f7fb;color:#1b2a41}
+header{background:#1d4e89;color:#fff;text-align:center;padding:24px 16px}
+header h1{margin:0 0 4px;font-size:28px;font-weight:900}header p{margin:0;font-size:16px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:16px}
+.box{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px #0001}
+#q{width:100%;box-sizing:border-box;font:700 19px 'Cairo',Tahoma,Arial,sans-serif;padding:13px 14px;border:2px solid #c8d8ec;border-radius:10px;color:#1b2a41;background:#fbfdff}
+#q:focus{outline:none;border-color:#1d4e89}
+.hint{font-size:15px;color:#667;margin:8px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{border:1px solid #c8d8ec;background:#f2f7fd;color:#1d4e89;border-radius:999px;padding:7px 14px;font:700 15px 'Cairo',Tahoma,Arial,sans-serif;cursor:pointer}
+.chip:active{transform:translateY(1px)}
+h2.sec{font-size:20px;font-weight:900;color:#1d4e89;margin:20px 0 8px;padding:7px 12px;background:#e3ecf7;border-radius:10px;text-align:center}
+.r{display:block;background:#fff;border-radius:10px;padding:13px 14px;margin:8px 0;color:#1d4e89;box-shadow:0 1px 4px #0002;text-decoration:none}
+.r b{display:block;font-size:19px;font-weight:900}
+.r span{display:block;font-size:15px;color:#667;font-weight:700;margin-top:3px}
+.r i{display:block;font-size:14px;color:#8a97a8;font-weight:700;margin-top:5px;font-style:normal}
+.empty{background:#fff;border:1px dashed #b9cbe4;border-radius:10px;padding:16px;color:#667;font-size:16px;text-align:center}
+.bk{display:block;text-align:center;text-decoration:none;padding:12px;margin-top:22px;font-size:18px;font-weight:900;background:#1d4e89;color:#fff;border-radius:8px}
+.foot{text-align:center;color:#7b8798;font-size:14px;margin:18px 0 6px}
+</style><link rel="stylesheet" href="/ui.css?v=3">
+<meta name="description" content="بحث واحد في كل محتوى منصة مستر طارق داود: مراجعات، امتحانات، كتب، قصص، جداول وتحديات لكل الصفوف.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="منصة مستر طارق داود">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="بحث في المنصة | منصة مستر طارق داود">
+<meta property="og:description" content="بحث واحد في كل محتوى المنصة لكل الصفوف.">
+<meta property="og:url" content="https://mrtarekdawoud.com/search/">
+<meta property="og:image" content="https://mrtarekdawoud.com/og/og-grades.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+</head><body>
+<header>
+  <h1><span data-en="Search the platform">بحث في المنصة</span></h1>
+  <p><span data-en="Revisions · exams · books · stories · timetables · challenges — for every grade">مراجعات · امتحانات · كتب · قصص · جداول · تحديات — لكل الصفوف</span></p>
+</header>
+<main>
+  <div class="box">
+    <input id="q" type="search" autocomplete="off" placeholder="اكتب اللي بتدور عليه… مثال: مراجعة الوحدة ٢، امتحان تانية ثانوي، كتاب الطالب" data-en-ph="Type what you are looking for…">
+    <div class="hint" id="hint">بتدوّر في محتوى المنصة كله مرة واحدة.</div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div id="res"></div>
+  <a class="bk" href="/" data-en="Back to the homepage">← الرجوع للصفحة الرئيسية</a>
+  <div class="foot">منصة مستر طارق داود</div>
+</main>
+<script>
+(function(){
+  var IDX=null, busy=false;
+  var GNAME={'G5':'خامس ابتدائي','G6':'سادس ابتدائي','G7':'أولى إعدادي','G8':'تانية إعدادي','G9':'تالتة إعدادي','G10':'أولى ثانوي','G11':'تانية ثانوي عام','G11A':'تانية ثانوي أزهر','G12':'تالتة ثانوي','G12A':'تالتة ثانوي أزهر','BACC':'بكالوريا'};
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function norm(s){
+    s=String(s==null?'':s);
+    s=s.replace(/[\u064B-\u0652\u0670\u0640]/g,'');
+    s=s.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+    s=s.replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))});
+    return s.toLowerCase().replace(/[^\u0621-\u064Aa-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+  }
+  var STOP=('من في على عن الى الي مع ايه هو هي ازاي ازاى فين فيه فيهو اريد عايز عاوزه محتاج ممكن هل ليه لية لاني عشان علشان بخصوص بشان لو ولا و او ثم كمان بس ده دي دا شكرا سمحت حضرتك').split(' ');
+  var SYN={'جدول':'جداول','جداول':'جدول','كتاب':'كتب','كتب':'كتاب','قصه':'قصص','قصص':'قصه','مراجعه':'مراجع','مراجع':'مراجعه','امتحان':'امتحانات','امتحانات':'امتحان','تحدي':'تحدى','تحدى':'تحدي','ملف':'ملفات','ملفات':'ملف','درس':'دروس','دروس':'درس','فيديو':'فيديوهات','فيديوهات':'فيديو'};
+  function stem(w){var x=w.replace(/^ال/,'');x=x.replace(/(ات|ين|ون|ها|هم|ه|ي|ا)$/,'');return x.length>=3?x:w}
+  function terms(q){
+    var out=[],seen={};
+    norm(q).split(' ').forEach(function(w){
+      if(!w||w.length<2||STOP.indexOf(w)!==-1)return;
+      var forms=[w],bare=w.replace(/^ال/,'');
+      if(bare!==w&&bare.length>=2)forms.push(bare);
+      var st=stem(w); if(forms.indexOf(st)===-1)forms.push(st);
+      var sy=SYN[st]||SYN[w]; if(sy&&forms.indexOf(sy)===-1)forms.push(sy);
+      var key=forms.join('|'); if(seen[key])return; seen[key]=1; out.push(forms);
+    });
+    return out;
+  }
+  function search(q){
+    var ts=terms(q);
+    if(!ts.length||!IDX)return [];
+    return IDX.map(function(c){
+      var title=norm(c.t),hay=norm(c.t+' '+(c.d||'')+' '+(c.s||'')+' '+(c.g||'')),sc=0;
+      ts.forEach(function(forms){
+        var best=0;
+        forms.forEach(function(f){
+          if(f.length<2)return;
+          if(title.indexOf(f)!==-1)best=Math.max(best,3);
+          else if(hay.indexOf(f)!==-1)best=Math.max(best,1);
+        });
+        sc+=best;
+      });
+      return {c:c,s:sc};
+    }).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s}).slice(0,24);
+  }
+  function render(q){
+    var hits=search(q), h='';
+    if(!q){ $('res').innerHTML=''; return }
+    if(!hits.length){
+      $('res').innerHTML='<div class="empty">مالقيتش حاجة بالاسم ده. جرّب كلمة أقصر أو اسم الصف.</div>';
+      return;
+    }
+    var groups={};
+    hits.forEach(function(x){
+      var k=x.c.g||'المنصة';
+      (groups[k]=groups[k]||[]).push(x.c);
+    });
+    for(var g in groups){
+      if(!Object.prototype.hasOwnProperty.call(groups,g))continue;
+      h+='<h2 class="sec">'+esc(g)+'</h2>';
+      groups[g].forEach(function(c){
+        h+='<a class="r" href="'+esc(c.u)+'"><b>'+esc(c.t)+'</b>'
+          +(c.d?'<span>'+esc(c.d)+'</span>':'')
+          +'<i>'+esc(c.s||'')+' · افتح ←</i></a>';
+      });
+    }
+    $('res').innerHTML=h;
+  }
+  var CHIPS=['مراجعات','امتحانات','كتب','قصص','جداول','التحدي','أولى ثانوي','تانية ثانوي أزهر','بكالوريا'];
+  $('chips').innerHTML=CHIPS.map(function(c){return '<button type="button" class="chip">'+esc(c)+'</button>'}).join('');
+  [].forEach.call(document.querySelectorAll('.chip'),function(b){
+    b.onclick=function(){ $('q').value=b.textContent; render(b.textContent); };
+  });
+  var t=null;
+  $('q').addEventListener('input',function(){
+    clearTimeout(t);
+    var v=$('q').value;
+    t=setTimeout(function(){ render(v); },120);
+  });
+  var m=/[?&]q=([^&]*)/.exec(location.search);
+  if(m){ var qq=decodeURIComponent(m[1].replace(/\+/g,' ')); $('q').value=qq; }
+  fetch('/search-index.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    IDX=Array.isArray(d)?d:[];
+    if($('q').value) render($('q').value);
+    $('hint').textContent='بتدوّر في '+IDX.length+' صفحة ومحتوى على المنصة.';
+  }).catch(function(){ $('hint').textContent='مش عارف أحمّل فهرس البحث — جرّب تحديث الصفحة.' });
+})();
+</script>
+<script src="/ui.js?v=6" defer></script>
+</body></html>
