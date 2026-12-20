@@ -1,0 +1,40 @@
+name: search-index
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'grades/**'
+      - 'exams/**'
+      - 'books/**'
+      - 'wamda/**'
+      - 'timetables/**'
+      - 'challenges/**'
+      - 'parents/**'
+      - 'revisions.html'
+      - 'index.html'
+      - 'scripts/build-search-index.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: search-index
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build search index
+        run: python3 scripts/build-search-index.py
+      - name: Commit when it changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- search-index.json; then
+            echo "search-index.json already up to date"
+            exit 0
+          fi
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add search-index.json
+          git commit -m "search: refresh index [skip ci]"
+          git push
