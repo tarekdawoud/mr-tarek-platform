@@ -1,0 +1,32 @@
+name: sec2 azhar sheet public link
+on:
+  push:
+    paths:
+      - ".github/workflows/sec2sheet4.yml"
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: repoint to public copy
+        run: |
+          python3 - <<'PY'
+          import io
+          p='revisions.html'
+          s=io.open(p,encoding='utf-8').read()
+          old='1OgTJ1HoNSrgxaJHxmkR_qdG7b81gcDwW'
+          new='1jgT33A6o_2xFnInSZodrPCR53wJShG23'
+          if old not in s:
+              print('old id absent'); raise SystemExit
+          s=s.replace(old,new,1)
+          io.open(p,'w',encoding='utf-8').write(s)
+          print('repointed')
+          PY
+      - name: commit
+        run: |
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; else git commit -m "sec2 azhar sheet: use public copy" && git push; fi
