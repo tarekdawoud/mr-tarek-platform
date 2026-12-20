@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# trigger: يعاد التوليد مع أي تعديل في المحتوى
 """يبني search-index.json من كروت صفحات الصفوف + صفحات المنصة العامة.
 
 بيتشاف تلقائيًا من .github/workflows/search-index.yml مع أي تعديل في المحتوى.
