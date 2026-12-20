@@ -41,7 +41,7 @@ document.getElementById('app').innerHTML =
   '<section class="stage on" id="st1"><div class="card"><div class="sthead"><div class="badge">'+BADGE[0]+'</div><div><h2>المحطة ١ — كلمات الوحدة</h2><p>اختار الكلمة الصح. دي الكلمات اللي هتستخدمها في '+kindTxt[D.kind]+' بتاعك. <button type="button" class="sbtn" data-say="اختار الكلمة الصح. دي الكلمات اللي هتستخدمها في '+kindTxt[D.kind]+' بتاعك." data-lang="ar" aria-label="اسمع التعليمات">'+ICO.snd+'</button></p></div></div>'+
    '<div class="qbox"><div class="qtext" id="q1"></div><div class="hint" id="h1"></div><div class="spkrow" id="spk1"></div></div><div class="opts" id="o1"></div><div class="fb" id="f1"></div></div></section>'+
   '<section class="stage" id="st2"><div class="card"><div class="sthead"><div class="badge b2">'+BADGE[1]+'</div><div><h2>المحطة ٢ — رتّب الجملة</h2><p>اضغط الكلمات بالترتيب الصح من أول الجملة لآخرها. <button type="button" class="sbtn" data-say="اضغط الكلمات بالترتيب الصح من أول الجملة لآخرها." data-lang="ar" aria-label="اسمع التعليمات">'+ICO.snd+'</button></p></div></div>'+
-   '<div class="qbox"><div class="qtext">رتّب الكلمات واعمل جملة صحيحة</div><div class="hint" id="h2"></div></div><div class="slot" id="slot2"></div><div class="tiles" id="tiles2"></div>'+
+   '<div class="qbox"><div class="qtext">رتّب الكلمات واعمل جملة صحيحة</div><div class="hint" id="h2"></div></div><div class="slot" id="slot2"></div><div class="sent" id="sent2">…</div><div class="tiles" id="tiles2"></div>'+
    '<div class="row" style="margin-top:8px"><button class="btn ghost mini" id="undo2">'+ICO.undo+' رجّع كلمة</button><button class="btn mini" id="clear2">مسح</button></div><div class="fb" id="f2"></div></div></section>'+
   '<section class="stage" id="st3"><div class="card"><div class="sthead"><div class="badge b3">'+BADGE[2]+'</div><div><h2>المحطة ٣ — وصّل نص الجملة بنصها</h2><p>اضغط أول نص، وبعده النص اللي يكمّله. <button type="button" class="sbtn" data-say="اضغط أول نص، وبعده النص اللي يكمّله." data-lang="ar" aria-label="اسمع التعليمات">'+ICO.snd+'</button></p></div></div>'+
    '<div class="pairs"><div class="paircol" id="left3"></div><div class="paircol" id="right3"></div></div><div class="fb" id="f3"></div></div></section>'+
@@ -85,7 +85,7 @@ function speak(t,lang){if(muted||!t)return;try{if(!('speechSynthesis' in window)
 function spkSpan(text,lang){var s=document.createElement('span');s.className='sbtn mini';s.title='اسمع';s.innerHTML=ICO.snd;s.onclick=function(e){e.stopPropagation();speak(text,lang)};return s}
 try{if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-say],[data-wa]'):null;if(!t)return;if(t.hasAttribute('data-wa')){sendWA();return}speak(t.getAttribute('data-say'),t.getAttribute('data-lang')||'en')});
-var _st=document.createElement('style');_st.textContent='.sbtn{display:inline-flex;align-items:center;gap:4px;background:#efeafe;border:1.5px solid #d9ccff;color:#5b3fd4;border-radius:8px;padding:3px 7px;font-size:12.5px;font-weight:700;cursor:pointer;vertical-align:middle;line-height:1}.sbtn svg{width:18px;height:18px}.sbtn.mini{padding:2px 4px;border-radius:6px}.sbtn.mini svg{width:15px;height:15px}.spkrow{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}.donebox{margin-top:12px;background:#e9fbf0;border:2px solid #4be0b0;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.9;color:#14532d}.donebox b{font-size:16px}.btn.wa{background:linear-gradient(145deg,#2ee06f,#1da851);box-shadow:0 6px 0 #128c4b,0 10px 20px rgba(29,168,81,.28)}.btn.wa.mini{box-shadow:0 4px 0 #128c4b}';document.head.appendChild(_st);
+var _st=document.createElement('style');_st.textContent='.sbtn{display:inline-flex;align-items:center;gap:4px;background:#efeafe;border:1.5px solid #d9ccff;color:#5b3fd4;border-radius:8px;padding:3px 7px;font-size:12.5px;font-weight:700;cursor:pointer;vertical-align:middle;line-height:1}.sbtn svg{width:18px;height:18px}.sbtn.mini{padding:2px 4px;border-radius:6px}.sbtn.mini svg{width:15px;height:15px}.spkrow{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}.donebox{margin-top:12px;background:#e9fbf0;border:2px solid #4be0b0;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.9;color:#14532d}.donebox b{font-size:16px}.btn.wa{background:linear-gradient(145deg,#2ee06f,#1da851);box-shadow:0 6px 0 #128c4b,0 10px 20px rgba(29,168,81,.28)}.btn.wa.mini{box-shadow:0 4px 0 #128c4b}.sent{direction:ltr;text-align:center;font-size:16px;font-weight:900;color:#1b4a8a;min-height:26px;line-height:1.5;margin:0 0 8px}';document.head.appendChild(_st);
 
 /* ---------- state ---------- */
 var S={st:1,pts:0,stars:0,done:{},s1:{i:0,right:0},s2:{i:0,right:0},s3:{right:0},s4:{i:0,right:0},score:null};
@@ -141,6 +141,7 @@ var cur2=[],pool2=[];
 function renderO(){cur2=[];pool2=shuffle(D.order[S.s2.i].t.slice());
  $('#h2').textContent='جملة '+(S.s2.i+1)+' من '+D.order.length+' — لازم تبدأ بحرف كبير وتنتهي بنقطة.';drawO()}
 function drawO(){var slot=$('#slot2'),tl=$('#tiles2');slot.innerHTML='';tl.innerHTML='';
+ var sn=$('#sent2');if(sn)sn.textContent=cur2.length?cur2.join(' ').replace(/ ([.,!?])/g,'$1'):'…';
  cur2.forEach(function(w,i){var b=document.createElement('button');b.className='tile';b.type='button';b.textContent=w;
   b.onclick=function(){if(slot.dataset.lock)return;SFX.tap();cur2.splice(i,1);pool2.push(w);drawO()};slot.appendChild(b)});
  pool2.forEach(function(w,i){var b=document.createElement('button');b.className='tile';b.type='button';b.textContent=w;
@@ -226,7 +227,7 @@ var CHK={
  greeting:{ok:function(a){return a.greet},label:'بدأت بـ <b>Hi + اسم صاحبك</b>,',tip:'زي: Hi Omar,'},
  first:{ok:function(a){return !!a.first},label:D.kind==='blog'?'كتبت <b>عنوان البلوج</b>':'كتبت <b>Subject</b> للإيميل',tip:'مثال: '+(F.filter(function(f){return f.id==='subj'})[0]||F[0]||{ph:''}).ph},
  length:{ok:function(a){return a.n>=D.minWords&&a.n<=D.maxWords+10},part:function(a){return a.n>=D.minWords*.75&&a.n<=D.maxWords*1.4},
-  label:function(a){return 'عدد الكلمات <b>'+a.n+'</b> (المطلوب '+D.minWords+'–'+D.maxWords+')'},tip:function(a){return a.n<D.minWords?'اكتب '+(D.minWords-a.n)+' كلمة كمان':'اختصر شوية'}},
+  label:function(a){return 'عدد الكلمات <b>'+a.n+'</b> (المطلوب '+D.minWords+'–'+D.maxWords+')'},tip:function(a){return a.n<D.minWords?'اكتب '+(D.minWords-a.n)+' كلمة كمان':(a.n>D.maxWords+10?'اختصر شوية':'')}},
  vocab:{ok:function(a){return a.vocab.length>=6},part:function(a){return a.vocab.length>=4},
   label:function(a){return 'كلمات الوحدة: <b>'+a.vocab.length+'</b> (المطلوب ٦)'},tip:function(a){return a.vocab.length?'اللي استخدمته: '+a.vocab.join(' · '):'من: '+(D.checkVocab||D.bank).slice(0,10).join(' · ')}},
  adverbs:{ok:function(a){return a.advs.length>=2},part:function(a){return a.advs.length===1},
@@ -260,11 +261,14 @@ function result(){var a=analyse(),items=[],score=0,spec=D.checks||[{id:'greeting
  html+='<div class="model '+(score<70?'on':'')+'"><button type="button" class="sbtn" data-say="'+escAttr(D.model)+'" data-lang="en" aria-label="اسمع النموذج">'+ICO.snd+' اسمع النموذج</button><br><b>النموذج من كتاب الوزارة:</b><br><br>'+esc(D.model).replace(/\n/g,'<br>')+'</div>';
  $('#res6').innerHTML=html; if(score>=70){SFX.win();confetti(70)}else SFX.no();
  $('#nextBtn').disabled=false}
-$('#check5').onclick=function(){var a=analyse();if(a.n<15){SFX.no();toast('اكتب ١٥ كلمة على الأقل الأول ✍️');return}SFX.level();show(6)};
+$('#check5').onclick=function(){var a=analyse();if(a.n<15){SFX.no();toast('اكتب ١٥ كلمة على الأقل الأول ✍️');return}
+ if(!S.done[5]){var st5=(a.n>=D.minWords&&a.n<=D.maxWords+10)?3:(a.n>=D.minWords*.75&&a.n<=D.maxWords*1.4)?2:1;addStars(st5)}
+ SFX.level();show(6)};
 $('#again6').onclick=function(){SFX.tap();show(5);$('#body5').focus()};
 
 /* ---------- station 7: final ---------- */
 function final(){var a=analyse(),st=(S.score>=85?3:S.score>=70?2:S.score>=50?1:0);
+ if(!S.done[7])addStars(3); /* المحطة ٧ — نجوم الإتمام: الوصول للنسخة النهائية */
  var d7=$('#done7');if(d7)d7.hidden=true;
  var today=new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
  var head=F.map(function(f){return esc(val(f.id)||f.ph||'')}).join(' · ');
