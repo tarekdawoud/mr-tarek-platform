@@ -92,12 +92,16 @@
     mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>',
     wa:'<svg viewBox="0 0 24 24" fill="#0f7b57"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 2a8 8 0 016.7 12.4l.4.6-.6 2.2-2.2-.6-.6.4A8 8 0 1112 4zm-3 4.3c-.3 0-.7.1-.9.5-.3.4-.8 1.1-.8 2s.6 1.8 1.6 2.9c1 1.1 2.4 2 3.9 2.4 1 .3 1.6.2 2.1 0 .5-.2 1-.7 1.1-1.1.1-.4.1-.7 0-.8l-1.5-.7c-.2-.1-.4 0-.5.1l-.5.7c-.1.2-.3.2-.5.1-.6-.2-1.4-.6-2-1.3-.5-.6-.8-1.2-.9-1.4 0-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.6-1.5c-.1-.3-.3-.3-.4-.3z"/></svg>',
     phone:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2"><path d="M4 5.5c0-1 .8-1.8 1.8-1.8h1.6c.7 0 1.3.5 1.5 1.2l.6 2.4c.1.6-.1 1.2-.6 1.5l-1.2.8a12 12 0 005.7 5.7l.8-1.2c.4-.5 1-.7 1.5-.6l2.4.6c.7.2 1.2.8 1.2 1.5v1.6c0 1-.8 1.8-1.8 1.8A15.5 15.5 0 014 5.5z"/></svg>',
-    home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 11L12 3.8 20.5 11"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg>'};
+    home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 11L12 3.8 20.5 11"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg>',
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'};
   function build(){
     var bar=document.createElement('div');bar.id='mtpbar';
     var home=document.createElement('a');home.href='/';home.className='mtp-ico-btn';home.setAttribute('aria-label','الرئيسية');home.title='الرئيسية';
     home.innerHTML=ICON.home+'<span class="mtp-hometxt">الرئيسية</span>';
     bar.appendChild(home);
+    var srch=document.createElement('a');srch.href='/search/';srch.className='mtp-ico-btn';srch.setAttribute('aria-label','بحث');srch.title='بحث في المنصة';
+    srch.innerHTML=ICON.search+'<span class="mtp-searchtxt">بحث</span>';
+    bar.appendChild(srch);
     var clk=document.createElement('div');clk.className='mtp-clock';
     var b=document.createElement('b'),s=document.createElement('span');
     clk.appendChild(b);clk.appendChild(s);
@@ -120,6 +124,7 @@
       thB.setAttribute('aria-label',theme==='dark'?t.light:t.dark);
       ctB.innerHTML=ICON.mail+'<span class="mtp-cttxt">'+t.contact+'</span>';
       var ht=document.querySelector('#mtpbar .mtp-hometxt'); if(ht)ht.textContent=(lang==='en'?'Home':'الرئيسية');
+      var st2=document.querySelector('#mtpbar .mtp-searchtxt'); if(st2)st2.textContent=(lang==='en'?'Search':'بحث');
     }
     window.__mtpRelabel=function(){relabel();tick();};
     relabel();tick();setInterval(tick,20000);
