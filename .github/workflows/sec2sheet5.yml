@@ -1,0 +1,32 @@
+name: sec2 azhar sheet azhar normal flag
+on:
+  push:
+    paths:
+      - ".github/workflows/sec2sheet5.yml"
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: set azhar normal flag
+        run: |
+          python3 - <<'PY'
+          import io
+          p='revisions.html'
+          s=io.open(p,encoding='utf-8').read()
+          old='"1jgT33A6o_2xFnInSZodrPCR53wJShG23", "key": 1, "az": 1'
+          new='"1jgT33A6o_2xFnInSZodrPCR53wJShG23", "key": 1, "az": 2'
+          if old not in s:
+              print('pattern absent'); raise SystemExit
+          s=s.replace(old,new,1)
+          io.open(p,'w',encoding='utf-8').write(s)
+          print('az set to 2 (منهج عادي)')
+          PY
+      - name: commit
+        run: |
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; else git commit -m "sec2 azhar sheet: normal-curriculum chip" && git push; fi
