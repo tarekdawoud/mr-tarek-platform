@@ -47,7 +47,7 @@ document.getElementById('app').innerHTML =
    '<div class="pairs"><div class="paircol" id="left3"></div><div class="paircol" id="right3"></div></div><div class="fb" id="f3"></div></div></section>'+
   '<section class="stage" id="st4"><div class="card"><div class="sthead"><div class="badge b4">'+BADGE[3]+'</div><div><h2>المحطة ٤ — '+(D.grammar.title||'اللغة')+'</h2><p>'+(D.grammar.sub||'اختار الإجابة الصح.')+'</p></div></div>'+
    '<div class="qbox"><div class="qtext" id="q4"></div><div class="hint" id="h4"></div></div><div class="opts" id="o4"></div><div class="fb" id="f4"></div></div></section>'+
-  '<section class="stage" id="st5"><div class="card"><div class="sthead"><div class="badge b5">'+BADGE[4]+'</div><div><h2>المحطة ٥ — اكتب '+kindTxt[D.kind]+'</h2><p>المطلوب من كتاب الوزارة — '+D.taskAr+'</p></div></div>'+
+  '<section class="stage" id="st5"><div class="card"><div class="sthead"><div class="badge b5">'+BADGE[4]+'</div><div><h2>المحطة ٥ — اكتب '+kindTxt[D.kind]+'</h2><p>المطلوب من كتاب الوزارة — '+D.taskAr+'</p></div><button class="clearbtn" id="clear5" type="button">امسح المسودة</button></div>'+
    '<div class="qbox"><div class="qtext en">'+D.taskEn+'</div><div class="hint">'+D.tipsAr+'</div></div>'+
    '<div class="wordbank" id="bank5"></div><div class="mailbox"><div class="mailhead" id="head5"></div><textarea id="body5" spellcheck="false"></textarea></div>'+
    '<div class="counter"><span>عدد الكلمات: <b id="wc5">0</b> / '+D.minWords+'–'+D.maxWords+'</span><span id="tip5"></span></div>'+
@@ -178,8 +178,8 @@ function words(t){return (t.trim().match(/[A-Za-z][A-Za-z'\-]*/g)||[]).length}
 function count(){var n=words($('#body5').value);$('#wc5').textContent=n;$('#wc5').className=(n>=D.minWords&&n<=D.maxWords)?'in':(n?'out':'');
  $('#tip5').textContent=n===0?'ابدأ بأول سطر زي ما الكتاب بيقول':(n<D.minWords?'ناقص '+(D.minWords-n)+' كلمة':(n>D.maxWords?'زوّدت '+(n-D.maxWords)+' كلمة':'تمام كده ✅'))}
 var K='g7w.'+D.g+'.'+D.unit;
-function save(){try{var o={};F.forEach(function(f){o[f.id]=val(f.id)});o.b=$('#body5').value;localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
-function load(){try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o){F.forEach(function(f){var e=$('#f_'+f.id);if(e)e.value=o[f.id]||''});$('#body5').value=o.b||''}}catch(e){}count()}
+function save(){try{var o={};F.forEach(function(f){o[f.id]=val(f.id)});o.b=$('#body5').value;sessionStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+function load(){try{var o=JSON.parse(sessionStorage.getItem(K)||'null');if(o){F.forEach(function(f){var e=$('#f_'+f.id);if(e)e.value=o[f.id]||''});$('#body5').value=o.b||''}}catch(e){}count()}
 F.forEach(function(f){var e=$('#f_'+f.id);if(e)e.addEventListener('input',function(){count();save()})});
 $('#body5').addEventListener('input',function(){count();save()});
 
@@ -233,6 +233,7 @@ function result(){var a=analyse(),items=[],score=0,spec=D.checks||[{id:'greeting
  S.score=score;
  var html='<div class="scorebig"><div class="ring" style="--p:'+score+'"><span>'+score+'</span></div><div><div class="stars">'+
   ICO.star.repeat(st)+ICO.starO.repeat(3-st)+'</div><div style="font-size:13px;color:#5d6c95">درجتك من ١٠٠</div></div></div>';
+ html+='<div class="disclaimer">'+ICO.book+' <span>تقييم تدريبي: الدرجة دي بتقيس عناصر الكتابة (الطول، كلمات الوحدة، الزمن، التحية والخاتمة، الحروف الكبيرة…) — مش جودة الكتابة ولا معناها، ومش درجة من المستر.</span></div>';
  html+='<div class="check">'+items.map(function(o){return '<div class="ck '+o.cls+'"><span class="i">'+o.ico+'</span><span><b>'+o.label+'</b>'+(o.tip?'<br><span style="color:#6b7aa5;font-size:12px">'+o.tip+'</span>':'')+'</span><span style="margin-inline-start:auto;color:#7c5cff">'+o.pts+'/'+o.full+'</span></div>'}).join('')+'</div>';
  var msg=score>=85?'ممتاز جداً! نسختك جاهزة للتسليم 🎉':score>=70?'كويس جداً! ظبط الحاجات اللي فوق ويبقى تمام 💪':score>=50?'كمّل — إنت قريب، بص على النقط اللي فوق ✍️':'يلا نجرب تاني — بص على النموذج واكتب تاني، إنت تقدر 🌟';
  html+='<div class="fb on '+(score>=70?'good':'bad')+'">'+msg+'</div>';
@@ -250,14 +251,19 @@ function final(){var a=analyse(),st=(S.score>=85?3:S.score>=70?2:S.score>=50?1:0
  html+='<div class="final"><h3>'+(D.kind==='email'?'✉️ New Message':D.kind==='blog'?'📝 Blog Post':'📄 My Writing')+(head?' — '+head:'')+'</h3>';
  html+='<div class="body">'+esc(a.body||'(لسه مفيش كتابة)')+'</div>';
  html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:#7a4a00"><span>'+a.n+' كلمة</span><span class="stars">'+ICO.star.repeat(st)+ICO.starO.repeat(3-st)+'</span></div></div>';
+ html+='<div class="disclaimer">'+ICO.book+' <span>تقييم تدريبي: الدرجة دي بتقيس عناصر الكتابة (الطول، كلمات الوحدة، الزمن، التحية والخاتمة، الحروف الكبيرة…) — مش جودة الكتابة ولا معناها، ومش درجة من المستر.</span></div>';
  html+='<div style="margin-top:10px" class="noprint"><span style="font-size:12.5px;color:#5d6c95">نقاطك: <b>'+S.pts+'</b> · نجومك: <b>'+S.stars+' / 21</b> — قول لمستر طارق إنك خلّصت المدرّب 😉</span></div>';
  $('#res7').innerHTML=html; confetti(90); SFX.win()}
 $('#print7').onclick=function(){SFX.tap();window.print()};
 $('#copy7').onclick=function(){var a=analyse();var txt=a.body;
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('اتنسخ ✅');SFX.ok()},function(){toast('حدد النص وانسخه بإيدك')})}
  else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('اتنسخ ✅')}catch(e){toast('مش عارف أنسخ')}ta.remove()}};
+function wipe(){try{sessionStorage.removeItem(K)}catch(e){}
+ F.forEach(function(f){var e=$('#f_'+f.id);if(e)e.value=''});$('#body5').value='';count();
+ S.done[5]=S.done[6]=false;S.score=null;$('#nextBtn').disabled=true;toast('اتمسحت — ابدأ من جديد ✍️')}
+$('#clear5').onclick=function(){SFX.tap();if(confirm('تمسح المسودة وتبدأ من جديد؟'))wipe()};
 $('#restart7').onclick=function(){if(!confirm('تبدأ من الأول؟ الكتابة هتتشال.'))return;
- try{localStorage.removeItem(K)}catch(e){}
+ try{sessionStorage.removeItem(K)}catch(e){}
  S={st:1,pts:0,stars:0,done:{},s1:{i:0,right:0},s2:{i:0,right:0},s3:{right:0},s4:{i:0,right:0},score:null};
  $('#pts').textContent='0';$('#stars').textContent='0';F.forEach(function(f){var e=$('#f_'+f.id);if(e)e.value=''});$('#body5').value='';count();
  ['#f1','#f2','#f3','#f4'].forEach(function(id){fb(id)});renderV();renderO();renderM();renderA();show(1);SFX.tap()};
