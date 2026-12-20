@@ -256,6 +256,7 @@ var lastErr=null;
     card.hidden=false;
     box.innerHTML=L.slice(0,8).map(function(e){
       var mx=0; try{ var sc2=e.secs||{}; for(var k in sc2){ if(Object.prototype.hasOwnProperty.call(sc2,k)) mx+=Number(sc2[k].max||0) } }catch(x){}
+      if(!mx && e.max) mx=Number(e.max)||0;
       var t=num(e.total);
       var st=String(e.status||'');
       var lbl=(st==='submitted')?PA.t('مسلَّم'):((st==='started')?PA.t('لسه مفتوح'):(st?PA.t(st):'—'));
