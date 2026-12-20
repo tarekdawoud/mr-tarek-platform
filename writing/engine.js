@@ -233,7 +233,7 @@ function result(){var a=analyse(),items=[],score=0,spec=D.checks||[{id:'greeting
  S.score=score;
  var html='<div class="scorebig"><div class="ring" style="--p:'+score+'"><span>'+score+'</span></div><div><div class="stars">'+
   ICO.star.repeat(st)+ICO.starO.repeat(3-st)+'</div><div style="font-size:13px;color:#5d6c95">درجتك من ١٠٠</div></div></div>';
- html+='<div class="disclaimer">'+ICO.book+' <span>تقييم تدريبي: الدرجة دي بتقيس عناصر الكتابة (الطول، كلمات الوحدة، الزمن، التحية والخاتمة، الحروف الكبيرة…) — مش جودة الكتابة ولا معناها، ومش درجة من المستر.</span></div>';
+ html+='<div class="disclaimer">'+ICO.pen+' <span>تقييم تدريبي: الدرجة دي بتقيس عناصر الكتابة (الطول، كلمات الوحدة، الزمن، التحية والخاتمة، الحروف الكبيرة…) — مش جودة الكتابة ولا معناها، ومش درجة من المستر.</span></div>';
  html+='<div class="check">'+items.map(function(o){return '<div class="ck '+o.cls+'"><span class="i">'+o.ico+'</span><span><b>'+o.label+'</b>'+(o.tip?'<br><span style="color:#6b7aa5;font-size:12px">'+o.tip+'</span>':'')+'</span><span style="margin-inline-start:auto;color:#7c5cff">'+o.pts+'/'+o.full+'</span></div>'}).join('')+'</div>';
  var msg=score>=85?'ممتاز جداً! نسختك جاهزة للتسليم 🎉':score>=70?'كويس جداً! ظبط الحاجات اللي فوق ويبقى تمام 💪':score>=50?'كمّل — إنت قريب، بص على النقط اللي فوق ✍️':'يلا نجرب تاني — بص على النموذج واكتب تاني، إنت تقدر 🌟';
  html+='<div class="fb on '+(score>=70?'good':'bad')+'">'+msg+'</div>';
@@ -251,7 +251,7 @@ function final(){var a=analyse(),st=(S.score>=85?3:S.score>=70?2:S.score>=50?1:0
  html+='<div class="final"><h3>'+(D.kind==='email'?'✉️ New Message':D.kind==='blog'?'📝 Blog Post':'📄 My Writing')+(head?' — '+head:'')+'</h3>';
  html+='<div class="body">'+esc(a.body||'(لسه مفيش كتابة)')+'</div>';
  html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:#7a4a00"><span>'+a.n+' كلمة</span><span class="stars">'+ICO.star.repeat(st)+ICO.starO.repeat(3-st)+'</span></div></div>';
- html+='<div class="disclaimer">'+ICO.book+' <span>تقييم تدريبي: الدرجة دي بتقيس عناصر الكتابة (الطول، كلمات الوحدة، الزمن، التحية والخاتمة، الحروف الكبيرة…) — مش جودة الكتابة ولا معناها، ومش درجة من المستر.</span></div>';
+ html+='<div class="disclaimer">'+ICO.pen+' <span>تقييم تدريبي: الدرجة دي بتقيس عناصر الكتابة (الطول، كلمات الوحدة، الزمن، التحية والخاتمة، الحروف الكبيرة…) — مش جودة الكتابة ولا معناها، ومش درجة من المستر.</span></div>';
  html+='<div style="margin-top:10px" class="noprint"><span style="font-size:12.5px;color:#5d6c95">نقاطك: <b>'+S.pts+'</b> · نجومك: <b>'+S.stars+' / 21</b> — قول لمستر طارق إنك خلّصت المدرّب 😉</span></div>';
  $('#res7').innerHTML=html; confetti(90); SFX.win()}
 $('#print7').onclick=function(){SFX.tap();window.print()};
