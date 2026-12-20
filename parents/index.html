@@ -108,6 +108,11 @@
       <div id="gtotal" style="margin-top:10px"></div>
     </div>
 
+    <div class="card" id="excard" hidden>
+      <h2><span class="ic">📝</span> <span data-en="Online exams">الامتحانات الإلكترونية</span></h2>
+      <div id="exams"></div>
+    </div>
+
     <div class="card" id="hwcard" hidden>
       <h2><span class="ic">📝</span> <span data-en="Homework">الواجبات</span></h2>
       <div id="hw"></div>
@@ -135,7 +140,9 @@ var PA={
   'الإجمالي':'Total','التقدير':'Grade',
   'الكود غلط. راجع الكود اللي المستر أعطاه لك.':'Wrong code. Check the code Mr. Tarek gave you.',
   'مفيش نت أو السيرفر مش بيرد. جرّب تاني.':'No internet or the server is not responding. Try again.',
-  'اكتب الكود الأول.':'Enter the code first.'
+  'اكتب الكود الأول.':'Enter the code first.',
+  'مسلَّم':'Submitted','لسه مفتوح':'In progress','ملغي':'Cancelled','ملغية':'Cancelled','—':'—',
+  'مفيش امتحانات إلكترونية مسجّلة لحد دلوقتي.':'No online exams recorded yet.'
  },
  isEn:function(){ try { return localStorage.getItem('mtp_lang') === 'en'; } catch(e){ return false; } },
  t:function(s){ return (PA.isEn() && PA.EN[s]) ? PA.EN[s] : s; }
@@ -145,7 +152,7 @@ var lastErr=null;
 
   var $=function(id){return document.getElementById(id)};
   var jsonpN=0;
-  function jsonp(code){
+  function jsonp(code,act){
     return new Promise(function(res,rej){
       var name='pcb'+(++jsonpN)+'_'+Date.now().toString(36);
       var s=document.createElement('script');
@@ -154,7 +161,8 @@ var lastErr=null;
       function cleanup(){ clearTimeout(t); try{delete window[name]}catch(e){window[name]=undefined} if(s.parentNode)s.parentNode.removeChild(s) }
       window[name]=function(d){ if(done)return; done=true; cleanup(); res(d) };
       s.onerror=function(){ if(done)return; done=true; cleanup(); rej(new Error('net')) };
-      s.src=API+'?api=1&id='+encodeURIComponent('w'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(code)+'&pay=1&callback='+name;
+      s.src=API+'?api=1&id='+encodeURIComponent('w'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(code)
+        +(act?('&act='+encodeURIComponent(act)):'&pay=1')+'&callback='+name;
       document.head.appendChild(s);
     });
   }
@@ -237,6 +245,23 @@ var lastErr=null;
     }
   }
 
+  function renderExams(d){
+    var L=(d&&Array.isArray(d.eres))?d.eres:[];
+    var card=$('excard'), box=$('exams');
+    if(!card||!box) return;
+    if(!L.length){ card.hidden=true; box.innerHTML=''; return; }
+    card.hidden=false;
+    box.innerHTML=L.slice(0,8).map(function(e){
+      var mx=0; try{ var sc2=e.secs||{}; for(var k in sc2){ if(Object.prototype.hasOwnProperty.call(sc2,k)) mx+=Number(sc2[k].max||0) } }catch(x){}
+      var t=num(e.total);
+      var st=String(e.status||'');
+      var lbl=(st==='submitted')?PA.t('مسلَّم'):((st==='started')?PA.t('لسه مفتوح'):(st?PA.t(st):'—'));
+      var val=(t==null?'—':String(Math.round(t*100)/100))+(mx?(' / '+mx):'')+((t!=null&&mx)?(' · '+Math.round(t*100/mx)+'%'):'');
+      var when=String(e.submit||e.start||'');
+      return '<div class="row"><span class="k">'+esc(e.title||e.exam||'')+'</span><span class="v">'+esc(val)+' · '+esc(lbl)+(when?(' · '+esc(when)):'')+'</span></div>';
+    }).join('');
+  }
+
   function load(code){
     lastErr=null;
     $('err').textContent='';
@@ -249,6 +274,7 @@ var lastErr=null;
       }
       try{localStorage.setItem(KEY,code)}catch(e){}
       render(d); show(true);
+      jsonp(code,'studentdash').then(renderExams).catch(function(){});
     }).catch(function(){
       $('go').disabled=false;
       lastErr='مفيش نت أو السيرفر مش بيرد. جرّب تاني.'; $('err').textContent=PA.t('مفيش نت أو السيرفر مش بيرد. جرّب تاني.');
