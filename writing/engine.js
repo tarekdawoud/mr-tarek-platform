@@ -55,8 +55,8 @@ document.getElementById('app').innerHTML =
    '<div class="model" id="model5"></div></div></section>'+
   '<section class="stage" id="st6"><div class="card"><div class="sthead"><div class="badge b6">'+BADGE[5]+'</div><div><h2>المحطة ٦ — التصحيح الفوري</h2><p>بنشوف إيه اللي ناقص وإيه اللي تمام، ونحسب درجتك.</p></div></div>'+
    '<div id="res6"></div><div class="row" style="margin-top:10px"><button class="btn amber" id="again6">'+ICO.pen+' عدّل الكتابة</button></div></div></section>'+
-  '<section class="stage" id="st7"><div class="card"><div class="sthead"><div class="badge b7">'+BADGE[6]+'</div><div><h2>المحطة ٧ — نسختك النهائية</h2><p>دي نسختك النهائية — اطبعها أو انسخها وسلّمها لمستر طارق.</p></div></div>'+
-   '<div id="res7"></div><div id="done7" class="donebox" hidden></div><div class="row noprint" style="margin-top:10px"><button class="btn teal" id="print7">'+ICO.print+' اطبع / PDF</button><button class="btn ghost mini" id="copy7">'+ICO.copy+' انسخ</button><button class="btn mini" id="restart7">'+ICO.again+' ابدأ من جديد</button></div></div></section>'+
+  '<section class="stage" id="st7"><div class="card"><div class="sthead"><div class="badge b7">'+BADGE[6]+'</div><div><h2>المحطة ٧ — نسختك النهائية</h2><p>دي نسختك النهائية — اطبعها أو انسخها أو ابعتها لمستر طارق على واتساب.</p></div></div>'+
+   '<div id="res7"></div><div id="done7" class="donebox" hidden></div><div class="row noprint" style="margin-top:10px"><button class="btn teal" id="print7">'+ICO.print+' اطبع / PDF</button><button class="btn ghost mini" id="copy7">'+ICO.copy+' انسخ</button><button class="btn wa mini" id="wa7">💬 ابعت للمستر واتساب</button><button class="btn mini" id="restart7">'+ICO.again+' ابدأ من جديد</button></div></div></section>'+
  '</main>'+
  '<div id="nav"><div class="wrap"><button class="prev" id="prevBtn">السابق</button><button class="next" id="nextBtn">التالي</button></div></div>'+
  '<div id="toast"><div></div></div><canvas id="fx"></canvas>';
@@ -84,8 +84,8 @@ function speak(t,lang){if(muted||!t)return;try{if(!('speechSynthesis' in window)
  var u=new SpeechSynthesisUtterance(String(t));u.lang=lang==='ar'?'ar-EG':'en-US';u.rate=lang==='ar'?0.95:0.9;var v=pickVoice(lang);if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 function spkSpan(text,lang){var s=document.createElement('span');s.className='sbtn mini';s.title='اسمع';s.innerHTML=ICO.snd;s.onclick=function(e){e.stopPropagation();speak(text,lang)};return s}
 try{if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-say]'):null;if(!b)return;speak(b.getAttribute('data-say'),b.getAttribute('data-lang')||'en')});
-var _st=document.createElement('style');_st.textContent='.sbtn{display:inline-flex;align-items:center;gap:4px;background:#efeafe;border:1.5px solid #d9ccff;color:#5b3fd4;border-radius:8px;padding:3px 7px;font-size:12.5px;font-weight:700;cursor:pointer;vertical-align:middle;line-height:1}.sbtn svg{width:18px;height:18px}.sbtn.mini{padding:2px 4px;border-radius:6px}.sbtn.mini svg{width:15px;height:15px}.spkrow{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}.donebox{margin-top:12px;background:#e9fbf0;border:2px solid #4be0b0;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.9;color:#14532d}.donebox b{font-size:16px}';document.head.appendChild(_st);
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-say],[data-wa]'):null;if(!t)return;if(t.hasAttribute('data-wa')){sendWA();return}speak(t.getAttribute('data-say'),t.getAttribute('data-lang')||'en')});
+var _st=document.createElement('style');_st.textContent='.sbtn{display:inline-flex;align-items:center;gap:4px;background:#efeafe;border:1.5px solid #d9ccff;color:#5b3fd4;border-radius:8px;padding:3px 7px;font-size:12.5px;font-weight:700;cursor:pointer;vertical-align:middle;line-height:1}.sbtn svg{width:18px;height:18px}.sbtn.mini{padding:2px 4px;border-radius:6px}.sbtn.mini svg{width:15px;height:15px}.spkrow{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}.donebox{margin-top:12px;background:#e9fbf0;border:2px solid #4be0b0;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.9;color:#14532d}.donebox b{font-size:16px}.btn.wa{background:linear-gradient(145deg,#2ee06f,#1da851);box-shadow:0 6px 0 #128c4b,0 10px 20px rgba(29,168,81,.28)}.btn.wa.mini{box-shadow:0 4px 0 #128c4b}';document.head.appendChild(_st);
 
 /* ---------- state ---------- */
 var S={st:1,pts:0,stars:0,done:{},s1:{i:0,right:0},s2:{i:0,right:0},s3:{right:0},s4:{i:0,right:0},score:null};
@@ -99,7 +99,7 @@ function show(n){S.st=n;$$('.stage').forEach(function(s){s.classList.remove('on'
  window.scrollTo({top:0,behavior:'smooth'});if(n===6)result();if(n===7)final()}
 $('#prevBtn').onclick=function(){if(S.st>1){SFX.tap();show(S.st-1)}};
 $('#nextBtn').onclick=function(){if(S.st<7){SFX.level();show(S.st+1)}else{var d=$('#done7');
- d.innerHTML='<b>خلصت! 🎉</b><br>درجتك: <b>'+(S.score==null?'—':S.score)+' / 100</b> &nbsp;·&nbsp; نجومك: <b>'+S.stars+' / 21</b> &nbsp;·&nbsp; نقاطك: <b>'+S.pts+'</b><br><span style="font-size:13px">اطبع نسختك أو انسخها وسلّمها لمستر طارق.</span>';
+ d.innerHTML='<b>خلصت! 🎉</b><br>درجتك: <b>'+(S.score==null?'—':S.score)+' / 100</b> &nbsp;·&nbsp; نجومك: <b>'+S.stars+' / 21</b> &nbsp;·&nbsp; نقاطك: <b>'+S.pts+'</b><br><span style="font-size:13px">اطبع نسختك أو انسخها أو ابعتها لمستر طارق على واتساب.</span><br><button type="button" class="btn wa mini" data-wa="1" style="margin-top:8px">💬 ابعت للمستر واتساب</button>';
  d.hidden=false;confetti(90);SFX.win();toast('برافو! خلّصت كل المحطات 🎉')}};
 function fb(id,cls,msg){var el=$(id);if(!el)return;if(!cls){el.className='fb';el.innerHTML='';return}el.className='fb on '+cls;el.innerHTML=msg}
 function starTxt(n){return n===3?'٣ نجوم ⭐⭐⭐':n===2?'نجمتين ⭐⭐':n===1?'نجمة ⭐':'كمّل المحطة تاني'}
@@ -280,6 +280,18 @@ $('#print7').onclick=function(){SFX.tap();window.print()};
 $('#copy7').onclick=function(){var a=analyse();var txt=a.body;
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('اتنسخ ✅');SFX.ok()},function(){toast('حدد النص وانسخه بإيدك')})}
  else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('اتنسخ ✅')}catch(e){toast('مش عارف أنسخ')}ta.remove()}};
+/* ---------- ابعت للمستر واتساب (اختياري — مبيمنعش أي حاجة) ---------- */
+function waMsg(){var a=analyse();
+ var lines=['مدرّب الكتابة — '+D.grade+' · الوحدة '+String(D.unit).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})+' — '+D.title,
+ 'نوع الكتابة: '+kindTxt[D.kind]];
+ if(a.first&&a.first!=='x')lines.push((D.kind==='blog'?'العنوان: ':'الموضوع: ')+a.first);
+ lines.push('الدرجة: '+(S.score==null?'—':S.score)+' / 100 · النجوم: '+S.stars+' / 21 · النقاط: '+S.pts);
+ lines.push('عدد الكلمات: '+a.n);
+ lines.push('');
+ lines.push(a.body||'(لسه مفيش كتابة)');
+ return lines.join('\n')}
+function sendWA(){window.open('https://wa.me/201005445395?text='+encodeURIComponent(waMsg()),'_blank')}
+$('#wa7').onclick=function(){SFX.tap();sendWA()};
 function wipe(){try{sessionStorage.removeItem(K)}catch(e){}
  F.forEach(function(f){var e=$('#f_'+f.id);if(e)e.value=''});$('#body5').value='';count();
  S.done[5]=S.done[6]=false;S.score=null;$('#nextBtn').disabled=true;toast('اتمسحت — ابدأ من جديد ✍️')}
