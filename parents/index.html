@@ -128,6 +128,8 @@
 <script>
 (function(){
   var API='https://script.google.com/macros/s/AKfycbzpG63AxgHHbpGNgifDj1sDXgis7DIFQ47oQDPDr7PLD-N4sZgX1vwUOiHgduzMIMpong/exec';
+  /* نتائج الامتحانات الإلكترونية بترجع من نفس مسار لوحة الطالب على سيرفر اللوحة */
+  var EXAM_API='https://script.google.com/macros/s/AKfycbygPKPMR9TFD0CnDU3U1oF1IHBzbYONdTj8wv0yD5ZVRTTrdSjoIeT-oFe4KjJYOxsZTA/exec';
   var KEY='parents.code';
 /* ---------- الترجمة (English toggle) ---------- */
 var PA={
@@ -142,7 +144,8 @@ var PA={
   'مفيش نت أو السيرفر مش بيرد. جرّب تاني.':'No internet or the server is not responding. Try again.',
   'اكتب الكود الأول.':'Enter the code first.',
   'مسلَّم':'Submitted','لسه مفتوح':'In progress','ملغي':'Cancelled','ملغية':'Cancelled','—':'—',
-  'مفيش امتحانات إلكترونية مسجّلة لحد دلوقتي.':'No online exams recorded yet.'
+  'مفيش امتحانات إلكترونية مسجّلة لحد دلوقتي.':'No online exams recorded yet.',
+  'امتحان إلكتروني':'Online exam'
  },
  isEn:function(){ try { return localStorage.getItem('mtp_lang') === 'en'; } catch(e){ return false; } },
  t:function(s){ return (PA.isEn() && PA.EN[s]) ? PA.EN[s] : s; }
@@ -152,7 +155,7 @@ var lastErr=null;
 
   var $=function(id){return document.getElementById(id)};
   var jsonpN=0;
-  function jsonp(code,act){
+  function jsonp(code,act,base){
     return new Promise(function(res,rej){
       var name='pcb'+(++jsonpN)+'_'+Date.now().toString(36);
       var s=document.createElement('script');
@@ -161,7 +164,7 @@ var lastErr=null;
       function cleanup(){ clearTimeout(t); try{delete window[name]}catch(e){window[name]=undefined} if(s.parentNode)s.parentNode.removeChild(s) }
       window[name]=function(d){ if(done)return; done=true; cleanup(); res(d) };
       s.onerror=function(){ if(done)return; done=true; cleanup(); rej(new Error('net')) };
-      s.src=API+'?api=1&id='+encodeURIComponent('w'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(code)
+      s.src=(base||API)+'?api=1&id='+encodeURIComponent('w'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(code)
         +(act?('&act='+encodeURIComponent(act)):'&pay=1')+'&callback='+name;
       document.head.appendChild(s);
     });
@@ -246,7 +249,7 @@ var lastErr=null;
   }
 
   function renderExams(d){
-    var L=(d&&Array.isArray(d.eres))?d.eres:[];
+    var L=(d&&Array.isArray(d.eresults))?d.eresults:((d&&Array.isArray(d.eres))?d.eres:[]);
     var card=$('excard'), box=$('exams');
     if(!card||!box) return;
     if(!L.length){ card.hidden=true; box.innerHTML=''; return; }
@@ -258,7 +261,9 @@ var lastErr=null;
       var lbl=(st==='submitted')?PA.t('مسلَّم'):((st==='started')?PA.t('لسه مفتوح'):(st?PA.t(st):'—'));
       var val=(t==null?'—':String(Math.round(t*100)/100))+(mx?(' / '+mx):'')+((t!=null&&mx)?(' · '+Math.round(t*100/mx)+'%'):'');
       var when=String(e.submit||e.start||'');
-      return '<div class="row"><span class="k">'+esc(e.title||e.exam||'')+'</span><span class="v">'+esc(val)+' · '+esc(lbl)+(when?(' · '+esc(when)):'')+'</span></div>';
+      var ttl=String(e.title||e.exam||'');
+      if(ttl&&ttl===String(e.exam||'')) ttl=PA.t('امتحان إلكتروني')+' — '+ttl;
+      return '<div class="row"><span class="k">'+esc(ttl)+'</span><span class="v">'+esc(val)+' · '+esc(lbl)+(when?(' · '+esc(when)):'')+'</span></div>';
     }).join('');
   }
 
@@ -274,7 +279,7 @@ var lastErr=null;
       }
       try{localStorage.setItem(KEY,code)}catch(e){}
       render(d); show(true);
-      jsonp(code,'studentdash').then(renderExams).catch(function(){});
+      jsonp(code,'studentdash',EXAM_API).then(renderExams).catch(function(){});
     }).catch(function(){
       $('go').disabled=false;
       lastErr='مفيش نت أو السيرفر مش بيرد. جرّب تاني.'; $('err').textContent=PA.t('مفيش نت أو السيرفر مش بيرد. جرّب تاني.');
