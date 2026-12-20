@@ -38,17 +38,17 @@ document.getElementById('app').innerHTML =
   '<button class="snd" id="sndBtn" aria-label="الصوت">'+ICO.snd+'</button>'+
  '</div><div id="steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'+
  '<main>'+
-  '<section class="stage on" id="st1"><div class="card"><div class="sthead"><div class="badge">'+BADGE[0]+'</div><div><h2>المحطة ١ — كلمات الوحدة</h2><p>اختار الكلمة الصح. دي الكلمات اللي هتستخدمها في '+kindTxt[D.kind]+' بتاعك.</p></div></div>'+
-   '<div class="qbox"><div class="qtext" id="q1"></div><div class="hint" id="h1"></div></div><div class="opts" id="o1"></div><div class="fb" id="f1"></div></div></section>'+
-  '<section class="stage" id="st2"><div class="card"><div class="sthead"><div class="badge b2">'+BADGE[1]+'</div><div><h2>المحطة ٢ — رتّب الجملة</h2><p>اضغط الكلمات بالترتيب الصح من أول الجملة لآخرها.</p></div></div>'+
+  '<section class="stage on" id="st1"><div class="card"><div class="sthead"><div class="badge">'+BADGE[0]+'</div><div><h2>المحطة ١ — كلمات الوحدة</h2><p>اختار الكلمة الصح. دي الكلمات اللي هتستخدمها في '+kindTxt[D.kind]+' بتاعك. <button type="button" class="sbtn" data-say="اختار الكلمة الصح. دي الكلمات اللي هتستخدمها في '+kindTxt[D.kind]+' بتاعك." data-lang="ar" aria-label="اسمع التعليمات">'+ICO.snd+'</button></p></div></div>'+
+   '<div class="qbox"><div class="qtext" id="q1"></div><div class="hint" id="h1"></div><div class="spkrow" id="spk1"></div></div><div class="opts" id="o1"></div><div class="fb" id="f1"></div></div></section>'+
+  '<section class="stage" id="st2"><div class="card"><div class="sthead"><div class="badge b2">'+BADGE[1]+'</div><div><h2>المحطة ٢ — رتّب الجملة</h2><p>اضغط الكلمات بالترتيب الصح من أول الجملة لآخرها. <button type="button" class="sbtn" data-say="اضغط الكلمات بالترتيب الصح من أول الجملة لآخرها." data-lang="ar" aria-label="اسمع التعليمات">'+ICO.snd+'</button></p></div></div>'+
    '<div class="qbox"><div class="qtext">رتّب الكلمات واعمل جملة صحيحة</div><div class="hint" id="h2"></div></div><div class="slot" id="slot2"></div><div class="tiles" id="tiles2"></div>'+
    '<div class="row" style="margin-top:8px"><button class="btn ghost mini" id="undo2">'+ICO.undo+' رجّع كلمة</button><button class="btn mini" id="clear2">مسح</button></div><div class="fb" id="f2"></div></div></section>'+
-  '<section class="stage" id="st3"><div class="card"><div class="sthead"><div class="badge b3">'+BADGE[2]+'</div><div><h2>المحطة ٣ — وصّل نص الجملة بنصها</h2><p>اضغط أول نص، وبعده النص اللي يكمّله.</p></div></div>'+
+  '<section class="stage" id="st3"><div class="card"><div class="sthead"><div class="badge b3">'+BADGE[2]+'</div><div><h2>المحطة ٣ — وصّل نص الجملة بنصها</h2><p>اضغط أول نص، وبعده النص اللي يكمّله. <button type="button" class="sbtn" data-say="اضغط أول نص، وبعده النص اللي يكمّله." data-lang="ar" aria-label="اسمع التعليمات">'+ICO.snd+'</button></p></div></div>'+
    '<div class="pairs"><div class="paircol" id="left3"></div><div class="paircol" id="right3"></div></div><div class="fb" id="f3"></div></div></section>'+
-  '<section class="stage" id="st4"><div class="card"><div class="sthead"><div class="badge b4">'+BADGE[3]+'</div><div><h2>المحطة ٤ — '+(D.grammar.title||'اللغة')+'</h2><p>'+(D.grammar.sub||'اختار الإجابة الصح.')+'</p></div></div>'+
-   '<div class="qbox"><div class="qtext" id="q4"></div><div class="hint" id="h4"></div></div><div class="opts" id="o4"></div><div class="fb" id="f4"></div></div></section>'+
-  '<section class="stage" id="st5"><div class="card"><div class="sthead"><div class="badge b5">'+BADGE[4]+'</div><div><h2>المحطة ٥ — اكتب '+kindTxt[D.kind]+'</h2><p>المطلوب من كتاب الوزارة — '+D.taskAr+'</p></div><button class="clearbtn" id="clear5" type="button">امسح المسودة</button></div>'+
-   '<div class="qbox"><div class="qtext en">'+D.taskEn+'</div><div class="hint">'+D.tipsAr+'</div></div>'+
+  '<section class="stage" id="st4"><div class="card"><div class="sthead"><div class="badge b4">'+BADGE[3]+'</div><div><h2>المحطة ٤ — '+(D.grammar.title||'اللغة')+'</h2><p>'+(D.grammar.sub||'اختار الإجابة الصح.')+' <button type="button" class="sbtn" data-say="'+escAttr(D.grammar.sub||'اختار الإجابة الصح.')+'" data-lang="ar" aria-label="اسمع التعليمات">'+ICO.snd+'</button></p></div></div>'+
+   '<div class="qbox"><div class="qtext" id="q4"></div><div class="hint" id="h4"></div><div class="spkrow" id="spk4"></div></div><div class="opts" id="o4"></div><div class="fb" id="f4"></div></div></section>'+
+  '<section class="stage" id="st5"><div class="card"><div class="sthead"><div class="badge b5">'+BADGE[4]+'</div><div><h2>المحطة ٥ — اكتب '+kindTxt[D.kind]+'</h2><p>المطلوب من كتاب الوزارة — '+D.taskAr+' <button type="button" class="sbtn" data-say="'+escAttr(D.taskAr)+'" data-lang="ar" aria-label="اسمع المطلوب">'+ICO.snd+'</button></p></div><button class="clearbtn" id="clear5" type="button">امسح المسودة</button></div>'+
+   '<div class="qbox"><div class="qtext en">'+D.taskEn+'</div><div class="hint">'+D.tipsAr+'</div><div class="spkrow"><button type="button" class="sbtn" data-say="'+escAttr(D.taskEn)+'" data-lang="en" aria-label="اسمع المطلوب بالإنجليزي">'+ICO.snd+' EN</button> <button type="button" class="sbtn" data-say="'+escAttr(D.tipsAr)+'" data-lang="ar" aria-label="اسمع النصائح">'+ICO.snd+' ع</button></div></div>'+
    '<div class="wordbank" id="bank5"></div><div class="mailbox"><div class="mailhead" id="head5"></div><textarea id="body5" spellcheck="false"></textarea></div>'+
    '<div class="counter"><span>عدد الكلمات: <b id="wc5">0</b> / '+D.minWords+'–'+D.maxWords+'</span><span id="tip5"></span></div>'+
    '<div class="row" style="margin-top:10px"><button class="btn teal" id="check5">'+ICO.check+' صحّح كتابتي</button><button class="btn ghost mini" id="modelBtn">'+ICO.eye+' شوف نموذج من الكتاب</button></div>'+
@@ -56,7 +56,7 @@ document.getElementById('app').innerHTML =
   '<section class="stage" id="st6"><div class="card"><div class="sthead"><div class="badge b6">'+BADGE[5]+'</div><div><h2>المحطة ٦ — التصحيح الفوري</h2><p>بنشوف إيه اللي ناقص وإيه اللي تمام، ونحسب درجتك.</p></div></div>'+
    '<div id="res6"></div><div class="row" style="margin-top:10px"><button class="btn amber" id="again6">'+ICO.pen+' عدّل الكتابة</button></div></div></section>'+
   '<section class="stage" id="st7"><div class="card"><div class="sthead"><div class="badge b7">'+BADGE[6]+'</div><div><h2>المحطة ٧ — نسختك النهائية</h2><p>دي نسختك النهائية — اطبعها أو انسخها وسلّمها لمستر طارق.</p></div></div>'+
-   '<div id="res7"></div><div class="row noprint" style="margin-top:10px"><button class="btn teal" id="print7">'+ICO.print+' اطبع / PDF</button><button class="btn ghost mini" id="copy7">'+ICO.copy+' انسخ</button><button class="btn mini" id="restart7">'+ICO.again+' ابدأ من جديد</button></div></div></section>'+
+   '<div id="res7"></div><div id="done7" class="donebox" hidden></div><div class="row noprint" style="margin-top:10px"><button class="btn teal" id="print7">'+ICO.print+' اطبع / PDF</button><button class="btn ghost mini" id="copy7">'+ICO.copy+' انسخ</button><button class="btn mini" id="restart7">'+ICO.again+' ابدأ من جديد</button></div></div></section>'+
  '</main>'+
  '<div id="nav"><div class="wrap"><button class="prev" id="prevBtn">السابق</button><button class="next" id="nextBtn">التالي</button></div></div>'+
  '<div id="toast"><div></div></div><canvas id="fx"></canvas>';
@@ -74,7 +74,18 @@ var SFX={tap:function(){tone(520,.07,'sine',0,.05)},ok:function(){tone(660,.14,'
  win:function(){[523,659,784,1046,1318].forEach(function(f,i){tone(f,.26,'triangle',i*.1,.11)})},
  level:function(){[784,988,1175].forEach(function(f,i){tone(f,.2,'sine',i*.08,.1)})}};
 var sndBtn=$('#sndBtn'); sndBtn.innerHTML=muted?ICO.mute:ICO.snd;
-sndBtn.onclick=function(){ muted=!muted; localStorage.setItem('g7w.snd',muted?'0':'1'); sndBtn.innerHTML=muted?ICO.mute:ICO.snd; if(!muted)SFX.tap(); };
+sndBtn.onclick=function(){ muted=!muted; localStorage.setItem('g7w.snd',muted?'0':'1'); sndBtn.innerHTML=muted?ICO.mute:ICO.snd; if(muted){try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}} else SFX.tap(); };
+
+/* ---------- read-aloud (Web Speech API — tap only, never auto-plays) ---------- */
+function escAttr(s){return esc(s).replace(/"/g,'&quot;').replace(/\n/g,' ')}
+function pickVoice(lang){try{var vs=speechSynthesis.getVoices()||[];var re=lang==='ar'?/^ar/i:/^en/i;var m=vs.filter(function(v){return re.test(v.lang||'')});if(!m.length)return null;
+ var pref=lang==='ar'?['ar-EG','ar-SA']:['en-GB','en-US'];for(var i=0;i<pref.length;i++){var f=m.filter(function(v){return (v.lang||'').toLowerCase()===pref[i].toLowerCase()});if(f.length)return f[0]}return m[0]}catch(e){return null}}
+function speak(t,lang){if(muted||!t)return;try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(String(t));u.lang=lang==='ar'?'ar-EG':'en-US';u.rate=lang==='ar'?0.95:0.9;var v=pickVoice(lang);if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function spkSpan(text,lang){var s=document.createElement('span');s.className='sbtn mini';s.title='اسمع';s.innerHTML=ICO.snd;s.onclick=function(e){e.stopPropagation();speak(text,lang)};return s}
+try{if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-say]'):null;if(!b)return;speak(b.getAttribute('data-say'),b.getAttribute('data-lang')||'en')});
+var _st=document.createElement('style');_st.textContent='.sbtn{display:inline-flex;align-items:center;gap:4px;background:#efeafe;border:1.5px solid #d9ccff;color:#5b3fd4;border-radius:8px;padding:3px 7px;font-size:12.5px;font-weight:700;cursor:pointer;vertical-align:middle;line-height:1}.sbtn svg{width:18px;height:18px}.sbtn.mini{padding:2px 4px;border-radius:6px}.sbtn.mini svg{width:15px;height:15px}.spkrow{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}.donebox{margin-top:12px;background:#e9fbf0;border:2px solid #4be0b0;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.9;color:#14532d}.donebox b{font-size:16px}';document.head.appendChild(_st);
 
 /* ---------- state ---------- */
 var S={st:1,pts:0,stars:0,done:{},s1:{i:0,right:0},s2:{i:0,right:0},s3:{right:0},s4:{i:0,right:0},score:null};
@@ -84,10 +95,12 @@ function addStars(n){S.stars+=n;$('#stars').textContent=S.stars;SFX.star()}
 function toast(t){T.textContent=t;T.classList.add('on');clearTimeout(T._t);T._t=setTimeout(function(){T.classList.remove('on')},1700)}
 function paint(){$$('#steps i').forEach(function(el,i){el.className=(i+1<S.st)?'done':((i+1===S.st)?'now':'')})}
 function show(n){S.st=n;$$('.stage').forEach(function(s){s.classList.remove('on')});$('#st'+n).classList.add('on');
- $('#prevBtn').style.display=n===1?'none':'';$('#nextBtn').disabled=!S.done[n];$('#nextBtn').textContent=n===7?'خلصت ✓':'التالي';paint();
+ $('#prevBtn').style.display=n===1?'none':'';$('#nextBtn').disabled=(n===7)?false:!S.done[n];$('#nextBtn').textContent=n===7?'خلصت ✓':'التالي';paint();
  window.scrollTo({top:0,behavior:'smooth'});if(n===6)result();if(n===7)final()}
 $('#prevBtn').onclick=function(){if(S.st>1){SFX.tap();show(S.st-1)}};
-$('#nextBtn').onclick=function(){if(S.st<7){SFX.level();show(S.st+1)}else{toast('برافو! خلّصت كل المحطات 🎉')}};
+$('#nextBtn').onclick=function(){if(S.st<7){SFX.level();show(S.st+1)}else{var d=$('#done7');
+ d.innerHTML='<b>خلصت! 🎉</b><br>درجتك: <b>'+(S.score==null?'—':S.score)+' / 100</b> &nbsp;·&nbsp; نجومك: <b>'+S.stars+' / 21</b> &nbsp;·&nbsp; نقاطك: <b>'+S.pts+'</b><br><span style="font-size:13px">اطبع نسختك أو انسخها وسلّمها لمستر طارق.</span>';
+ d.hidden=false;confetti(90);SFX.win();toast('برافو! خلّصت كل المحطات 🎉')}};
 function fb(id,cls,msg){var el=$(id);if(!el)return;if(!cls){el.className='fb';el.innerHTML='';return}el.className='fb on '+cls;el.innerHTML=msg}
 function starTxt(n){return n===3?'٣ نجوم ⭐⭐⭐':n===2?'نجمتين ⭐⭐':n===1?'نجمة ⭐':'كمّل المحطة تاني'}
 
@@ -112,9 +125,11 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 /* ---------- station 1: vocabulary ---------- */
 function renderV(){var it=D.vocab[S.s1.i],box=$('#o1');
  $('#q1').innerHTML='<span style="font-size:13px;color:#7c5cff;direction:ltr;display:inline-block">'+it.en+'</span><br>'+it.ar;
+ $('#spk1').innerHTML='<button type="button" class="sbtn" data-say="'+escAttr(it.en)+'" data-lang="en" aria-label="اسمع التعريف بالإنجليزي">'+ICO.snd+' EN</button> <button type="button" class="sbtn" data-say="'+escAttr(it.ar)+'" data-lang="ar" aria-label="اسمع الشرح بالعربي">'+ICO.snd+' ع</button>';
  $('#h1').textContent='سؤال '+(S.s1.i+1)+' من '+D.vocab.length; box.innerHTML='';
  shuffle(it.o.slice()).forEach(function(w,k){var b=document.createElement('button');b.className='opt';b.type='button';
   b.innerHTML='<span class="k">'+'ABC'[k]+'</span><span>'+w+'</span>';
+  b.appendChild(spkSpan(w,'en'));
   b.onclick=function(){ if(box.dataset.lock)return;
    if(w===it.a){box.dataset.lock=1;b.classList.add('ok');SFX.ok();burst(b,'⭐');addPts(10);S.s1.right++;fb('#f1','good','صح! ✅ '+it.note);
     setTimeout(function(){box.dataset.lock='';if(S.s1.i<D.vocab.length-1){S.s1.i++;renderV();fb('#f1')}else finish(1,S.s1.right,D.vocab.length,[7,5,3])},900)}
@@ -154,6 +169,7 @@ function renderM(){var L=$('#left3'),R=$('#right3');L.innerHTML='';R.innerHTML='
 function renderA(){var it=D.grammar.items[S.s4.i],box=$('#o4');
  $('#q4').innerHTML='<span class="en">'+it.q+'</span>'+(it.p?' <span style="color:#ff8a00">'+it.p+'</span>':'');
  $('#h4').textContent=(it.h||'')+' — سؤال '+(S.s4.i+1)+' من '+D.grammar.items.length;box.innerHTML='';
+ $('#spk4').innerHTML='<button type="button" class="sbtn" data-say="'+escAttr(it.q.replace(/_{2,}|\.\.\./g,' … '))+'" data-lang="en" aria-label="اسمع السؤال بالإنجليزي">'+ICO.snd+' EN</button>'+(it.h?' <button type="button" class="sbtn" data-say="'+escAttr(it.h)+'" data-lang="ar" aria-label="اسمع التلميح">'+ICO.snd+' ع</button>':'');
  shuffle(it.o.slice()).forEach(function(w,k){var b=document.createElement('button');b.className='opt';b.type='button';
   b.innerHTML='<span class="k">'+'ABC'[k]+'</span><span>'+w+'</span>';
   b.onclick=function(){if(box.dataset.lock)return;
@@ -169,8 +185,8 @@ function finish(n,right,total,th){var st=right>=th[0]?3:right>=th[1]?2:right>=th
 var F=D.fields||[{id:'to',label:'To:',ph:'friend@moe.com'},{id:'subj',label:'Subject:',ph:'My Day'}];
 if(F.length){$('#head5').innerHTML=F.map(function(f){return '<label>'+f.label+' <input type="text" id="f_'+f.id+'" placeholder="'+esc(f.ph||'')+'" spellcheck="false"></label>'}).join('')}else{$('#head5').style.display='none'}
 function val(id){var e=$('#f_'+id);return e?e.value:''}
-(D.bank||[]).forEach(function(w){var c=document.createElement('button');c.className='chip';c.type='button';c.textContent=w;c.onclick=function(){SFX.tap();ins(w)};$('#bank5').appendChild(c)});
-$('#model5').innerHTML='<b>النموذج من كتاب الوزارة:</b><br><br>'+esc(D.model).replace(/\n/g,'<br>');
+(D.bank||[]).forEach(function(w){var c=document.createElement('button');c.className='chip';c.type='button';c.textContent=w;c.appendChild(spkSpan(w,'en'));c.onclick=function(){SFX.tap();ins(w)};$('#bank5').appendChild(c)});
+$('#model5').innerHTML='<button type="button" class="sbtn" data-say="'+escAttr(D.model)+'" data-lang="en" aria-label="اسمع النموذج">'+ICO.snd+' اسمع النموذج</button><br><b>النموذج من كتاب الوزارة:</b><br><br>'+esc(D.model).replace(/\n/g,'<br>');
 $('#modelBtn').onclick=function(){SFX.tap();$('#model5').classList.toggle('on')};
 function ins(w){var ta=$('#body5'),s=ta.selectionStart||ta.value.length,e=ta.selectionEnd||s,pre=ta.value.slice(0,s),post=ta.value.slice(e);
  var add=(pre&&!/\s$/.test(pre)?' ':'')+w+(post&&!/^[\s.,!?]/.test(post)?' ':'');ta.value=pre+add+post;ta.focus();var p=(pre+add).length;ta.setSelectionRange(p,p);count();save()}
@@ -194,7 +210,11 @@ function analyse(){var body=$('#body5').value.trim(),low=body.toLowerCase();
  var pres=ing.concat(simp);
  var sents=body.split(/[.!?]+/).map(function(s){return s.trim()}).filter(Boolean);
  var sf=F.filter(function(f){return f.id==='subj'})[0]||F[0];
- var subj=sf?val(sf.id).trim():'x';
+ var subj=sf?val(sf.id).trim():'';
+ if(!subj){var fl=(body.split(/\n/)[0]||'').trim();var fm=fl.match(/^(subject|title|الموضوع|العنوان)\s*:\s*(.+)$/i);
+  if(fm&&fm[2].trim())subj=fm[2].trim();
+  else if(D.kind==='blog'&&!/^(hi|hello|dear)\b/i.test(fl)&&!/[.!?]$/.test(fl)&&words(fl)>=2&&words(fl)<=12)subj=fl}
+ if(!subj&&!sf)subj='x';
  return {body:body,n:words(body),vocab:vocab,advs:advs,ing:ing,pres:pres,perf:perf,link:link,sents:sents.length,
   greet:/^\s*(hi|hello|dear)\s+[A-Za-z][A-Za-z'\-]*/i.test(body),first:subj,
   close:/(write back|talk to you later|write soon|see you|best wishes|yours|love,|take care|thanks)/i.test(body),
@@ -236,8 +256,8 @@ function result(){var a=analyse(),items=[],score=0,spec=D.checks||[{id:'greeting
  html+='<div class="disclaimer">'+ICO.pen+' <span>تقييم تدريبي: الدرجة دي بتقيس عناصر الكتابة (الطول، كلمات الوحدة، الزمن، التحية والخاتمة، الحروف الكبيرة…) — مش جودة الكتابة ولا معناها، ومش درجة من المستر.</span></div>';
  html+='<div class="check">'+items.map(function(o){return '<div class="ck '+o.cls+'"><span class="i">'+o.ico+'</span><span><b>'+o.label+'</b>'+(o.tip?'<br><span style="color:#6b7aa5;font-size:12px">'+o.tip+'</span>':'')+'</span><span style="margin-inline-start:auto;color:#7c5cff">'+o.pts+'/'+o.full+'</span></div>'}).join('')+'</div>';
  var msg=score>=85?'ممتاز جداً! نسختك جاهزة للتسليم 🎉':score>=70?'كويس جداً! ظبط الحاجات اللي فوق ويبقى تمام 💪':score>=50?'كمّل — إنت قريب، بص على النقط اللي فوق ✍️':'يلا نجرب تاني — بص على النموذج واكتب تاني، إنت تقدر 🌟';
- html+='<div class="fb on '+(score>=70?'good':'bad')+'">'+msg+'</div>';
- html+='<div class="model '+(score<70?'on':'')+'"><b>النموذج من كتاب الوزارة:</b><br><br>'+esc(D.model).replace(/\n/g,'<br>')+'</div>';
+ html+='<div class="fb on '+(score>=70?'good':'bad')+'">'+msg+' <button type="button" class="sbtn" data-say="'+escAttr(msg)+'" data-lang="ar" aria-label="اسمع النتيجة">'+ICO.snd+'</button></div>';
+ html+='<div class="model '+(score<70?'on':'')+'"><button type="button" class="sbtn" data-say="'+escAttr(D.model)+'" data-lang="en" aria-label="اسمع النموذج">'+ICO.snd+' اسمع النموذج</button><br><b>النموذج من كتاب الوزارة:</b><br><br>'+esc(D.model).replace(/\n/g,'<br>')+'</div>';
  $('#res6').innerHTML=html; if(score>=70){SFX.win();confetti(70)}else SFX.no();
  $('#nextBtn').disabled=false}
 $('#check5').onclick=function(){var a=analyse();if(a.n<15){SFX.no();toast('اكتب ١٥ كلمة على الأقل الأول ✍️');return}SFX.level();show(6)};
@@ -245,6 +265,7 @@ $('#again6').onclick=function(){SFX.tap();show(5);$('#body5').focus()};
 
 /* ---------- station 7: final ---------- */
 function final(){var a=analyse(),st=(S.score>=85?3:S.score>=70?2:S.score>=50?1:0);
+ var d7=$('#done7');if(d7)d7.hidden=true;
  var today=new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
  var head=F.map(function(f){return esc(val(f.id)||f.ph||'')}).join(' · ');
  var html='<div class="cert"><b>مدرّب الكتابة — '+D.grade+' · الوحدة '+String(D.unit).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})+' · '+D.title+'</b><span style="font-size:12.5px;color:#4a2fd0">'+today+'</span></div>';
@@ -252,8 +273,9 @@ function final(){var a=analyse(),st=(S.score>=85?3:S.score>=70?2:S.score>=50?1:0
  html+='<div class="body">'+esc(a.body||'(لسه مفيش كتابة)')+'</div>';
  html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:#7a4a00"><span>'+a.n+' كلمة</span><span class="stars">'+ICO.star.repeat(st)+ICO.starO.repeat(3-st)+'</span></div></div>';
  html+='<div class="disclaimer">'+ICO.pen+' <span>تقييم تدريبي: الدرجة دي بتقيس عناصر الكتابة (الطول، كلمات الوحدة، الزمن، التحية والخاتمة، الحروف الكبيرة…) — مش جودة الكتابة ولا معناها، ومش درجة من المستر.</span></div>';
+ html+='<div style="margin-top:10px" class="noprint"><button type="button" class="btn ghost mini" data-say="'+escAttr(a.body||'')+'" data-lang="en" aria-label="اسمع نسختك">'+ICO.snd+' اسمع نسختك</button></div>';
  html+='<div style="margin-top:10px" class="noprint"><span style="font-size:12.5px;color:#5d6c95">نقاطك: <b>'+S.pts+'</b> · نجومك: <b>'+S.stars+' / 21</b> — قول لمستر طارق إنك خلّصت المدرّب 😉</span></div>';
- $('#res7').innerHTML=html; confetti(90); SFX.win()}
+ $('#res7').innerHTML=html; S.done[7]=1; $('#nextBtn').disabled=false; confetti(90); SFX.win()}
 $('#print7').onclick=function(){SFX.tap();window.print()};
 $('#copy7').onclick=function(){var a=analyse();var txt=a.body;
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('اتنسخ ✅');SFX.ok()},function(){toast('حدد النص وانسخه بإيدك')})}
