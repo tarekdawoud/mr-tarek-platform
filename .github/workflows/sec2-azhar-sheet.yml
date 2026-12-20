@@ -1,0 +1,41 @@
+name: sec2 azhar units 3+4 revision sheet
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch sheet pdf
+        run: |
+          mkdir -p reviews/files
+          curl -sL -o /tmp/sheet.pdf "https://drive.usercontent.google.com/download?id=1OgTJ1HoNSrgxaJHxmkR_qdG7b81gcDwW&export=download&confirm=t"
+          head -c 4 /tmp/sheet.pdf | grep -q '%PDF' || exit 1
+          cp /tmp/sheet.pdf reviews/files/sec2-azhar-u3u4-revision.pdf
+      - name: patch revisions page
+        run: |
+          python3 - <<'PY'
+          import io
+          p='revisions.html'
+          s=io.open(p,encoding='utf-8').read()
+          if '1OgTJ1HoNSrgxaJHxmkR_qdG7b81gcDwW' in s:
+              print('already present'); raise SystemExit
+          a='d.href="https://drive.google.com/file/d/"+it.f+"/view";'
+          b='d.href=it.pdf||("https://drive.google.com/file/d/"+it.f+"/view");'
+          if a in s:
+              s=s.replace(a,b,1)
+          m='{"g": "الصف الثاني الثانوي", "ty": "rev", "t": "مراجعة نوفمبر — ٢ ثانوي عام"'
+          assert m in s, 'anchor missing'
+          e='{"g": "الصف الثاني الثانوي", "ty": "rev", "t": "الوحدتين ٣+٤ — شيت مراجعة (منهج عادي)", "src": "مستر طارق", "f": "1OgTJ1HoNSrgxaJHxmkR_qdG7b81gcDwW", "pdf": "/reviews/files/sec2-azhar-u3u4-revision.pdf", "key": 1, "az": 1}'
+          s=s.replace(m,e+', '+m,1)
+          io.open(p,'w',encoding='utf-8').write(s)
+          print('patched')
+          PY
+      - name: commit
+        run: |
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; else git commit -m "sec2 azhar: units 3+4 revision sheet" && git push; fi
