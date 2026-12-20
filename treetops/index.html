@@ -39,6 +39,11 @@ h2.sec{font-size:20px;font-weight:900;color:#1d4e89;margin:18px 0 10px;padding:8
 .key a{display:inline-block;margin-top:8px;padding:11px 16px;background:#1d4e89;color:#fff;border-radius:9px;text-decoration:none;font-weight:900}
 .bk{display:block;text-align:center;text-decoration:none;padding:13px;margin:22px 0 6px;font-size:17px;font-weight:900;background:#1d4e89;color:#fff;border-radius:9px}
 footer{text-align:center;padding:18px 10px 26px;color:#7a8699;font-size:13px}
+.free{background:#e7f6ee;border:1px solid #9fd6b4;border-radius:12px;padding:12px 14px;color:#14532d;font-size:15px;text-align:center;line-height:1.8;margin:12px 0}
+.locked{background:#fff;border:1px solid #f0b4b4;border-radius:14px;padding:22px 16px;text-align:center;box-shadow:0 2px 10px #0002;margin:14px 0;display:none}
+.locked h2{margin:0 0 8px;font-size:21px;color:#8a1c1c}
+.locked p{margin:0 0 10px;font-size:15px;color:#556;line-height:1.8}
+.locked a{display:inline-block;padding:11px 16px;background:#1d4e89;color:#fff;border-radius:9px;text-decoration:none;font-weight:900}
 #content{display:none}
 body.open #content{display:block}
 body.open .gate{display:none}
@@ -59,6 +64,13 @@ body.open .gate{display:none}
 </header>
 <main>
 
+<div class="locked" id="locked">
+  <h2>انتهت الفترة المجانية</h2>
+  <p>الفترة المجانية لملفات المرحلة الابتدائية خلصت يوم السبت ٢ يناير ٢٠٢٧.</p>
+  <p>الملفات مش متاحة للعرض ولا للتحميل من الصفحة دلوقتي. لو محتاج ملف معين أو مفتاح إجابة، اطلبه من مستر طارق.</p>
+  <a href="/skills/key.html?src=%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A%D8%A9&t=%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A%D8%A9&bk=/treetops/">اطلب من مستر طارق</a>
+</div>
+
 <div class="gate" id="gate">
   <h2>اكتب إيميلك وافتح الملفات</h2>
   <p>الملفات مجانية بالكامل. اكتب إيميلك مرة واحدة بس، وهتفتح على طول في نفس الصفحة.</p>
@@ -69,6 +81,7 @@ body.open .gate{display:none}
 </div>
 
 <div id="content">
+  <div class="free" id="freebar"></div>
   <div class="tabs" id="tabs"></div>
   <div class="cur" id="cur"></div>
   <div id="list"></div>
@@ -81,6 +94,10 @@ body.open .gate{display:none}
 <script>
 var API='https://script.google.com/macros/s/AKfycbwcc7RpHBDqKe0hwtmRXUX8BRUpnzkfO7GdDT7YY2gnfvUA0For_4Sxku7BGP10SfEFNg/exec';
 var KEY='tt_email_v1';
+var FREE_UNTIL=Date.UTC(2027,0,2,22,0,0);
+function lockedAt(ts){return ts>=FREE_UNTIL}
+function isLocked(){return /[?&]lock=1(&|$)/.test(location.search)||lockedAt(Date.now())}
+window.ttLockedAt=lockedAt;
 var GRADES=[
  {k:'kg1',n:'KG1',cur:'منهج الأزهر — Magic Minds',sheets:[],exams:[],azhar:[],books:[
    {t:'كتاب الطالب — الترم الأول',f:'1pyulKBfVl9nITt9UTsX5WkuTfVREZL5p'},
@@ -243,6 +260,7 @@ function logEmail(em){
  setTimeout(function(){try{delete window[cb]}catch(e){}},20000);
 }
 q('go').onclick=function(){
+ if(isLocked()){showLocked();return}
  var v=(q('em').value||'').trim();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){
    q('msg').className=''; q('msg').textContent='اكتب إيميل صحيح الأول (مثال: name@example.com).'; return;
@@ -252,6 +270,16 @@ q('go').onclick=function(){
  unlock(); logEmail(v);
 };
 q('em').addEventListener('keydown',function(e){if(e.key==='Enter')q('go').click()});
-try{var saved=localStorage.getItem(KEY); if(saved&&/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(saved)){unlock()}}catch(e){}
+function showLocked(){
+ q('locked').style.display='block';
+ q('gate').style.display='none';
+ q('content').style.display='none';
+}
+if(isLocked()){showLocked()}
+else{
+ var left=Math.ceil((FREE_UNTIL-Date.now())/86400000);
+ q('freebar').textContent='متاحة مجانًا لحد السبت ٢ يناير ٢٠٢٧ — فاضل '+left+' يوم';
+ try{var saved=localStorage.getItem(KEY); if(saved&&/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(saved)){unlock()}}catch(e){}
+}
 </script>
 </body></html>
