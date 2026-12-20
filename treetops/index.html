@@ -109,8 +109,9 @@ var API='https://script.google.com/macros/s/AKfycbwcc7RpHBDqKe0hwtmRXUX8BRUpnzkf
 var KEY='tt_email_v1';
 var FREE_UNTIL=Date.UTC(2027,0,5,22,0,0);
 function lockedAt(ts){return ts>=FREE_UNTIL}
-function isLocked(){return /[?&]lock=1(&|$)/.test(location.search)||lockedAt(Date.now())}
 window.ttLockedAt=lockedAt;
+window.ttServerNow=null;
+function isForced(){return /[?&]lock=1(&|$)/.test(location.search)}
 var GRADES=[
  {k:'kg1',n:'KG1',cur:'منهج الأزهر — Magic Minds',sheets:[],exams:[],azhar:[],books:[
    {t:'كتاب الطالب — الترم الأول',f:'1pyulKBfVl9nITt9UTsX5WkuTfVREZL5p'},
@@ -228,7 +229,7 @@ var GRADES=[
    {t:'نموذج امتحان ٥',f:'1ffVBJFbS2YOr2mYXBu2JFbKXf2YlE1DW'}
   ],
   azhar:[{t:'مراجعة الوحدات 1-2 — أزهر مستوى رفيع',f:'1koETEx8C6DdQVjfK9I1QqmsRpOL4uriW'}]},
- {k:'g6',marks:'نماذج امتحان ٥٠ درجة',n:'سادسة ابتدائي',cur:'Treetops — الصف السادس الابتدائي',
+ {k:'g6',marks:'نماذج امتحان ٦٠ درجة',n:'سادسة ابتدائي',cur:'Treetops — الصف السادس الابتدائي',
   sheets:[
    {t:'الوحدة 2 — الشيت (نسخة موسعة)',f:'1nQnZChpye7YAaDoevZBDT_QsC0i38cS6'},
    {t:'الوحدات 1-2 — الشيت',f:'1rvGAu4F8atMnavMgVyBLkmYangFX_g1y'},
@@ -345,11 +346,25 @@ function showLocked(){
  q('gate').style.display='none';
  q('content').style.display='none';
 }
-if(isLocked()){showLocked()}
-else{
- var left=Math.ceil((FREE_UNTIL-Date.now())/86400000);
- q('freebar').textContent='متاحة مجانًا لحد الثلاثاء ٥ يناير ٢٠٢٧ — فاضل '+left+' يوم';
+var decided=false;
+function decide(now){
+ if(decided)return; decided=true;
+ if(isForced()||(now!==null&&lockedAt(now))){showLocked();return}
+ q('locked').style.display='none';
+ var left=(now!==null)?Math.ceil((FREE_UNTIL-now)/86400000):null;
+ q('freebar').textContent='متاحة مجانًا لحد الثلاثاء ٥ يناير ٢٠٢٧'+(left!==null?' — فاضل '+left+' يوم':'');
  try{var saved=localStorage.getItem(KEY); if(saved&&/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(saved)){unlock()}}catch(e){}
 }
+(function(){
+ var done=false;
+ function go(){ if(done)return; done=true; decide(window.ttServerNow); }
+ try{
+   fetch('index.html',{method:'HEAD',cache:'no-store'}).then(function(r){
+     var d=r.headers.get('date');
+     if(d){var t=Date.parse(d); if(!isNaN(t))window.ttServerNow=t}
+   }).catch(function(){}).then(go);
+ }catch(e){ setTimeout(go,0) }
+ setTimeout(go,3500);
+})();
 </script>
 </body></html>
