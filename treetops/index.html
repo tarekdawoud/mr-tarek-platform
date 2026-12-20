@@ -331,7 +331,7 @@ function logEmail(em){
  setTimeout(function(){try{delete window[cb]}catch(e){}},20000);
 }
 q('go').onclick=function(){
- if(isLocked()){showLocked();return}
+ if(window.ttLocked){showLocked();return}
  var v=(q('em').value||'').trim();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){
    q('msg').className=''; q('msg').textContent='اكتب إيميل صحيح الأول (مثال: name@example.com).'; return;
@@ -349,7 +349,8 @@ function showLocked(){
 var decided=false;
 function decide(now){
  if(decided)return; decided=true;
- if(isForced()||(now!==null&&lockedAt(now))){showLocked();return}
+ window.ttLocked=isForced()||(now!==null&&lockedAt(now));
+ if(window.ttLocked){showLocked();return}
  q('locked').style.display='none';
  var left=(now!==null)?Math.ceil((FREE_UNTIL-now)/86400000):null;
  q('freebar').textContent='متاحة مجانًا لحد الثلاثاء ٥ يناير ٢٠٢٧'+(left!==null?' — فاضل '+left+' يوم':'');
