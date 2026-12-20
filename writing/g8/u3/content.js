@@ -1,43 +1,43 @@
 window.WT={
  g:'g8', grade:'تانية إعدادي', back:'/grades/2prep/', unit:3, title:'Facing Challenges', kind:'paragraph',
- minWords:90, maxWords:120,
- taskAr:'فقرة عن مواجهة التحديات (١٠٠ كلمة).',
- taskEn:'Write a text of 100 words on "Facing challenges".',
- tipsAr:'استخدم ٦ كلمات على الأقل من كلمات الوحدة، والماضي البسيط والماضي المستمر (was/were + ing) في جملتين على الأقل، وروابط (and / because / so / although).',
+ minWords:90, maxWords:100,
+ taskAr:'فقرة عن تحدي واجهته وقدرت تتغلب عليه.',
+ taskEn:'Write a paragraph of (90-100) words on "A challenge you faced and overcame".',
+ tipsAr:'ابدأ بجملة موضوع، احكي إيه اللي حصل بالماضي البسيط والماضي المستمر (was/were + ing)، واستخدم ٦ كلمات من الوحدة، واختم بجملة ختام.',
  fields:[],
  vocab:[
-  {en:'something difficult that you have to deal with',ar:'تحدٍّ أو موقف صعب لازم تواجهه',a:'challenge',o:['challenge','obstacle','struggle'],note:'challenge = تحدٍّ'},
-  {en:'the quality of being brave and not afraid',ar:'الشجاعة — إنك متخافش وتواجه',a:'courage',o:['courage','determination','struggle'],note:'courage = شجاعة'},
-  {en:'the strong will to keep trying until you succeed',ar:'العزيمة والإصرار إنك تكمل لحد ما تنجح',a:'determination',o:['determination','courage','obstacle'],note:'determination = عزيمة / إصرار'},
-  {en:'something that stops you or makes it hard to succeed',ar:'عائق أو عقبة في طريقك',a:'obstacle',o:['obstacle','challenge','quiz'],note:'obstacle = عائق / عقبة'},
-  {en:'feeling that you cannot do something, so you want to stop',ar:'مُحبَط — حاسس إنك مش هتقدر فعايز تبطل',a:'discouraged',o:['discouraged','afraid','proud'],note:'discouraged = مُحبَط'},
-  {en:'a hard fight or effort against a problem',ar:'صراع ومعاناة مع مشكلة',a:'struggle',o:['struggle','challenge','obstacle'],note:'struggle = صراع / معاناة'},
-  {en:'to succeed in dealing with a problem',ar:'يتغلب على مشكلة أو تحدٍّ',a:'overcome',o:['overcome','give up','fail'],note:'overcome = يتغلب على'},
-  {en:'feeling happy about something you did well',ar:'فخور بنفسك عشان عملت حاجة كويسة',a:'proud',o:['proud','afraid','discouraged'],note:'proud = فخور'}
+  {en:'something difficult that tests you',ar:'تحدي — حاجة صعبة بتختبرك',a:'challenge',o:['challenge','courage','obstacle'],note:'challenge = تحدي'},
+  {en:'being brave when you are afraid',ar:'شجاعة',a:'courage',o:['courage','creativity','determination'],note:'courage = شجاعة'},
+  {en:'feeling like you want to stop',ar:'إحباط — إحساس إنك عايز تسيب',a:'discouraged',o:['discouraged','stressed','inspired'],note:'discouraged = محبَط'},
+  {en:'deciding strongly to keep going',ar:'إصرار',a:'determination',o:['determination','courage','creativity'],note:'determination = إصرار'},
+  {en:'something that blocks your way',ar:'عقبة في طريقك',a:'obstacle',o:['obstacle','challenge','courage'],note:'obstacle = عقبة'},
+  {en:'feeling worried and under pressure',ar:'متوتر ومضغوط',a:'stressed',o:['stressed','discouraged','inspired'],note:'stressed = متوتر'},
+  {en:'the ability to make new ideas',ar:'إبداع',a:'creativity',o:['creativity','courage','determination'],note:'creativity = إبداع'},
+  {en:'someone who made you want to do better',ar:'شخص ألهمك',a:'inspired',o:['inspired','stressed','discouraged'],note:'inspired = مُلهم'}
  ],
  order:[
-  {t:['Laila','passed','her','last','quiz','.'],ar:'ليلى نجحت في آخر اختبار ليها.'},
-  {t:['They','visited','their','grandparents','last','weekend','.'],ar:'هم زاروا جدودهم في عطلة الأسبوع اللي فاتت.'},
-  {t:['She','was','running','when','she','fell','.'],ar:'هي كانت بتجري لما وقعت.'},
-  {t:['I','was','reading','a','story','at','10:00','yesterday','.'],ar:'أنا كنت بقرأ قصة الساعة ١٠ امبارح.'}
+  {t:['While','they','were','playing','the','lights','went','out','.'],ar:'بينما كانوا بيلعبوا، النور قطع.'},
+  {t:['I','was','determined','to','keep','going','.'],ar:'أنا كنت مصمم أكمل.'},
+  {t:['She','faced','many','obstacles','last','year','.'],ar:'هي واجهت عقبات كتير السنة اللي فاتت.'},
+  {t:['We','were','practising','when','the','teacher','called','us','.'],ar:'كنا بنتمرن لما المدرس نادانا.'}
  ],
  match:[
-  ['Sometimes we find things difficult,','like studying for a test or learning a new skill.'],
-  ['When we try again,','we become stronger and smarter.'],
-  ['It is okay to make mistakes','because we learn from them.'],
-  ['We can ask our teachers or parents for help','when we need it.'],
-  ['Taking small steps can help us','reach our goals.']
+  ['Facing challenges helps us','grow stronger and more confident.'],
+  ['Each challenge teaches us something','useful about ourselves.'],
+  ['Even when it feels hard,','not giving up makes us braver.'],
+  ['I felt discouraged at first,','but I did not stop.'],
+  ['In the end, facing challenges makes us','better prepared for the future.']
  ],
- grammar:{title:'الماضي البسيط والماضي المستمر',sub:'الماضي البسيط: الفعل + ed — والماضي المستمر: was / were + الفعل + ing (حدث طويل قطعه حدث قصير).',items:[
-  {q:'While I was walking to school, I ____ my friend.',p:'(see)',a:'saw',o:['saw','was seeing','see'],h:'while + ماضي مستمر، الفعل التاني ماضي بسيط'},
-  {q:'We ____ dinner when the phone rang.',p:'(eat)',a:'were eating',o:['were eating','ate','will eat'],h:'when + ماضي بسيط، الفعل الأول ماضي مستمر'},
-  {q:'They ____ football yesterday.',p:'(play)',a:'played',o:['played','are playing','will play'],h:'yesterday → ماضي بسيط'},
-  {q:'I broke my arm while I ____ my bike.',p:'(ride)',a:'was riding',o:['was riding','rode','am riding'],h:'while + ماضي مستمر'},
-  {q:'My dad ____ to work when he had a flat tire.',p:'(drive)',a:'was driving',o:['was driving','drives','is driving'],h:'when + ماضي بسيط → الفعل الأول ماضي مستمر'},
-  {q:'Laila ____ her last quiz.',p:'(pass)',a:'passed',o:['passed','passes','is passing'],h:'ماضي بسيط: الفعل + ed'}
+ grammar:{title:'الماضي البسيط والمستمر',sub:'was / were + ing للحاجة اللي كانت بتحصل، والماضي البسيط للحاجة اللي قطعتها.',items:[
+  {q:'Samir ____ a bicycle yesterday.',p:'(buy)',a:'bought',o:['bought','buys','buying'],h:'buy → bought'},
+  {q:'Basma ____ TV at 6 yesterday.',p:'(watch)',a:'was watching',o:['was watching','watched','is watching'],h:'at 6 → كان بيعملها'},
+  {q:'While they ____ online games, the lights went out.',p:'(play)',a:'were playing',o:['were playing','played','are playing'],h:'While + ماضي مستمر'},
+  {q:'I ____ my homework when the phone rang.',p:'(do)',a:'was doing',o:['was doing','did','am doing'],h:'when + ماضي بسيط'},
+  {q:'She ____ not give up.',p:'',a:'did',o:['did','was','does'],h:'did not + المصدر'},
+  {q:'We ____ a big obstacle last week.',p:'(face)',a:'faced',o:['faced','face','were face'],h:'last week → ماضي'}
  ]},
- bank:['challenge','courage','determination','obstacle','struggle','proud','overcome','afraid','discouraged','goal','brave','confident'],
- checkVocab:['challenge','courage','determination','obstacle','struggle','proud','overcome','afraid','discouraged','goal','brave','confident','fail','impossible','especially','notice','pass','quiz','perfect','mistake','teacher','parent','friend','step','believe'],
- model:'Facing challenges\n\nFacing challenges is a part of life. Sometimes we find things difficult, like studying for a test or learning a new skill. We may feel afraid or tired, but we should not give up. When we try again, we become stronger and smarter. It is okay to make mistakes because we learn from them. We can ask our teachers or parents for help when we need it. Taking small steps can help us reach our goals. Every challenge we face helps us grow and become better. So, be brave, keep trying, and believe in yourself.',
- checks:[{id:'length',pts:20},{id:'vocab',pts:20},{id:'present',pts:20},{id:'linking',pts:15},{id:'capitals',pts:15},{id:'endstop',pts:10}]
+ bank:['challenge','courage','discouraged','determination','obstacle','stressed','creativity','inspired'],
+ checkVocab:['challenge','courage','discouraged','determination','determined','obstacle','stressed','creativity','inspired','inspire','overcome','overcame','confidence'],
+ model:'A challenge I faced and overcame\n\nLast year I faced a real challenge: I had to speak in front of the whole school. At first I felt stressed and discouraged, and I forgot my words while I was practising. While my friends were playing outside, I was practising every evening. I was determined not to give up, and I asked my teacher for help. On the day, I took a deep breath and spoke slowly. It was not perfect, but I finished. I learned that courage is not the absence of fear; it is doing the thing while you are afraid, and now I feel more confident.',
+ checks:[{id:'length',pts:20},{id:'vocab',pts:20},{id:'past',pts:20},{id:'pastcont',pts:15},{id:'capitals',pts:15},{id:'endstop',pts:10}]
 };

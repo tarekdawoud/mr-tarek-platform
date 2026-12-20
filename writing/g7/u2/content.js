@@ -1,43 +1,43 @@
 window.WT={
  g:'g7', grade:'أولى إعدادي', back:'/grades/1prep/', unit:2, title:'Learning to Learn', kind:'paragraph',
  minWords:80, maxWords:100,
- taskAr:'فقرة عن خطة التعلم بتاعتك.',
- taskEn:'Write a paragraph of 80–100 words about your learning plan.',
- tipsAr:'استخدم ٦ كلمات على الأقل من كلمات الوحدة، والمضارع المستمر (am/is/are + ing) في جملتين على الأقل، وروابط (and / because / so / also). ابدأ بجملة افتتاحية واضحة واختم بجملة ختامية.',
+ taskAr:'فقرة عن عاداتك في المذاكرة وطرق التعلّم اللي بتستخدمها.',
+ taskEn:'Write a paragraph of (80-100) words about "Your learning habits".',
+ tipsAr:'ابدأ بجملة موضوع (topic sentence)، استخدم ٦ كلمات على الأقل من كلمات الوحدة، واستخدم can / can\'t والمضارع المستمر.',
  fields:[],
  vocab:[
-  {en:'a drawing that organizes your ideas with pictures and words',ar:'رسمة بتنظم أفكارك وبتساعدك تفتكر الدرس',a:'mind map',o:['mind map','chart','diagram'],note:'mind map = خريطة ذهنية'},
-  {en:'to put things in a good order',ar:'ترتب حاجتك وتحط كل حاجة في مكانها',a:'organize',o:['organize','build','discuss'],note:'organize = ينظم / يرتب'},
-  {en:'a drawing that shows information in a clear way',ar:'رسم بياني بيوضح المعلومات',a:'chart',o:['chart','mind map','topic'],note:'chart = رسم بياني / مخطط'},
-  {en:'a scientific test you do to learn something new',ar:'تجربة بتعملها عشان تتعلم حاجة جديدة',a:'experiment',o:['experiment','method','passion'],note:'experiment = تجربة (في معمل)'},
-  {en:'words that make something clear and easy to understand',ar:'كلام بيشرح الحاجة وبيخليها واضحة',a:'explanation',o:['explanation','topic','chart'],note:'explanation = شرح / تفسير'},
-  {en:'learning by seeing pictures and diagrams',ar:'بتتعلم لما تشوف صور ورسوم',a:'visual',o:['visual','auditory','kinesthetic'],note:'visual = بصري / مرئي'},
-  {en:'learning by listening',ar:'بتتعلم لما تسمع الشرح',a:'auditory',o:['auditory','visual','kinesthetic'],note:'auditory = سمعي'},
-  {en:'learning by moving and doing things',ar:'بتتعلم لما تتحرك وتعمل الحاجة بإيدك',a:'kinesthetic',o:['kinesthetic','visual','auditory'],note:'kinesthetic = حركي'}
+  {en:'to get better at something',ar:'يحسّن أو يطوّر مستواه',a:'improve',o:['improve','organize','try'],note:'improve = يحسّن'},
+  {en:'to do something many times so you get better',ar:'يتمرن على حاجة عشان يبقى أحسن فيها',a:'practice',o:['practice','visual','ideas'],note:'practice = يتمرن'},
+  {en:'learning better by seeing pictures and videos',ar:'تتعلم أحسن لما تشوف صور وفيديوهات',a:'visual',o:['visual','mistakes','try'],note:'visual = بصري'},
+  {en:'the things you do wrong while you are learning',ar:'الأخطاء اللي بتعملها وإنت بتتعلم',a:'mistakes',o:['mistakes','mind maps','ideas'],note:'mistakes = أخطاء'},
+  {en:'diagrams that connect ideas together',ar:'خرائط بتربط الأفكار ببعضها',a:'mind maps',o:['mind maps','practice','mistakes'],note:'mind maps = خرائط ذهنية'},
+  {en:'to put things in order so you can find them',ar:'تنظّم حاجتك عشان تلاقيها بسهولة',a:'organize',o:['organize','improve','visual'],note:'organize = ينظّم'},
+  {en:'the thoughts and plans in your head',ar:'الأفكار اللي في دماغك',a:'ideas',o:['ideas','practice','improve'],note:'ideas = أفكار'},
+  {en:'to make an effort to do something',ar:'يحاول يعمل حاجة',a:'try',o:['try','organize','mistakes'],note:'try = يحاول'}
  ],
  order:[
-  {t:['I','am','drawing','a','mind','map','now','.'],ar:'أنا برسم خريطة ذهنية دلوقتي.'},
-  {t:['She','is','listening','to','her','teacher','now','.'],ar:'هي بتسمع المدرسة بتاعتها دلوقتي.'},
-  {t:['They','are','doing','activities','in','class','now','.'],ar:'هم بيعملوا أنشطة في الفصل دلوقتي.'},
-  {t:['We','are','organizing','our','books','now','.'],ar:'إحنا بننظم كتبنا دلوقتي.'}
+  {t:['I','am','practicing','vocabulary','right','now','.'],ar:'أنا بتمرن على الكلمات دلوقتي.'},
+  {t:['I','can','make','videos','.'],ar:'أنا أقدر أعمل فيديوهات.'},
+  {t:['I','can\'t','answer','the','question','.'],ar:'أنا مش قادر أجاوب على السؤال.'},
+  {t:['We','are','learning','new','words','today','.'],ar:'إحنا بنتعلم كلمات جديدة النهاردة.'}
  ],
  match:[
-  ['Every student learns','in a different way.'],
-  ['Some learn best by listening','to their teacher.'],
-  ['Others prefer reading or writing','to remember information.'],
-  ['Some learners like using pictures or videos','to learn.'],
-  ['Teachers often use many methods','to help students learn well.']
+  ['To practice writing, I write','3-5 sentences every day.'],
+  ['I can record my voice','to know the correct pronunciation.'],
+  ['Sometimes I can watch videos','to help me learn better.'],
+  ['I always talk to my friends','in English.'],
+  ['We like to draw diagrams','to remind us.']
  ],
- grammar:{title:'المضارع المستمر + can',sub:'am / is / are + الفعل + ing — للحاجة اللي بتحصل دلوقتي. can + المصدر للقدرة.',items:[
-  {q:'I ____ a mind map now.',p:'(draw)',a:'am drawing',o:['am drawing','draw','is drawing'],h:'I → am + verb-ing'},
-  {q:'She ____ to her teacher now.',p:'(listen)',a:'is listening',o:['is listening','listens','are listening'],h:'She → is + verb-ing'},
-  {q:'The children ____ books in the library at the moment.',p:'(read)',a:'are reading',o:['are reading','reads','is reading'],h:'at the moment → مضارع مستمر'},
-  {q:'Look! They ____ in the garden.',p:'(play)',a:'are playing',o:['are playing','plays','is playing'],h:'Look! → مضارع مستمر'},
-  {q:'He ____ repair his car.',p:'(can)',a:'can',o:['can','cans','could'],h:'can + المصدر من غير to'},
-  {q:'____ he swim?',p:'(Can ...?)',a:'Can',o:['Can','Does','Is'],h:'السؤال بـ Can بيبدأ بـ Can'}
+ grammar:{title:'المضارع المستمر و can',sub:'am / is / are + ing للحاجة اللي بتحصل دلوقتي، و can / can\'t للقدرة.',items:[
+  {q:'I ____ practicing vocabulary right now.',p:'',a:'am',o:['am','is','are'],h:'I → am'},
+  {q:'She ____ watching videos now.',p:'',a:'is',o:['is','am','are'],h:'She → is'},
+  {q:'They ____ learning new words today.',p:'',a:'are',o:['are','is','am'],h:'They → are'},
+  {q:'I ____ make videos. It is easy for me.',p:'(ability)',a:'can',o:['can','can\'t','am'],h:'القدرة = can'},
+  {q:'I ____ answer this question. It is very difficult.',p:'(not ability)',a:'can\'t',o:['can\'t','can','don\'t'],h:'مش قادر = can\'t'},
+  {q:'Look! The students ____ mind maps now.',p:'(draw)',a:'are drawing',o:['are drawing','is drawing','draw'],h:'now → مضارع مستمر'}
  ]},
- bank:['mind map','organize','chart','experiment','visual','auditory','kinesthetic','learner','method','topic','prefer','passion'],
- checkVocab:['mind','map','organize','chart','experiment','visual','auditory','kinesthetic','learner','method','topic','prefer','passion','diagram','style','confident','group','listen','picture','video'],
- model:'My personal learning styles and habits\n\nI am a visual learner, which means I learn best by seeing information. I like to use colorful pens when I write notes because they help me remember key points. When I study, I often draw diagrams or mind maps to organize my ideas. I also prefer reading textbooks and looking at pictures rather than just listening. In conclusion, using images and colors is the best way for me to understand and remember new information, as I am a visual learner.',
- checks:[{id:'length',pts:20},{id:'vocab',pts:20},{id:'ing',pts:20},{id:'linking',pts:15},{id:'capitals',pts:15},{id:'endstop',pts:10}]
+ bank:['improve','ideas','practice','try','visual','mistakes','mind maps','organize'],
+ checkVocab:['improve','idea','practice','try','visual','mistake','mind','organize','organise','learning','style','diagram','pronunciation'],
+ model:'My Learning Plan\n\nTo improve my English, I use learning styles when I study at home and at school. In English class, I try to sit at the front to see the board clearly. To practice writing, I write 3-5 sentences each day about what I did. I can record my voice to improve and know the correct pronunciation of words. Sometimes, I can watch videos to help me, as I can learn better when I listen and see at the same time. Now, I am practicing vocabulary anywhere. I always talk to my friends in English, and we like to draw diagrams to remind us.',
+ checks:[{id:'length',pts:20},{id:'vocab',pts:20},{id:'present',pts:15},{id:'can',pts:15},{id:'capitals',pts:15},{id:'endstop',pts:15}]
 };
