@@ -172,7 +172,7 @@ $('startBtn').onclick = function(){
     S.token = d.token; S.name = d.name || '';
     S.sections = d.sections || [];
     S.timeLimit = d.timeLimitMin || TIME_LIMIT_MIN;
-    S.maxSwitches = Math.max(MAX_SWITCHES, parseInt(d.maxSwitches, 10) || 0);
+    S.maxSwitches = parseInt(d.maxSwitches, 10) || MAX_SWITCHES;
     S.startedAt = Date.now();
     S.endAt = Date.now() + S.timeLimit * 60000;
     $('loginView').classList.add('hide');

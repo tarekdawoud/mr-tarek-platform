@@ -70,7 +70,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
         <b data-en="Score:">الدرجة:</b> <span data-en="20 marks — 15 auto-graded instantly, and 5 marks (writing and translation) waiting for the teacher's grading.">٢٠ درجة — ١٥ تصحيح آلي فوري، و٥ درجات (الكتابة والترجمة) بانتظار تصحيح المعلم.</span><br>
         <b data-en="Only one attempt">محاولة واحدة فقط</b> <span data-en="per student — you cannot retake the exam.">لكل طالب — لا يمكن إعادة الامتحان.</span><br>
         <b data-en="One question per screen">سؤال واحد على الشاشة</b> <span data-en="with no going back to previous questions.">ومن غير رجوع للأسئلة السابقة.</span><br>
-        <b data-en="Leaving the page or switching apps">الخروج من الصفحة أو تبديل التطبيق</b> <span data-en="counts — after 10 times the exam is submitted automatically.">يُحسب — بعد ١٠ مرات يُسلَّم الامتحان تلقائيا.</span><br>
+        <b data-en="Leaving the page or switching apps">الخروج من الصفحة أو تبديل التطبيق</b> <span data-en="counts — after 5 times the exam is submitted automatically.">يُحسب — بعد ٥ مرات يُسلَّم الامتحان تلقائيا.</span><br>
         <b data-en="🚪 Exit &amp; Save:">🚪 خروج وحفظ:</b> <span data-en="You can exit and save your answers and remaining time 3 times, then re-enter with the same code and continue from where you stopped.">تقدر تخرج وتحفظ إجاباتك والوقت المتبقي ٣ مرات، وتدخل تاني بنفس الكود وتكمل من نفس المكان.</span><br>
         <b data-en="Model answers are not shown">الإجابات النموذجية لا تظهر</b> <span data-en="until the exam is closed.">إلا بعد إغلاق الامتحان.</span>
       </div>
@@ -205,7 +205,7 @@ $('startBtn').onclick = function(){
     confirmDevice(code, dev);
     S.sections = d.sections || [];
     S.timeLimit = d.timeLimitMin || TIME_LIMIT_MIN;
-    S.maxSwitches = Math.max(MAX_SWITCHES, parseInt(d.maxSwitches, 10) || 0);
+    S.maxSwitches = parseInt(d.maxSwitches, 10) || MAX_SWITCHES;
     S.startedAt = Date.now();
     S.pausesUsed = d.pausesUsed || 0;
     S.pausesLeft = (typeof d.pausesLeft === 'number') ? d.pausesLeft : MAX_PAUSES;
