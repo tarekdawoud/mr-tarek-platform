@@ -24,7 +24,7 @@ button:disabled{opacity:.6}
 #msg{margin-top:10px;font-size:15px;min-height:22px}
 #msg.err{color:#b42318}#msg.ok{color:#067647}
 #player{display:none}
-#player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+#vid{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;display:block}
 .who{background:#12355b;color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .who a{color:#9ec7f5;font-size:13px}
 .bk{display:inline-block;margin-top:6px;color:var(--blue);text-decoration:none}
@@ -39,48 +39,51 @@ button:disabled{opacity:.6}
 </div>
 <div class="card" id="player">
 <div class="who"><span id="whoName">تم التحقق من الكود</span><a href="#" id="out" data-en="Change code">تغيير الكود</a></div>
-<iframe id="fr" title="شرح الوحدة ٩ — الجزء الأول" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-<p class="note" style="margin:12px 0 0" data-en="If the video does not start, reload the page and enter your code again.">لو الفيديو مش بيشتغل، حدّث الصفحة واكتب الكود تاني.</p>
+<video id="vid" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"></video>
+<p class="note" style="margin:12px 0 0" data-en="The video opens for 30 minutes, then enter your code again.">الفيديو بيفضل مفتوح ٣٠ دقيقة، بعدها اكتب كودك تاني.</p>
 </div>
 <a class="bk" href="/grades/3sec/" data-en="← Back to 3rd Secondary (General)">← رجوع لصفحة تالتة ثانوي عام</a>
 </main>
 <script>
 (function(){
- var PLATFORM="https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec";
- var GRADE="3sec", FILE="1vJJAopVCGHzxg0sGeEDXv9Q0cy44wJz1", KEY="mtlesson_u9p1";
+ var WORKER="https://mrtarek-gate.mrtarekdawoud.workers.dev", GRADE="3sec", KEY="mtlesson_u9p1";
  function $(i){return document.getElementById(i);}
  function did(){try{var v=localStorage.getItem('mt_did');if(!v){v='d'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('mt_did',v);}return v;}catch(e){return '';}}
- function jsonp(url,cb){var s=document.createElement('script'),nm='lc'+Math.floor(Math.random()*1e9),done=false;
-  function fin(o){if(done)return;done=true;try{delete window[nm];}catch(e){window[nm]=null;}if(s.parentNode)s.parentNode.removeChild(s);cb(o);}
-  window[nm]=fin;s.onerror=function(){fin({ok:false,error:'net'});};
-  s.src=url+(url.indexOf('?')<0?'?':'&')+'callback='+nm;document.body.appendChild(s);
-  setTimeout(function(){fin({ok:false,error:'timeout'});},20000);}
- function check(code,cb){jsonp(PLATFORM+'?api=5&code='+encodeURIComponent(code)+'&grade='+GRADE+'&id='+encodeURIComponent(did()),cb);}
  function msg(t,c){var m=$('msg');m.textContent=t||'';m.className=c||'';}
- function open(r,code){
+ function show(r,code){
    $('gate').style.display='none';
-   $('whoName').textContent='أهلاً'+(r&&r.name&&r.name!=='اسم الطالب'?' '+r.name:'')+' — الفيديو مفتوح لك';
-   $('fr').src='https://drive.google.com/file/d/'+FILE+'/preview';
+   var nm=(r&&r.name&&r.name!=='اسم الطالب')?(' '+r.name):'';
+   $('whoName').textContent='أهلاً'+nm+' — الفيديو مفتوح لك';
+   var v=$('vid');
+   v.src=WORKER+'/v?t='+encodeURIComponent(r.t);
    $('player').style.display='block';
-   try{localStorage.setItem(KEY,JSON.stringify({code:code,at:Date.now()}));}catch(e){}
+   try{v.load();}catch(e){}
+   try{localStorage.setItem(KEY,JSON.stringify({code:code,t:r.t,exp:r.exp,at:Date.now()}));}catch(e){}
+ }
+ function auth(code,cb){
+   var url=WORKER+'/auth?code='+encodeURIComponent(code)+'&grade='+GRADE+'&did='+encodeURIComponent(did());
+   fetch(url,{cache:'no-store'}).then(function(r){return r.json();}).then(cb).catch(function(){cb({ok:false,error:'net'});});
  }
  function go(){
    var code=($('code').value||'').replace(/\D/g,'');
    if(code.length<6){msg('اكتب الكود الأول.','err');return;}
    msg('جاري التحقق...','');$('go').disabled=true;
-   check(code,function(r){r=r||{};$('go').disabled=false;
-     if(r.ok){msg('','');open(r,code);return;}
+   auth(code,function(r){r=r||{};$('go').disabled=false;
+     if(r.ok){msg('','');show(r,code);return;}
      if(r.error==='other_grade'){msg('كودك صح، بس الفيديو ده لتالتة ثانوي. افتح صفحة صفك من المنصة.','err');return;}
      if(r.error==='not_found'){msg('الكود مش صح، راجع كودك أو كلّم مستر طارق.','err');return;}
-     if(r.error==='net'||r.error==='timeout'){msg('النت وقع. جرّب تاني.','err');return;}
+     if(r.error==='net'){msg('النت وقع. جرّب تاني.','err');return;}
      msg(r.message||'الكود مش صح، راجع كودك أو كلّم مستر طارق.','err');
    });
  }
  $('go').addEventListener('click',go);
  $('code').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go();}});
  $('out').addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem(KEY);}catch(x){}location.reload();});
- try{var s=JSON.parse(localStorage.getItem(KEY)||'null');
-   if(s&&s.code){$('code').value=s.code;check(s.code,function(r){if(r&&r.ok){open(r,s.code);}else{try{localStorage.removeItem(KEY);}catch(x){}}});}
+ $('vid').addEventListener('error',function(){if($('player').style.display==='block'){msg('الفيديو وقف. حدّث الصفحة واكتب الكود تاني.','err');}});
+ try{
+   var s=JSON.parse(localStorage.getItem(KEY)||'null');
+   if(s&&s.t&&s.exp&&s.exp>Date.now()+120000){$('code').value=s.code||'';show(s,s.code);}
+   else if(s&&s.code){$('code').value=s.code;auth(s.code,function(r){if(r&&r.ok){show(r,s.code);}else{try{localStorage.removeItem(KEY);}catch(x){}}});}
  }catch(e){}
 })();
 </script>
