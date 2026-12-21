@@ -2206,7 +2206,7 @@ function exDevTxt_(d){
   return {sum:sum,raw:ua};
 }
 function exDur_(s){ var n=parseFloat(String(s||'').replace(/[^\d.\-]/g,'')); if(isNaN(n)||n<0) return '—'; var m=Math.floor(n/60), ss=Math.round(n%60); return m+''+AD.t(" دقيقة")+''+(ss?' '+ss+''+AD.t(" ث")+'':''); }
-var EX_MAX={'3prep-u1u2-model1':30,'sec1-u1u2-model1':25,'bac2-unit4-model1':25,'2sec-azhar-u1u2-model3':20,'1prep-u1u2-model1':80,'2prep-u1u2-model1':80,'2prep-azhar-u1u2-model1':80,'3prep-u3u4-model1':100,'bac2-unit4-model1':25,'g12-u7u8':60,'g5-u1u3-model1':100,'sec1-u3u4-model1':100,'g6-unit1':40,'g7-u1u4':80,'g11a-u1u2-wg':100};
+var EX_MAX={'3prep-u1u2-model1':30,'sec1-u1u2-model1':25,'bac2-unit4-model1':25,'2sec-azhar-u1u2-model3':20,'1prep-u1u2-model1':80,'2prep-u1u2-model1':80,'2prep-azhar-u1u2-model1':80,'3prep-u3u4-model1':100,'bac2-unit4-model1':25,'g12-u7u8':60,'g5-u1u3-model1':100,'sec1-u3u4-model1':100,'g6-unit1':40,'g7-u1u4':80,'g11a-u1u2-wg':100,'sec1-u5u6':100};
 function exTot_(x){
   var a=Number(String(x.auto==null?'':x.auto).replace(/[^0-9.\-]/g,''));
   var p=Number(String(x.pending==null?'':x.pending).replace(/[^0-9.\-]/g,''));
