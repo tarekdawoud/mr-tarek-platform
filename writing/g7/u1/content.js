@@ -4,7 +4,7 @@ window.WT={
  taskAr:'إيميل لصاحبك عن يومك مع التكنولوجيا.',
  taskEn:'Write an email to a friend of 80–100 words telling him/her about your daily routine using technology.',
  tipsAr:'استخدم ٦ كلمات على الأقل من كلمات الوحدة، وظرفين تكرار على الأقل، وابدأ بـ Hi [name], واختم بـ Write back soon!',
- fields:[{id:'to',label:'To:',ph:'friend@moe.com'},{id:'subj',label:'Subject:',ph:'My Digital Day'}],
+ fields:[{id:'to',label:'To:',ph:'friend@moe.com'},{id:'subj',label:'Subject:',ph:'اكتب عنوان الإيميل هنا'}],
  vocab:[
   {en:'a flat surface on which pictures or words are shown',ar:'الحاجة اللي بتشوف عليها الصور والكلام على الموبايل أو الكمبيوتر',a:'screen',o:['screen','printer','mouse'],note:'screen = شاشة'},
   {en:'an electronic book you read on a screen',ar:'كتاب بتقراه على الشاشة مش على ورق',a:'ebook',o:['ebook','keyboard','camera'],note:'ebook = كتاب إلكتروني'},
