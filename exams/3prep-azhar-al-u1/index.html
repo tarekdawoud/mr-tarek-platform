@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d4e89">
+<title data-en="Online exam: Unit 1 — The Human Brain — 3rd Prep Azhar (Advanced) | Mr. Tarek Dawoud">امتحان إلكتروني: الوحدة الأولى — The Human Brain — ٣ إعدادي أزهر (مستوى رفيع) | مستر طارق داود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ui.css?v=5">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#1b2a41;--muted:#50647f;--brand:#1d4e89;--soft:#e8f0fa;--line:#c5d5eb;--good:#126046;--bad:#b3261e;--gold:#ffd781;--shadow:#1d4e891c}
+html[data-theme=dark]{--bg:#101a2c;--card:#16233a;--ink:#edf3fc;--muted:#b8c7db;--soft:#223651;--line:#455a77;--good:#8ee0ba;--bad:#ffb2a4;--shadow:#0004}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.65 'Cairo',Tahoma,Arial,sans-serif}
+header{text-align:center;background:#1d4e89;color:#fff;padding:20px 16px;border-bottom:4px solid var(--gold)}
+header h1{margin:3px 0;font-size:clamp(19px,4vw,30px);line-height:1.45}
+header p{margin:4px 0 0;font-size:15px;opacity:.95}
+.badge{display:inline-block;background:#ffd781;color:#263855;border-radius:999px;padding:1px 12px;font-size:13px;margin-bottom:4px}
+main{max-width:820px;margin:0 auto;padding:16px 14px 46px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 6px 18px var(--shadow);padding:18px 16px;margin-bottom:14px}
+h2.sec{font-size:20px;font-weight:900;color:var(--brand);margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:10px;text-align:center}
+html[data-theme=dark] h2.sec{color:var(--ink)}
+.btn{display:block;width:100%;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:10px}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:var(--card);color:var(--brand);border:2px solid var(--line)}
+html[data-theme=dark] .btn.ghost{color:var(--ink)}
+label.lbl{display:block;font-size:15px;color:var(--muted);margin:10px 0 4px}
+input.field{width:100%;font:inherit;font-weight:700;padding:13px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input.field:focus{outline:3px solid #1d4e8940;border-color:var(--brand)}
+.msg{text-align:center;font-weight:900;margin-top:10px;min-height:24px}
+.msg.err{color:var(--bad)}
+.rules{font-size:14px;line-height:2;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.rules b{color:var(--brand)}
+html[data-theme=dark] .rules b{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--brand);color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:900;font-size:15px}
+.passage{background:var(--soft);border-radius:12px;padding:14px;line-height:1.9;font-size:16px;margin-bottom:14px}
+html[data-theme=dark] .passage{color:var(--ink)}
+.passage h3{margin:0 0 6px;font-size:16px;color:var(--brand)}
+.passage p{margin:0;direction:ltr;text-align:left;unicode-bidi:isolate}
+html[data-theme=dark] .passage h3{color:var(--ink)}
+.intro{font-size:14px;color:var(--muted);margin:0 0 10px;text-align:center}
+.intro bdi{color:var(--brand)}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}
+fieldset.q{border:0;padding:0;margin:0 0 16px;background:transparent}
+fieldset.q legend{font-size:17px;font-weight:900;color:var(--brand);line-height:1.8;margin-bottom:8px;white-space:pre-line;direction:ltr;text-align:left;unicode-bidi:isolate}
+html[data-theme=dark] fieldset.q legend{color:var(--ink)}
+label.opt{direction:ltr;text-align:left;display:flex;gap:9px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer;font-size:16px;font-weight:700;line-height:1.6}
+label.opt:hover{border-color:var(--brand)}
+label.opt input{margin-top:5px;accent-color:#1d4e89;flex:0 0 auto}
+label.opt:has(input:checked){background:#e8f0fa;border-color:var(--brand)}
+html[data-theme=dark] label.opt:has(input:checked){background:#223651}
+nav.pager{display:flex;gap:8px;margin-top:6px}
+nav.pager .btn{margin-top:0}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.jump button{font:inherit;font-size:13px;font-weight:900;border:2px solid var(--line);background:var(--card);color:var(--brand);border-radius:999px;padding:5px 11px;cursor:pointer}
+.jump button[aria-current=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+html[data-theme=dark] .jump button{color:var(--ink)}
+.score{text-align:center;font-size:clamp(26px,7vw,40px);font-weight:900;color:var(--bad);margin:6px 0 2px;direction:ltr}
+.score small{display:block;font-size:15px;color:var(--muted);margin-top:4px;direction:rtl}
+.pct{text-align:center;font-size:16px;color:var(--muted);margin-bottom:6px}
+table.res{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+table.res th,table.res td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+table.res td{font-weight:900;color:var(--brand);direction:ltr;text-align:left}
+html[data-theme=dark] table.res td{color:var(--ink)}
+details.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+details.rev summary{cursor:pointer;font-weight:900;color:var(--brand);font-size:16px}
+html[data-theme=dark] details.rev summary{color:var(--ink)}
+.revlist{margin:8px 0 0}
+.revitem{margin-bottom:12px;font-size:15.5px;line-height:1.7;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.revitem:last-child{border-bottom:0;padding-bottom:0}
+.revitem .stem{direction:ltr;text-align:left;unicode-bidi:isolate;font-weight:700}
+.ans{direction:ltr;text-align:left;unicode-bidi:isolate}
+.ans.ar{direction:rtl;text-align:right}
+.ans{font-size:14.5px;margin-top:3px}
+.ans.correct{color:var(--good)}
+.ans.incorrect{color:var(--bad)}
+.toggle{display:flex;gap:8px;margin:10px 0}
+.toggle button{flex:1;font:inherit;font-size:15px;font-weight:900;border:2px solid var(--line);background:var(--card);color:var(--brand);border-radius:10px;padding:9px;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+html[data-theme=dark] .toggle button{color:var(--ink)}
+.note{font-size:13.5px;color:var(--muted);text-align:center;line-height:1.8;margin-top:12px}
+.who{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px;text-align:center;margin-bottom:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge" data-en="Open to everyone — email only">مفتوح لأي حد — بالإيميل بس</div>
+  <h1 data-en="Unit 1 Exam — The Human Brain">امتحان الوحدة الأولى — The Human Brain</h1>
+  <p data-en="3rd Preparatory · Al-Azhar · Advanced level · 63 multiple-choice questions">الصف الثالث الإعدادي · الأزهر · المستوى الرفيع · ٦٣ سؤال اختيار من متعدد</p>
+</header>
+<main>
+
+<section id="loginView">
+  <h2 class="sec" data-en="Start the exam">ابدأ الامتحان</h2>
+  <div class="card">
+    <label class="lbl" for="email" data-en="Your email">إيميلك</label>
+    <input class="field" id="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com">
+    <label class="lbl" for="name" data-en="Your name (optional)">اسمك (اختياري)</label>
+    <input class="field" id="name" type="text" autocomplete="name" placeholder="اسم الطالب">
+    <button class="btn" id="startBtn" data-en="Start the exam">ابدأ الامتحان</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules">
+      <b data-en="No code:">من غير كود:</b> <span data-en="you only need your email — no student code, no waiting for approval.">إيميلك بس — من غير كود طالب ولا انتظار موافقة.</span><br>
+      <b data-en="No time limit:">من غير وقت:</b> <span data-en="take as long as you like, there is no timer.">خد وقتك كله، مفيش عدّاد ولا حد زمني.</span><br>
+      <b data-en="Unlimited attempts:">محاولات مفتوحة:</b> <span data-en="solve it as many times as you want.">حلّه كتير زي ما تحب.</span><br>
+      <b data-en="No exit counter:">من غير عدّاد خروج:</b> <span data-en="you can leave the page and come back, nothing is counted.">تقدر تخرج من الصفحة وترجع، مفيش حاجة بتتعد.</span><br>
+      <b data-en="63 questions:">٦٣ سؤال:</b> <span data-en="one mark each — instant marking and full answer review.">درجة لكل سؤال — تصحيح فوري ومراجعة كاملة للإجابات.</span><br>
+      <b data-en="Source:">المصدر:</b> <span data-en="every question is from the Student's Book and the Practice Book.">كل الأسئلة من كتاب الطالب وكتاب الأنشطة.</span>
+    </div>
+    <p class="note" data-en="This page is for practice: your score is not added to the official exam records.">الصفحة دي للتدريب: الدرجة مش بتتسجل في سجلات الامتحانات الرسمية.</p>
+  </div>
+</section>
+
+<section id="examView" hidden>
+  <div class="bar"><span id="prog"></span><span id="answered"></span></div>
+  <div class="jump" id="jump" aria-label="أجزاء الامتحان"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="card" id="qBox"></div>
+  <nav class="pager">
+    <button class="btn ghost" id="prev" data-en="← Previous">→ السابق</button>
+    <button class="btn" id="next" data-en="Next →">التالي ←</button>
+  </nav>
+  <button class="btn ghost" id="finish" data-en="Submit the exam">سلّم الامتحان</button>
+  <div class="card" id="confirmBox" hidden style="border:2px solid #d49a1f">
+    <p id="confirmMsg" style="margin-top:0"></p>
+    <button class="btn" id="submit" data-en="Yes, submit now">أيوة، سلّم دلوقتي</button>
+    <button class="btn ghost" id="cancel" data-en="Go back">رجوع للأسئلة</button>
+  </div>
+  <p class="note" data-en="You can leave the page and come back — no timer and no exit counter on this exam.">تقدر تخرج من الصفحة وترجع — مفيش عدّاد وقت ولا عدّاد خروج في الامتحان ده.</p>
+</section>
+
+<section id="resultView" hidden>
+  <h2 class="sec" data-en="Your result">نتيجتك</h2>
+  <div class="card">
+    <div class="score" id="scoreNum">–</div>
+    <div class="pct" id="pct"></div>
+    <div class="msg" id="resultMsg"></div>
+    <table class="res" id="breakdown"></table>
+    <div class="toggle">
+      <button id="wrongOnly" aria-pressed="true" data-en="Mistakes only">الغلط بس</button>
+      <button id="allAns" aria-pressed="false" data-en="All answers">كل الإجابات</button>
+    </div>
+    <div id="review"></div>
+    <button class="btn" id="retry" data-en="Solve it again ↻">حل الامتحان تاني ↻</button>
+    <a class="btn ghost" href="/" style="text-align:center;text-decoration:none" data-en="Back to the platform">رجوع للمنصة</a>
+    <p class="note" data-en="This score is for practice only — it is not recorded in the official exam records.">الدرجة للتدريب بس — مش بتتسجل في سجلات الامتحانات الرسمية.</p>
+  </div>
+</section>
+
+</main>
+<script type="application/json" id="bank">[{"title": "الكلمات", "titleEn": "Vocabulary", "items": [{"stem": "The ……… in your brain helps you to think and process information.", "opts": ["lobe", "fluid", "skull", "memory"], "a": 3}, {"stem": "Your ……… protects your brain from injury.", "opts": ["memory", "skull", "fluid", "lobe"], "a": 1}, {"stem": "The brain uses ……… to communicate with the body.", "opts": ["fluids", "electrical signals", "lobes", "memories"], "a": 1}, {"stem": "The heart pumps ……… through the blood vessels.", "opts": ["memories", "signals", "fluid", "lobes"], "a": 2}, {"stem": "She is ……… organizing the school event this year.", "opts": ["responsible for", "memory", "fluid", "control"], "a": 0}, {"stem": "In stressful situations, it can be hard to stay in ……… of your emotions.", "opts": ["fluid", "memory", "lobe", "control"], "a": 3}, {"stem": "Which word means \"to recover from an injury or illness\"?", "opts": ["heal", "loss", "boost", "wane"], "a": 0}, {"stem": "Which word means \"to make something stronger or more effective\"?", "opts": ["boost", "diabetes", "heal", "loss"], "a": 0}, {"stem": "……… is a chronic condition in which the body cannot properly process blood sugar.", "opts": ["A concussion", "Diabetes", "Loss", "Anxiety"], "a": 1}, {"stem": "Coping with the ……… of a loved one can be emotionally challenging.", "opts": ["support", "boost", "health", "loss"], "a": 3}, {"stem": "Which part of the brain is involved in memory and learning?", "opts": ["cortex", "hippocampus", "cerebellum", "medulla"], "a": 1}, {"stem": "Regular exercise improves both your ……… and emotional health.", "opts": ["confident", "feelings", "physical", "mind"], "a": 2}, {"stem": "She felt a great ……… before the exam, but she tried to stay calm.", "opts": ["anxiety", "mind", "confidence", "sound"], "a": 0}, {"stem": "A ……… mind helps you solve complex problems easily.", "opts": ["anxious", "confident", "physical", "sound"], "a": 3}, {"stem": "Solving puzzles is a good way to keep your ……… abilities sharp.", "opts": ["sound", "physical", "mental", "anxious"], "a": 2}, {"stem": "After preparing well, she felt ……… about passing the interview.", "opts": ["physical", "anxious", "confident", "mental"], "a": 2}, {"stem": "A healthy ……… leads to better decisions.", "opts": ["mind", "fluid", "lobe", "skull"], "a": 0}, {"stem": "Cerebrospinal ……… surrounds the brain and spine.", "opts": ["muscle", "gas", "liquid", "tissue"], "a": 2}], "passage": null, "ptitle": null, "intro": "اختار الإجابة الصحيحة", "ref": "SB p.5 · PB pp.6–8, 11–14, 19 · SB p.12"}, {"title": "كلمات الكمية والوحدات (١)", "titleEn": "Quantifiers & units (1)", "items": [{"stem": "There are only ……… apples left in the basket.", "opts": ["a few", "a great deal of", "much", "a little"], "a": 0}, {"stem": "She doesn't have ……… time to finish her homework before class starts.", "opts": ["many", "a few", "a number of", "much"], "a": 3}, {"stem": "They have ……… food for the party, so there's no need to bring more.", "opts": ["many", "plenty of", "a number of", "a few"], "a": 1}, {"stem": "Can you give me ……… water, please?", "opts": ["many", "a few", "a little", "several"], "a": 2}, {"stem": "Which unit of measurement goes with \"rice\"?", "opts": ["a glass of", "a bag of", "a slice of", "a piece of"], "a": 1}, {"stem": "Which unit of measurement goes with \"advice\"?", "opts": ["a piece of", "a bottle of", "a kilo of", "a slice of"], "a": 0}, {"stem": "Which unit of measurement goes with \"milk\"?", "opts": ["a slice of", "a bag of", "a piece of", "a glass of"], "a": 3}, {"stem": "Which unit of measurement goes with \"cake\"?", "opts": ["a kilo of", "a bottle of", "a bag of", "a slice of"], "a": 3}, {"stem": "In \"There are many books on the shelf\", the noun \"books\" is ………", "opts": ["a quantifier", "countable", "uncountable", "a unit of measurement"], "a": 1}, {"stem": "In \"Can you give me a little sugar?\", the noun \"sugar\" is ………", "opts": ["a quantifier", "uncountable", "plural", "countable"], "a": 1}, {"stem": "In \"We don't have much time left\", the noun \"time\" is ………", "opts": ["plural", "countable", "uncountable", "a unit"], "a": 2}, {"stem": "Which of the following sentences correctly uses a quantifier?", "opts": ["She has much friends in the city.", "They have much children in their family.", "He drinks a lot of water every day.", "There are less apples in the basket."], "a": 2}], "passage": null, "ptitle": null, "intro": "اختار الإجابة الصحيحة", "ref": "SB pp.6, 13 · PB pp.7–8, 12–13, 20"}, {"title": "كلمات الكمية والوحدات (٢)", "titleEn": "Quantifiers & units (2)", "items": [{"stem": "\"There are ……… reasons to be optimistic.\"", "opts": ["many", "much", "a little", "less"], "a": 0}, {"stem": "Identify the sentence with the incorrect use of a quantifier:", "opts": ["We need more information before proceeding.", "There was a great deal of traffic this morning.", "She has much money saved for vacation.", "I have a little ideas for the project."], "a": 3}, {"stem": "\"I have enjoyed ……… of the books you recommended.\"", "opts": ["much", "many", "a little", "less"], "a": 1}, {"stem": "Select the answer that uses a quantifier correctly:", "opts": ["He rarely has few time to relax.", "They bought a lot furniture for their new house.", "We found several interesting places to visit.", "She gave less examples to illustrate her point."], "a": 2}, {"stem": "She has ……… talent for music.", "opts": ["very little", "a lot", "a few", "many"], "a": 0}, {"stem": "Choose the correct sentence:", "opts": ["There are a much cars in the parking lot.", "There are a few car in the parking lot.", "There are much cars in the parking lot.", "There are many cars in the parking lot."], "a": 3}, {"stem": "Choose the correct sentence:", "opts": ["I don't have few milk left in the fridge.", "I don't have a few milk left in the fridge.", "I don't have much milk left in the fridge.", "I don't have many milk left in the fridge."], "a": 2}, {"stem": "Choose the correct sentence:", "opts": ["She gave me a few apples from her basket.", "She gave me a little apples from her basket.", "She gave me a few apple from her basket.", "She gave me much apples from her basket."], "a": 0}, {"stem": "Which unit of measurement is appropriate for the uncountable noun \"milk\"?", "opts": ["Pieces", "Jars", "Litres", "Slices"], "a": 2}, {"stem": "Which of the following is a correct match of an uncountable noun and its unit?", "opts": ["A slice of flour", "A loaf of water", "A bottle of juice", "A bag of chairs"], "a": 2}, {"stem": "What is the appropriate unit of measurement for the uncountable noun \"bread\"?", "opts": ["Both slices and pieces", "Slices", "Pieces", "Bars"], "a": 0}, {"stem": "Which unit of measurement would you use for \"furniture\"?", "opts": ["A grain", "A piece", "A bottle", "A slice"], "a": 1}], "passage": null, "ptitle": null, "intro": null, "ref": null}, {"title": "قطعة الفهم (١)", "titleEn": "Reading (1)", "items": [{"stem": "The brain communicates with the body through ………", "opts": ["electrical signals", "the heart", "sound waves", "light signals"], "a": 0}, {"stem": "The brain is made up of ……… of neurons.", "opts": ["millions", "thousands", "hundreds", "billions"], "a": 3}, {"stem": "What is the main idea of the passage?", "opts": ["Neurons are a kind of electrical machine.", "The heart is the most important organ in the body.", "The brain cannot process information.", "The brain is the control centre of the body and controls everything we do."], "a": 3}], "passage": "The brain is the control center of the body. It is responsible for regulating many vital functions such as movement, breathing, and heart rate. The brain also processes information and enables us to think, learn, and remember. It works by sending electrical signals through the nervous system to communicate with different parts of the body. These electrical signals help the brain coordinate actions, responses, and even emotions. The brain is made up of billions of neurons that transmit these signals to ensure the body functions smoothly. Without the brain, we would not be able to perform everyday tasks or react to the world around us.", "ptitle": "Read the passage, then answer the questions", "intro": "", "ref": "Practice Book, page 9"}, {"title": "قطعة الفهم (٢)", "titleEn": "Reading (2)", "items": [{"stem": "……… can affect brain function badly if it is not managed well.", "opts": ["Asthma", "Cold", "Fever", "Diabetes"], "a": 3}, {"stem": "……… is responsible for memory and learning.", "opts": ["Cerebellum", "Medulla", "Cortex", "Hippocampus"], "a": 3}, {"stem": "According to the passage, how can we keep our brain healthy?", "opts": ["By managing stress, eating healthy food and exercising regularly.", "By avoiding exercise and eating a lot.", "By watching television all day.", "By sleeping less and eating more sugar."], "a": 0}], "passage": "A healthy brain is essential for overall well-being and good mental function. The brain controls our thoughts, movements, and emotions. To keep it healthy, it's important to manage stress, eat healthy food, and exercise regularly. Poor health habits, like lack of sleep or high sugar intake, can lead to brain problems, such as memory loss or even conditions like diabetes, which can affect brain function. The hippocampus, an important part of the brain, plays a key role in memory and learning. Regular exercise and a healthy diet can boost brain health and improve cognitive abilities, helping prevent brain-related issues and supporting better memory and focus.", "ptitle": "Read the passage, then answer the questions", "intro": "", "ref": "Practice Book, page 14"}, {"title": "قطعة الفهم (٣)", "titleEn": "Reading (3)", "items": [{"stem": "What is meant by \"A sound mind in a sound body\"?", "opts": ["Mental health is more important than physical health", "Focus only on physical health", "Balance physical and mental health", "Avoid exercise for better focus"], "a": 2}, {"stem": "The nearest meaning of the word \"nutrition\" is ………", "opts": ["water", "medicine", "food", "sleeping"], "a": 2}], "passage": "The proverb \"A sound mind in a sound body\" means that both physical and mental health are equally important for overall well-being. To maintain a healthy mind, it's important to take care of the body through regular exercise, good nutrition, and proper sleep. Physical activity boosts brain function, reduces stress, and improves mood. Likewise, a healthy mind supports clear thinking, better decision-making, and emotional balance. Taking care of both the body and mind leads to a happier, more productive life. Regular exercise, along with activities like meditation and learning new skills, can help maintain a strong mind and body. This balance is key to living a full, healthy life.", "ptitle": "Read the passage, then answer the questions", "intro": "", "ref": "Practice Book, Test 1, page 20"}, {"title": "اللغة المجازية", "titleEn": "Figurative language", "items": [{"stem": "\"The classroom was a zoo\" is an example of ………", "opts": ["personification", "a metaphor", "a simile", "a quantifier"], "a": 1}, {"stem": "\"He is as strong as a lion\" is an example of ………", "opts": ["a simile", "a metaphor", "personification", "a diary entry"], "a": 0}, {"stem": "\"The sun smiled down on us\" is an example of ………", "opts": ["a metaphor", "a quantifier", "personification", "a simile"], "a": 2}, {"stem": "In the poem \"Take care of your brain\", \"Sleep is a treasure\" is an example of ………", "opts": ["a metaphor", "personification", "an instruction", "a simile"], "a": 0}], "passage": null, "ptitle": null, "intro": "", "ref": "SB pp.11–12"}, {"title": "المحادثة", "titleEn": "Language functions", "items": [{"stem": "Ali: ……… ?\nMohamed: The brain controls everything we do.", "opts": ["Where is the brain", "How big is the brain", "When does the brain rest", "What does the brain do"], "a": 3}, {"stem": "Ali: ……… ?\nMohamed: The brain is made up of billions of nerve cells called neurons.", "opts": ["How many brains do we have", "Why is the brain important", "What is the brain made up of", "Who discovered the brain"], "a": 2}, {"stem": "Ali: How can we keep our brain healthy?\nMohamed: ………", "opts": ["By exercising, eating healthy food and sleeping well.", "By sleeping only three hours a night.", "By eating a lot of sugar.", "By avoiding water."], "a": 0}, {"stem": "Ali: ……… ?\nMohamed: Exercise keeps our body healthy and prevents many diseases.", "opts": ["Who exercises with you", "Where do you exercise", "What is the benefit of exercise", "When do you exercise"], "a": 2}, {"stem": "Ali: ……… ?\nMohamed: It's good to exercise at least 30 minutes daily.", "opts": ["What do you eat", "Why do you exercise", "How long should we exercise every day", "Who is your teacher"], "a": 2}], "passage": null, "ptitle": null, "intro": "اختار الرد أو السؤال الصحيح", "ref": "PB p.17 Task 3 · PB p.19 Test 1"}, {"title": "الترجمة", "titleEn": "Translation", "items": [{"stem": "Choose the correct Arabic translation of: \"The human brain is an amazing organ that controls everything we do.\"", "opts": ["المخ البشري عضو مذهل يتحكم في كل ما نفعله.", "المخ البشري عضو مذهل لا يتحكم في أي شيء نفعله.", "القلب البشري عضو مذهل يتحكم في كل ما نفعله.", "المخ البشري عضو صغير يتحكم في الطعام فقط."], "a": 0}, {"stem": "Choose the correct Arabic translation of: \"Mental health means managing our feelings, reducing stress, and finding ways to feel calm.\"", "opts": ["الصحة النفسية تعني التحكم في مشاعرنا وتقليل التوتر وإيجاد طرق للشعور بالهدوء.", "الصحة الجسدية تعني التحكم في مشاعرنا وزيادة التوتر وإيجاد طرق للشعور بالقلق.", "الصحة النفسية تعني إهمال مشاعرنا وزيادة التوتر وإيجاد طرق للشعور بالغضب.", "الصحة النفسية تعني التحكم في الطعام وتقليل النوم وإيجاد طرق للشعور بالجوع."], "a": 0}, {"stem": "Choose the correct English translation of: «إن العقل السليم في الجسم السليم»", "opts": ["A sound mind is in a sound body.", "A sick mind is in a sick body.", "A sound body is in a sound mind.", "A sound mind is in a weak body."], "a": 0}, {"stem": "Choose the correct English translation of: «يجب علينا الاعتناء بصحتنا العقلية والجسدية»", "opts": ["We must take care of our mental and physical health.", "We must ignore our mental and physical health.", "We must take care of our mental health only.", "We should take care of our physical health only."], "a": 0}], "passage": null, "ptitle": null, "intro": "اختار الترجمة الصحيحة", "ref": "PB p.22"}]</script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var SECS=JSON.parse($('bank').textContent);
+var TOTAL=63;
+var START=[];var off=0;
+SECS.forEach(function(s){START.push(off);off+=s.items.length;});
+var STORE='mtp-open-exam-3prep-azhar-al-u1';
+var en=function(){return document.documentElement.lang==='en';};
+var l=function(ar,e){return en()?e:ar;};
+var n=function(v){return en()?String(v):String(v).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});};
+var A={email:'',name:'',page:0,answers:null,finished:false,wrongOnly:true};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function el(t,txt,cls){var x=document.createElement(t);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x;}
+function view(v){['login','exam','result'].forEach(function(k){$(k+'View').hidden=(k!==v);});window.scrollTo(0,0);}
+function blank(){var a=[];for(var i=0;i<TOTAL;i++)a.push(null);return a;}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({email:A.email,name:A.name}));}catch(e){}}
+function loadSaved(){try{var d=JSON.parse(localStorage.getItem(STORE)||'{}');if(d&&d.email){$('email').value=d.email;A.email=d.email;}if(d&&d.name){$('name').value=d.name;A.name=d.name;}}catch(e){}}
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(String(v||'').trim());}
+$('startBtn').onclick=function(){
+  var e=String($('email').value||'').trim();
+  if(!validEmail(e)){$('loginMsg').className='msg err';$('loginMsg').textContent=l('اكتب إيميل صحيح عشان تبدأ.','Enter a valid email to start.');$('email').focus();return;}
+  A.email=e;A.name=String($('name').value||'').trim();A.answers=blank();A.page=0;A.finished=false;
+  save();$('loginMsg').textContent='';view('exam');render();
+};
+$('email').addEventListener('keydown',function(ev){if(ev.key==='Enter')$('startBtn').click();});
+$('name').addEventListener('keydown',function(ev){if(ev.key==='Enter')$('startBtn').click();});
+
+function answeredCount(){var c=0;for(var i=0;i<TOTAL;i++)if(A.answers[i]!==null)c++;return c;}
+function labels(){
+  var s=SECS[A.page];
+  $('prog').innerHTML=en()?('Part '+(A.page+1)+' of '+SECS.length):('الجزء <bdi>'+n(A.page+1)+'</bdi> من <bdi>'+n(SECS.length)+'</bdi>');
+  $('answered').innerHTML=en()?(answeredCount()+' / '+TOTAL+' answered'):('اتحل <bdi>'+n(answeredCount())+'</bdi> من <bdi>'+n(TOTAL)+'</bdi>');
+}
+function render(){
+  var s=SECS[A.page];
+  $('secTitle').innerHTML=esc(l(s.title,s.titleEn))+' <bdi dir="ltr">('+(START[A.page]+1)+'–'+(START[A.page]+s.items.length)+')</bdi>';
+  var jb=$('jump');jb.innerHTML='';
+  SECS.forEach(function(sec,i){
+    var b=el('button',(START[i]+1)+'–'+(START[i]+sec.items.length));b.dir='ltr';
+    b.type='button';b.setAttribute('aria-label',l(sec.title,sec.titleEn));
+    if(i===A.page)b.setAttribute('aria-current','true');
+    b.onclick=function(){A.page=i;render();};
+    jb.appendChild(b);
+  });
+  var box=$('qBox');box.innerHTML='';
+  if(s.passage){var p=el('div',null,'passage');var h=el('h3',l(s.ptitle||'Read the passage','Read the passage'));p.appendChild(h);p.appendChild(el('p',s.passage));box.appendChild(p);}
+  if(s.intro){var ip=el('p',null,'intro');ip.appendChild(el('span',s.intro));box.appendChild(ip);}
+  if(s.ref){var rp=el('p',null,'intro');var bd=document.createElement('bdi');bd.dir='ltr';bd.textContent=s.ref;rp.appendChild(bd);box.appendChild(rp);}
+  s.items.forEach(function(it,k){
+    var id=START[A.page]+k;
+    var fs=el('fieldset',null,'q');
+    var lg=el('legend',(id+1)+'. '+it.stem);lg.dir='ltr';fs.appendChild(lg);
+    it.opts.forEach(function(o,oi){
+      var lab=el('label',null,'opt');
+      var r=el('input');r.type='radio';r.name='q'+id;r.value=oi;r.checked=(A.answers[id]===oi);
+      r.addEventListener('change',function(){A.answers[id]=oi;labels();});
+      lab.appendChild(r);var sp=el('span','ABCD'[oi]+'. '+o);sp.dir='ltr';lab.appendChild(sp);
+      fs.appendChild(lab);
+    });
+    box.appendChild(fs);
+  });
+  $('prev').disabled=(A.page===0);
+  $('next').disabled=(A.page===SECS.length-1);
+  $('next').textContent=(A.page===SECS.length-1)?l('آخر جزء','Last part'):l('التالي ←','Next →');
+  $('confirmBox').hidden=true;
+  labels();
+}
+$('prev').onclick=function(){if(A.page>0){A.page--;render();}};
+$('next').onclick=function(){if(A.page<SECS.length-1){A.page++;render();}};
+$('finish').onclick=function(){
+  var left=TOTAL-answeredCount();
+  $('confirmMsg').textContent=left?l('لسه فاضل '+n(left)+' سؤال من غير إجابة — هيتحسبوا غلط. تسلّم برضه؟','You still have '+left+' unanswered — they will count as wrong. Submit anyway?'):l('جاوبت على كل الأسئلة. تسلّم؟','You answered every question. Submit?');
+  $('confirmBox').hidden=false;
+  $('confirmBox').scrollIntoView({behavior:'smooth',block:'center'});
+};
+$('cancel').onclick=function(){$('confirmBox').hidden=true;$('finish').focus();};
+$('submit').onclick=function(){grade();};
+
+var RES=null;
+function grade(){
+  var score=0,by=SECS.map(function(){return 0;});
+  SECS.forEach(function(s,si){s.items.forEach(function(it,k){if(A.answers[START[si]+k]===it.a){score++;by[si]++;}});});
+  RES={score:score,by:by,answers:A.answers.slice(),email:A.email,name:A.name,at:new Date()};
+  A.finished=true;view('result');showResult();
+}
+function showResult(){
+  if(!RES)return;
+  var pct=Math.round(RES.score*100/TOTAL);
+  $('scoreNum').textContent=RES.score+' / '+TOTAL;
+  $('pct').innerHTML=l('النسبة: ','Percentage: ')+'<bdi dir="ltr">'+pct+'%</bdi>';
+  $('resultMsg').className='msg';
+  $('resultMsg').textContent=l((RES.name?RES.name+' — ':'')+'تصحيح فوري، والمراجعة تحت.',''+(RES.name?RES.name+' — ':'')+'Marked instantly, full review below.');
+  var tb=$('breakdown');tb.innerHTML='';
+  SECS.forEach(function(s,i){
+    var tr=el('tr');var th=el('th',l(s.title,s.titleEn));th.scope='row';
+    var td=el('td',RES.by[i]+' / '+s.items.length);tr.appendChild(th);tr.appendChild(td);tb.appendChild(tr);
+  });
+  renderReview();
+}
+function renderReview(){
+  var box=$('review');box.innerHTML='';
+  SECS.forEach(function(s,si){
+    var items=[];
+    s.items.forEach(function(it,k){
+      var id=START[si]+k,ans=RES.answers[id];
+      if(A.wrongOnly&&ans===it.a)return;
+      items.push({id:id,it:it,ans:ans});
+    });
+    if(!items.length)return;
+    var de=el('details',null,'rev');de.open=!!A.wrongOnly;
+    var sm=el('summary');sm.innerHTML=esc(l(s.title,s.titleEn))+' \u2014 <bdi dir="ltr">'+RES.by[si]+' / '+s.items.length+'</bdi>';de.appendChild(sm);
+    var list=el('div',null,'revlist');
+    items.forEach(function(x){
+      var li=el('div',null,'revitem');
+      li.appendChild(el('div',(x.id+1)+'. '+x.it.stem,'stem'));
+      var line=(x.ans===null)?l('من غير إجابة','Not answered'):(l('إجابتك: ','Your answer: ')+x.it.opts[x.ans]);
+      var ar1=(x.ans!==null&&/^[\u0600-\u06FF]/.test(x.it.opts[x.ans]));
+      li.appendChild(el('div',line,'ans '+(x.ans===x.it.a?'correct':'incorrect')+(ar1?' ar':'')));
+      if(x.ans!==x.it.a){var ar2=/^[\u0600-\u06FF]/.test(x.it.opts[x.it.a]);
+        li.appendChild(el('div',l('الإجابة الصحيحة: ','Correct answer: ')+x.it.opts[x.it.a],'ans correct'+(ar2?' ar':'')));}
+      list.appendChild(li);
+    });
+    de.appendChild(list);box.appendChild(de);
+  });
+  if(!box.children.length)box.appendChild(el('p',l('مفيش ولا غلطة — كل الإجابات صح.','No mistakes — everything correct.'),'note'));
+}
+$('wrongOnly').onclick=function(){A.wrongOnly=true;$('wrongOnly').setAttribute('aria-pressed','true');$('allAns').setAttribute('aria-pressed','false');renderReview();};
+$('allAns').onclick=function(){A.wrongOnly=false;$('allAns').setAttribute('aria-pressed','true');$('wrongOnly').setAttribute('aria-pressed','false');renderReview();};
+$('retry').onclick=function(){A.answers=blank();A.page=0;A.finished=false;RES=null;view('exam');render();};
+window.addEventListener('mtp-lang',function(){if(!$('examView').hidden)render();else if(!$('resultView').hidden)showResult();});
+loadSaved();
+})();
+</script>
+<script src="/ui.js?v=6" defer></script>
+</body></html>
