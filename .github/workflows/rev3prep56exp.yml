@@ -1,0 +1,35 @@
+name: 3prep units 5+6 expanded sheet
+on:
+  push:
+    paths:
+      - ".github/workflows/rev3prep56exp.yml"
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: point 5+6 at the expanded sheet
+        run: |
+          python3 - <<'PY'
+          import io
+          p='revisions.html'
+          s=io.open(p,encoding='utf-8').read()
+          old_id='1Uw6yTxLkKCp0aIrxp8RvGcAHvAAEueHl'
+          new_id='108mHP-Jis_kY8hRlvDVff3yi6Z26NqS5'
+          if new_id in s:
+              print('already updated'); raise SystemExit(0)
+          if old_id not in s:
+              print('old id absent'); raise SystemExit(1)
+          s=s.replace('"f": "%s"' % old_id, '"f": "%s"' % new_id, 1)
+          s=s.replace('"t": "الوحدات ٥+٦ — مراجعة مدمجة"', '"t": "الوحدات ٥+٦ — مراجعة مدمجة (نسخة موسعة)"', 1)
+          io.open(p,'w',encoding='utf-8').write(s)
+          print('updated')
+          PY
+      - name: commit
+        run: |
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; else git commit -m "revisions: 3prep 5+6 expanded sheet" && git push; fi
