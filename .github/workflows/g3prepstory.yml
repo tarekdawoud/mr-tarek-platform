@@ -1,0 +1,39 @@
+name: 3prep stories tab - school garden project
+on:
+  push:
+    paths:
+      - ".github/workflows/g3prepstory.yml"
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: add story card
+        run: |
+          python3 - <<'PY'
+          import io
+          p='grades/3prep/index.html'
+          s=io.open(p,encoding='utf-8').read()
+          if 'the-school-garden-project' in s:
+              print('already there'); raise SystemExit(0)
+          OLD='<p class="note" data-en="There is no story for this grade on the platform yet.">لا توجد قصة لهذا الصف على المنصة حالياً.</p>'
+          NEW='<div class="grid">\n<a class="c" href="/stories/the-school-garden-project/"><h3 data-en="The School Garden Project">مشروع حديقة المدرسة</h3><small data-en="All six episodes are out now as video episodes.">كل الحلقات الستة متاحة دلوقتي كحلقات فيديو.</small></a>\n</div>'
+          if OLD not in s:
+              print('placeholder missing'); raise SystemExit(1)
+          s=s.replace(OLD,NEW,1)
+          anchor='"s": "المراجعات والكتب"}]};'
+          CARD='{"t": "قصة The School Garden Project", "d": "٦ حلقات فيديو بتعليق إنجليزي وترجمة عربية", "u": "/stories/the-school-garden-project/", "s": "القصص"}'
+          if anchor not in s:
+              print('json anchor missing'); raise SystemExit(1)
+          s=s.replace(anchor,'"s": "المراجعات والكتب"}, '+CARD+']};',1)
+          io.open(p,'w',encoding='utf-8').write(s)
+          print('inserted')
+          PY
+      - name: commit
+        run: |
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; else git commit -m "grades/3prep: stories tab links the School Garden Project" && git push; fi
