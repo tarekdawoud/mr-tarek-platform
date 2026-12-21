@@ -1,0 +1,20 @@
+name: refresh search index
+on:
+  push:
+    paths:
+      - ".github/workflows/indexrefresh.yml"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: python3 scripts/build-search-index.py
+      - name: commit
+        run: |
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add search-index.json
+          if git diff --cached --quiet; then echo nothing; else git commit -m "search: refresh index (3prep exam + story cards)" && git push; fi
