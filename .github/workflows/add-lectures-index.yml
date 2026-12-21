@@ -1,0 +1,22 @@
+name: add-lectures-index
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/add-lectures-index.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build search index
+        run: python3 scripts/build-search-index.py
+      - name: Commit
+        run: |
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add search-index.json
+          git commit -m "search: refresh index for the lectures tab" || echo "no change"
+          git push
