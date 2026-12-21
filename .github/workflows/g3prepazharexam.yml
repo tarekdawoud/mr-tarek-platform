@@ -1,0 +1,43 @@
+name: add 3prep azhar unit1 open exam card
+on:
+  push:
+    paths:
+      - ".github/workflows/g3prepazharexam.yml"
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: add card
+        run: |
+          python3 - <<'PY'
+          import io
+          p='grades/3prep/index.html'
+          s=io.open(p,encoding='utf-8').read()
+          if '3prep-azhar-al-u1' in s:
+              print('already there'); raise SystemExit(0)
+          STATIC='<a class="c" href="/exams/3prep-azhar-al-u1/"><h3 data-en="Unit 1 exam — Azhar advanced level — open to anyone with an email">امتحان الوحدة ١ — مستوى رفيع أزهر — مفتوح لأي حد بالإيميل</h3><small data-en="63 multiple-choice questions from the Student Book and Practice Book · instant marking · no code needed">٦٣ سؤال اختيار من متعدد من كتاب الطالب وكتاب الأنشطة · تصحيح فوري · من غير كود</small></a>'
+          JSONCARD='{"t": "امتحان الوحدة ١ — مستوى رفيع أزهر — مفتوح لأي حد بالإيميل", "d": "٦٣ سؤال اختيار من متعدد · تصحيح فوري · من غير كود", "u": "/exams/3prep-azhar-al-u1/", "s": "الامتحانات الإلكترونية"}'
+          lines=s.split('\n'); out=[]; done=False
+          for ln in lines:
+              out.append(ln)
+              if (not done) and 'href="/exams/3prep-u3u4/"' in ln:
+                  out.append(STATIC); done=True
+          if not done:
+              print('static anchor missing'); raise SystemExit(1)
+          s='\n'.join(out)
+          anchor='"u": "/exams/3prep-u3u4/", "s": "الامتحانات الإلكترونية"}'
+          if anchor not in s:
+              print('json anchor missing'); raise SystemExit(1)
+          s=s.replace(anchor, anchor + ', ' + JSONCARD, 1)
+          io.open(p,'w',encoding='utf-8').write(s)
+          print('inserted')
+          PY
+      - name: commit
+        run: |
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; else git commit -m "grades/3prep: add the open Azhar Unit 1 exam card" && git push; fi
