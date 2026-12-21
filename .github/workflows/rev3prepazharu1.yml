@@ -1,0 +1,34 @@
+name: 3prep azhar advanced Unit 1 sheet
+on:
+  push:
+    paths:
+      - ".github/workflows/rev3prepazharu1.yml"
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: add card
+        run: |
+          python3 - <<'PY'
+          import io
+          p='revisions.html'
+          s=io.open(p,encoding='utf-8').read()
+          anchor='"f": "1PHtFfw0qDcFfyO9AWHIJI-zAvB_F22Jg", "key": 1, "az": 1}'
+          if anchor not in s:
+              print('anchor absent'); raise SystemExit(1)
+          if '1qkeq8sLHfdn9snUuJpxA6tll5ZL0PaEw' in s:
+              print('already there'); raise SystemExit(0)
+          new=anchor+', {"g": "الصف الثالث الإعدادي", "ty": "rev", "t": "الوحدة ١ — شيت مراجعة (أزهر مستوى رفيع)", "src": "مستر طارق", "f": "1qkeq8sLHfdn9snUuJpxA6tll5ZL0PaEw", "key": 1, "az": 1}'
+          s=s.replace(anchor,new,1)
+          io.open(p,'w',encoding='utf-8').write(s)
+          print('inserted')
+          PY
+      - name: commit
+        run: |
+          git config user.name "instinct-bot"
+          git config user.email "tarekdawoud2005@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; else git commit -m "revisions: 3prep azhar advanced Unit 1 sheet" && git push; fi
