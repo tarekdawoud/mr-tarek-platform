@@ -174,10 +174,20 @@ $('startBtn').onclick = function(){
     S.timeLimit = d.timeLimitMin || TIME_LIMIT_MIN;
     S.maxSwitches = parseInt(d.maxSwitches, 10) || MAX_SWITCHES;
     S.startedAt = Date.now();
-    S.endAt = Date.now() + S.timeLimit * 60000;
+    /* استئناف: الوقت المتبقي + الإجابات اللي السيرفر حفظها، وبعدها نسخة المتصفح */
+    var _leftSec = parseInt(d.remainingSec, 10);
+    if (isNaN(_leftSec) || _leftSec <= 0 || _leftSec > S.timeLimit * 60) _leftSec = S.timeLimit * 60;
+    S.endAt = Date.now() + _leftSec * 60000;
+    S.answers = {};
+    if (d.answers && typeof d.answers === 'object') { for (var _k in d.answers) { S.answers[_k] = d.answers[_k]; } }
+    try {
+      var _ls = JSON.parse(localStorage.getItem('mtp_ans_' + S.token) || 'null');
+      if (_ls && _ls.a) { for (var _k2 in _ls.a) { if (S.answers[_k2] == null || S.answers[_k2] === '') S.answers[_k2] = _ls.a[_k2]; } }
+    } catch (e) {}
     $('loginView').classList.add('hide');
     $('examView').classList.remove('hide');
-    S.i = 0;
+    S.i = parseInt(d.secIdx, 10) || 0;
+    if (S.i < 0 || S.i >= S.sections.length) S.i = 0;
     renderSection();
     startTimer();
     armAntiCheat();
