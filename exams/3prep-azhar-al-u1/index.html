@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#1d4e89">
 <title data-en="Online exam: Unit 1 — The Human Brain — 3rd Prep Azhar (Advanced) | Mr. Tarek Dawoud">امتحان إلكتروني: الوحدة الأولى — The Human Brain — ٣ إعدادي أزهر (مستوى رفيع) | مستر طارق داود</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +49,7 @@ html[data-theme=dark] .passage h3{color:var(--ink)}
 fieldset.q{border:0;padding:0;margin:0 0 16px;background:transparent}
 fieldset.q legend{font-size:17px;font-weight:900;color:var(--brand);line-height:1.8;margin-bottom:8px;white-space:pre-line;direction:ltr;text-align:left;unicode-bidi:isolate}
 html[data-theme=dark] fieldset.q legend{color:var(--ink)}
-label.opt{direction:ltr;text-align:left;display:flex;gap:9px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer;font-size:16px;font-weight:700;line-height:1.6}
+label.opt{direction:ltr;text-align:left;display:flex;gap:9px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer;font-size:16px;font-weight:700;line-height:1.6;min-height:52px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(29,78,137,.18);-webkit-user-select:none;user-select:none}
 label.opt:hover{border-color:var(--brand)}
 label.opt input{margin-top:5px;accent-color:#1d4e89;flex:0 0 auto}
 label.opt:has(input:checked){background:#e8f0fa;border-color:var(--brand)}
@@ -287,5 +290,30 @@ window.addEventListener('mtp-lang',function(){if(!$('examView').hidden)render();
 loadSaved();
 })();
 </script>
-<script src="/ui.js?v=6" defer></script>
+<script src="/ui.js?v=8" defer></script>
+
+<script>
+/* إصلاح اللمس — 2026-12-23-02: تحديد الاختيار من أي نوع لمس، مستقل عن ربط الصفحة */
+(function(){
+  function apply(el){
+    var id=el.getAttribute('data-item'), val=el.getAttribute('data-val');
+    if(!id) return;
+    var box=document.getElementById('qBox')||document;
+    var list=box.querySelectorAll('button.opt[data-item="'+id+'"]');
+    for(var i=0;i<list.length;i++){ list[i].classList.remove('sel'); list[i].setAttribute('aria-pressed','false'); }
+    el.classList.add('sel'); el.setAttribute('aria-pressed','true');
+    try{ if(window.S && S.answers){ S.answers[id]=val; } }catch(e){}
+  }
+  var last=0;
+  function handler(ev){
+    var t=ev.target;
+    while(t && t!==document && !(t.classList && t.classList.contains('opt'))) t=t.parentElement;
+    if(!t || t===document || !t.classList || !t.classList.contains('opt')) return;
+    var now=Date.now(); if(now-last<250) return; last=now;
+    apply(t);
+  }
+  ['pointerup','touchend','click'].forEach(function(tp){ document.addEventListener(tp, handler, true); });
+})();
+</script>
+<div style="text-align:center;font-size:11px;color:#8a9bb3;padding:12px 0 20px;font-family:Cairo,system-ui,sans-serif">إصدار الصفحة: 2026-12-23-02</div>
 </body></html>
