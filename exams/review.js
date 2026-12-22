@@ -150,7 +150,14 @@
   function api(){ return window.API_URL || ''; }
   function active(){ var s = st(); return !!(s && s.token && !s.submitted); }
   function answers(){ try { if (typeof window.collectCurrent === 'function') window.collectCurrent(); } catch (e) {} var s = st(); return (s && s.answers) || {}; }
-  function remaining(){ try { return (typeof window.remainingSec === 'function') ? window.remainingSec() : 0; } catch (e) { return 0; } }
+  function remaining(){
+    try { if (typeof window.remainingSec === 'function') return window.remainingSec(); } catch (e) {}
+    var s = st();
+    if (s && s.endAt) return Math.max(0, Math.round((s.endAt - Date.now()) / 1000));
+    return 0;
+  }
+  /* بعض صفحات الامتحانات شغالة على نسخة قديمة من السيرفر مش بتعرف إجراء pause؛ بنكتشفها من وجود دالة الإيقاف في الصفحة */
+  function canPause(){ try { return (typeof window.pauseExam === 'function') || !!(st() && st().endAt && document.getElementById('pauseBtn')); } catch (e) { return false; } }
   function codeNow(){ try { var el = document.getElementById('codeInp'); return ((el && el.value) || '').replace(/\s/g, ''); } catch (e) { return ''; } }
 
   function saveLocal() {
@@ -165,7 +172,7 @@
     var sent = false;
     try { if (navigator.sendBeacon) sent = navigator.sendBeacon(api(), new Blob([body], { type: 'text/plain' })); } catch (e) {}
     if (!sent) { try { fetch(api(), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true }); } catch (e) {} }
-    autoPaused = true; lastSave = Date.now();
+    autoPaused = canPause(); lastSave = Date.now();
   }
 
   /* رجوع الطالب بعد حفظ تلقائي: نكمّل المحاولة بصمت عشان يقدر يسلّم عادي */
