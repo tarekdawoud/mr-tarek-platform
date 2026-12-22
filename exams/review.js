@@ -142,7 +142,7 @@
   if (window.__mtpAutoSave) return;
   window.__mtpAutoSave = 1;
 
-  var HIDDEN_SAVE_MS = 45000;  /* لو الصفحة اتخفت أكتر من كده بنحفظ على السيرفر */
+  var HIDDEN_SAVE_MS = 8000;  /* لو الصفحة اتخفت أكتر من كده بنحفظ على السيرفر */
   var LOCAL_MS = 20000;        /* حفظ محلي دوري */
   var hideTimer = null, localTimer = null, autoPaused = false, lastSave = 0;
 
