@@ -123,7 +123,6 @@
     'border:0;border-radius:24px;padding:12px 18px;font:700 14px system-ui,Arial,sans-serif;' +
     'box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;width:auto;max-width:none;' +
     'margin:0;line-height:1.4;box-sizing:border-box;');
-  btn.id = 'mtp-ask-btn';
   btn.setAttribute('dir', 'rtl');
   btn.type = 'button';
   btn.textContent = '💬 مساعدة المنصة';
