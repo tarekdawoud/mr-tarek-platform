@@ -80,7 +80,11 @@
     var a=document.createElement('a');
     a.className='m3-preview-tag'; a.href='/';
     a.innerHTML='<b>معاينة تجريبية</b> — المرحلة ٣ · رجوع للمنصة';
-    if(window.innerWidth<=640){ document.body.insertBefore(a, document.body.firstElementChild); } else { document.body.appendChild(a); }
+    if(window.innerWidth<=640){
+      a.style.cssText='position:static;display:block;left:auto;right:auto;bottom:auto;transform:none;margin:10px 12px 0;text-align:center;border-radius:12px;box-shadow:none;white-space:normal;line-height:1.6;z-index:1';
+      document.body.insertBefore(a, document.body.firstElementChild);
+      if(document.body.style.paddingBottom!=='84px') document.body.style.paddingBottom='84px';
+    } else { document.body.appendChild(a); }
   }
   function boot(){
     if(document.querySelector('#student-links')||document.querySelector('.quick')||document.querySelector('.teach-card')) home();
