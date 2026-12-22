@@ -1,0 +1,41 @@
+/* منصة مستر طارق داود — المرحلة ٣: صور معبرة لكل أيقونة + تحسين الوضع الغامق */
+.m3-ico{display:grid;place-items:center;flex:none;background:transparent!important;color:inherit;line-height:0}
+.m3-ico svg{width:100%;height:100%;display:block;border-radius:inherit}
+
+/* الصفحة الرئيسية */
+.card .ic.m3-ico{width:88px;height:88px;border-radius:24px;margin-bottom:10px;box-shadow:0 8px 20px rgba(10,42,94,.10)}
+.float-card .ic.m3-ico{width:48px;height:48px;border-radius:14px;box-shadow:none}
+.quick .q-ic.m3-ico,.quick-apps .q-ic.m3-ico{width:74px;height:74px;border-radius:20px;margin-bottom:10px;box-shadow:0 6px 16px rgba(10,42,94,.08)}
+.teach-card .teach-ic.m3-ico{width:112px;height:112px;border-radius:28px;background:transparent!important;box-shadow:none}
+.teach-card .teach-ic.m3-ico svg{width:100%;height:100%}
+
+/* صفحات الصفوف: أيقونة لكل كارت */
+a.c.m3-hasico{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:18px 14px}
+a.c.m3-hasico .m3-card-ico{width:72px;height:72px;border-radius:20px;flex:none;margin-bottom:2px}
+a.c.m3-hasico .m3-txt{display:block;min-width:0}
+a.c.m3-hasico h3{margin:0 0 4px}
+a.c.m3-hasico small{margin:0}
+@media (max-width:520px){a.c.m3-hasico .m3-card-ico{width:60px;height:60px;border-radius:17px}}
+
+
+/* كارت واحد في القسم يملا العرض بدل ما يبقى لوحده في عمود */
+body.m3-grade main .grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))!important}
+
+/* الوضع الغامق: تصحيح صفحات الصفوف (بدل قلب الألوان) */
+html[data-theme="dark"] body{background:#0b1526!important;color:#e8eefb!important}
+html[data-theme="dark"] header{background:#12345f!important;color:#fff!important}
+html[data-theme="dark"] header h1,html[data-theme="dark"] header p{color:#fff!important}
+html[data-theme="dark"] h2.sec{background:#16263f!important;color:#cfe0f7!important}
+html[data-theme="dark"] .c{background:#132a48!important;color:#e8eefb!important;box-shadow:0 2px 12px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] .c h3{color:#e8eefb!important}
+html[data-theme="dark"] .c small{color:#a9bad4!important}
+html[data-theme="dark"] .note{background:#132a48!important;color:#a9bad4!important;border-color:#2b4670!important}
+html[data-theme="dark"] .free{background:#0f2f24!important;color:#b9f0d0!important;border-color:#1f6b4f!important}
+html[data-theme="dark"] .bk{background:#1f6fd0!important;color:#fff!important}
+html[data-theme="dark"] .m3-ico svg rect[fill="#ffffff"],html[data-theme="dark"] .m3-ico svg rect[fill="#fff"]{fill:#f4f8ff}
+
+/* شريط المعاينة */
+.m3-preview-tag{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;white-space:nowrap;z-index:9999;background:#0a2a5e;color:#fff;
+  font:700 13px/1.4 "Cairo",system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3);
+  text-decoration:none;border:1px solid rgba(255,255,255,.25)}
+.m3-preview-tag b{color:#ffb020}
