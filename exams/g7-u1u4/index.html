@@ -177,7 +177,7 @@ $('startBtn').onclick = function(){
     /* استئناف: الوقت المتبقي + الإجابات اللي السيرفر حفظها، وبعدها نسخة المتصفح */
     var _leftSec = parseInt(d.remainingSec, 10);
     if (isNaN(_leftSec) || _leftSec <= 0 || _leftSec > S.timeLimit * 60) _leftSec = S.timeLimit * 60;
-    S.endAt = Date.now() + _leftSec * 60000;
+    S.endAt = Date.now() + _leftSec * 1000;
     S.answers = {};
     if (d.answers && typeof d.answers === 'object') { for (var _k in d.answers) { S.answers[_k] = d.answers[_k]; } }
     try {
