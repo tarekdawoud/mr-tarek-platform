@@ -3,6 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="Online Exam — 1st Preparatory — Units 1-4 | Mr. Tarek Dawoud Platform">امتحان إلكتروني — أولى إعدادي — الوحدات ١-٤ | منصة مستر طارق داود</title>
 <meta name="theme-color" content="#1d4e89">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
@@ -34,7 +37,7 @@ input.code{width:100%;text-align:center;font-size:24px;font-weight:900;letter-sp
 .q .stem{font-size:18px;font-weight:900;color:#1d4e89;line-height:1.8;margin-bottom:10px}
 .q .stem u{color:#b0543a}
 .passage{background:#eef4fc;border-radius:12px;padding:14px;line-height:1.9;font-size:16px;color:#1b2a41;margin-bottom:14px}
-.opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfdcee;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;font-weight:700;color:#1d4e89;cursor:pointer;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfdcee;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;font-weight:700;color:#1d4e89;cursor:pointer;margin-bottom:8px;min-height:52px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(29,78,137,.18);-webkit-user-select:none;user-select:none;line-height:1.7}
 .opt.sel{background:#1d4e89;border-color:#1d4e89;color:#fff}
 .opt .k{display:inline-block;min-width:26px;font-weight:900}
 input.txt,textarea.txt{width:100%;border:2px solid #cfdcee;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;font-weight:700;color:#1b2a41;margin-top:6px}
@@ -84,6 +87,7 @@ select.msel{font-family:inherit;font-size:15px;font-weight:700;color:#1b2a41;bor
       <input class="code" id="codeInp" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••••••">
       <button class="btn" id="startBtn" data-en="Start the Exam">ابدأ الامتحان</button>
       <div class="msg" id="loginMsg"></div>
+      <div style="text-align:center;font-size:12px;color:#7b8aa3;margin-top:6px">إصدار الصفحة: 2026-12-23-01</div>
       <div class="rules">
         <b data-en="Time:">الزمن:</b> <span data-en="90 minutes — the timer starts as soon as you enter.">٩٠ دقيقة — يبدأ العدّاد فور الدخول.</span><br>
         <b data-en="Score:">الدرجة:</b> <span data-en="80 marks — 80 questions in three kinds: multiple choice, put the word in its place, and matching — fully automatic instant grading.">٨٠ درجة — ٨٠ سؤال على ٣ أنواع: اختيار من متعدد، وضع الكلمة في مكانها، وتوصيل — تصحيح آلي فوري بالكامل.</span><br>
@@ -122,6 +126,7 @@ select.msel{font-family:inherit;font-size:15px;font-weight:700;color:#1b2a41;bor
         </div>
         <div id="reviewBox"></div>
       </div>
+      <p class="note" style="font-size:12px;opacity:.75">إصدار الصفحة: 2026-12-23-01</p>
       <p class="note"><span data-en="Model answers are not shown until the exam is closed for all students.">الإجابات النموذجية لا تظهر قبل إغلاق الامتحان لجميع الطلاب.</span></p>
       <a class="btn ghost" href="/" style="text-align:center;text-decoration:none;display:block" data-en="Back to Platform">رجوع للمنصة</a>
       <button class="btn" id="againBtn" style="margin-top:10px" data-en="Take the exam again ↻">حل الامتحان تاني ↻</button>
@@ -221,7 +226,7 @@ function armAntiCheat(){
   document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   document.addEventListener('copy', function(e){ e.preventDefault(); });
   document.addEventListener('cut', function(e){ e.preventDefault(); });
-  $('examView').addEventListener('selectstart', function(e){ e.preventDefault(); });
+  /* ملاحظة: منع selectstart كان بيمنع الضغط على الاختيارات في سفاري على iOS — اتشال */
 }
 var SWITCH_GAP_MS = 2000, lastSwitchAt = 0;
 function onSwitch(){
@@ -319,11 +324,21 @@ function renderItem(sec, it){
 function bindItems(sec){
   var box = $('qBox');
   box.querySelectorAll('button.opt').forEach(function(b){
-    b.onclick = function(){
-      box.querySelectorAll('button.opt[data-item="' + b.getAttribute('data-item') + '"]').forEach(function(x){ x.classList.remove('sel'); });
+    var pick = function(ev){
+      if (ev) { try { ev.preventDefault(); } catch(e) {} }
+      var id = b.getAttribute('data-item');
+      box.querySelectorAll('button.opt[data-item="' + id + '"]').forEach(function(x){ x.classList.remove('sel'); });
       b.classList.add('sel');
-      S.answers[b.getAttribute('data-item')] = b.getAttribute('data-val');
+      S.answers[id] = b.getAttribute('data-val');
+      try { b.setAttribute('aria-pressed','true'); } catch(e) {}
     };
+    var last = 0;
+    var fire = function(ev){ var t=Date.now(); if(t-last<250) return; last=t; pick(ev); };
+    b.addEventListener('pointerup', fire);
+    b.addEventListener('touchend', fire, {passive:false});
+    b.addEventListener('click', fire);
+    b.setAttribute('role','button');
+    b.setAttribute('aria-pressed', b.classList.contains('sel') ? 'true':'false');
   });
   box.querySelectorAll('input.txt, textarea.txt').forEach(function(inp){
     inp.addEventListener('input', function(){ S.answers[inp.getAttribute('data-item')] = inp.value; });
@@ -445,7 +460,7 @@ function renderReview(list){
   $('rvAll').onclick = function(){ RV.mode = 'all'; renderReview(RV.list); };
 }
 </script>
-<script src="/ui.js?v=6" defer>/* ---------- إعادة الرسم عند تبديل اللغة ---------- */
+<script src="/ui.js?v=8" defer>/* ---------- إعادة الرسم عند تبديل اللغة ---------- */
 window.addEventListener('mtp-lang', function(){
   if (window.__mtpApplyLang) window.__mtpApplyLang();
   if (!$('examView').classList.contains('hide')) { collectCurrent(); renderSection(); }
@@ -453,9 +468,9 @@ window.addEventListener('mtp-lang', function(){
 });
 </script>
 <script>var _ab=document.getElementById("againBtn");if(_ab)_ab.onclick=function(){location.reload();};</script>
-<script src="/exams/ask-embed.js" defer></script>
-<script src="/whoami.js?v=6" defer></script>
-<script src="/exams/review.js" defer></script>
+<script src="/exams/ask-embed.js?v=3" defer></script>
+<script src="/whoami.js?v=8" defer></script>
+<script src="/exams/review.js?v=4" defer></script>
 
 
 </body></html>
