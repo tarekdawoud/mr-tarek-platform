@@ -45,23 +45,5 @@ html[data-theme="dark"] .m3-ico svg rect[fill="#ffffff"],html[data-theme="dark"]
   .m3-preview-tag{position:static;display:block;left:auto;transform:none;margin:10px 12px 0;text-align:center;
     border-radius:12px;box-shadow:none;white-space:normal;line-height:1.6}
   body{padding-bottom:84px}
-  #mtp-ask-btn{right:14px!important;bottom:78px!important;padding:10px 14px!important;font-size:13px!important}
   .wa-float{inset-inline-end:auto!important;left:auto!important;right:14px;bottom:14px}
 }
-/* شريط المعاينة */
-.m3-preview-tag{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;white-space:nowrap;z-index:9999;background:#0a2a5e;color:#fff;
-  font:700 13px/1.4 "Cairo",system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3);
-  text-decoration:none;border:1px solid rgba(255,255,255,.25)}
-.m3-preview-tag b{color:#ffb020}
-
-/* موبايل: الشارة تبقى في مكانها الطبيعي (مش عايمة) والزرار العايمة متغطيش المحتوى */
-@media (max-width:640px){
-  .m3-preview-tag{position:static;display:block;left:auto;transform:none;margin:10px 12px 0;text-align:center;
-    border-radius:12px;box-shadow:none;white-space:normal;line-height:1.6}
-  body{padding-bottom:84px}
-}
-/* شريط المعاينة */
-.m3-preview-tag{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;white-space:nowrap;z-index:9999;background:#0a2a5e;color:#fff;
-  font:700 13px/1.4 "Cairo",system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3);
-  text-decoration:none;border:1px solid rgba(255,255,255,.25)}
-.m3-preview-tag b{color:#ffb020}
