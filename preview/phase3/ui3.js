@@ -86,10 +86,24 @@
       if(document.body.style.paddingBottom!=='84px') document.body.style.paddingBottom='84px';
     } else { document.body.appendChild(a); }
   }
+  function stackFloats(){
+    if(window.innerWidth>640) return;
+    var tries=0;
+    var iv=setInterval(function(){
+      tries++;
+      var b=null, bs=document.querySelectorAll('button');
+      for(var i=0;i<bs.length;i++){ if((bs[i].textContent||'').indexOf('مساعدة')>=0){ b=bs[i]; break; } }
+      var wa=document.querySelector('.wa-float');
+      if(wa){ wa.style.setProperty('right','14px','important'); wa.style.setProperty('left','auto','important'); wa.style.setProperty('bottom','14px','important'); wa.style.setProperty('inset-inline-end','auto','important'); }
+      if(b){ b.style.setProperty('right','14px','important'); b.style.setProperty('left','auto','important'); b.style.setProperty('bottom','78px','important'); }
+      if((b&&wa)||tries>20) clearInterval(iv);
+    },250);
+  }
   function boot(){
     if(document.querySelector('#student-links')||document.querySelector('.quick')||document.querySelector('.teach-card')) home();
     if(document.querySelector('main a.c')) gradePage();
     tag();
+    stackFloats();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
   else boot();
