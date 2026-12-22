@@ -2869,7 +2869,16 @@ if($('rgList')) $('rgList').addEventListener('click',function(e){
   var msg=(act==='accept')
     ? AD.f("قبول الطالب: {0}\n\nهيتضاف في: {1} — {2}\nهيتعمل له كود دخول تلقائي.\nمش هيتبعتله أي رسالة.\n\nمتأكد؟",nm,((it&&it.grade)||''),grp)
     : AD.f("رفض الطلب: {0}\n\nالطلب هيتعلّم «مرفوض» ومش هيتضاف طالب.\n\nمتأكد؟",nm);
-  if(!confirm(msg)) return;
+  var armed=b.getAttribute('data-armed');
+  if(!armed||(Date.now()-Number(armed))>30000){
+    b.setAttribute('data-armed', String(Date.now()));
+    b.setAttribute('data-txt', b.textContent);
+    b.textContent=''+AD.t("اضغط تاني للتأكيد")+'';
+    say('rgMsg',msg,'');
+    return;
+  }
+  b.removeAttribute('data-armed');
+  b.textContent=b.getAttribute('data-txt')||((act==='accept')?('\u2713 '+AD.t("قبول")):('\u2715 '+AD.t("رفض")));
   say('rgMsg',''+AD.t("بينفذ…")+'');
   api('regset',{row:row,do:act,group:grp},function(d){
     if(d.error){ say('rgMsg',d.error,'err'); return }
