@@ -136,3 +136,70 @@
   }
   window.mtpShowReview = show;
 })();
+
+/* ===== حفظ تلقائي + حفظ عند الخروج (بيشتغل في كل صفحات الامتحانات) ===== */
+(function () {
+  if (window.__mtpAutoSave) return;
+  window.__mtpAutoSave = 1;
+
+  var HIDDEN_SAVE_MS = 45000;  /* لو الصفحة اتخفت أكتر من كده بنحفظ على السيرفر */
+  var LOCAL_MS = 20000;        /* حفظ محلي دوري */
+  var hideTimer = null, localTimer = null, autoPaused = false, lastSave = 0;
+
+  function st(){ return window.S || null; }
+  function api(){ return window.API_URL || ''; }
+  function active(){ var s = st(); return !!(s && s.token && !s.submitted); }
+  function answers(){ try { if (typeof window.collectCurrent === 'function') window.collectCurrent(); } catch (e) {} var s = st(); return (s && s.answers) || {}; }
+  function remaining(){ try { return (typeof window.remainingSec === 'function') ? window.remainingSec() : 0; } catch (e) { return 0; } }
+  function codeNow(){ try { var el = document.getElementById('codeInp'); return ((el && el.value) || '').replace(/\s/g, ''); } catch (e) { return ''; } }
+
+  function saveLocal() {
+    var s = st(); if (!s || !s.token) return;
+    try { localStorage.setItem('mtp_ans_' + s.token, JSON.stringify({ a: answers(), i: s.i || 0, t: Date.now() })); } catch (e) {}
+  }
+
+  function saveServer() {
+    if (!active()) return;
+    var s = st();
+    var body = JSON.stringify({ action: 'pause', token: s.token, answers: answers(), switches: s.switches || 0, remainingSec: remaining(), secIdx: s.i || 0 });
+    var sent = false;
+    try { if (navigator.sendBeacon) sent = navigator.sendBeacon(api(), new Blob([body], { type: 'text/plain' })); } catch (e) {}
+    if (!sent) { try { fetch(api(), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true }); } catch (e) {} }
+    autoPaused = true; lastSave = Date.now();
+  }
+
+  /* رجوع الطالب بعد حفظ تلقائي: نكمّل المحاولة بصمت عشان يقدر يسلّم عادي */
+  function resumeQuietly() {
+    if (!autoPaused) return;
+    var c = codeNow(); if (!c) return;
+    autoPaused = false;
+    var dev = JSON.stringify({ ua: navigator.userAgent, platform: navigator.platform || '', screen: (screen.width + 'x' + screen.height), lang: navigator.language || '', tz: -new Date().getTimezoneOffset() / 60, did: (function(){ try { return localStorage.getItem('mtp_did') || ''; } catch(e){ return ''; } })() });
+    try { fetch(api() + '?action=start&code=' + encodeURIComponent(c) + '&device=' + encodeURIComponent(dev), { cache: 'no-store' }); } catch (e) {}
+  }
+
+  function onHidden() {
+    saveLocal();
+    if (!active()) return;
+    if (hideTimer) clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { hideTimer = null; if (document.visibilityState === 'hidden') saveServer(); }, HIDDEN_SAVE_MS);
+  }
+  function onVisible() {
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    if (autoPaused) resumeQuietly();
+  }
+
+  function boot() {
+    if (!api()) return;
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') onHidden(); else onVisible();
+    });
+    window.addEventListener('pagehide', function () { saveLocal(); saveServer(); });
+    window.addEventListener('beforeunload', function () { saveLocal(); });
+    document.addEventListener('input', function () { saveLocal(); }, true);
+    document.addEventListener('change', function () { saveLocal(); }, true);
+    localTimer = setInterval(saveLocal, LOCAL_MS);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
