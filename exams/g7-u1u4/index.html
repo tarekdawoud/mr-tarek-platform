@@ -446,4 +446,20 @@ window.addEventListener('mtp-lang', function(){
 <script src="/exams/ask-embed.js" defer></script>
 <script src="/whoami.js?v=6" defer></script>
 <script src="/exams/review.js" defer></script>
+
+<script>
+/* الامتحان متوقف مؤقتًا — السيرفر مش متاح حاليًا. الرسالة دي بتتشال أول ما يشتغل. */
+(function(){
+  document.addEventListener('DOMContentLoaded', function(){
+    var lv=document.getElementById('loginView');
+    if(lv){
+      lv.innerHTML = '<div style="max-width:640px;margin:40px auto;padding:22px;border:2px solid #1d4e89;border-radius:14px;background:#f7faff;text-align:center;font-family:Cairo,system-ui,sans-serif;line-height:1.9">'
+        + '<div style="font-size:22px;font-weight:700;color:#1d4e89;margin-bottom:8px">الامتحان متوقف مؤقتًا</div>'
+        + '<div style="color:#333">الامتحان ده مش متاح دلوقتي، وجاري إصلاحه. من فضلك راجع المعلم قبل ما تحاول تدخل.</div>'
+        + '<div style="color:#777;font-size:14px;margin-top:10px">This exam is temporarily unavailable. Please check with your teacher.</div>'
+        + '</div>';
+    }
+  });
+})();
+</script>
 </body></html>
