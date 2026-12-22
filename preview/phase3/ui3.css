@@ -35,7 +35,7 @@ html[data-theme="dark"] .bk{background:#1f6fd0!important;color:#fff!important}
 html[data-theme="dark"] .m3-ico svg rect[fill="#ffffff"],html[data-theme="dark"] .m3-ico svg rect[fill="#fff"]{fill:#f4f8ff}
 
 /* شريط المعاينة */
-.m3-preview-tag{position:fixed;inset-inline-start:14px;bottom:14px;z-index:9999;background:#0a2a5e;color:#fff;
+.m3-preview-tag{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;white-space:nowrap;z-index:9999;background:#0a2a5e;color:#fff;
   font:700 13px/1.4 "Cairo",system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3);
   text-decoration:none;border:1px solid rgba(255,255,255,.25)}
 .m3-preview-tag b{color:#ffb020}
