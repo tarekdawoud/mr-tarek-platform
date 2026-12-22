@@ -134,7 +134,7 @@ select.msel{font-family:inherit;font-size:15px;font-weight:700;color:#1b2a41;bor
 // ضع هنا رابط /exec الخاص بمشروع الامتحان بعد نشره (Apps Script → Deploy → Web app)
 // مثال: var API_URL = 'https://script.google.com/macros/s/<YOUR_DEPLOYMENT_ID>/exec';
 // ============================================================
-var API_URL = 'https://script.google.com/macros/s/AKfycbxfFtZo3kEtJWqL106Facu4cElpNR8fm5oIDzI2GL3xj6Xfg4T3DDit2qLRscJcCGI_Fw/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbz2FtfbWnqeD4n7RpKKIk_b832se_DgAyIrW9zraOxIa1EI4b2b6Z05Sg657nsHm-ko/exec';
 
 var MAX_SWITCHES = 50;
 var TIME_LIMIT_MIN = 90;
@@ -447,19 +447,5 @@ window.addEventListener('mtp-lang', function(){
 <script src="/whoami.js?v=6" defer></script>
 <script src="/exams/review.js" defer></script>
 
-<script>
-/* الامتحان متوقف مؤقتًا — السيرفر مش متاح حاليًا. الرسالة دي بتتشال أول ما يشتغل. */
-(function(){
-  document.addEventListener('DOMContentLoaded', function(){
-    var lv=document.getElementById('loginView');
-    if(lv){
-      lv.innerHTML = '<div style="max-width:640px;margin:40px auto;padding:22px;border:2px solid #1d4e89;border-radius:14px;background:#f7faff;text-align:center;font-family:Cairo,system-ui,sans-serif;line-height:1.9">'
-        + '<div style="font-size:22px;font-weight:700;color:#1d4e89;margin-bottom:8px">الامتحان متوقف مؤقتًا</div>'
-        + '<div style="color:#333">الامتحان ده مش متاح دلوقتي، وجاري إصلاحه. من فضلك راجع المعلم قبل ما تحاول تدخل.</div>'
-        + '<div style="color:#777;font-size:14px;margin-top:10px">This exam is temporarily unavailable. Please check with your teacher.</div>'
-        + '</div>';
-    }
-  });
-})();
-</script>
+
 </body></html>
