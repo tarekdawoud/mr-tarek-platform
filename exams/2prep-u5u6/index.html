@@ -390,7 +390,8 @@ function submitExam(auto){
   btn.disabled = true;
   btn.textContent = L('جارٍ التسليم...', 'Submitting...');
   var durationSec = Math.round((Date.now() - S.startedAt) / 1000);
-  apiPost({ action: 'submit', token: S.token, answers: S.answers, switches: S.switches, durationSec: durationSec })
+  var remainingSec = Math.max(0, Math.round((S.endAt - Date.now()) / 1000));
+  apiPost({ action: 'submit', token: S.token, answers: S.answers, switches: S.switches, durationSec: durationSec, remainingSec: remainingSec })
     .then(function(d){
       showResult(d, auto);
     }).catch(function(){
