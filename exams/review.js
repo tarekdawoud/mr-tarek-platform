@@ -210,3 +210,28 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+
+/* شبكة أمان للاختيار — 2026-12-23-06
+   البلوك المضمّن في كل صفحة فيه throttle عام 250ms بيخلي أي لمستين متقاربتين تفقد التانية.
+   الهاندلر ده بيلف في مرحلة الـbubble وبينفّذ التحديد لو البلوك ما نفّذوش. التحديد idempotent (set مش toggle). */
+(function(){
+  if(window.__mtpPickSafe) return; window.__mtpPickSafe=1;
+  function apply(el){
+    var id=el.getAttribute('data-item'), val=el.getAttribute('data-val');
+    if(!id) return;
+    var box=document.getElementById('qBox')||document;
+    var list=box.querySelectorAll('button.opt[data-item="'+id+'"]');
+    for(var i=0;i<list.length;i++){ list[i].classList.remove('sel'); list[i].setAttribute('aria-pressed','false'); }
+    el.classList.add('sel'); el.setAttribute('aria-pressed','true');
+    try{ if(window.S && S.answers){ S.answers[id]=val; } }catch(e){}
+  }
+  function handler(ev){
+    var t=ev.target;
+    while(t && t!==document && !(t.classList && t.classList.contains('opt'))) t=t.parentElement;
+    if(!t || t===document || !t.classList || !t.classList.contains('opt')) return;
+    if(t.classList.contains('sel')) return;
+    apply(t);
+  }
+  ['pointerup','touchend','click'].forEach(function(tp){ document.addEventListener(tp, handler, false); });
+})();
