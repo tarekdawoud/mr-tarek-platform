@@ -93,7 +93,7 @@ select.msel{font-family:inherit;font-size:15px;font-weight:700;color:#1b2a41;bor
         <b data-en="Score:">الدرجة:</b> <span data-en="80 marks — 80 questions in three kinds: multiple choice, put the word in its place, and matching — fully automatic instant grading.">٨٠ درجة — ٨٠ سؤال على ٣ أنواع: اختيار من متعدد، وضع الكلمة في مكانها، وتوصيل — تصحيح آلي فوري بالكامل.</span><br>
         <b data-en="You can retake it">تقدر تحلّه أكتر من مرة</b> <span data-en="— the exam opens straight away, no waiting for a one-time attempt.">— الامتحان يفتح على طول، من غير شرط محاولة واحدة.</span><br>
         <b data-en="Matching questions">أسئلة التوصيل</b> <span data-en="— pick the right meaning from the list for every word; the mark is for the whole question.">— اختار المعنى الصح لكل كلمة من القائمة، والدرجة للسؤال كامل.</span><br>
-        <b data-en="Leaving the page or switching apps">الخروج من الصفحة أو تبديل التطبيق</b> <span data-en="counts — repeated leaving submits the exam automatically.">يُتحسب — تكرار الخروج يُسلّم الامتحان تلقائياً.</span><br>
+        <b data-en="Leaving the page or switching apps">الخروج من الصفحة أو تبديل التطبيق</b> <span data-en="counts — after 5 times the exam is submitted automatically.">يُحسب — بعد ٥ مرات يُسلَّم الامتحان تلقائيا.</span><br>
         <b data-en="Model answers are not shown">الإجابات النموذجية لا تظهر</b> <span data-en="until the exam is closed.">إلا بعد إغلاق الامتحان.</span>
       </div>
     </div>
@@ -142,7 +142,7 @@ select.msel{font-family:inherit;font-size:15px;font-weight:700;color:#1b2a41;bor
 // ============================================================
 var API_URL = 'https://script.google.com/macros/s/AKfycbz2FtfbWnqeD4n7RpKKIk_b832se_DgAyIrW9zraOxIa1EI4b2b6Z05Sg657nsHm-ko/exec';
 
-var MAX_SWITCHES = 50;
+var MAX_SWITCHES = 5;
 var TIME_LIMIT_MIN = 90;
 
 var S = { token: null, name: '', sections: [], i: 0, answers: {}, switches: 0,

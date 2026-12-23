@@ -73,7 +73,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
         <b data-en="Score:">الدرجة:</b> <span data-en="40 marks — fully automatic instant grading (40 multiple-choice questions).">٤٠ درجة — تصحيح آلي فوري بالكامل (٤٠ سؤال اختيار من متعدد).</span><br>
         <b data-en="You can retake it">تقدر تحلّه أكتر من مرة</b> <span data-en="— the exam opens straight away, no waiting for a one-time attempt.">— الامتحان يفتح على طول، من غير شرط محاولة واحدة.</span><br>
         <b data-en="One screen at a time">شاشة ورا شاشة</b> <span data-en="— answer, then move on to the next part.">— تجاوب وتنتقل للجزء اللي بعده.</span><br>
-        <b data-en="Leaving the page or switching apps">الخروج من الصفحة أو تبديل التطبيق</b> <span data-en="counts — repeated leaving submits the exam automatically.">يُتحسب — تكرار الخروج يُسلّم الامتحان تلقائياً.</span><br>
+        <b data-en="Leaving the page or switching apps">الخروج من الصفحة أو تبديل التطبيق</b> <span data-en="counts — after 5 times the exam is submitted automatically.">يُحسب — بعد ٥ مرات يُسلَّم الامتحان تلقائيا.</span><br>
         <b data-en="Model answers are not shown">الإجابات النموذجية لا تظهر</b> <span data-en="until the exam is closed.">إلا بعد إغلاق الامتحان.</span>
       </div>
     </div>
@@ -110,7 +110,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
 // ============================================================
 var API_URL = 'https://script.google.com/macros/s/AKfycbwE-7XajLsJed9tQPDltM64MELSat3JztV94ekw_uzZlnH3STcabpf9mrF69bGyI8v_/exec';
 
-var MAX_SWITCHES = 50;
+var MAX_SWITCHES = 5;
 var TIME_LIMIT_MIN = 30;
 
 var S = { token: null, name: '', sections: [], i: 0, answers: {}, switches: 0,
@@ -198,7 +198,7 @@ function armAntiCheat(){
   document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   document.addEventListener('copy', function(e){ e.preventDefault(); });
   document.addEventListener('cut', function(e){ e.preventDefault(); });
-  /* منع selectstart اتشال: كان بيمنع الضغط على الاختيارات في iOS */ });
+  /* منع selectstart اتشال: كان بيمنع الضغط على الاختيارات في iOS */
 }
 var SWITCH_GAP_MS = 2000, lastSwitchAt = 0;
 function onSwitch(){
