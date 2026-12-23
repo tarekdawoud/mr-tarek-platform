@@ -73,7 +73,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
         <b data-en="Score:">الدرجة:</b> <span data-en="40 marks — fully automatic instant grading (40 multiple-choice questions).">٤٠ درجة — تصحيح آلي فوري بالكامل (٤٠ سؤال اختيار من متعدد).</span><br>
         <b data-en="You can retake it">تقدر تحلّه أكتر من مرة</b> <span data-en="— the exam opens straight away, no waiting for a one-time attempt.">— الامتحان يفتح على طول، من غير شرط محاولة واحدة.</span><br>
         <b data-en="One screen at a time">شاشة ورا شاشة</b> <span data-en="— answer, then move on to the next part.">— تجاوب وتنتقل للجزء اللي بعده.</span><br>
-        <b data-en="Leaving the page or switching apps">الخروج من الصفحة أو تبديل التطبيق</b> <span data-en="counts — after 5 times the exam is submitted automatically.">يُحسب — بعد ٥ مرات يُسلَّم الامتحان تلقائيا.</span><br>
+        <b data-en="Leaving the page or switching apps">الخروج من الصفحة أو تبديل التطبيق</b> <span data-en="counts — after 10 times the exam is submitted automatically.">يُحسب — بعد ١٠ مرات يُسلَّم الامتحان تلقائيا.</span><br>
         <b data-en="Model answers are not shown">الإجابات النموذجية لا تظهر</b> <span data-en="until the exam is closed.">إلا بعد إغلاق الامتحان.</span>
       </div>
     </div>
@@ -110,7 +110,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
 // ============================================================
 var API_URL = 'https://script.google.com/macros/s/AKfycbwE-7XajLsJed9tQPDltM64MELSat3JztV94ekw_uzZlnH3STcabpf9mrF69bGyI8v_/exec';
 
-var MAX_SWITCHES = 5;
+var MAX_SWITCHES = 10;
 var TIME_LIMIT_MIN = 30;
 
 var S = { token: null, name: '', sections: [], i: 0, answers: {}, switches: 0,
@@ -376,7 +376,7 @@ window.addEventListener('mtp-lang', function(){
 <script src="/exams/review.js?v=5" defer></script>
 
 <script>
-/* إصلاح اللمس — 2026-12-23-03: تحديد الاختيار من أي نوع لمس، مستقل عن ربط الصفحة */
+/* إصلاح اللمس — 2026-12-23-04: تحديد الاختيار من أي نوع لمس، مستقل عن ربط الصفحة */
 (function(){
   function apply(el){
     var id=el.getAttribute('data-item'), val=el.getAttribute('data-val');
@@ -398,12 +398,12 @@ window.addEventListener('mtp-lang', function(){
   ['pointerup','touchend','click'].forEach(function(tp){ document.addEventListener(tp, handler, true); });
 })();
 </script>
-<div style="text-align:center;font-size:11px;color:#8a9bb3;padding:12px 0 20px;font-family:Cairo,system-ui,sans-serif">إصدار الصفحة: 2026-12-23-03</div>
+<div style="text-align:center;font-size:11px;color:#8a9bb3;padding:12px 0 20px;font-family:Cairo,system-ui,sans-serif">إصدار الصفحة: 2026-12-23-04</div>
 
 <script>
 /* تحقّق من الإصدار: لو الصفحة قديمة تتحدّث لوحدها مرة واحدة */
 (function(){
-  var MY='2026-12-23-03';
+  var MY='2026-12-23-04';
   try{
     if(sessionStorage.getItem('mtp_build_reloaded')===MY) return;
     fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
