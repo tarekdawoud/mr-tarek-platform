@@ -2338,26 +2338,27 @@ function exReport_(){
     var done=[], pend=[], paus=[], canc=[];
     for(var r=0;r<rows.length;r++){
       var st=rows[r].status;
-      if(st==='submitted') done.push(rows[r]);
+      if(st==='submitted'||st==='معاد') done.push(rows[r]);
       else if(st==='started') pend.push(rows[r]);
       else if(st==='متوقف') paus.push(rows[r]);
       else canc.push(rows[r]);
     }
     done.sort(function(a,b){ return (Number(b.total)||0)-(Number(a.total)||0) });
-    var sum=0, hi=null, lo=null;
-    for(var d=0;d<done.length;d++){ var v=Number(exTot_(done[d]))||0; sum+=v; if(hi===null||v>hi) hi=v; if(lo===null||v<lo) lo=v; }
-    var avg=done.length?Math.round(sum*100/done.length)/100:null;
+    var bestBy={}, sum=0, hi=null, lo=null, nUniq=0;
+    for(var d=0;d<done.length;d++){ var cd=String(done[d].code||('r'+done[d].row)); var v=Number(exTot_(done[d]))||0; if(!bestBy.hasOwnProperty(cd)||v>bestBy[cd]) bestBy[cd]=v; }
+    for(var kk in bestBy){ if(!bestBy.hasOwnProperty(kk)) continue; nUniq++; sum+=bestBy[kk]; if(hi===null||bestBy[kk]>hi) hi=bestBy[kk]; if(lo===null||bestBy[kk]<lo) lo=bestBy[kk]; }
+    var avg=nUniq?Math.round(sum*100/nUniq)/100:null;
     h+='<div class="card" style="margin:10px 0">'
       +'<div class="nm" style="font-size:15px">'+esc(exLabel_(exId))+'</div>'
       +(S.role==='admin'?'<div style="margin:8px 0"><button class="exRepAll" data-exam="'+esc(exId)+'" style="background:#1d4e89;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:800;font-family:inherit">\u{1F5A8}\u{FE0F} '+AD.t("تقرير الامتحان كله (كل الطلاب)")+'</button></div>':'')
-      +'<div class="mt">'+AD.t("الدرجة النهائية: <b>")+''+esc(String(mx||'—'))+''+AD.t("</b> · سلّموا: <b>")+''+done.length+''+AD.t("</b> · لسه شغالين: ")+''+pend.length+''+AD.t(" · متوقف مؤقتًا: ")+''+paus.length+''+AD.t(" · ملغي: ")+''+canc.length+'</div>'
+      +'<div class="mt">'+AD.t("الدرجة النهائية: <b>")+''+esc(String(mx||'—'))+''+AD.t("</b> · سلّموا: <b>")+''+nUniq+''+AD.t("</b> · لسه شغالين: ")+''+pend.length+''+AD.t(" · متوقف مؤقتًا: ")+''+paus.length+''+AD.t(" · ملغي: ")+''+canc.length+'</div>'
       +(done.length?('<div class="mt">'+AD.t("المتوسط: <b>")+''+avg+''+AD.t("</b> · أعلى: <b>")+''+hi+''+AD.t("</b> · أقل: <b>")+''+lo+'</b></div>'):'')
       +'<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="width:100%;min-width:520px;border-collapse:collapse;margin-top:8px;font-size:13px">'
       +'<tr style="color:#1d4e89"><th style="text-align:right;padding:6px">#</th><th style="text-align:right;padding:6px">'+AD.t("الطالب")+'</th><th style="text-align:right;padding:6px">'+AD.t("الكود")+'</th><th style="text-align:right;padding:6px">'+AD.t("الدرجة")+'</th><th style="text-align:right;padding:6px">'+AD.t("النسبة")+'</th><th style="text-align:right;padding:6px">'+AD.t("المدة")+'</th><th style="text-align:right;padding:6px">'+AD.t("الحالة")+'</th>'+(S.role==='admin'?'<th style="text-align:right;padding:6px"></th>':'')+'</tr>';
     var all=done.concat(pend).concat(paus).concat(canc);
     for(var z=0;z<all.length;z++){
       var y=all[z], yt=exTot_(y), pc=exPct_(yt,mx);
-      var stat=(y.status==='submitted'?''+AD.t("سلّم")+'':(y.status==='started'?''+AD.t("لسه شغال")+'':(y.status==='متوقف'?''+AD.t("متوقف مؤقتًا")+'':''+AD.t("ملغي")+'')));
+      var stat=(y.status==='submitted'?''+AD.t("سلّم")+'':(y.status==='معاد'?''+AD.t("معاد (مسموح بمحاولة تانية)")+'':(y.status==='started'?''+AD.t("لسه شغال")+'':(y.status==='متوقف'?''+AD.t("متوقف مؤقتًا")+'':''+AD.t("ملغي")+''))));
       h+='<tr style="border-top:1px solid #eef2f7"><td style="padding:6px">'+(z+1)+'</td><td style="padding:6px">'+esc(y.name)+'</td><td style="padding:6px">'+esc(String(y.code||''))+'</td>'
         +'<td style="padding:6px"><b>'+esc(String(yt))+' / '+esc(String(mx||'—'))+'</b></td>'
         +'<td style="padding:6px">'+(pc==null?'—':pc+''+AD.t("٪")+'')+'</td><td style="padding:6px;white-space:nowrap">'+exDur_(y.dur)+'</td><td style="padding:6px;white-space:nowrap">'+stat+'</td>'+(S.role==='admin'?'<td style="padding:6px"><button class="exRepRow" data-row="'+esc(String(y.row))+'" style="background:#eef3fa;color:#1d4e89;border:0;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:800;font-family:inherit">\u{1F4C4}</button></td>':'')+'</tr>';
@@ -3117,7 +3118,7 @@ if($('exRep')) $('exRep').addEventListener('click',function(e){
   if(!b) return;
   var ex=b.getAttribute('data-exam');
   if(ex){
-    var list=(S.exams||[]).filter(function(y){ return (y.exam||y.ex)===ex && y.status==='submitted'; });
+    var list=(S.exams||[]).filter(function(y){ return (y.exam||y.ex)===ex && (y.status==='submitted'||y.status==='معاد'); });
     if(!list.length){ alert(''+AD.t("مفيش محاولات مسلَّمة للامتحان ده")); return; }
     rpOpen_(list);
     return;
