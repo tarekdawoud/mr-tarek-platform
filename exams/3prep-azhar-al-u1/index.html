@@ -315,12 +315,12 @@ loadSaved();
   ['pointerup','touchend','click'].forEach(function(tp){ document.addEventListener(tp, handler, true); });
 })();
 </script>
-<div style="text-align:center;font-size:11px;color:#8a9bb3;padding:12px 0 20px;font-family:Cairo,system-ui,sans-serif">إصدار الصفحة: 2026-12-23-03</div>
+<div style="text-align:center;font-size:11px;color:#8a9bb3;padding:12px 0 20px;font-family:Cairo,system-ui,sans-serif">إصدار الصفحة: 2026-12-23-05</div>
 
 <script>
 /* تحقّق من الإصدار: لو الصفحة قديمة تتحدّث لوحدها مرة واحدة */
 (function(){
-  var MY='2026-12-23-03';
+  var MY='2026-12-23-05';
   try{
     if(sessionStorage.getItem('mtp_build_reloaded')===MY) return;
     fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
