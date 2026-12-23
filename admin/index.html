@@ -2432,13 +2432,13 @@ if($('exList')) $('exList').addEventListener('click',function(e){
     var msgEl3=card3.querySelector('.exResetMsg');
     if(!rs.getAttribute('data-armed')){
       rs.setAttribute('data-armed','1'); rs.textContent=''+AD.t("متأكد؟ اضغط تاني للإلغاء")+''; rs.style.background='#b91c1c'; rs.style.color='#fff';
-      if(msgEl3){ msgEl3.textContent=AD.f("هتتلغي محاولة {0}، والطالب يقدر يفتح الامتحان تاني من الأول. المحاولة الملغية هتفضل ظاهرة في القايمة.",x3.name); msgEl3.className='msg exResetMsg'; }
+      if(msgEl3){ msgEl3.textContent=AD.f("هتتلغي محاولة {0}، والطالب يقدر يفتح الامتحان تاني من الأول. المحاولة الملغية هتفضل ظاهرة في القايمة.",x3.name)+' لو الطالب فاتح الامتحان دلوقتي، جلسته هتبوظ ولازم يبدأ من الأول.'; msgEl3.className='msg exResetMsg'; }
       setTimeout(function(){ if(rs.isConnected){ rs.removeAttribute('data-armed'); rs.textContent=''+AD.t("افتح الامتحان تاني")+''; rs.style.background=''; rs.style.color=''; } },60000);
       return;
     }
     rs.removeAttribute('data-armed'); rs.style.background=''; rs.style.color='';
     rs.disabled=true; rs.textContent=''+AD.t("بيفتح…")+'';
-    api('examreset',{row:x3.row},function(r){
+    api('examreset',{code:x3.code,exam:x3.exam},function(r){
       rs.disabled=false; rs.textContent=''+AD.t("افتح الامتحان تاني")+''; rs.style.background=''; rs.style.color='';
       if(!r||r.error){ if(msgEl3){ msgEl3.textContent=(r&&r.error)?r.error:''+AD.t("مشكلة في النت، جرّب تاني")+''; msgEl3.className='msg exResetMsg err'; } return; }
       if(r.queued){ if(msgEl3){ msgEl3.textContent=''+AD.t("اتسجل على الجهاز، هيتزامن أول ما النت يرجع")+''; msgEl3.className='msg exResetMsg'; } return; }
