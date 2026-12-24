@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ١ — الوحدة ١ / الدرس ١: Refugees and Asylum Seekers | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">٢ ثانوي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ١ — الوحدة ١ / الدرس ١: Refugees and Asylum Seekers</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">65 دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> 66 سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part":"p1","n":1,"title":"الجزء ١ — الوحدة ١ / الدرس ١: Refugees and Asylum Seekers","grade":"٢ ثانوي أزهر — المستوى الرفيع (Advanced)","head":"مراجعة شاملة الترم الأول — الوحدة الأولى والثانية","headSub":"الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice","timeLimitMin":65,"total":66,"screens":[{"key":"U1L1-Vocabulary","book":"SB","lesson":"L1","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الطالب","items":[{"id":"u1l1-v1","stem":"Migration is ……… .","options":["to go from one place to settle in another, especially in a foreign country","treating someone cruelly because of race or religion","the act of going against or refusing to obey a law","continuing for only a limited period of time"],"correct":0,"explain":"migration = الانتقال من مكان لمكان تاني للاستقرار فيه، وغالبًا في بلد أجنبي."},{"id":"u1l1-v10","stem":"\"Deteriorating\" conditions are conditions that are ……… .","options":["becoming worse","becoming cheaper","staying the same","improving quickly"],"correct":0,"explain":"deteriorating = بتسوء أو بتتدهور."},{"id":"u1l1-v11","stem":"\"Instability\" means ……… .","options":["a kind of agreement","a state of being firm and safe","a large amount of money","a lack of steadiness and safety"],"correct":3,"explain":"instability = عدم استقرار، وضع مش ثابت ومش آمن."},{"id":"u1l1-v12","stem":"\"Desperation\" is ……… .","options":["the act of asking politely","the feeling of being completely relaxed","the state of having many choices","the feeling of having no hope and being ready to do anything"],"correct":3,"explain":"desperation = يأس شديد يخلّي الواحد مستعد يعمل أي حاجة."},{"id":"u1l1-v13","stem":"A \"long haul\" describes something that ……… .","options":["is not important","costs nothing","happens very quickly","takes a long time and a lot of effort"],"correct":3,"explain":"long haul = مشوار طويل أو عمل بياخد وقت ومجهود كبير."},{"id":"u1l1-v14","stem":"\"Statistics\" are ……… .","options":["numbers and facts collected and studied","maps of countries","stories told by refugees","laws made by the Security Council"],"correct":0,"explain":"statistics = إحصائيات؛ أرقام وبيانات بتتوضح بيها الحقائق."},{"id":"u1l1-v15","stem":"The Security Council is ……… .","options":["a UN body responsible for maintaining international peace and security","a school for refugees","a court that punishes drivers","a charity that helps tourists"],"correct":0,"explain":"Security Council = مجلس الأمن التابع للأمم المتحدة، مسؤول عن حفظ السلم والأمن الدوليين."},{"id":"u1l1-v16","stem":"A \"crucial\" issue is one that is ……… .","options":["extremely important","completely useless","very funny","rather old"],"correct":0,"explain":"crucial = حاسم وأهم حاجة، مهم جدًا."},{"id":"u1l1-v17","stem":"A \"pressing\" problem is a problem that ……… .","options":["can wait for years","nobody knows about","needs immediate attention","has already been solved"],"correct":2,"explain":"pressing = ملحّ، محتاج حل فورًا."},{"id":"u1l1-v18","stem":"People who are \"unwillingly\" displaced ……… .","options":["are sent abroad to study","choose to move happily","are forced to move against their wishes","move every week by choice"],"correct":2,"explain":"unwillingly = على غير رغبتهم، بالإجبار."},{"id":"u1l1-v19","stem":"Refugees are people who ……… .","options":["work in another country for a higher salary","have fled their country because of war, persecution or danger","study in another country for a year","travel abroad for business"],"correct":1,"explain":"refugees = لاجئين، ناس هربت من بلدها بسبب حرب أو اضطهاد أو خطر على حياتها."},{"id":"u1l1-v2","stem":"An asylum seeker is ……… .","options":["someone who travels abroad for a short holiday","someone who moves inside his own country","someone who works for the United Nations","someone who leaves their own country to seek protection from persecution or other serious human rights violations in another country"],"correct":3,"explain":"asylum seeker = اللي بيسيب بلده وبيطلب حماية في بلد تاني بسبب اضطهاد أو انتهاكات لحقوقه."},{"id":"u1l1-v20","stem":"\"Desperate\" people are ……… .","options":["well educated","ready to do anything because they have no hope","rich and powerful","calm and satisfied"],"correct":1,"explain":"desperate = في حالة يأس، مستعد يعمل أي حاجة عشان يخرج من وضعه."},{"id":"u1l1-v3","stem":"Persecution means ……… .","options":["treating someone cruelly or unfairly, especially because of race, religion or political beliefs","moving back to one's original location","a temporary stay in another country","an authoritative command or instruction"],"correct":0,"explain":"persecution = اضطهاد؛ معاملة قاسية أو ظالمة بسبب الدين أو العِرق أو الرأي السياسي."},{"id":"u1l1-v4","stem":"A violation is ……… .","options":["the act of going against or refusing to obey a law, an agreement, etc.","a big number of people living in a camp","a legal permission to enter a country","the act of leaving one's country for work"],"correct":0,"explain":"violation = خرق أو مخالفة للقانون أو الاتفاق."},{"id":"u1l1-v5","stem":"\"Temporary\" describes something that is ……… .","options":["very dangerous","continuing for ever","very expensive","continuing for only a limited period of time"],"correct":3,"explain":"temporary = مؤقت، بيستمر لفترة محدودة بس."},{"id":"u1l1-v6","stem":"A mandate is ……… .","options":["a place where refugees live","a kind of passport","a short holiday","an authoritative command or instruction"],"correct":3,"explain":"mandate = تفويض أو أمر رسمي ملزم من جهة لها سلطة."},{"id":"u1l1-v7","stem":"\"Forcibly\" means ……… .","options":["against one's will, using force","legally and officially","slowly and carefully","by choice and with pleasure"],"correct":0,"explain":"forcibly = بالإجبار أو بالقوة، ضد إرادة الشخص."},{"id":"u1l1-v8","stem":"A commissioner is ……… .","options":["a number that shows facts","a person who seeks asylum","a place where people are kept","a person in charge of an official group or department"],"correct":3,"explain":"commissioner = مفوّض؛ شخص مسؤول عن هيئة أو إدارة رسمية."},{"id":"u1l1-v9","stem":"\"Displacement\" refers to ……… .","options":["the act of building new homes","the study of populations","a short journey for tourism","the state of being forced to leave your home or country"],"correct":3,"explain":"displacement = التهجير أو النزوح، إن الشخص يضطر يسيب مكانه."}]},{"key":"U1L1-Reading","book":"SB","lesson":"L1","section":"Reading","title":"قراءة وفهم","bookAr":"كتاب الطالب","items":[{"id":"u1l1-r1","stem":"According to the UNHCR, how many people were globally displaced by the end of 2019?","options":["70 billion","79.5 million","75 thousand","85 million"],"correct":1,"explain":"النص بيقول 79.5 million شخص اتهجّروا قسريًا بنهاية 2019."},{"id":"u1l1-r10","stem":"Return migration means ……… .","options":["moving for tourism","moving back to one's original location","moving to find work","moving to a different continent"],"correct":1,"explain":"return migration = الرجوع لمكان الشخص الأصلي."},{"id":"u1l1-r11","stem":"Why are nomadic movements and temporary relocations NOT considered migration?","options":["Because they are illegal","Because they do not involve settling permanently in a new location","Because they last more than ten years","Because they only happen in Africa"],"correct":1,"explain":"مش بيتحسبوا هجرة لأنهم مش بيعني استقرار دائم في مكان جديد."},{"id":"u1l1-r12","stem":"What did the UN High Commissioner for Refugees say in the 2024 Security Council statement?","options":["Only Europe is affected","The problem is solved","Migration should be banned","The problem is growing because political solutions continue to be absent"],"correct":3,"explain":"قال إن المشكلة بتزيد لأن الحلول السياسية لسه غايبة."},{"id":"u1l1-r13","stem":"Of the displaced people in 2019, how many were internally displaced?","options":["4.2 million","26 million","45.7 million","3.6 million"],"correct":2,"explain":"45.7 مليون نازح داخليًا internally displaced."},{"id":"u1l1-r14","stem":"How many asylum seekers were there among the displaced in 2019?","options":["4.2 million","20.4 million","5.6 million","79.5 million"],"correct":0,"explain":"4.2 مليون طالب لجوء asylum seekers."},{"id":"u1l1-r15","stem":"Why does the text say international cooperation is crucial?","options":["Because the UN needs more members","Because tourism is increasing","Because countries want cheaper workers","Because forced migration has become increasingly common due to persecution and violations"],"correct":3,"explain":"التعاون الدولي ضروري لأن الهجرة القسرية بقت أكثر شيوعًا بسبب الاضطهاد والانتهاكات."},{"id":"u1l1-r16","stem":"Some people move seeking \"greener pastures\", which means ……… .","options":["better opportunities such as jobs or healthcare","a warmer climate","a quiet village life","farming land abroad"],"correct":0,"explain":"greener pastures = فرص أحسن، زي شغل أفضل أو رعاية صحية أحسن."},{"id":"u1l1-r17","stem":"Refugees and asylum seekers are described as being \"caught between a rock and a hard place\", which means ……… .","options":["they are well protected","they are in a very difficult situation with no easy choice","they have two passports","they live between two mountains"],"correct":1,"explain":"التعبير معناه إنهم في موقف صعب جدًا ومحصورين بين خيارين وحشين."},{"id":"u1l1-r18","stem":"The text says many people migrate out of choice, but a significant number do so ……… .","options":["for study","by accident","out of necessity","for fun"],"correct":2,"explain":"كتير بيهاجروا بالاختيار، لكن عدد كبير بيهاجر بدافع الضرورة necessity."},{"id":"u1l1-r2","stem":"According to the text, what situation often leads refugees to relocate urgently and undocumentedly?","options":["Temporary work assignments","Escaping from persecution or war","Pursuing higher education","Seeking a better job"],"correct":1,"explain":"الهروب من الاضطهاد أو الحرب هو اللي بيخليهم يتحركوا بسرعة ومن غير أوراق."},{"id":"u1l1-r3","stem":"Which is NOT considered migration?","options":["Internal migration","External migration","Nomadic movements","Immigration"],"correct":2,"explain":"النص استثنى التحركات البدوية nomadic movements والتنقل المؤقت للسياحة أو الحج أو العمل."},{"id":"u1l1-r4","stem":"By the end of 2019, how many refugees were cared for by the UNHCR?","options":["15 million","25 million","30 million","20.4 million"],"correct":3,"explain":"20.4 مليون لاجئ كانوا تحت رعاية UNHCR."},{"id":"u1l1-r5","stem":"What does \"desperate times call for desperate measures\" imply in the text?","options":["Migration should be restricted to control the crisis","Migration policies should be relaxed","Immediate action is necessary to address the growing displacement crisis","Refugees should be sent back to their countries"],"correct":2,"explain":"المعنى إن الموقف صعب ومحتاج إجراءات فورية لمواجهة أزمة التهجير المتنامية."},{"id":"u1l1-r6","stem":"According to the passage, how many Palestine refugees were under UNRWA's care?","options":["26 million","20.4 million","79.5 million","5.6 million"],"correct":3,"explain":"5.6 مليون لاجئ فلسطيني تحت رعاية UNRWA."},{"id":"u1l1-r7","stem":"What is the general tone of the passage?","options":["Critical and dismissive","Persuasive and opinionated","Informative and analytical","Optimistic and celebratory"],"correct":2,"explain":"النص معلوماتي وتحليلي، بيعرض أرقام وتصنيفات بدون تحيّز."},{"id":"u1l1-r8","stem":"Which type of migration means moving within a state, country or continent?","options":["Emigration","Return migration","Internal migration","External migration"],"correct":2,"explain":"internal migration = التحرك جوّه نفس الدولة أو القارة."},{"id":"u1l1-r9","stem":"Emigration means ……… .","options":["moving to a new place","moving back home","moving within a country","moving from a place"],"correct":3,"explain":"emigration = الهجرة من المكان (الخروج منه)، أما immigration فالهجرة إليه."},{"id":"u1l1-pb2-1","stem":"According to the PB passage, why do refugees flee their countries?","options":["To look for cheap houses","Because of persecution and instability","To visit their families abroad","To find better schools"],"correct":1,"explain":"النص بيقول إنهم بيهربوا من الاضطهاد persecution وعدم الاستقرار instability."},{"id":"u1l1-pb2-2","stem":"In the PB passage, what does the UN High Commissioner for Refugees do?","options":["Builds new airports","Sells visas to refugees","Works alongside the Security Council to address displacement crises","Trains tourist guides"],"correct":2,"explain":"المفوض بيتعاون مع مجلس الأمن Security Council لمواجهة أزمات التهجير."},{"id":"u1l1-pb2-3","stem":"Why are long-haul strategies necessary in addressing displacement issues?","options":["Because the UN has no money","Because refugees prefer short plans","Because solutions are often temporary and stability needs long-term work","Because they are cheaper than temporary aid"],"correct":2,"explain":"الحلول غالبًا مؤقتة temporary، فمحتاجين استراتيجيات طويلة المدى long-haul لضمان الاستقرار."},{"id":"u1l1-pb2-4","stem":"What does the PB passage say about statistics on migration?","options":["They show migration continues to rise as more people are forcibly displaced","They only cover one continent","They are falling year after year","They are not reliable at all"],"correct":0,"explain":"الإحصائيات بتوضح إن الهجرة في زيادة مستمرة بسبب الصراعات والتغير المناخي وانتهاكات الحقوق."},{"id":"u1l1-pb2-5","stem":"Which of these is mentioned in the PB passage as a cause of forced displacement?","options":["Climate change","Tourism","Space exploration","Sports competitions"],"correct":0,"explain":"النص ذكر الصراعات والتغير المناخي climate change وانتهاكات حقوق الإنسان."},{"id":"u1l1-pb2-6","stem":"What are described as crucial for a long-term resolution?","options":["Supporting asylum seekers and addressing the root causes of displacement","Reducing the number of statistics","Ignoring the root causes","Closing all borders"],"correct":0,"explain":"دعم طالبي اللجوء ومعالجة الأسباب الجذرية للتهجير هما الحل طويل المدى."}]},{"key":"U1L1-VocabPractice","book":"PB","lesson":"L1","section":"VocabPractice","title":"تدريب على المفردات","bookAr":"كتاب الـPractice","items":[{"id":"u1l1-pb1-1","stem":"The refugees fled their country to escape ……… .","options":["stability","security","persecution","prosperity"],"correct":2,"explain":"بيهربوا من الاضطهاد persecution، مش من الأمن ولا الاستقرار."},{"id":"u1l1-pb1-10","stem":"The ……… of international laws leads to the suffering of vulnerable populations.","options":["statistics","deterioration","violation","desperation"],"correct":2,"explain":"violation = خرق القوانين الدولية."},{"id":"u1l1-pb1-2","stem":"The United Nations ……… is responsible for addressing global crises.","options":["refugee","commissioner","asylum seeker","statistics"],"correct":1,"explain":"المفوّض commissioner هو المسؤول الرسمي في الأمم المتحدة."},{"id":"u1l1-pb1-3","stem":"Many people leave their homes ……… to avoid conflict.","options":["forceful","gracefully","forcibly","crucially"],"correct":2,"explain":"forcibly = بالإجبار؛ لاحظ إن forceful صفة مش ظرف."},{"id":"u1l1-pb1-4","stem":"The ……… of people due to war has reached alarming levels.","options":["deterioration","migration","security","stability"],"correct":1,"explain":"migration = الهجرة أو النزوح، والعدد وصل لمستويات مقلقة."},{"id":"u1l1-pb1-5","stem":"Applying for ……… requires proving that one faces threats in their home country.","options":["displacement","asylum","violation","desperation"],"correct":1,"explain":"asylum = اللجوء، وبيتطلب إثبات وجود تهديد في البلد الأصلي."},{"id":"u1l1-pb1-6","stem":"The country faces ……… living conditions that make life difficult for its citizens.","options":["crucial","temporary","deteriorating","pressingly"],"correct":2,"explain":"deteriorating = متدهورة، وده وصف مناسب لظروف المعيشة."},{"id":"u1l1-pb1-7","stem":"Economic instability often leads to ……… for better opportunities.","options":["violation","migration","desperate","security"],"correct":1,"explain":"عدم الاستقرار الاقتصادي بيؤدي للهجرة migration."},{"id":"u1l1-pb1-8","stem":"Refugees hope to stay in the host country for more than just a ……… period.","options":["crucial","desperate","pressing","temporary"],"correct":3,"explain":"temporary = مؤقت، وعكسها إنهم عايزين يفضلوا فترة أطول."},{"id":"u1l1-pb1-9","stem":"A ……… issue requires immediate attention from the international community.","options":["pressing","long haul","temporary","desperation"],"correct":0,"explain":"pressing = ملحّ ومحتاج اهتمام فوري."}]},{"key":"U1L1-Grammar","book":"PB","lesson":"L1","section":"Grammar","title":"قواعد — Grammar","bookAr":"كتاب الـPractice","items":[{"id":"u1l1-pb3-1","stem":"Choose the correct word: Many people left the country due to political ……… and economic collapse.","options":["instability","statistics","asylum","migration"],"correct":0,"explain":"الصح instability (عدم استقرار) مش migration، لأن المقصود إن البلد نفسه مش مستقر."},{"id":"u1l1-pb3-2","stem":"Choose the correct word: The UN ……… visited the refugee camps to assess the situation.","options":["commissioned","commissioning","commissioner","commission"],"correct":2,"explain":"الصح commissioner (المفوّض) لأنه هو اللي بيزور المخيمات."},{"id":"u1l1-pb3-3","stem":"Choose the correct word: He applied as an asylum ……… after fleeing his war-torn homeland.","options":["search","seeker","seeking","searching"],"correct":1,"explain":"التعبير الصح asylum seeker (طالب لجوء)."},{"id":"u1l1-pb3-4","stem":"Choose the correct word: The community was ……… relocated due to the construction of a dam.","options":["forcible","forcing","force","forcibly"],"correct":3,"explain":"محتاجين ظرف لأننا بنوصف الفعل relocated، فالظرف هو forcibly."},{"id":"u1l1-pb3-5","stem":"Choose the correct word: Their hopes of returning home faded as the situation kept ……… .","options":["desperating","deteriorating","deterioration","desperation"],"correct":1,"explain":"الفعل الصح deteriorate (يتدهور)، والجملة محتاجة صيغة مستمرة deteriorating."},{"id":"u1l1-pb3-6","stem":"Choose the correct word: ……… is usually a voluntary choice made for better living conditions.","options":["Displacement","Displacing","Displacements","Displaced"],"correct":0,"explain":"المقصود الهجرة الطوعية، والكلمة في صيغة المفرد displacement، لكن الوصف بالطوعية هنا مش دقيق للتهجير القسري."}]},{"key":"U1L1-Translation","book":"PB","lesson":"L1","section":"Translation","title":"ترجمة — Translation","bookAr":"كتاب الـPractice","items":[{"id":"u1l1-t1","stem":"Choose the correct Arabic translation: \"Refugees have been unwillingly forced to flee their countries due to persecution.\"","options":["اللاجئون اضطروا على غير رغبتهم للهروب من بلادهم بسبب الاضطهاد","اللاجئون عادوا إلى بلادهم بعد انتهاء الحرب","اللاجئون سافروا بمحض إرادتهم للعمل في الخارج","اللاجئون رفضوا الاضطهاد داخل بلادهم"],"correct":0,"explain":"unwillingly = على غير رغبتهم، وpersecution = الاضطهاد."},{"id":"u1l1-t2","stem":"Choose the correct Arabic translation: \"Desperation has driven many to seek asylum in foreign lands.\"","options":["الطمع دفع الكثيرين لطلب العمل في بلادهم","اليأس دفع الكثيرين لطلب اللجوء في بلاد أجنبية","الخوف منع الكثيرين من السفر للخارج","الأمل شجّع الكثيرين على العودة لبلادهم"],"correct":1,"explain":"desperation = اليأس، وseek asylum = طلب اللجوء."},{"id":"u1l1-t3","stem":"Choose the correct English translation: \"طلب المفوض مساعدة المجتمع الدولي لدعم طالبي اللجوء.\"","options":["The community asked the commissioner to support the government","The commissioner refused help from the international community","The commissioner asked the international community for help to support asylum seekers","The refugees asked the commissioner for a new country"],"correct":2,"explain":"المفوض = commissioner، المجتمع الدولي = the international community، طالبو اللجوء = asylum seekers."},{"id":"u1l1-t4","stem":"Choose the correct English translation: \"تُظهر الإحصائيات أن عدد اللاجئين في ازدياد مستمر.\"","options":["The numbers of statistics are not important","Statistics show that the number of refugees is steadily increasing","Statistics show that the number of refugees is falling","The refugees show statistics to the government"],"correct":1,"explain":"الإحصائيات = statistics، في ازدياد مستمر = is steadily increasing."},{"id":"u1l1-t5","stem":"Choose the best English word for «تهجير أو نزوح»:","options":["replace","placement","misplace","displacement"],"correct":3,"explain":"displacement = التهجير أو النزوح."},{"id":"u1l1-t6","stem":"Choose the best English word for «مؤقت»:","options":["temporarily","temporary","contemporary","temperate"],"correct":1,"explain":"temporary صفة = مؤقت، وtemporarily ظرف."}]}]};
+var PARTS_INDEX = [{"id":"p1","n":1,"title":"الجزء ١ — الوحدة ١ / الدرس ١: Refugees and Asylum Seekers","total":66,"min":65,"url":"/exams/2sec-al-p1/"},{"id":"p2","n":2,"title":"الجزء ٢ — الوحدة ١ / الدرس ٢: Rewards of Emigration","total":63,"min":60,"url":"/exams/2sec-al-p2/"},{"id":"p3","n":3,"title":"الجزء ٣ — الوحدة ١ / الدرس ٣: Migration Challenges","total":45,"min":45,"url":"/exams/2sec-al-p3/"},{"id":"p4","n":4,"title":"الجزء ٤ — الوحدة ١: مراجعة الوحدة (Unit Review)","total":59,"min":55,"url":"/exams/2sec-al-p4/"},{"id":"p5","n":5,"title":"الجزء ٥ — الوحدة ٢ / الدرس ١: Shared Values","total":66,"min":65,"url":"/exams/2sec-al-p5/"},{"id":"p6","n":6,"title":"الجزء ٦ — الوحدة ٢ / الدرس ٢: Rumors and Work Values","total":62,"min":60,"url":"/exams/2sec-al-p6/"},{"id":"p7","n":7,"title":"الجزء ٧ — الوحدة ٢ / الدرس ٣: Islamic Values","total":58,"min":55,"url":"/exams/2sec-al-p7/"},{"id":"p8","n":8,"title":"الجزء ٨ — الوحدة ٢: مراجعة الوحدة (Unit Review)","total":49,"min":45,"url":"/exams/2sec-al-p8/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycby6hwcQnxUc5W3TiT42cxIJqNNXk0Qy2aGojAod-LyO2_swcML_nu3I4v0DI263wAR0Xw/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
