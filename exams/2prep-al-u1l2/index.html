@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٢ — الوحدة ١ / الدرس ٢: A Healthy Liver | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">٢ إعدادي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٢ — الوحدة ١ / الدرس ٢: A Healthy Liver</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">65 دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> 70 سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part":"p2","n":2,"title":"الجزء ٢ — الوحدة ١ / الدرس ٢: A Healthy Liver","grade":"٢ إعدادي أزهر — المستوى الرفيع (Advanced)","head":"مراجعة شاملة الترم الأول — الوحدة الأولى والثانية","headSub":"الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice","timeLimitMin":65,"total":70,"screens":[{"key":"U1L2-Vocabulary","book":"SB","lesson":"L2","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الطالب","items":[{"id":"u1l2-v1","stem":"To ……… something means to make it better or stronger.","options":["absorb","enhance","regulate","protect"],"correct":1,"explain":"enhance = يحسّن أو يخلّي الحاجة أفضل/أقوى."},{"id":"u1l2-v2","stem":"The ……… of something is its main job or purpose.","options":["direction","function","element","identity"],"correct":1,"explain":"function = الوظيفة؛ الشغل الأساسي أو الغرض من الحاجة."},{"id":"u1l2-v3","stem":"………… are harmful substances that can make you sick.","options":["Elements","Glands","Lobes","Toxins"],"correct":3,"explain":"toxins = سموم؛ مواد ضارة بتخليك تعبان."},{"id":"u1l2-v4","stem":"To ……… means to remove unwanted parts from something, like a water ……… .","options":["perform","absorb","filter","store"],"correct":2,"explain":"filter = يفلتر؛ يشيل الأجزاء غير المرغوبة (زي فلتر الماية)."},{"id":"u1l2-v5","stem":"A ……… food is a food that contains a lot of fat.","options":["healthy","fatty","balanced","fresh"],"correct":1,"explain":"fatty = دهني؛ فيه نسبة دهون كبيرة."},{"id":"u1l2-v6","stem":"Which word means 'to make something better'?","options":["Enhance","Protect","Affect","Establish"],"correct":0,"explain":"enhance هي الكلمة اللي معناها يحسّن/يطوّر."},{"id":"u1l2-v7","stem":"Name two toxins to keep away from your body.","options":["Oxygen and sunlight","Fruit and vegetables","Water and milk","Alcohol and cigarette smoke"],"correct":3,"explain":"من السموم المعروفة: الكحول ودخان السجاير."},{"id":"u1l2-v8","stem":"What does a water filter do?","options":["It removes dirt and chemicals from the water","It changes the colour of the water","It makes the water colder","It adds sugar to the water"],"correct":0,"explain":"فلتر الماية بيشيل الأتربة والمواد الكيميائية من الماية."},{"id":"u1l2-v9","stem":"Which of the following is an example of fatty food?","options":["An apple","Lettuce","Rice","Fried chicken"],"correct":3,"explain":"الفراخ المقلية (fried chicken) أكل دهني."}]},{"key":"U1L2-PreReading","book":"SB","lesson":"L2","section":"PreReading","title":"أسئلة ما قبل القراءة","bookAr":"كتاب الطالب","items":[{"id":"u1l2-pr1","stem":"Are all foods good for health?","options":["No, some foods are harmful if we eat too much of them","No, because food has no effect on health","Yes, because food always gives energy","Yes, all foods are good for health"],"correct":0,"explain":"مش كل الأكل صحي؛ بعضه ضار لو أكلناه كتير (زي الدهون والسكر)."},{"id":"u1l2-pr2","stem":"Which of the following is a type of food that is good for your health?","options":["Fried food","Sweets","Fruits and vegetables","Sugary snacks"],"correct":2,"explain":"الفواكه والخضروات من أفضل الأكل الصحي للكبد."},{"id":"u1l2-pr3","stem":"Which of the following should you include in your diet to keep your liver healthy?","options":["A lot of sugary drinks","Only meat","Only fast food","Fresh food with fibre and less fat"],"correct":3,"explain":"النص بينصح بأكل متوازن فيه ألياف وقليل الدهون."}]},{"key":"U1L2-Reading","book":"SB","lesson":"L2","section":"Reading","title":"قراءة وفهم","bookAr":"كتاب الطالب","items":[{"id":"u1l2-r1","stem":"Choose the suitable title for paragraph 1 of the text about a healthy liver.","options":["Keep Yourself Hydrated","Exercises Prevent Liver Damage","Regular Liver Function Tests","Eat a Balanced Diet"],"correct":1,"explain":"الفقرة الأولى عن الرياضة وفايدتها للكبد → Exercises Prevent Liver Damage."},{"id":"u1l2-r10","stem":"Which of the following is NOT a type of food that is good for the liver's health?","options":["Protein","Fruits and vegetables","High-sugar snacks","Whole grains"],"correct":2,"explain":"الوجبات السكرية (high-sugar snacks) هي اللي مش مفيدة للكبد."},{"id":"u1l2-r11","stem":"According to the text, what can drinking too much alcohol cause?","options":["Stronger liver function","Better blood flow","A disease called hepatitis A","A disease called fatty liver"],"correct":3,"explain":"النص: الكحول الزيادة ممكن تسبب fatty liver."},{"id":"u1l2-r12","stem":"What is the blood test that checks if the liver is working right called?","options":["An X-ray","A blood pressure test","A liver function panel","A heart test"],"correct":2,"explain":"التحليل اللي بيقيس شغل الكبد اسمه liver function panel."},{"id":"u1l2-r2","stem":"Choose the suitable title for paragraph 2.","options":["Exercises Prevent Liver Damage","Don't Ever Be Addicted to Alcohol","Keep Yourself Hydrated","Regular Liver Function Tests"],"correct":2,"explain":"الفقرة التانية عن شرب الماية → Keep Yourself Hydrated."},{"id":"u1l2-r3","stem":"Choose the suitable title for paragraph 3.","options":["Don't Ever Be Addicted to Alcohol","Exercises Prevent Liver Damage","Eat a Balanced Diet","Keep Yourself Hydrated"],"correct":0,"explain":"الفقرة التالتة عن الكحول → Don't Ever Be Addicted to Alcohol."},{"id":"u1l2-r4","stem":"Choose the suitable title for paragraph 4.","options":["Regular Liver Function Tests","Don't Ever Be Addicted to Alcohol","Exercises Prevent Liver Damage","Eat a Balanced Diet"],"correct":3,"explain":"الفقرة الرابعة عن الأكل المتنوع → Eat a Balanced Diet."},{"id":"u1l2-r5","stem":"Choose the suitable title for paragraph 5.","options":["Eat a Balanced Diet","Exercises Prevent Liver Damage","Regular Liver Function Tests","Keep Yourself Hydrated"],"correct":2,"explain":"الفقرة الخامسة عن تحليل وظايف الكبد → Regular Liver Function Tests."},{"id":"u1l2-r6","stem":"How does exercise benefit your liver health?","options":["Regular exercise replaces the need for water","Regular exercise enhances blood flow and improves liver function","Regular exercise makes the liver smaller","Regular exercise stops the liver from working"],"correct":1,"explain":"النص: الرياضة بتحسّن تدفق الدم وبتحسّن وظيفة الكبد وتنقيته للسموم."},{"id":"u1l2-r7","stem":"Why is it important to drink eight glasses of water a day?","options":["Drinking water replaces the need for food","Drinking water helps the liver flush out toxins","Drinking water helps the liver make bile","Drinking water stops the liver from filtering"],"correct":1,"explain":"الماء بيساعد الكبد على طرد السموم من الجسم."},{"id":"u1l2-r8","stem":"If a person finds it difficult to drink enough water, what can they do to stay hydrated?","options":["Stop exercising","Drink more coffee every day","Eat more fried food","Eat fruits with a high water content, like watermelon"],"correct":3,"explain":"النص اقترح الفواكه الغنية بالماء (زي البطيخ) كبديل."},{"id":"u1l2-r9","stem":"How much water should you aim to drink each day?","options":["Six glasses","Four glasses","Ten glasses","Eight glasses"],"correct":3,"explain":"النص بيقول ٨ أكواب ماء في اليوم."}]},{"key":"U1L2-VocabPractice","book":"SB","lesson":"L2","section":"VocabPractice","title":"تدريب على المفردات","bookAr":"كتاب الطالب","items":[{"id":"u1l2-a1","stem":"Drinking plenty of water can ……… your energy.","options":["store","affect","filter","enhance"],"correct":3,"explain":"الماء بيحسّن (enhance) الطاقة."},{"id":"u1l2-a2","stem":"The main ……… of the heart is to pump blood.","options":["function","direction","identity","element"],"correct":0,"explain":"الوظيفة الأساسية للقلب إنه يضخ الدم."},{"id":"u1l2-a3","stem":"Some plants can help remove ……… from the air.","options":["lobes","toxins","glands","bile"],"correct":1,"explain":"بعض النباتات بتشيل السموم (toxins) من الهوا."},{"id":"u1l2-a4","stem":"A water ……… helps remove dirt and chemicals.","options":["conquest","filter","gland","organ"],"correct":1,"explain":"فلتر الماء (water filter) بيشيل الأتربة والمواد الكيميائية."},{"id":"u1l2-a5","stem":"Fried foods can be very ……… and unhealthy if eaten too much.","options":["fresh","enhanced","balanced","fatty"],"correct":3,"explain":"الأكل المقلي دهني (fatty) وغير صحي لو زاد."}]},{"key":"U1L2-Grammar","book":"SB","lesson":"L2","section":"Grammar","title":"قواعد — Grammar","bookAr":"كتاب الطالب","items":[{"id":"u1l2-g1","stem":"She doesn't have any apples in her basket. She needs ……… for the recipe.","options":["a apples","any apples","some apples","an apples"],"correct":2,"explain":"apples جمع قابل للعد، وفي جملة مثبتة نستخدم some."},{"id":"u1l2-g10","stem":"Are there ……… apples left in the fridge?","options":["a","an","any","some"],"correct":2,"explain":"سؤال عن الجمع → any."},{"id":"u1l2-g11","stem":"She found ……… English book in the library.","options":["some","a","any","an"],"correct":3,"explain":"English يبدأ بصوت متحرك → an."},{"id":"u1l2-g12","stem":"He doesn't have ……… money to buy the ticket.","options":["some","any","a","an"],"correct":1,"explain":"money غير قابل للعد وفي جملة منفية → any."},{"id":"u1l2-g13","stem":"We bought ……… oranges from the market.","options":["any","some","an","a"],"correct":1,"explain":"جملة مثبتة مع جمع → some."},{"id":"u1l2-g14","stem":"Is there ……… milk in the fridge?","options":["an","any","a","some"],"correct":1,"explain":"سؤال مع اسم غير قابل للعد → any."},{"id":"u1l2-g15","stem":"He didn't buy ……… vegetables at the market.","options":["any","some","a","an"],"correct":0,"explain":"جملة منفية → any."},{"id":"u1l2-g16","stem":"Can you add ……… salt to my soup, please?","options":["any","some","a","an"],"correct":1,"explain":"طلب مؤدب في جملة مثبتة → some."},{"id":"u1l2-g2","stem":"There ……… much information in the report that I need to review.","options":["be","are","have","is"],"correct":3,"explain":"information اسم غير قابل للعد، فالفعل يبقى مفرد: is."},{"id":"u1l2-g3","stem":"I bought ……… and some butter from the store.","options":["any bread","a bread","an bread","some bread"],"correct":3,"explain":"bread غير قابل للعد، فمنستخدمش a/an؛ الصح some bread."},{"id":"u1l2-g4","stem":"Is there ……… sugar in the cupboard?","options":["some","a","an","any"],"correct":3,"explain":"سؤال → any مع الأسماء غير القابلة للعد."},{"id":"u1l2-g5","stem":"I didn't find ……… books that I wanted in the library.","options":["any","some","an","a"],"correct":0,"explain":"جملة منفية → any."},{"id":"u1l2-g6","stem":"I'm looking for ……… book about keeping my liver healthy.","options":["any","some","an","a"],"correct":3,"explain":"book مفرد قابل للعد يبدأ بحرف ساكن → a."},{"id":"u1l2-g7","stem":"Does this journey need ……… umbrella?","options":["a","some","any","an"],"correct":3,"explain":"umbrella يبدأ بحرف متحرك (صوت) → an."},{"id":"u1l2-g8","stem":"Are there ……… chairs in the room?","options":["an","some","any","a"],"correct":2,"explain":"سؤال → any مع الجمع."},{"id":"u1l2-g9","stem":"I need ……… pen to write this down.","options":["an","some","a","any"],"correct":2,"explain":"pen مفرد يبدأ بحرف ساكن → a."}]},{"key":"U1L2-Writing","book":"SB","lesson":"L2","section":"Writing","title":"كتابة — Writing","bookAr":"كتاب الطالب","items":[{"id":"u1l2-w1","stem":"In the model essay, which transition word introduces a similarity?","options":["Similarly","Whereas","However","On the other hand"],"correct":0,"explain":"Similarly بتستخدم لإظهار التشابه."},{"id":"u1l2-w2","stem":"In the model essay, which transition word introduces a difference?","options":["On the other hand","Moreover","In addition","Similarly"],"correct":0,"explain":"On the other hand بتستخدم لإظهار الاختلاف."},{"id":"u1l2-w3","stem":"Which of these is a transition word used to add information?","options":["On the other hand","Moreover","While","Whereas"],"correct":1,"explain":"Moreover بتضيف معلومة جديدة."},{"id":"u1l2-w4","stem":"A compare-and-contrast essay about two organs should be organized as ………","options":["one long list of words","one paragraph for the introduction only","one paragraph for similarities and one for differences","three paragraphs of questions"],"correct":2,"explain":"المقال مقارنة بين فقرتين: فقرة للتشابه وفقرة للاختلاف."},{"id":"u1l2-w5","stem":"Which sentence correctly contrasts the liver and the heart?","options":["The heart pumps blood and the liver filters toxins","While the heart pumps blood, the liver filters toxins","Both the heart and the liver filter toxins","The liver pumps blood, whereas the heart filters toxins"],"correct":1,"explain":"while بتربط جملتين متضادتين في نفس السطر."}]},{"key":"PB-U1L2-Vocabulary","book":"PB","lesson":"L2","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l2-1","stem":"Which word matches: 'To improve or make better'?","options":["Enhance","Filter","Function","Regulate"],"correct":0,"explain":"enhance = يحسّن أو يخلّي أفضل."},{"id":"pb-u1l2-2","stem":"Which word matches: 'Harmful substances'?","options":["Functions","Organs","Elements","Toxins"],"correct":3,"explain":"toxins = المواد الضارة/السموم."},{"id":"pb-u1l2-3","stem":"Which word matches: 'Greasy or containing fat'?","options":["Fatty","Fresh","Lit","Located"],"correct":0,"explain":"fatty = دهني، فيه دهون."},{"id":"pb-u1l2-4","stem":"Which word matches: 'Helps remove unwanted particles'?","options":["Filter","Support","Store","Enhance"],"correct":0,"explain":"filter = اللي بيشيل الأجزاء غير المرغوبة."},{"id":"pb-u1l2-5","stem":"Which word matches: 'The purpose or role of something'?","options":["Direction","Symbol","Identity","Function"],"correct":3,"explain":"function = الغرض أو الدور."},{"id":"pb-u1l2-6","stem":"Which word matches: 'To control or adjust something'?","options":["Regulate","Absorb","Protect","Encourage"],"correct":0,"explain":"regulate = ينظّم أو يضبط."}]},{"key":"PB-U1L2-Reading","book":"PB","lesson":"L2","section":"Reading","title":"قراءة وفهم","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l2-10","stem":"Which of the following is important for keeping the liver healthy?","options":["Avoiding fruits and vegetables","Smoking regularly","Drinking plenty of water and exercising","Eating fast food daily"],"correct":2,"explain":"شرب ماء كتير ورياضة = الحفاظ على الكبد."},{"id":"pb-u1l2-11","stem":"Ahmed also drinks plenty of water to ………","options":["avoid excessive alcohol","check up his liver","keep his body hydrated","maintain his weight"],"correct":2,"explain":"النص: بيشرب ماء كتير عشان جسمه يفضل مرطب (hydrated)."},{"id":"pb-u1l2-7","stem":"What does Ahmed usually eat?","options":["Only meat and rice","Sweets and sugary drinks","Fast food every day","A nutritious diet rich in fruits, vegetables and whole grains"],"correct":3,"explain":"النص: أحمد بياكل أكل مغذي فيه فواكه وخضروات وحبوب كاملة."},{"id":"pb-u1l2-8","stem":"How does Ahmed maintain his weight?","options":["By skipping meals","By doing regular exercise","By drinking coffee","By sleeping all day"],"correct":1,"explain":"النص: الرياضة المنتظمة هي اللي بتحافظ على وزنه."},{"id":"pb-u1l2-9","stem":"Why is it important to keep your liver healthy?","options":["Because it is very small","Because it makes you taller","Because it is easy to replace","Because it is crucial for overall health"],"correct":3,"explain":"النص: العناية بالكبد مهمة لصحة الجسم كلها."}]},{"key":"PB-U1L2-Grammar","book":"PB","lesson":"L2","section":"Grammar","title":"قواعد — Grammar","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l2-12","stem":"There are ……… chairs in the room.","options":["an","some","any","a"],"correct":1,"explain":"chairs جمع في جملة مثبتة → some."},{"id":"pb-u1l2-13","stem":"Could you give me ……… apple, please?","options":["some","any","an","a"],"correct":2,"explain":"apple مفرد يبدأ بحرف متحرك → an."},{"id":"pb-u1l2-14","stem":"We don't have ……… milk in the fridge.","options":["a","any","an","some"],"correct":1,"explain":"milk غير قابل للعد في جملة منفية → any."},{"id":"pb-u1l2-15","stem":"Which of the following sentences is structurally incorrect?","options":["He bought a banana from the store.","I'd like some water, please.","Do you have any advices for me?","She needs an egg to make the cake."],"correct":2,"explain":"advice اسم غير قابل للعد، فمينفعش نقول advices."},{"id":"pb-u1l2-16","stem":"There is ……… orange on the table.","options":["a","an","any","some"],"correct":1,"explain":"orange مفرد يبدأ بحرف متحرك → an."},{"id":"pb-u1l2-17","stem":"Would you like ……… coffee?","options":["any","some","an","a"],"correct":1,"explain":"عرض مؤدب (Would you like) → some."}]},{"key":"PB-U1L2-Writing","book":"PB","lesson":"L2","section":"Writing","title":"كتابة — Writing","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l2-18","stem":"In a two-paragraph essay about the liver and the heart, the first paragraph should talk about ………","options":["the differences between them","the similarities between them","the writer's family","the title of the essay"],"correct":1,"explain":"الفقرة الأولى للمقارنة بتتكلم عن أوجه التشابه."},{"id":"pb-u1l2-19","stem":"Which transition word is used to show contrast?","options":["Similarly","Moreover","In addition","However"],"correct":3,"explain":"However بتظهر التناقض/الاختلاف."},{"id":"pb-u1l2-20","stem":"Which sentence is a good topic sentence for the similarities paragraph?","options":["I like biology.","Both the liver and the heart are vital organs that keep the body alive.","The heart is in the chest.","The liver is in the abdomen."],"correct":1,"explain":"الجملة دي بتجمع الاتنين كأعضاء حيوية = جملة موضوع للتشابه."}]}]};
+var PARTS_INDEX = [{"id":"p1","n":1,"title":"الجزء ١ — الوحدة ١ / الدرس ١: The Filter of the Body","total":78,"min":75,"url":"/exams/2prep-al-u1l1/"},{"id":"p2","n":2,"title":"الجزء ٢ — الوحدة ١ / الدرس ٢: A Healthy Liver","total":70,"min":65,"url":"/exams/2prep-al-u1l2/"},{"id":"p3","n":3,"title":"الجزء ٣ — الوحدة ١ / الدرس ٣: A Smart Organ + اختبار الوحدة ١","total":73,"min":70,"url":"/exams/2prep-al-u1l3/"},{"id":"p4","n":4,"title":"الجزء ٤ — الوحدة ٢ / الدرس ١: Al-Aqsa Mosque: A Journey Through History","total":85,"min":80,"url":"/exams/2prep-al-u2l1/"},{"id":"p5","n":5,"title":"الجزء ٥ — الوحدة ٢ / الدرس ٢: The Sacred Mosque","total":69,"min":65,"url":"/exams/2prep-al-u2l2/"},{"id":"p6","n":6,"title":"الجزء ٦ — الوحدة ٢ / الدرس ٣: Al-Aqsa Mosque + اختبار الوحدة ٢","total":68,"min":65,"url":"/exams/2prep-al-u2l3/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycbwdyGO9mwUuVeicrjVr3mQtzyzXMmBhBpbMwO2lJ7eQ0bQ8RL9ObPxgwl-Q2J4OUuK1/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
