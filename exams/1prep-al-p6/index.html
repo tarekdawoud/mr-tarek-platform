@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٦ — الوحدة ٢ / الدرس ٣: The Foundation of Al-Azhar Mosque + اختبار الوحدة ٢ | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">١ إعدادي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٦ — الوحدة ٢ / الدرس ٣: The Foundation of Al-Azhar Mosque + اختبار الوحدة ٢</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">65 دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> 67 سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part":"g7p6","n":6,"title":"الجزء ٦ — الوحدة ٢ / الدرس ٣: The Foundation of Al-Azhar Mosque + اختبار الوحدة ٢","grade":"١ إعدادي أزهر — المستوى الرفيع (Advanced)","head":"مراجعة شاملة الترم الأول — الوحدة الأولى والثانية","headSub":"الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice","timeLimitMin":65,"total":67,"screens":[{"key":"U2L3-Vocabulary","book":"SB","lesson":"L3","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الطالب","items":[{"id":"u2l3-v1","stem":"A ……… is the base or groundwork of something.","options":["foundation","theory","era","name"],"correct":0,"explain":"foundation = الأساس."},{"id":"u2l3-v2","stem":"………… means connected to important past events.","options":["Modern","Historic","Minor","Moderate"],"correct":1,"explain":"historic = تاريخي؛ مرتبط بأحداث مهمة في الماضي."},{"id":"u2l3-v3","stem":"To ……… means to give a title or label to someone or something.","options":["establish","name","create","gather"],"correct":1,"explain":"name = يسمّي."},{"id":"u2l3-v4","stem":"To ……… means to create or set something up.","options":["occur","fade","gather","establish"],"correct":3,"explain":"establish = ينشئ/يؤسس."},{"id":"u2l3-v5","stem":"………… is the system or process of teaching and learning.","options":["Foundation","Architecture","Discipline","Education"],"correct":3,"explain":"education = التعليم."}]},{"key":"U2L3-PreListening","book":"SB","lesson":"L3","section":"PreReading","title":"أسئلة ما قبل القراءة","bookAr":"كتاب الطالب","items":[{"id":"u2l3-pr1","stem":"What do you already know about Al-Azhar Mosque?","options":["It is a new shopping centre","It is a football stadium","It is a train station","It is an old and famous mosque and centre of learning in Cairo"],"correct":3,"explain":"الأزهر جامع قديم ومشهور ومركز تعليم في القاهرة."},{"id":"u2l3-pr2","stem":"Why do you think mosques are important in Islam?","options":["They are only for tourists","They are places of worship, learning and community","They are places to sleep","They are markets"],"correct":1,"explain":"الجوامع أماكن عبادة وعلم وتجمّع."},{"id":"u2l3-pr3","stem":"What might make a mosque famous or special?","options":["Its colour only","Its history, its architecture and its role in education","Its location near a market","Its size only"],"correct":1,"explain":"الشهرة بتيجي من التاريخ والمعمار والدور العلمي."}]},{"key":"U2L3-Listening","book":"SB","lesson":"L3","section":"Listening","title":"استماع — Listening","bookAr":"كتاب الطالب","items":[{"id":"u2l3-l1","stem":"Al-Azhar Mosque took ……… years to be built.","options":["two","five","three","four"],"correct":2,"explain":"النص: الأزهر استغرق تلات سنين في بنائه."},{"id":"u2l3-l2","stem":"The Fatimids named Al-Azhar after ……… .","options":["Jawhar Al-Siqilli","Fatimah Al-Zahra","Prophet Muhammad (PBUH)","none"],"correct":1,"explain":"اتسمى الأزهر على اسم فاطمة الزهراء."},{"id":"u2l3-l3","stem":"The first Friday prayer was held in Al-Azhar Mosque in ……… .","options":["359 AH","361 AH","927 CE","972 CE"],"correct":1,"explain":"أول صلاة جمعة كانت سنة 361 هجرية."},{"id":"u2l3-l4","stem":"Which of these is NOT discussed in the listening text about Al-Azhar?","options":["Its role","Its name","Its cost","Its history"],"correct":2,"explain":"التكلفة مش من الحاجات اللي اتكلم عنها النص."},{"id":"u2l3-l5","stem":"What are the educational activities Al-Azhar Mosque provides?","options":["Only tourism","Teaching religious sciences and hosting scholars and students","Only sports","Only cooking classes"],"correct":1,"explain":"الأزهر بيعلّم العلوم الدينية وبيستضيف العلماء والطلاب."},{"id":"u2l3-l6","stem":"If you were presenting about Al-Azhar Mosque, which details would make your talk effective?","options":["Only your personal opinion","Only the colour of its walls","Nothing at all","Key facts about its history, name, building and role in education"],"correct":3,"explain":"التفاصيل المهمة: التاريخ والاسم والبناء والدور التعليمي."},{"id":"u2l3-l7","stem":"Al-Azhar Mosque was established during the reign of ……… .","options":["the Fatimids","the Ottomans","the Mamluks","the British"],"correct":0,"explain":"الأزهر اتأسس في العهد الفاطمي."},{"id":"u2l3-l8","stem":"Al-Azhar was named after Fatimah Al-Zahra, the daughter of ……… .","options":["the Caliph Al-Mu'izz","Jawhar Al-Siqilli","the Sultan","the Prophet (PBUH)"],"correct":3,"explain":"فاطمة الزهراء بنت النبي ﷺ."}]},{"key":"U2L3-MinimalPairs","book":"SB","lesson":"L3","section":"Syllables","title":"المقاطع والنبر — Syllables","bookAr":"كتاب الطالب","items":[{"id":"u2l3-mp1","stem":"The ……… of bread were fresh and warm.","options":["leaves","loves","lives","loaves"],"correct":3,"explain":"loaves = أرغفة؛ وهي تختلف عن leaves (أوراق)."},{"id":"u2l3-mp2","stem":"I can't ……… the pain any more.","options":["bare","beer","bear","bar"],"correct":2,"explain":"bear = يتحمّل؛ وتختلف عن bare (عارٍ)."},{"id":"u2l3-mp3","stem":"We need to ……… the keys before we leave.","options":["fine","fond","fund","find"],"correct":3,"explain":"find = يلاقي؛ وتختلف عن fine (بخير/غرامة)."},{"id":"u2l3-mp4","stem":"The ……… of paint is still wet.","options":["cut","cat","cot","coat"],"correct":3,"explain":"coat = طبقة؛ وتختلف عن cut (يقطع)."}]},{"key":"U2L3-Syllables","book":"SB","lesson":"L3","section":"Syllables","title":"المقاطع والنبر — Syllables","bookAr":"كتاب الطالب","items":[{"id":"u2l3-s1","stem":"How many syllables are in the word \"name\"?","options":["Two","Three","One","Four"],"correct":2,"explain":"name مقطع واحد."},{"id":"u2l3-s2","stem":"How many syllables are in the word \"moderate\"?","options":["Two","Four","Three","Five"],"correct":2,"explain":"mo-de-rate = تلات مقاطع."},{"id":"u2l3-s3","stem":"How many syllables are in the word \"theory\"?","options":["One","Three","Two","Four"],"correct":2,"explain":"theory بتتنطق THE-o-ry، يعني مقطعين في الكلام العادي."},{"id":"u2l3-s4","stem":"How many syllables are in the word \"extremism\"?","options":["Two","Four","Three","Five"],"correct":1,"explain":"ex-tre-mism = أربع مقاطع تقريبًا."},{"id":"u2l3-s5","stem":"How many syllables are in the word \"education\"?","options":["Two","Three","Four","Five"],"correct":2,"explain":"ed-u-ca-tion = أربع مقاطع."}]},{"key":"U2L3-VocabPractice","book":"SB","lesson":"L3","section":"VocabPractice","title":"تدريب على المفردات","bookAr":"كتاب الطالب","items":[{"id":"u2l3-a1","stem":"Which word means \"to give something a title or label\"?","options":["Name","Education","Establish","Foundation"],"correct":0,"explain":"name = يسمّي."},{"id":"u2l3-a2","stem":"Which word means \"the process of learning new things\"?","options":["Education","Foundation","Historic","Name"],"correct":0,"explain":"education = التعليم."},{"id":"u2l3-a3","stem":"Which word means \"to create or set something up\"?","options":["Name","Establish","Gather","Occur"],"correct":1,"explain":"establish = ينشئ."},{"id":"u2l3-a4","stem":"Which word means \"the base or starting point for something\"?","options":["Historic","Education","Foundation","Name"],"correct":2,"explain":"foundation = الأساس."},{"id":"u2l3-a5","stem":"Which word means \"connected to important past events\"?","options":["Modern","Minor","Moderate","Historic"],"correct":3,"explain":"historic = تاريخي."},{"id":"u2l3-a6","stem":"Which word means \"to show respect for something or someone\"?","options":["Establish","Name","Respect","Create"],"correct":2,"explain":"respect = احترام."}]},{"key":"U2L3-Writing","book":"SB","lesson":"L3","section":"Writing","title":"كتابة — Writing","bookAr":"كتاب الطالب","items":[{"id":"u2l3-w1","stem":"Which question helps you start writing about a historical site?","options":["What did you eat today?","How old are you?","What is important about this topic?","What is your favourite colour?"],"correct":2,"explain":"سؤال بيفتح الكتابة عن أهمية الموضوع."},{"id":"u2l3-w2","stem":"Which question asks what we can learn from a topic?","options":["Why is this topic interesting or important?","What can we learn from it?","What is important about this topic?","Who is your teacher?"],"correct":1,"explain":"السؤال بيسأل عن الدروس المستفادة."},{"id":"u2l3-w3","stem":"A good paragraph about a landmark should include ……… .","options":["clear answers to your questions with interesting details","only one word","no details","only a title"],"correct":0,"explain":"الفقرة الجيدة فيها إجابات واضحة وتفاصيل مشوقة."}]},{"key":"U2L3-IslamicValues","book":"SB","lesson":"L3","section":"IslamicValues","title":"القيم الإسلامية","bookAr":"كتاب الطالب","items":[{"id":"u2l3-iv1","stem":"The verse \"Surely We, Ever We, have been sending down the Qur'an, and surely We are indeed preservers of it\" is from ……… .","options":["Surat Al-Hijr","Surat Al-Baqarah","Surat Al-Fatihah","Surat Al-Kahf"],"correct":0,"explain":"الآية من سورة الحجر."},{"id":"u2l3-iv2","stem":"What does the verse confirm?","options":["That the Qur'an was written by people","That the Qur'an is only for Arabs","That the Qur'an is a story book","That Allah preserves the Qur'an"],"correct":3,"explain":"الآية تؤكد أن الله هو اللي بيحفظ القرآن."},{"id":"u2l3-iv3","stem":"How does Al-Azhar Mosque help in keeping the Holy Qur'an safe and important?","options":["By teaching it, memorising it and spreading its sciences","By hiding it","By selling copies only","By translating it once"],"correct":0,"explain":"الأزهر بيحفظ القرآن بالتعليم والتحفيظ ونشر علومه."},{"id":"u2l3-iv4","stem":"In the project, students should present ……… .","options":["a maths test","a football match","a poster or a short report about their discussion","a shopping list"],"correct":2,"explain":"المشروع: بوستر أو تقرير قصير عن المناقشة."},{"id":"u2l3-iv5","stem":"Why is Al-Azhar called a mosque and a university?","options":["Because it has a big garden","Because it is near a school","Because it is a place of worship and a centre of learning","Because it is new"],"correct":2,"explain":"الأزهر جامع للعبادة وجامعة للتعليم."}]},{"key":"U2L3-PBVocab","book":"PB","lesson":"L3","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2l3-1","stem":"The house was built on a strong ……… .","options":["tree","foundation","table","chair"],"correct":1,"explain":"الأساس (foundation) هو اللي البيت بيتبني عليه."},{"id":"pb-u2l3-2","stem":"The ……… building in the city centre was once a palace.","options":["quick","modern","colourful","historic"],"correct":3,"explain":"المبنى التاريخي (historic)."},{"id":"pb-u2l3-3","stem":"………… is important for everyone to have equal opportunities in life.","options":["Entertainment","Recreation","News","Education"],"correct":3,"explain":"التعليم (education) هو اللي بيدي فرص متساوية."},{"id":"pb-u2l3-4","stem":"The teacher asked everyone to write their ……… on the sign-in sheet.","options":["name","clothes","food","drink"],"correct":0,"explain":"بيكتبوا اسمهم (name)."},{"id":"pb-u2l3-5","stem":"They will ……… a new school in the city.","options":["destroy","establish","buy","ignore"],"correct":1,"explain":"establish = ينشئ مدرسة جديدة."},{"id":"pb-u2l3-6","stem":"People hope for ……… in the world.","options":["war","fun","noise","peace"],"correct":3,"explain":"الناس بتتمنى السلام (peace)."}]},{"key":"U2L3-Test","book":"PB","lesson":"L3","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2t-3","stem":"Which of the following would NOT be described as \"historic\"?","options":["A famous ancient building","An important event from the past","A modern shopping mall","A historical place"],"correct":2,"explain":"المول الحديث مش تاريخي."},{"id":"pb-u2t-4","stem":"Which word can be used to describe a very important issue?","options":["Minor","major","tiny","Small"],"correct":1,"explain":"major = مهم/كبير."},{"id":"pb-u2t-5","stem":"Today is the second ……… of the opening of the new school building.","options":["birthday","celebration","event","anniversary"],"correct":3,"explain":"الذكرى السنوية = anniversary."},{"id":"pb-u2t-10","stem":"What makes Dr. Ahmed Al-Tayeb a respected figure worldwide?","options":["His efforts to bring people from different cultures together and promote peace","His travels for tourism","His business success","His sports team"],"correct":0,"explain":"احترامه عالميًا بسبب جمعه للناس من ثقافات مختلفة ونشره السلام."},{"id":"pb-u2t-11","stem":"Why is it important to fight extremism?","options":["Because it threatens peace and understanding between people","Because it makes people travel","Because it builds schools","Because it is easy"],"correct":0,"explain":"التطرف بيهدد السلام والتفاهم."},{"id":"pb-u2t-12","stem":"What does Dr. Ahmed Al-Tayeb do locally?","options":["guides his community","coaches sports","leads a business","teaches math"],"correct":0,"explain":"محليًا: بيوجّه مجتمعه."},{"id":"pb-u2t-13","stem":"The Grand Imam Dr. Ahmed Al-Tayeb worked to promote global peace by ……… .","options":["interfaith dialogue","technology","sports","war"],"correct":0,"explain":"بالحوار بين الأديان."},{"id":"pb-u2t-9","stem":"How does Dr. Ahmed Al-Tayeb help his local community?","options":["He coaches sports","He guides them and teaches values like peace, tolerance and understanding","He leads a business","He teaches maths"],"correct":1,"explain":"بيوجّه مجتمعه ويعلّمهم قيم السلام والتسامح."},{"id":"pb-u2t-1","stem":"A: Where was the Grand Imam (Dr Ahmed Al-Tayeb) born?  B: ………","options":["He is a teacher.","He built the mosque.","It is a big mosque.","He was born in Egypt."],"correct":3,"explain":"الرد عن مكان الميلاد: born in Egypt."},{"id":"pb-u2t-2","stem":"A: ……… ?  B: Al-Azhar Mosque was built during the Fatimid era.","options":["Where is Al-Azhar Mosque","When was Al-Azhar Mosque built","Who is the Grand Imam","How old are you"],"correct":1,"explain":"الرد بيدّي زمن، فالسؤال عن الزمن."},{"id":"pb-u2t-6","stem":"She ……… her grandparents on weekends.","options":["always visited","usual visited","frequent visited","sometime visited"],"correct":0,"explain":"always + الماضي البسيط = visited."},{"id":"pb-u2t-7","stem":"I ……… for my exams when I was a student.","options":["often studied","studied never","usual studied","studied always"],"correct":0,"explain":"often بتتكتب قبل الفعل: often studied."},{"id":"pb-u2t-8","stem":"Choose the correct sentence using an adverb of frequency with the past simple tense:","options":["She frequently calling her friend after school.","I was always finish my homework on time.","He sometimes eating lunch at the cafeteria last year.","They occasionally traveled to new places during summer vacations."],"correct":3,"explain":"occasionally + traveled = ظرف تكرار + ماضي بسيط."},{"id":"pb-u2t-14","stem":"During the Mamluk era, Al-Azhar became one of the most important places in Egypt. — Translate into Arabic:","options":["في العصر العثماني، أصبح الأزهر مركزًا للتجارة.","في العصر المملوكي، أصبح الأزهر من أهم الأماكن في مصر.","بُني الأزهر في عهد الملكة إليزابيث.","الأزهر مكان صغير في القاهرة."],"correct":1,"explain":"الترجمة الصح: في العصر المملوكي أصبح الأزهر من أهم الأماكن في مصر."},{"id":"pb-u2t-15","stem":"\"لعب الأزهر دورًا بارزًا كجامع وجامعة عبر التاريخ\" — Translate into English:","options":["Al-Azhar is a small mosque in Cairo.","Al-Azhar was built by the Ottomans.","Al-Azhar has played a prominent role as a mosque and a university throughout history.","Al-Azhar is a modern university only."],"correct":2,"explain":"الترجمة: Al-Azhar has played a prominent role as a mosque and a university throughout history."}]},{"key":"U2L3-PBReading","book":"PB","lesson":"L3","section":"Reading","title":"قراءة وفهم","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2l3-10","stem":"It was established during the reign of ……… to serve as a centre for ……… .","options":["the Ottomans — trade","the Mamluks — sports","the Fatimids — Islamic learning","the British — farming"],"correct":2,"explain":"اتأسس في العهد الفاطمي كمركز للتعليم الإسلامي."},{"id":"pb-u2l3-11","stem":"Over the years, Al-Azhar has become a symbol of ……… .","options":["war","trade","moderation and knowledge","tourism only"],"correct":2,"explain":"الأزهر بقى رمز للاعتدال والعلم."},{"id":"pb-u2l3-12","stem":"Al-Azhar has played a key role in ……… by offering education in various fields.","options":["closing schools","spreading knowledge","building roads","making cars"],"correct":1,"explain":"دوره في نشر العلم في مجالات كتير."},{"id":"pb-u2l3-13","stem":"Which fields does Al-Azhar teach, according to the paragraph?","options":["Religious sciences, law, philosophy and other fields","Only sport","Only art","Only music"],"correct":0,"explain":"بيعلّم علوم دينية وفقه وفلسفة ومجالات تانية."},{"id":"pb-u2l3-9","stem":"Al-Azhar Mosque, founded in ………, is one of the most important landmarks in Islamic history.","options":["1935 AD","970 AD","1982 AD","1992 AD"],"correct":1,"explain":"الأزهر اتأسس سنة 970 ميلادية."}]},{"key":"U2L3-PBFunctions","book":"PB","lesson":"L3","section":"LanguageFunctions","title":"وظائف لغوية — Mini-dialogues","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2l3-7","stem":"A: ……… ?  B: Al-Azhar Mosque was named after Fatima Al-Zahraa, the daughter of the Prophet (PBUH).","options":["Why was Al-Azhar Mosque given this name","Where is Al-Azhar Mosque","When was Al-Azhar built","Who built the mosque"],"correct":0,"explain":"الرد بيفسّر سبب التسمية، فالسؤال عن السبب."},{"id":"pb-u2l3-8","stem":"A: Who is the Grand Imam of Al-Azhar?  B: ………","options":["Jawhar Al-Siqilli","Dr. Ahmed Al-Tayeb","Caliph Al-Mu'izz","Sir Magdi Yacoub"],"correct":1,"explain":"شيخ الأزهر الحالي د. أحمد الطيب."}]}]};
+var PARTS_INDEX = [{"id":"g7p1","n":1,"title":"الجزء ١ — الوحدة ١ / الدرس ١: The Engine's Job","total":74,"min":70,"url":"/exams/1prep-al-p1/"},{"id":"g7p2","n":2,"title":"الجزء ٢ — الوحدة ١ / الدرس ٢: The Heart","total":67,"min":65,"url":"/exams/1prep-al-p2/"},{"id":"g7p3","n":3,"title":"الجزء ٣ — الوحدة ١ / الدرس ٣: Sir Magdy Yacoub + اختبار الوحدة ١","total":69,"min":65,"url":"/exams/1prep-al-p3/"},{"id":"g7p4","n":4,"title":"الجزء ٤ — الوحدة ٢ / الدرس ١: Al-Azhar Mosque Throughout History","total":72,"min":70,"url":"/exams/1prep-al-p4/"},{"id":"g7p5","n":5,"title":"الجزء ٥ — الوحدة ٢ / الدرس ٢: The Anniversary of Founding Al-Azhar Mosque","total":68,"min":65,"url":"/exams/1prep-al-p5/"},{"id":"g7p6","n":6,"title":"الجزء ٦ — الوحدة ٢ / الدرس ٣: The Foundation of Al-Azhar Mosque + اختبار الوحدة ٢","total":67,"min":65,"url":"/exams/1prep-al-p6/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycbxVY1xHd89cY8nvO8cHjsjBDMtat_27NHNOsM7n6vvFHyeHwAFcugTIY_8Jz9ij0vPtZA/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
