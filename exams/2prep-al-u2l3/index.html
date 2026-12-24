@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٦ — الوحدة ٢ / الدرس ٣: Al-Aqsa Mosque + اختبار الوحدة ٢ | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">٢ إعدادي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٦ — الوحدة ٢ / الدرس ٣: Al-Aqsa Mosque + اختبار الوحدة ٢</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">65 دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> 68 سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part":"p6","n":6,"title":"الجزء ٦ — الوحدة ٢ / الدرس ٣: Al-Aqsa Mosque + اختبار الوحدة ٢","grade":"٢ إعدادي أزهر — المستوى الرفيع (Advanced)","head":"مراجعة شاملة الترم الأول — الوحدة الأولى والثانية","headSub":"الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice","timeLimitMin":65,"total":68,"screens":[{"key":"U2L3-Vocabulary","book":"SB","lesson":"L3","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الطالب","items":[{"id":"u2l3-v1","stem":"A ……… is something difficult that needs effort to overcome.","options":["symbol","direction","donation","challenge"],"correct":3,"explain":"challenge = تحدي؛ صعوبة محتاجة مجهود."},{"id":"u2l3-v10","stem":"Which sentence uses 'challenge' correctly?","options":["Learning English is a challenge, but I enjoy it.","I challenge a sandwich for lunch.","She challenges in the garden every day.","The challenge is very delicious."],"correct":0,"explain":"challenge اسم للصعوبة اللي بتواجهها."},{"id":"u2l3-v2","stem":"A ……… is a sign or object that represents something else.","options":["symbol","access","challenge","fear"],"correct":0,"explain":"symbol = رمز بيمثل حاجة تانية."},{"id":"u2l3-v3","stem":"………… is the ability to get or use something.","options":["Fear","Access","Support","Conquest"],"correct":1,"explain":"access = القدرة على الوصول أو الاستخدام."},{"id":"u2l3-v4","stem":"Something ……… is hard to understand or do because it has many parts.","options":["located","encouraged","lit","complicated"],"correct":3,"explain":"complicated = معقد؛ صعب الفهم لكثرة أجزائه."},{"id":"u2l3-v5","stem":"………… is a feeling of being afraid or worried about something.","options":["Identity","Symbol","Access","Fear"],"correct":3,"explain":"fear = خوف أو قلق من حاجة."},{"id":"u2l3-v6","stem":"Can you name a symbol that represents peace?","options":["A sword","A car","A dove","A cloud"],"correct":2,"explain":"الحمامة رمز السلام."},{"id":"u2l3-v7","stem":"How do you get access to your favourite websites?","options":["By visiting a library","By using a password and the internet","By writing a letter","By calling the police"],"correct":1,"explain":"الوصول للمواقع بيكون بكلمة سر وإنترنت."},{"id":"u2l3-v8","stem":"Have you ever found a recipe too complicated to follow?","options":["Yes, because it had too many steps","No, because complicated means easy","Yes, because it was too short","No, because recipes have no steps"],"correct":0,"explain":"complicated يعني فيه خطوات كتير صعبة."},{"id":"u2l3-v9","stem":"What is one fear you would like to overcome?","options":["Eating too much fruit","Speaking in front of people","Walking in the morning","Reading a book"],"correct":1,"explain":"الخوف اللي عايز تتغلب عليه زي الكلام قدام الناس."}]},{"key":"U2L3-Listening","book":"SB","lesson":"L3","section":"Listening","title":"استماع — Listening","bookAr":"كتاب الطالب","items":[{"id":"u2l3-l1","stem":"Before listening: what do you already know about Al-Aqsa Mosque?","options":["It is a mosque in Mecca","It is a significant religious site in Jerusalem and the third holiest mosque in Islam","It is a school in Cairo","It is a museum in Alexandria"],"correct":1,"explain":"الأقصى موقع ديني مهم في القدس وثالث أقدس مسجد."},{"id":"u2l3-l10","stem":"The new convert feels hopeful that one day people of all religions can visit Al-Aqsa without fear.","options":["True","Not mentioned in the conversation","False - he wants to leave the country","False"],"correct":0,"explain":"المسلم الجديد قال إنه يتمنى الناس كلها تزوره من غير خوف → صح."},{"id":"u2l3-l11","stem":"What is the 'Isra and Miraj'?","options":["The building of the first mosque","The miraculous night journey of Prophet Muhammad (PBUH) from Mecca to Al-Aqsa and then to the heavens","The conquest of Jerusalem","The migration to Medina"],"correct":1,"explain":"الإسراء والمعراج = الرحلة الليلية من مكة للأقصى ثم السماء."},{"id":"u2l3-l12","stem":"Who explains the challenges Muslims face in visiting the mosque?","options":["The new convert","The teacher","Student 1 only","Student 2"],"correct":3,"explain":"الحوار: Student 2 هو اللي شرح الصعوبات."},{"id":"u2l3-l2","stem":"Why do you think Al-Aqsa Mosque is important for Muslims?","options":["Because it was built last year","It is a symbol of faith and is connected to the Prophet's Night Journey","Because it is the biggest building in the world","Because it is in Egypt"],"correct":1,"explain":"لأنه رمز للإيمان ومرتبط برحلة الإسراء."},{"id":"u2l3-l3","stem":"What challenges might people face when visiting important religious places?","options":["There are no roads","Too many shops","Political conflicts, restricted access and difficulty of preserving the site","The weather is always cold"],"correct":2,"explain":"من الصعوبات: الصراعات السياسية وتقييد الوصول وصعوبة الحفاظ على المكان."},{"id":"u2l3-l4","stem":"According to the students in the conversation, how old is Al-Aqsa Mosque?","options":["About 50 years old","Over 5,000 years old","Over 300 years old","Over 1,300 years old"],"correct":3,"explain":"الحوار: الأقصى عمره أكتر من ١٣٠٠ سنة."},{"id":"u2l3-l5","stem":"What event connected to Prophet Muhammad (PBUH) happened at Al-Aqsa Mosque?","options":["The battle of Badr","The first revelation","The building of the Ka'bah","The Night Journey (Isra and Miraj)"],"correct":3,"explain":"الحدث المرتبط به رحلة الإسراء والمعراج."},{"id":"u2l3-l6","stem":"Why is it difficult for some Muslims to visit the mosque today?","options":["Because of restricted access and political tensions","Because travel is expensive only","Because the mosque is closed for repairs","Because the mosque is too small"],"correct":0,"explain":"الوصول مقيّد والتوترات السياسية بتصعّب الزيارة."},{"id":"u2l3-l7","stem":"How does the new convert to Islam feel at the end of the conversation?","options":["Hopeful that people of all religions can one day visit the mosque without fear","Uninterested in the mosque","Angry about the situation","Sad and hopeless"],"correct":0,"explain":"المسلم الجديد بيخلص الحوار بأمل إن الناس كلها تزوره بأمان."},{"id":"u2l3-l8","stem":"Al-Aqsa Mosque is the holiest mosque in Islam.","options":["True","False - it is the third holiest mosque","False - it is the second holiest mosque","Not mentioned in the conversation"],"correct":1,"explain":"الحوار: هو الثالث في القداسة مش الأول → خطأ."},{"id":"u2l3-l9","stem":"The students say that renovations and expansions have been made to Al-Aqsa Mosque.","options":["Not mentioned in the conversation","False - it has never changed","False","True"],"correct":3,"explain":"الحوار ذكر تجديدات وتوسعات في المسجد → صح."}]},{"key":"U2L3-PartOfSpeech","book":"SB","lesson":"L3","section":"PartOfSpeech","title":"أجزاء الكلام — Part of Speech","bookAr":"كتاب الطالب","items":[{"id":"u2l3-p1","stem":"What is the part of speech of the underlined word? 'Climbing a mountain is a big challenge that many people enjoy.'","options":["Noun","Adjective","Verb","Adverb"],"correct":0,"explain":"challenge هنا اسم (مفعول/فاعل الجملة)."},{"id":"u2l3-p2","stem":"What is the part of speech of the underlined word? 'A heart shape is a common symbol of love.'","options":["Adverb","Verb","Adjective","Noun"],"correct":3,"explain":"symbol اسم."},{"id":"u2l3-p3","stem":"What is the part of speech of the underlined word? 'You need a password to access the website.'","options":["Adjective","Noun","Adverb","Verb"],"correct":1,"explain":"access هنا اسم بعد to."},{"id":"u2l3-p4","stem":"What is the part of speech of the underlined word? 'The instructions were too complicated for me to understand.'","options":["Noun","Adverb","Verb","Adjective"],"correct":3,"explain":"complicated صفة تصف التعليمات."},{"id":"u2l3-p5","stem":"What is the part of speech of the underlined word? 'It's normal to have fear about public speaking.'","options":["Adverb","Adjective","Noun","Verb"],"correct":2,"explain":"fear اسم."}]},{"key":"U2L3-Writing","book":"SB","lesson":"L3","section":"Writing","title":"كتابة — Writing","bookAr":"كتاب الطالب","items":[{"id":"u2l3-w1","stem":"In a narrative essay, what is the 'climax'?","options":["The title of the essay","The turning point or most exciting part of the story","The first sentence of the story","The list of characters"],"correct":1,"explain":"الclimax هو ذروة الأحداث."},{"id":"u2l3-w2","stem":"Which of these belongs to the body of a narrative essay?","options":["Only the title","A list of vocabulary words","Rising action, climax and falling action","The thesis statement only"],"correct":2,"explain":"المتن فيه تصاعد الأحداث والذروة والحل."},{"id":"u2l3-w3","stem":"Which sentence best describes the building of the first mosque?","options":["The mosque was built in Mecca.","Nobody helped to build the mosque.","The Prophet (PBUH) and his followers worked together, carrying stones and digging the foundation.","The mosque was built by one man in one hour."],"correct":2,"explain":"وصف جماعي للبناء: النبي ﷺ وأصحابه شالوا الحجارة وحفروا الأساس."},{"id":"u2l3-w4","stem":"Why should you use strong adjectives in a narrative body paragraph?","options":["To avoid using verbs","To make the paragraph longer","To make the story vivid and engaging for the reader","To hide the main idea"],"correct":2,"explain":"الصفات القوية بتخلي الوصف حي ومؤثر."}]},{"key":"U2L3-Project","book":"SB","lesson":"L3","section":"Project","title":"مشروع القيم الإسلامية","bookAr":"كتاب الطالب","items":[{"id":"u2l3-j1","stem":"Where is Al-Aqsa Mosque located?","options":["In Jerusalem","In Mecca","In Medina","In Cairo"],"correct":0,"explain":"الأقصى في القدس."},{"id":"u2l3-j2","stem":"Where is the Sacred Mosque (Al-Masjid Al-Haram) located?","options":["In Mecca","In Jerusalem","In Taif","In Medina"],"correct":0,"explain":"المسجد الحرام في مكة."},{"id":"u2l3-j3","stem":"Why is Al-Masjid An-Nabawi important to Muslims?","options":["It is the largest mosque in the world","It is where the Prophet Muhammad (PBUH) is buried","It is where the Ka'bah is","It is the first Qiblah"],"correct":1,"explain":"المسجد النبوي فيه قبر النبي ﷺ."},{"id":"u2l3-j4","stem":"Which Quranic verse speaks about the journey from Al-Masjid Al-Haram to Al-Masjid Al-Aqsa?","options":["Verse 1 of Surat Al-Fatiha","Verse 1 of Surat Al-Isra","Verse 53 of Surat Fussilat","Verse 255 of Surat Al-Baqarah"],"correct":1,"explain":"الآية في أول سورة الإسراء."},{"id":"u2l3-j5","stem":"Which polite request would you use with your partner while working on the poster?","options":["You must find the pictures.","Could you please find more pictures of Al-Aqsa Mosque for our poster?","Give me the pictures now.","Find the pictures or leave."],"correct":1,"explain":"الطلب المؤدب بيبدأ بـ Could you please."}]},{"key":"PB-U2L3-Vocabulary","book":"PB","lesson":"L3","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2l3-1","stem":"Which word matches: 'A difficult task or problem to overcome'?","options":["Challenge","Symbol","Fear","Access"],"correct":0,"explain":"challenge = مهمة أو مشكلة صعبة."},{"id":"pb-u2l3-2","stem":"Which word matches: 'A sign or object that represents something else'?","options":["Symbol","Challenge","Ancestor","Access"],"correct":0,"explain":"symbol = رمز يمثل حاجة."},{"id":"pb-u2l3-3","stem":"Which word matches: 'Permission or ability to enter or use'?","options":["Fear","Challenge","Symbol","Access"],"correct":3,"explain":"access = إذن أو قدرة على الدخول."},{"id":"pb-u2l3-4","stem":"Which word matches: 'Difficult to understand or deal with'?","options":["Complicated","Lit","Located","Encouraged"],"correct":0,"explain":"complicated = صعب الفهم."},{"id":"pb-u2l3-5","stem":"Which word matches: 'A feeling of being afraid'?","options":["Fear","Donation","Access","Symbol"],"correct":0,"explain":"fear = إحساس بالخوف."},{"id":"pb-u2l3-6","stem":"Which word matches: 'A person from whom one is descended'?","options":["Ancestor","Challenge","Symbol","Expert"],"correct":0,"explain":"ancestor = اللي انت من نسله."}]},{"key":"PB-U2L3-LanguageFunctions","book":"PB","lesson":"L3","section":"LanguageFunctions","title":"وظائف لغوية — Mini-dialogues","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2l3-7","stem":"A: Where is Al-Aqsa Mosque located? B: ………","options":["It is located in Cairo.","It is located in Jerusalem.","It is located in Mecca.","It is located in Medina."],"correct":1,"explain":"الأقصى في القدس."},{"id":"pb-u2l3-8","stem":"A: ……… ? B: One prayer in Al-Aqsa Mosque is equal to 500 prayers in reward.","options":["Who built Al-Aqsa Mosque?","What is the reward of praying in Al-Aqsa Mosque?","When was Al-Aqsa Mosque built?","Where is Al-Aqsa Mosque?"],"correct":1,"explain":"الرد عن الأجر (٥٠٠ صلاة) → السؤال عن ثواب الصلاة فيه."}]},{"key":"PB-U2L3-Writing","book":"PB","lesson":"L3","section":"Writing","title":"كتابة — Writing","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2l3-10","stem":"Which sentence uses descriptive language to picture the scene?","options":["The mosque is a building.","People go there.","It is big.","The silver dome shines above the old stones of the mosque as worshippers walk quietly inside."],"correct":3,"explain":"الجملة فيها وصف حسي يخلي القارئ يتخيل."},{"id":"pb-u2l3-11","stem":"A body paragraph about Al-Aqsa Mosque should stay focused on ………","options":["the history of Egypt","how to build a house","what makes this mosque special to Muslims","the writer's favourite food"],"correct":2,"explain":"الفقرة تفضل مركزة على اللي يميز المسجد للمسلمين."},{"id":"pb-u2l3-9","stem":"Which sentence is a good opening for a body paragraph about Al-Aqsa Mosque?","options":["I like mosques.","Al-Aqsa Mosque stands in the heart of Jerusalem, a place of prayer for Muslims for more than 1,300 years.","Al-Aqsa is a word.","This is the end."],"correct":1,"explain":"بداية فقرة: وصف المكان وأهميته."}]},{"key":"PB-U2Test-Vocabulary","book":"PB","lesson":"Test","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2t-4","stem":"The dove is a ……… of peace.","options":["picture","flag","symbol","challenge"],"correct":2,"explain":"symbol = رمز السلام."},{"id":"pb-u2t-5","stem":"Many buildings were constructed during the 20th ……… .","options":["month","century","year","season"],"correct":1,"explain":"20th century = القرن العشرين."},{"id":"pb-u2t-7","stem":"The ……… faced many difficulties during their journey.","options":["idea","book","child","tribe"],"correct":3,"explain":"tribe = القبيلة اللي واجهت صعوبات في رحلتها."},{"id":"pb-u2t-8","stem":"The new technology is a ……… for the older generation.","options":["challenge","light","game","complaint"],"correct":0,"explain":"challenge = تحدي للجيل الأكبر."}]},{"key":"PB-U2Test-Reading","book":"PB","lesson":"Test","section":"Reading","title":"قراءة وفهم","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2t-10","stem":"How do mosques help Muslims connect with each other?","options":["They gather there as a community and build unity","They do not meet","They send letters to each other","They travel together only"],"correct":0,"explain":"التجمع في المسجد بيبني الوحدة."},{"id":"pb-u2t-11","stem":"What role did the first mosque play in Islam?","options":["It was closed for years","It was central to spreading Islam and keeping Muslims connected to their faith","It had no role","It was used as a market"],"correct":1,"explain":"أول مسجد كان مركز لنشر الإسلام وربط المسلمين بدينهم."},{"id":"pb-u2t-12","stem":"The first mosque was built by Prophet Muhammad (PBUH) in ………","options":["Taif","Mecca","Medina","Jerusalem"],"correct":2,"explain":"أول مسجد اتبنى في المدينة."},{"id":"pb-u2t-13","stem":"What is the main purpose of a mosque?","options":["To pray and worship","To shop","To teach other languages","To hold events only"],"correct":0,"explain":"الغرض الأساسي: الصلاة والعبادة."},{"id":"pb-u2t-9","stem":"Why are mosques important for Muslims?","options":["They are only for tourists","They are places for shopping","They are places where Muslims pray, learn and gather as a community","They are used as schools for other religions"],"correct":2,"explain":"المساجد أماكن صلاة وتعلم وتجمع."}]},{"key":"PB-U2Test-LanguageFunctions","book":"PB","lesson":"Test","section":"LanguageFunctions","title":"وظائف لغوية — Mini-dialogues","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2t-1","stem":"A: Which mosque did Muslims pray to at first? B: ………","options":["Al-Masjid Al-Haram","Al-Aqsa Mosque","The mosque of Quba","Al-Masjid An-Nabawi"],"correct":1,"explain":"أول قبلة كانت الأقصى."},{"id":"pb-u2t-2","stem":"A: ……… ? B: The Prophet Muhammad (PBUH) built Al-Masjid An-Nabawi.","options":["When was Al-Masjid An-Nabawi built?","Where is Al-Masjid An-Nabawi?","Who built Al-Masjid An-Nabawi?","Why did he build Al-Masjid An-Nabawi?"],"correct":2,"explain":"الرد عن مين بنى المسجد النبوي → السؤال Who built…"}]},{"key":"PB-U2Test-Grammar","book":"PB","lesson":"Test","section":"Grammar","title":"قواعد — Grammar","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2t-3","stem":"The fire ……… by the villagers yesterday.","options":["was lit","has been lit","will be lit","is lit"],"correct":0,"explain":"yesterday → was lit."},{"id":"pb-u2t-6","stem":"Many challenges ……… by the students every year.","options":["will be faced","were faced","have been faced","are faced"],"correct":3,"explain":"every year → are faced (مضارع مجهول)."}]},{"key":"PB-U2Test-Writing","book":"PB","lesson":"Test","section":"Writing","title":"كتابة — Writing","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2t-14","stem":"Which is the best topic sentence for a paragraph about the importance of mosques?","options":["This paragraph is about mosques.","I know a mosque.","Mosques play an important role in the life of Muslims.","Mosques are buildings."],"correct":2,"explain":"جملة موضوع عامة عن دور المساجد."},{"id":"pb-u2t-15","stem":"Which sentence supports the idea that mosques build unity?","options":["Muslims from different places meet in the mosque five times a day and pray together.","Some mosques are old.","The mosque is in a street.","The mosque has a door."],"correct":0,"explain":"الجملة بتدعم فكرة الوحدة باجتماع المسلمين للصلاة."}]},{"key":"PB-U2Test-Translation","book":"PB","lesson":"Test","section":"Translation","title":"ترجمة — Translation","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2t-16","stem":"Translate into Arabic: 'Arabs and their ancestors have lived in Jerusalem for 25 centuries. They have controlled the city all this time.'","options":["عاش العرب وأسلافهم في القدس ٢٥ قرنا، وسيطروا على المدينة طوال هذه المدة.","لم يعش العرب في القدس أبدا.","عاش العرب في القدس ٢٥ عاما فقط.","سيطر الأوروبيون على القدس ٢٥ قرنا."],"correct":0,"explain":"الترجمة الصح: ٢٥ قرنًا وسيطرة العرب على المدينة."},{"id":"pb-u2t-17","stem":"Translate into Arabic: 'The Prophet Muhammad (PBUH) encouraged Muslims to visit Al-Aqsa and send donations to it.'","options":["منع النبي ﷺ المسلمين من زيارة الأقصى.","شجع النبي محمد ﷺ المسلمين على زيارة الأقصى وإرسال التبرعات إليه.","أمر النبي ﷺ بهدم المسجد الأقصى.","لم يذكر النبي ﷺ المسجد الأقصى."],"correct":1,"explain":"الترجمة الصح: تشجيع الزيارة وإرسال التبرعات."},{"id":"pb-u2t-18","stem":"Translate into Arabic: 'Unfortunately, it can be hard for Muslims to visit Al-Aqsa Mosque. The situation in Jerusalem is complicated.'","options":["للأسف، قد يكون من الصعب على المسلمين زيارة المسجد الأقصى، فالوضع في القدس معقد.","من السهل جدا على المسلمين زيارة المسجد الأقصى.","لا أحد يريد زيارة المسجد الأقصى.","الوضع في القدس بسيط وواضح."],"correct":0,"explain":"الترجمة الصح: صعوبة الزيارة والوضع المعقد في القدس."},{"id":"pb-u2t-19","stem":"Translate into English: 'يعتبر المسجد الأقصى من أقدس المساجد، فهو أولى القبلتين.'","options":["Al-Aqsa Mosque is not important to Muslims.","Al-Aqsa Mosque is the smallest mosque in the world.","Al-Aqsa Mosque was built last year.","Al-Aqsa Mosque is one of the holiest mosques, as it was the first Qiblah."],"correct":3,"explain":"الترجمة الصح: الأقصى من أقدس المساجد وأولى القبلتين."},{"id":"pb-u2t-20","stem":"Translate into English: 'يجب على جميع المسلمين دعم القضية الفلسطينية والعمل على مساعدة الفلسطينيين.'","options":["All Muslims must forget the Palestinian cause.","All Muslims must travel to Palestine only in summer.","All Muslims must leave Palestine.","All Muslims must support the Palestinian cause and work to help the Palestinians."],"correct":3,"explain":"الترجمة الصح: دعم القضية الفلسطينية ومساعدة الفلسطينيين."},{"id":"pb-u2t-21","stem":"Translate into English: 'يعتبر المسجد الأقصى إجلالا كبيرا للمسلمين حيث أنه المكان الذي عرج منه سيدنا محمد إلى السماء في رحلة الإسراء والمعراج.'","options":["Al-Aqsa Mosque is in Mecca near the Kaaba.","Al-Aqsa Mosque is greatly honoured by Muslims because it is the place from which Prophet Muhammad ascended to the heavens in the Isra and Miraj journey.","Al-Aqsa Mosque is a small building that Muslims do not care about.","Al-Aqsa Mosque is where the Prophet was born."],"correct":1,"explain":"الترجمة الصح: إجلال المسلمين للأقصى لأنه مكان العروج في الإسراء والمعراج."}]}]};
+var PARTS_INDEX = [{"id":"p1","n":1,"title":"الجزء ١ — الوحدة ١ / الدرس ١: The Filter of the Body","total":78,"min":75,"url":"/exams/2prep-al-u1l1/"},{"id":"p2","n":2,"title":"الجزء ٢ — الوحدة ١ / الدرس ٢: A Healthy Liver","total":70,"min":65,"url":"/exams/2prep-al-u1l2/"},{"id":"p3","n":3,"title":"الجزء ٣ — الوحدة ١ / الدرس ٣: A Smart Organ + اختبار الوحدة ١","total":73,"min":70,"url":"/exams/2prep-al-u1l3/"},{"id":"p4","n":4,"title":"الجزء ٤ — الوحدة ٢ / الدرس ١: Al-Aqsa Mosque: A Journey Through History","total":85,"min":80,"url":"/exams/2prep-al-u2l1/"},{"id":"p5","n":5,"title":"الجزء ٥ — الوحدة ٢ / الدرس ٢: The Sacred Mosque","total":69,"min":65,"url":"/exams/2prep-al-u2l2/"},{"id":"p6","n":6,"title":"الجزء ٦ — الوحدة ٢ / الدرس ٣: Al-Aqsa Mosque + اختبار الوحدة ٢","total":68,"min":65,"url":"/exams/2prep-al-u2l3/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycbwdyGO9mwUuVeicrjVr3mQtzyzXMmBhBpbMwO2lJ7eQ0bQ8RL9ObPxgwl-Q2J4OUuK1/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
