@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٤ — الوحدة ١: مراجعة الوحدة (Unit Review) | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">٢ ثانوي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٤ — الوحدة ١: مراجعة الوحدة (Unit Review)</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">55 دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> 59 سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part":"p4","n":4,"title":"الجزء ٤ — الوحدة ١: مراجعة الوحدة (Unit Review)","grade":"٢ ثانوي أزهر — المستوى الرفيع (Advanced)","head":"مراجعة شاملة الترم الأول — الوحدة الأولى والثانية","headSub":"الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice","timeLimitMin":55,"total":59,"screens":[{"key":"U1R-Vocabulary","book":"SB","lesson":"Test","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الطالب","items":[{"id":"u1r-v1","stem":"The opposite of the word \"migrate\" is to ……… .","options":["settle","relocate","involve","retain"],"correct":0,"explain":"migrate معناها ينتقل، وعكسها settle أي يستقر."},{"id":"u1r-v2","stem":"The synonym of the word \"unwillingly\" is ……… .","options":["forcibly","likely","necessarily","broadly"],"correct":0,"explain":"forcibly = بالإجبار، وهي أقرب معنى لـ unwillingly (على غير رغبة)."},{"id":"u1r-v3","stem":"Movement for travel or tourism is called seasonal ……… .","options":["creation","variation","migration","pandemic disease"],"correct":2,"explain":"النص بيقول إن التنقل المؤقت للسياحة أو الحج بيتصنّف موسمي، والاختيار المناسب من الكلمات migration."},{"id":"u1r-v4","stem":"Oppressing circumstances like ……… force people to migrate.","options":["pandemic diseases","study","tourism","diving"],"correct":0,"explain":"الأوبئة pandemic diseases من الظروف القاهرة اللي بتدفع الناس للهجرة."},{"id":"u1r-v5","stem":"……… are people who move under oppression.","options":["Asylum seekers","Nomadic","Travelers","Pilgrimages"],"correct":0,"explain":"طالبو اللجوء asylum seekers هما اللي بيتحركوا بسبب الاضطهاد."}]},{"key":"U1R-VocabPractice","book":"SB","lesson":"Test","section":"VocabPractice","title":"تدريب على المفردات","bookAr":"كتاب الطالب","items":[{"id":"u1r-i1","stem":"We're committed to this project for the ………, no matter how challenging it gets.","options":["rock and a hard place","clear picture","long haul","greener pastures"],"correct":2,"explain":"for the long haul = على المدى الطويل."},{"id":"u1r-i2","stem":"She was ………, choosing between a secure job and pursuing her dream.","options":["painted a clear picture","desperate times call for desperate measures","caught between a rock and a hard place","looking for greener pastures"],"correct":2,"explain":"محصورة بين اختيارين صعبين = caught between a rock and a hard place."},{"id":"u1r-i3","stem":"After years of working in a stressful environment, he decided to leave and search for ……… .","options":["greener pastures","long haul","desperate times call for desperate measures","painted a clear picture"],"correct":0,"explain":"يدوّر على فرص أحسن = greener pastures."},{"id":"u1r-i4","stem":"Her detailed explanation ……… of the company's future plans.","options":["caught between a rock and a hard place","long haul","paints a clear picture","greener pastures"],"correct":2,"explain":"الشرح المفصّل بيرسم صورة واضحة = paints a clear picture."},{"id":"u1r-i5","stem":"With the deadline fast approaching, the team decided that ……… .","options":["caught between a rock and a hard place","paints a clear picture","desperate times call for desperate measures","long haul"],"correct":2,"explain":"الوقت ضيق والموقف صعب، فالمواقف الصعبة بتحتاج إجراءات حاسمة."},{"id":"u1r-pv1","stem":"Refugees on their journey to safety are in for the ……… .","options":["pressing","temporary","long haul","deteriorating"],"correct":2,"explain":"in for the long haul = مقبلين على مشوار طويل وصعب."},{"id":"u1r-pv10","stem":"The world must find solutions for the ……… displacement of millions of people.","options":["pressing","deteriorating","unwilling","forcible"],"correct":3,"explain":"forcible displacement = التهجير القسري."},{"id":"u1r-pv2","stem":"Many individuals abandon their homes ……… as a result of conflict.","options":["unwilling","forcing","forced","unwillingly"],"correct":3,"explain":"محتاجين ظرف unwillingly (على غير رغبتهم)."},{"id":"u1r-pv3","stem":"The increasing ……… of displaced persons is a global concern.","options":["asylum","statistics","desperation","stability"],"correct":1,"explain":"إحصائيات statistics أعداد النازحين هي اللي بتزيد وتبقى شغل عالمي."},{"id":"u1r-pv4","stem":"A solution to the refugee crisis is ……… .","options":["pressing","crucial","temporary","deteriorating"],"correct":1,"explain":"crucial = ضروري وحاسم."},{"id":"u1r-pv5","stem":"Political ……… is a major cause of displacement.","options":["desperation","migration","violation","instability"],"correct":3,"explain":"عدم الاستقرار السياسي instability من أكبر أسباب التهجير."},{"id":"u1r-pv6","stem":"The ……… Council convened to address the refugee crisis.","options":["Statistics","Commissioner","Migration","Security"],"correct":3,"explain":"Security Council = مجلس الأمن."},{"id":"u1r-pv7","stem":"Refugees often experience ……… conditions in camps.","options":["instability","deteriorating","desperation","crucial"],"correct":1,"explain":"ظروف متدهورة deteriorating في المخيمات."},{"id":"u1r-pv8","stem":"The commissioner presented the latest ……… on global displacement.","options":["desperation","violations","statistics","asylum seekers"],"correct":2,"explain":"المفوض بيعرض أحدث الإحصائيات statistics."},{"id":"u1r-pv9","stem":"Persecution and ……… often drive people to seek refuge in other countries.","options":["temporary","desperation","asylum","migration"],"correct":1,"explain":"الاضطهاد واليأس desperation بيدفعوا الناس للجوء."}]},{"key":"U1R-Grammar","book":"SB","lesson":"Test","section":"Grammar","title":"قواعد — Grammar","bookAr":"كتاب الطالب","items":[{"id":"u1r-g1","stem":"The recent events ……… the economic instability.","options":["have amplified","has been amplified","has amplified","have been amplified"],"correct":0,"explain":"events جمع والجملة active: have amplified."},{"id":"u1r-g2","stem":"To accommodate the displaced individuals, temporary shelters ……… .","options":["has set up","has been set up","have been set up","have set up"],"correct":2,"explain":"shelters جمع + passive: have been set up."},{"id":"u1r-g3","stem":"Due to the ongoing conflict, many people ……… .","options":["has forcibly displaced","have forcibly displaced","have been forcibly displaced","has been forcibly displaced"],"correct":2,"explain":"people جمع + passive: have been forcibly displaced."},{"id":"u1r-g4","stem":"The agency ……… the new guidelines.","options":["have mandated","have been mandated","has mandated","has been mandated"],"correct":2,"explain":"agency مفرد والجملة active: has mandated."},{"id":"u1r-g5","stem":"The recent statistics ……… to reflect a rise in unemployment.","options":["has been updated","has updated","have been updated","have updated"],"correct":2,"explain":"statistics جمع + passive: have been updated."},{"id":"u1r-g6","stem":"Various organizations ……… the desperate calls for assistance.","options":["have been answered","has answered","have answered","has been answered"],"correct":2,"explain":"organizations جمع والجملة active: have answered."},{"id":"u1r-g7","stem":"The pressing issues regarding climate change ……… at the conference.","options":["have been addressed","has addressed","has been addressed","have addressed"],"correct":0,"explain":"issues جمع + passive: have been addressed."},{"id":"u1r-m1","stem":"Choose the correct form: Several complaints ……… already submitted by the customers regarding the service.","options":["have","have been","has","has been"],"correct":1,"explain":"complaints جمع، فالصح have been submitted."},{"id":"u1r-m2","stem":"Choose the correct form: The new regulations have been ……… without informing the staff members.","options":["implement","implemented","implements","implementing"],"correct":1,"explain":"المبني للمجهول محتاج التصريف الثالث implemented."},{"id":"u1r-m3","stem":"Choose the correct form: The final decision ……… by the board of directors already.","options":["have been taken","have taken","has taken","has been taken"],"correct":3,"explain":"decision مفرد + passive: has been taken."},{"id":"u1r-m4","stem":"Choose the correct form: A number of errors ……… in the financial report.","options":["has found","have been found","has been found","have found"],"correct":1,"explain":"a number of + جمع بيعامل معاملة الجمع: have been found."},{"id":"u1r-m5","stem":"Choose the correct form: The budget proposals ……… recently by the finance department.","options":["has revise","has been revised","have been revised","have revise"],"correct":2,"explain":"proposals جمع + passive: have been revised."},{"id":"u1r-m6","stem":"Choose the correct form: Some confidential documents have ……… from the archives.","options":["disappearing","been disappeared","disappeared","been disappear"],"correct":2,"explain":"disappear فعل لازم مينفعش يبقى مجهول، فالصح have disappeared."},{"id":"u1r-pg1","stem":"A complaint ……… by several customers about the service.","options":["has filed","has been filed","have filed","have been filed"],"correct":1,"explain":"a complaint مفرد + passive: has been filed."},{"id":"u1r-pg10","stem":"A generous donation ……… to the charity.","options":["have made","has been made","has made","have been made"],"correct":1,"explain":"donation مفرد + passive: has been made."},{"id":"u1r-pg11","stem":"The missing child ……… by the search team.","options":["have located","has located","has been located","have been located"],"correct":2,"explain":"child مفرد + passive: has been located."},{"id":"u1r-pg12","stem":"Strict rules ……… in the workplace.","options":["have enforced","have been enforced","has enforced","enforces"],"correct":1,"explain":"rules جمع + passive: have been enforced."},{"id":"u1r-pg13","stem":"The judges ……… the scores to the participants.","options":["has announced","has been announced","have been announced","have announced"],"correct":3,"explain":"active والفاعل جمع: have announced."},{"id":"u1r-pg14","stem":"The stolen car ……… by the police.","options":["has been recovered","has recovered","have recovering","have been recovered"],"correct":0,"explain":"car مفرد + passive: has been recovered."},{"id":"u1r-pg15","stem":"All orders ……… by the delivery team promptly.","options":["has been dispatched","have been dispatched","has dispatched","have dispatched"],"correct":1,"explain":"orders جمع + passive: have been dispatched."},{"id":"u1r-pg16","stem":"A competitor ……… a record in the competition this year.","options":["have broken","have been broken","has been broken","has broken"],"correct":3,"explain":"active: المتسابق هو اللي كسر الرقم، والفاعل مفرد."},{"id":"u1r-pg17","stem":"The system ……… successfully by the technicians.","options":["have been installed","has been installed","have installed","has installed"],"correct":1,"explain":"system مفرد + passive: has been installed."},{"id":"u1r-pg18","stem":"The books ……… neatly on the shelves.","options":["has been arranged","has arranged","have arranged","have been arranged"],"correct":3,"explain":"books جمع + passive: have been arranged."},{"id":"u1r-pg2","stem":"The equipment ……… for testing purposes.","options":["have used","has been used","has used","have been used"],"correct":1,"explain":"equipment غير معدود ومفرد + passive: has been used."},{"id":"u1r-pg3","stem":"The committee ……… a final decision.","options":["has made","have made","have been made","has been made"],"correct":0,"explain":"committee مفرد والجملة active: has made."},{"id":"u1r-pg4","stem":"New technology ……… in the production process.","options":["has been adopted","have adopted","has adopted","have been adopted"],"correct":0,"explain":"technology مفرد + passive: has been adopted."},{"id":"u1r-pg5","stem":"A lot of progress ……… in this research project.","options":["has been achieved","has achieved","have inspected","have been achieved"],"correct":0,"explain":"progress غير معدود ومفرد + passive: has been achieved."},{"id":"u1r-pg6","stem":"The building ……… by an expert inspector.","options":["have been inspected","has been inspected","has inspected","have inspected"],"correct":1,"explain":"building مفرد + passive: has been inspected."},{"id":"u1r-pg7","stem":"The baker ……… the cake beautifully.","options":["have been decorated","have decorating","has been decorated","has decorated"],"correct":3,"explain":"active: الخباز هو اللي زيّن، فـ has decorated."},{"id":"u1r-pg8","stem":"Several opportunities ……… for young professionals.","options":["have been created","has been created","has created","have created"],"correct":0,"explain":"opportunities جمع + passive: have been created."},{"id":"u1r-pg9","stem":"New training methods ……… for employees.","options":["have been introduced","has introduced","have introduced","has been introduced"],"correct":0,"explain":"methods جمع + passive: have been introduced."}]},{"key":"U1R-Translation","book":"PB","lesson":"Test","section":"Translation","title":"ترجمة — Translation","bookAr":"كتاب الـPractice","items":[{"id":"u1r-t1","stem":"Choose the correct Arabic translation: \"The deteriorating situation has caused significant displacement in the region.\"","options":["الوضع المستقر شجّع الناس على البقاء في المنطقة","الإحصائيات تظهر زيادة في عدد السكان","المنطقة شهدت تحسنًا كبيرًا في الخدمات","الوضع المتدهور تسبب في تهجير كبير في المنطقة"],"correct":3,"explain":"deteriorating = متدهور، وdisplacement = تهجير."},{"id":"u1r-t2","stem":"Choose the correct Arabic translation: \"Statistics indicate that instability is affecting millions of people.\"","options":["تشير الدراسات إلى أن الملايين يعيشون في رخاء","تشير الإحصائيات إلى أن عدم الاستقرار يؤثر على ملايين الناس","عدم الاستقرار لا يؤثر على أحد","الإحصائيات تؤكد استقرار حياة الملايين"],"correct":1,"explain":"indicate = تشير، وinstability = عدم الاستقرار."},{"id":"u1r-t3","stem":"Choose the correct English translation: «يواجه اللاجئون أوقاتًا صعبة بسبب الاضطهاد الذي تعرضوا له.»","options":["Refugees cause difficult times for the government.","The persecution has been caused by refugees.","Refugees enjoy easy times after the persecution.","Refugees face difficult times because of the persecution they have been subjected to."],"correct":3,"explain":"الاضطهاد = persecution، وتعرضوا له = they have been subjected to."},{"id":"u1r-t4","stem":"Choose the correct English translation: «أدت الظروف المتدهورة إلى اتخاذ تدابير مؤقتة فقط.»","options":["The stable conditions have led to permanent solutions.","Temporary measures have caused deteriorating conditions.","The conditions have led to no measures at all.","The deteriorating conditions have led to taking only temporary measures."],"correct":3,"explain":"تدابير مؤقتة = temporary measures، وأدت إلى = have led to."},{"id":"u1r-t5","stem":"Choose the correct Arabic translation: \"The Security Council has deemed it crucial to provide aid to refugees.\"","options":["طالب اللاجئون بحل مجلس الأمن","مجلس الأمن لا علاقة له باللاجئين","رفض مجلس الأمن تقديم أي مساعدة للاجئين","رأى مجلس الأمن أنه من الضروري تقديم المساعدة للاجئين"],"correct":3,"explain":"deemed it crucial = رأى أنه ضروري."},{"id":"u1r-t6","stem":"Choose the correct Arabic translation: \"Long-term measures are necessary to address the root causes of migration.\"","options":["أسباب الهجرة غير معروفة للجميع","التدابير القصيرة كافية لحل مشكلة الهجرة","الهجرة ظاهرة بسيطة لا تحتاج حلولًا","من الضروري اتخاذ تدابير طويلة المدى لمعالجة الأسباب الجذرية للهجرة"],"correct":3,"explain":"root causes = الأسباب الجذرية."},{"id":"u1r-t7","stem":"Choose the correct English translation: «أُجبر اللاجئون على مغادرة منازلهم بسبب الاضطرابات المستمرة.»","options":["Refugees have been forced to leave their homes because of the ongoing unrest.","Refugees have forced the unrest to leave.","The unrest has been caused by the refugees' homes.","Refugees chose to leave their homes for a holiday."],"correct":0,"explain":"أُجبروا = have been forced، والاضطرابات المستمرة = the ongoing unrest."},{"id":"u1r-t8","stem":"Choose the correct English translation: «أصبح من الضروري اتخاذ إجراءات عاجلة لمعالجة المشكلة.»","options":["It has become necessary to take urgent measures to address the problem.","The problem has become necessary for urgent measures.","It is not necessary to address the problem.","Urgent measures have become a problem."],"correct":0,"explain":"أصبح من الضروري = it has become necessary، وإجراءات عاجلة = urgent measures."}]}]};
+var PARTS_INDEX = [{"id":"p1","n":1,"title":"الجزء ١ — الوحدة ١ / الدرس ١: Refugees and Asylum Seekers","total":66,"min":65,"url":"/exams/2sec-al-p1/"},{"id":"p2","n":2,"title":"الجزء ٢ — الوحدة ١ / الدرس ٢: Rewards of Emigration","total":63,"min":60,"url":"/exams/2sec-al-p2/"},{"id":"p3","n":3,"title":"الجزء ٣ — الوحدة ١ / الدرس ٣: Migration Challenges","total":45,"min":45,"url":"/exams/2sec-al-p3/"},{"id":"p4","n":4,"title":"الجزء ٤ — الوحدة ١: مراجعة الوحدة (Unit Review)","total":59,"min":55,"url":"/exams/2sec-al-p4/"},{"id":"p5","n":5,"title":"الجزء ٥ — الوحدة ٢ / الدرس ١: Shared Values","total":66,"min":65,"url":"/exams/2sec-al-p5/"},{"id":"p6","n":6,"title":"الجزء ٦ — الوحدة ٢ / الدرس ٢: Rumors and Work Values","total":62,"min":60,"url":"/exams/2sec-al-p6/"},{"id":"p7","n":7,"title":"الجزء ٧ — الوحدة ٢ / الدرس ٣: Islamic Values","total":58,"min":55,"url":"/exams/2sec-al-p7/"},{"id":"p8","n":8,"title":"الجزء ٨ — الوحدة ٢: مراجعة الوحدة (Unit Review)","total":49,"min":45,"url":"/exams/2sec-al-p8/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycby6hwcQnxUc5W3TiT42cxIJqNNXk0Qy2aGojAod-LyO2_swcML_nu3I4v0DI263wAR0Xw/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
