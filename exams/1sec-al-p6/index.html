@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٦ — الوحدة ٢ / الدرس ٢: Human Causes | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">١ ثانوي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٦ — الوحدة ٢ / الدرس ٢: Human Causes</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">40 دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> 40 سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part":"p6","n":6,"title":"الجزء ٦ — الوحدة ٢ / الدرس ٢: Human Causes","grade":"١ ثانوي أزهر — المستوى الرفيع (Advanced)","head":"مراجعة شاملة الترم الأول — الوحدة الأولى والثانية","headSub":"الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice","timeLimitMin":40,"total":40,"screens":[{"key":"U2L2-Idioms","book":"SB","lesson":"L2","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الطالب","items":[{"id":"u2l2-i1","stem":"The idiom \"hot under the collar\" means ……… .","options":["feeling cold","becoming upset","being happy","being quiet"],"correct":1,"explain":"hot under the collar = متضايق/متوتر."},{"id":"u2l2-i2","stem":"The idiom \"in hot water\" means ……… .","options":["relaxing","in trouble","swimming","cooking"],"correct":1,"explain":"in hot water = في مشكلة."},{"id":"u2l2-i3","stem":"The idiom \"every cloud has a silver lining\" means ……… .","options":["finding something positive in a bad situation","the weather is changing","clouds are dangerous","everything is bad"],"correct":0,"explain":"في كل مصيبة فايدة/حاجة إيجابية."},{"id":"u2l2-i4","stem":"The idiom \"the calm before the storm\" means ……… .","options":["the peaceful period before a crisis","a rainy day","a long holiday","the end of a story"],"correct":0,"explain":"الهدوء اللي قبل العاصفة."},{"id":"u2l2-i5","stem":"The idiom \"burning the candle at both ends\" means ……… .","options":["lighting a room","working too hard and exhausting yourself","sleeping early","saving money"],"correct":1,"explain":"بيحرق نفسه من الطرفين = مجهود زائد واستنزاف."}]},{"key":"U2L2-Listening","book":"SB","lesson":"L2","section":"Listening","title":"استماع — Listening","bookAr":"كتاب الطالب","items":[{"id":"u2l2-l1","stem":"What is the main cause of the increased speed of greenhouse gas emissions?","options":["Natural temperature cycles","Volcanic eruptions","The sun's increased activity","Human activities"],"correct":3,"explain":"الأنشطة البشرية هي السبب في تسريع الانبعاثات."},{"id":"u2l2-l10","stem":"Rich countries can build ……… and desalination plants to tackle rising sea levels and water shortages.","options":["schools","factories","barriers","roads"],"correct":2,"explain":"بيبنوا حواجز (barriers) ومحطات تحلية."},{"id":"u2l2-l11","stem":"Why are these solutions difficult for developing nations?","options":["Because they are expensive","Because they do not need them","Because they have too much water","Because they have no people"],"correct":0,"explain":"الحلول دي مكلفة للدول النامية."},{"id":"u2l2-l12","stem":"What is the topic of the broadcast?","options":["A football match","A cooking programme","A music concert","A nightly news report about global warming"],"correct":3,"explain":"البرنامج خبر عن الاحتباس الحراري."},{"id":"u2l2-l2","stem":"By how much has the Earth's average temperature increased over the last 100 years?","options":["0.85°C","1.5°C","2.0°C","0.5°C"],"correct":0,"explain":"النص: حوالي ٠٫٨٥ درجة مئوية."},{"id":"u2l2-l3","stem":"Which of the following is NOT mentioned as a consequence of global warming?","options":["Earthquakes","Droughts","Desertification","Food shortages"],"correct":0,"explain":"الزلازل مش من النتائج المذكورة."},{"id":"u2l2-l4","stem":"What does \"overgrazing\" refer to in the context of the dialogue?","options":["Floating cities","Insufficient grazing land for livestock","Excessive feeding of cattle leading to environmental degradation","Raising ducks in flood-prone areas"],"correct":2,"explain":"overgrazing = الرعي الجائر اللي بيضر البيئة."},{"id":"u2l2-l5","stem":"What is the main difference between past temperature changes and current global warming?","options":["The current warming is increasing more rapidly because of human activities","There is no difference between them","The past warming caused more severe consequences","Past warming was faster than the current one"],"correct":0,"explain":"التسارع الحالي بسبب الأنشطة البشرية."},{"id":"u2l2-l6","stem":"By how much has the Earth's temperature increased in the last hundred years?","options":["2°C","0.85°C","5°C","1.5°C"],"correct":1,"explain":"النص: ٠٫٨٥°C."},{"id":"u2l2-l7","stem":"Which human activities contribute the most to global warming?","options":["Using plastic products","Mining for minerals","Burning fossil fuels and deforestation","Overfishing and marine pollution"],"correct":2,"explain":"حرق الوقود الأحفوري وإزالة الغابات هما الأكبر."},{"id":"u2l2-l8","stem":"According to the broadcast, natural factors caused temperature changes in the past. Now ……… has sped up because of human activities.","options":["the accumulation of greenhouse gases","the number of volcanoes","the level of the oceans","the amount of rain"],"correct":0,"explain":"تراكم الغازات الدفيئة هو اللي اتسرّع."},{"id":"u2l2-l9","stem":"What did a company in Argentina do to help?","options":["It collects methane from cattle and converts it into energy","It stopped all farming","It built new factories","It moved to another country"],"correct":0,"explain":"الشركة بتجمع الميثان من الأبقار وتحوّله لطاقة."}]},{"key":"U2L2-Grammar","book":"SB","lesson":"L2","section":"Grammar","title":"قواعد — Grammar","bookAr":"كتاب الطالب","items":[{"id":"u2l2-g1","stem":"\"Watching football matches at the stadium is exciting.\" The gerund \"watching\" is used as ……… .","options":["an object","a subject","a verb","an adjective"],"correct":1,"explain":"الجروند في أول الجملة = فاعل (subject)."},{"id":"u2l2-g2","stem":"\"They don't like wasting their money.\" The gerund \"wasting\" is used as ……… .","options":["a subject","an object","a conjunction","a modal"],"correct":1,"explain":"بعد الفعل like بيجي مفعول (object)."},{"id":"u2l2-g3","stem":"Rewrite with a gerund subject: \"It is difficult to read Japanese.\" → ………","options":["To read Japanese is difficult.","Japanese is difficult reading.","Reading Japanese is difficult.","Read Japanese difficult."],"correct":2,"explain":"الجروند بيحل محل it + to + مصدر كفاعل."},{"id":"u2l2-g4","stem":"Rewrite with a gerund subject: \"It is depressing to be ill.\" → ………","options":["Ill is depressing being.","To be ill depressing.","It depressing being ill.","Being ill is depressing."],"correct":3,"explain":"Being ill = فاعل الجروند."},{"id":"u2l2-g5","stem":"Rewrite with a gerund subject: \"It was exciting to climb the Eiffel Tower.\" → ………","options":["To climb exciting was.","The Eiffel Tower was climbing exciting.","Exciting was the Eiffel Tower climb.","Climbing the Eiffel Tower was exciting."],"correct":3,"explain":"Climbing… = الفاعل."},{"id":"u2l2-g6","stem":"The simple gerund in the active voice is formed as ……… .","options":["to + verb","verb + ed","verb + ing","have + verb"],"correct":2,"explain":"الجروند البسيط = فعل + ing."},{"id":"u2l2-g7","stem":"The passive form of the simple gerund is ……… .","options":["having + past participle","be + verb + ing","being + past participle","been + verb"],"correct":2,"explain":"المبني للمجهول للجروند: being + التصريف التالت."},{"id":"u2l2-g8","stem":"In \"It's no use arguing with her\", the gerund \"arguing\" functions as ……… .","options":["an object","a complement only","the subject (with a preparatory it)","a verb phrase"],"correct":2,"explain":"الجروند هنا فاعل مؤخر بعد it التحضيرية."}]},{"key":"U2L2-PBGrammar","book":"PB","lesson":"L2","section":"Grammar","title":"قواعد — Grammar","bookAr":"كتاب الـPractice","items":[{"id":"pb-u2l2-1","stem":"……… fossil fuels is harmful to the environment.","options":["Burn","Burning","To burn","Burned"],"correct":1,"explain":"الجروند كفاعل: Burning."},{"id":"pb-u2l2-10","stem":"……… land can lead to soil degradation and desertification.","options":["Planting","Protecting","Preventing","Overgrazing"],"correct":3,"explain":"Overgrazing = الرعي الجائر."},{"id":"pb-u2l2-11","stem":"……… soil erosion is crucial for maintaining fertile land.","options":["Preventing","Emitting","Burning","Overgrazing"],"correct":0,"explain":"Preventing soil erosion = منع تعرية التربة."},{"id":"pb-u2l2-12","stem":"……… greenhouse gases leads to global warming.","options":["Emitting","Preventing","Protecting","Planting"],"correct":0,"explain":"Emitting greenhouse gases = انبعاث الغازات الدفيئة."},{"id":"pb-u2l2-13","stem":"……… forests is necessary for keeping biodiversity.","options":["Emitting","Protecting","Burning","Overgrazing"],"correct":1,"explain":"Protecting forests = حماية الغابات."},{"id":"pb-u2l2-14","stem":"……… sustainable practices is key to solving environmental problems.","options":["Burning","Emitting","Overgrazing","Adopting"],"correct":3,"explain":"Adopting sustainable practices = تبنّي ممارسات مستدامة."},{"id":"pb-u2l2-15","stem":"……… renewable energy sources is important for a greener future.","options":["Utilizing","Burning","Emitting","Overgrazing"],"correct":0,"explain":"Utilizing renewable energy = استخدام الطاقة المتجددة."},{"id":"pb-u2l2-2","stem":"……… trees helps reduce carbon dioxide in the atmosphere.","options":["Plant","To plant","Planting","Planted"],"correct":2,"explain":"Planting = جروند فاعل."},{"id":"pb-u2l2-3","stem":"……… water efficiently is essential in areas facing droughts.","options":["Use","Utilizing","Uses","Used"],"correct":1,"explain":"Utilizing = جروند فاعل."},{"id":"pb-u2l2-4","stem":"……… land can lead to desertification over time.","options":["Overgraze","To overgraze","Overgrazing","Overgrazed"],"correct":2,"explain":"Overgrazing = جروند فاعل."},{"id":"pb-u2l2-5","stem":"……… soil erosion is a major challenge for farmers.","options":["Prevent","Combating","Prevented","Preventing"],"correct":3,"explain":"Preventing = جروند فاعل (منع تعرية التربة)."},{"id":"pb-u2l2-6","stem":"……… greenhouse gases is a major cause of global warming.","options":["Emit","Emitted","Emitting","Emits"],"correct":2,"explain":"Emitting = جروند فاعل."},{"id":"pb-u2l2-7","stem":"……… trash releases harmful emissions into the atmosphere.","options":["Planting","Burning","Preventing","Adopting"],"correct":1,"explain":"Burning trash = حرق القمامة."},{"id":"pb-u2l2-8","stem":"……… seedlings is an effective way to overcome deforestation.","options":["Burning","Emitting","Planting","Overgrazing"],"correct":2,"explain":"Planting seedlings = زراعة الشتلات."},{"id":"pb-u2l2-9","stem":"……… water wisely can help reduce the impact of droughts.","options":["Using","Burning","Emitting","Overgrazing"],"correct":0,"explain":"Using water wisely = ترشيد استخدام الماء."}]}]};
+var PARTS_INDEX = [{"id":"p1","n":1,"title":"الجزء ١ — الوحدة ١ / الدرس ١: Victory of October","total":65,"min":60,"url":"/exams/1sec-al-p1/"},{"id":"p2","n":2,"title":"الجزء ٢ — الوحدة ١ / الدرس ٢: October Celebrations","total":46,"min":45,"url":"/exams/1sec-al-p2/"},{"id":"p3","n":3,"title":"الجزء ٣ — الوحدة ١ / الدرس ٣: A War Hero","total":35,"min":35,"url":"/exams/1sec-al-p3/"},{"id":"p4","n":4,"title":"الجزء ٤ — الوحدة ١ / الدرس ٤: Unit Review (War Photos)","total":33,"min":30,"url":"/exams/1sec-al-p4/"},{"id":"p5","n":5,"title":"الجزء ٥ — الوحدة ٢ / الدرس ١: Global Warming","total":49,"min":45,"url":"/exams/1sec-al-p5/"},{"id":"p6","n":6,"title":"الجزء ٦ — الوحدة ٢ / الدرس ٢: Human Causes","total":40,"min":40,"url":"/exams/1sec-al-p6/"},{"id":"p7","n":7,"title":"الجزء ٧ — الوحدة ٢ / الدرس ٣: Desertification","total":29,"min":30,"url":"/exams/1sec-al-p7/"},{"id":"p8","n":8,"title":"الجزء ٨ — الوحدة ٢ / الدرس ٤: Unit Review","total":38,"min":35,"url":"/exams/1sec-al-p8/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycbwteT1pQoRoDoWk5G684yWjzOJM57VR7bnhjWuQPLQTT8UVppexHjEoc4HPPV8yag/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
