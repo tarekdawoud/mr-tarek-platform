@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٤ — المهارات: Reading + Listening + Language functions | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.pbox{background:#fffdf2;border:2px solid #f0e2b6;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.pbox .ph{font-size:13px;font-weight:900;color:#8a6d1f;display:flex;justify-content:space-between;align-items:center}
+.pbox .ph button{background:#f0e2b6;border:0;border-radius:8px;padding:4px 10px;font:inherit;font-size:12px;font-weight:900;color:#6b5312}
+.pbox .ptx{font-size:14px;line-height:2;color:#3c3a2a;margin-top:8px;max-height:46vh;overflow:auto;text-align:left;direction:ltr;font-weight:600}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">٢ بكالوريا — 2nd Year Baccalaureate</div>
+  <h1>مراجعة شاملة — الوحدة الأولى + الفصل الأول من القصة</h1>
+  <p>Comprehensive Review · Unit 1 · The Lost World — Chapter 1</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٤ — المهارات: Reading + Listening + Language functions</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">35 دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> 28 سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div id="passageBox" class="pbox hide"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part":"p4","n":4,"title":"الجزء ٤ — المهارات: Reading + Listening + Language functions","grade":"٢ بكالوريا — 2nd Year Baccalaureate","head":"مراجعة شاملة — الوحدة الأولى + الفصل الأول من القصة","headSub":"Comprehensive Review · Unit 1 · The Lost World — Chapter 1","timeLimitMin":35,"total":28,"screens":[{"key":"s1","book":"","lesson":"","section":"","title":"قراءة — قطعة الفهم","bookAr":"اقرأ النص ثم أجب","items":[{"id":"q1","stem":"According to the first section, what does \"agency\" mean?","options":["the ability to influence other people","a strong family background","a healthy daily routine","the capacity to choose and act"],"correct":3,"explain":"النص بيقول: agency = the capacity to choose and act."},{"id":"q2","stem":"Why do some psychologists consider an internal locus of control important?","options":["It encourages people to depend on outside support.","It teaches people to avoid difficult decisions.","It proves that health depends only on family background.","It helps people believe that their own actions shape their results."],"correct":3,"explain":"locus of control داخلي = الاعتقاد إن أفعالك هي اللي بتحدد النتايج."},{"id":"q3","stem":"What did the landmark study in the Journal of Health Psychology find?","options":["People with a high income always exercise more.","People with high self-efficacy were more likely to keep healthy behaviours over time.","Healthy habits depend mainly on where people live.","Teenagers cannot change their habits after school age."],"correct":1,"explain":"الدراسة ربطت self-efficacy العالية بالاستمرار على السلوك الصحي."},{"id":"q4","stem":"What is the main idea of the second section?","options":["Social and environmental conditions strongly influence personal choices.","Healthy habits are equally easy in every social environment.","Government campaigns completely solve modern health problems.","Teenagers rarely experience pressure from advertising."],"correct":0,"explain":"القسم التاني بيركز على تأثير البيئة والمجتمع على الاختيارات."},{"id":"q5","stem":"According to the passage, \"structural barriers\" are ……… .","options":["personal failures of willpower","cultural rules that people choose freely","obstacles in the environment that limit genuine choice","medical conditions that stop people exercising"],"correct":2,"explain":"تعريف النص: عوائق في البيئة بتقيد الاختيار الحقيقي."},{"id":"q6","stem":"Which statement best reflects the writer's overall conclusion?","options":["Society should carry full responsibility for everyone's health decisions.","Governments should avoid influencing public health in any way.","Individuals should ignore outside influences when making choices.","Personal responsibility matters, but it should be supported by society."],"correct":3,"explain":"الخلاصة: مسؤولية مشتركة — الفرد مسؤول لكن المجتمع بيدعمه."},{"id":"q7","stem":"Which statement best explains \"structural barriers\" as the text defines them?","options":["Obstacles built into the environment, not personal weakness, that limit a person's real choices.","Personal failures that come from a lack of willpower.","Rules that people freely choose to follow.","Medical conditions that stop people from exercising."],"correct":0,"explain":"النص بيقول إنها obstacles built into the environment ومش failures of willpower."},{"id":"q8","stem":"Why does the writer say that attributing every choice to outside forces can be \"disempowering\"?","options":["Because it makes people depend more on their families.","Because people may stop believing that their own actions matter and become passive.","Because it proves that health depends only on money.","Because it makes advertising more effective."],"correct":1,"explain":"النص: اللي يعزو كل حاجة لعوامل خارجية بيرفض إن أفعاله لها قيمة ويبقى passive."},{"id":"q9","stem":"How convincing is the evidence offered for personal responsibility?","options":["It is convincing because the text gives no other explanation.","It is fairly convincing but limited, because one study cannot prove it is the most important factor.","It is not evidence at all because no study is mentioned.","It is convincing because governments paid for the study."],"correct":1,"explain":"في دليل (دراسة) لكنه محدود؛ دراسة واحدة مش بتثبت إنه العامل الأهم."},{"id":"q10","stem":"Which best describes the writer's view of Richard Thaler's \"nudge\"?","options":["It is effective because it changes the environment without removing people's freedom.","It removes all individual choice, so it is unfair.","It only works when people are punished for bad choices.","It has no effect on everyday decisions."],"correct":0,"explain":"النص: small changes بتغيّر السلوك من غير ما تقيد الحرية."}],"passage":{"label":"النص","text":"Perspectives on Responsibility and Well-being — 1. The case for personal responsibility: Many health professionals argue that personal responsibility lies at the heart of a well-lived life. From this perspective, every individual possesses agency - the capacity to choose and act - and it is through this agency that identity is formed. Choosing to exercise, to eat nutritiously, to sleep well and to manage stress are not simply habits; they are expressions of who we are and what we value. Psychologists call this an internal locus of control: the belief that one's own actions, rather than external forces, determine outcomes. A landmark study published in the Journal of Health Psychology found that people who scored highly on self-efficacy measures - those who believed in their ability to make positive changes - were significantly more likely to maintain healthy behaviours over time, regardless of their socioeconomic background. Advocates of personal responsibility add that framing health as someone else's problem can be disempowering: when people attribute their choices entirely to outside forces, they risk becoming passive. — 2. Social and environmental influences: However, the idea that individuals are entirely responsible for their own health is increasingly challenged by social scientists. Research in sociology shows that where we grow up, how much money our family has and the cultural rules we are raised with profoundly shape the choices available to us. A teenager growing up in a neighbourhood with no safe parks or affordable sports facilities cannot simply \"choose\" to exercise more. A family with a limited income may struggle to prioritize fresh vegetables over cheaper processed food. These are not failures of willpower; they are structural barriers - obstacles built into the environment that restrict genuine choice. Advertising and social media add further pressure: brands invest billions in campaigns designed to shape preferences and habits, often targeting teenagers who are at a particularly impressionable stage of development. — 3. The role of government and shared responsibility: A third perspective argues that responsibility is not an either-or choice. Governments, schools, families and communities all have a role in creating the conditions that make healthy living possible and accessible. In recent decades many governments have introduced policies such as taxes on high-sugar drinks, restrictions on junk food advertising near schools and national campaigns promoting physical activity. Proponents argue that these measures do not remove individual freedom; they reshape the environment so that the healthier choice becomes the easier choice. The economist Richard Thaler's concept of the nudge captures the idea precisely: small, well-designed changes to the context in which decisions are made can shift behaviour without restricting freedom. From this viewpoint, responsibility is not abandoned by the individual - it is supported and shared by the structures around them."}},{"key":"s2","book":"","lesson":"","section":"","title":"استماع — نص الاستماع مكتوب أمامك","bookAr":"اقرأ النص ثم أجب","items":[{"id":"q11","stem":"According to the recording, social media platforms have changed from simple communication tools into ……… .","options":["carefully chosen stages","national newspapers","school classrooms","medical websites"],"correct":0,"explain":"النص: transformed into carefully chosen stages."},{"id":"q12","stem":"Teenagers are described as being at a particularly sensitive stage of ……… .","options":["physical illness","financial planning","identity formation","language learning"],"correct":2,"explain":"النص: a particularly sensitive stage of identity formation."},{"id":"q13","stem":"The 2023 research found that teenagers who spent more than three hours a day on image-based platforms were ……… .","options":["less likely to use social media","more likely to sleep well","unaffected by online content","twice as likely to report low self-esteem"],"correct":3,"explain":"النص: twice as likely to report symptoms of low self-esteem."},{"id":"q14","stem":"What makes social media especially powerful, according to the recording?","options":["the price of smartphones","the speed of the internet","the mechanism of social comparison","the number of advertisements"],"correct":2,"explain":"النص بيربط القوة والخطورة بـ mechanism of social comparison."},{"id":"q15","stem":"What has social media hidden completely?","options":["the number of daily users","the cost of advertising","the age of teenagers","the gap between ordinary people and celebrities"],"correct":3,"explain":"النص: social media has hidden this gap completely."},{"id":"q16","stem":"The \"highlight-reel effect\" describes ……… .","options":["the habit of watching films online","the tendency to post only the best moments online","the effect of advertisements on prices","the way platforms store photographs"],"correct":1,"explain":"لقطات مختارة ومفلترة = نشر أفضل اللحظات بس."},{"id":"q17","stem":"Viewers instinctively treat what appears online as ……… .","options":["a dangerous invention","a complete and accurate picture","a scientific experiment","a temporary fashion"],"correct":1,"explain":"النص: viewers instinctively treat it as a complete and accurate picture."},{"id":"q18","stem":"The phrase \"strategically timed\" suggests that posts are ……… .","options":["chosen and published at planned moments","written by professional journalists","shared without any planning","deleted after a few hours"],"correct":0,"explain":"strategically timed = بتُنشر في أوقات مخططة ومختارة."}],"passage":{"label":"نص الاستماع","text":"Over the past decade, social media platforms have transformed from simple communication tools into carefully chosen stages where individuals perform carefully constructed versions of their lives. For teenagers, who are at a particularly sensitive stage of identity formation, this change carries significant psychological results. Research published by the American Psychological Association in 2023 found that teenagers who spent more than three hours daily on image-based platforms such as Instagram and TikTok were twice as likely to report symptoms of low self-esteem and body dissatisfaction compared to those who used social media for less than one hour per day. What makes social media especially powerful, and especially dangerous, is the mechanism of social comparison. Unlike traditional media, where the gap between ordinary people and celebrities is obvious, social media has hidden this gap completely. Teenagers are now comparing themselves not only to distant celebrities, but to classmates, acquaintances and influencers who present their lives as easily perfect. Psychologists use the term \"highlight-reel effect\" to describe this phenomenon: what appears online is a selective, filtered and strategically timed part of reality, yet viewers instinctively treat it as a complete and accurate picture."}},{"key":"s3","book":"","lesson":"","section":"","title":"الوظائف اللغوية (Language functions)","bookAr":"أسئلة","items":[{"id":"q19","stem":"A: \"I think social media does more harm than good.\" B: \"……… .\"","options":["I have no idea","That's none of my business","You must be joking","I couldn't agree more"],"correct":3,"explain":"I couldn't agree more = أوافقك تمامًا."},{"id":"q20","stem":"Which sentence disagrees politely?","options":["You are completely wrong.","That is a stupid idea.","I see your point, but I'm not sure I agree.","I refuse to discuss this."],"correct":2,"explain":"الاعتراض المهذب: تعترف بوجهة النظر ثم تعارض بهدوء."},{"id":"q21","stem":"Which question asks for someone's opinion?","options":["What do you think about the new routine?","When does the routine start?","Did you write the routine?","How long is the routine?"],"correct":0,"explain":"What do you think = سؤال عن الرأي."},{"id":"q22","stem":"Which sentence expresses a personal opinion?","options":["In my opinion, schools should teach media literacy.","Media literacy is taught in some schools.","The lesson starts at nine.","Many students attend the lesson."],"correct":0,"explain":"In my opinion = تعبير صريح عن رأي شخصي."},{"id":"q23","stem":"Which sentence hedges a strong claim?","options":["Screen time destroys sleep completely.","Everyone knows screen time is harmful.","Screen time is always a disaster.","It seems to me that screen time may affect sleep."],"correct":3,"explain":"it seems + may = تحوط بيخفف الجزم."},{"id":"q24","stem":"Which sentence gives advice?","options":["I have limited my screen time.","If I were you, I'd limit my screen time.","Screen time is increasing.","My brother limits his screen time."],"correct":1,"explain":"If I were you, I'd … = نصيحة."},{"id":"q25","stem":"Which sentence shows partial agreement?","options":["I completely refuse your idea.","You're right to some extent, but the evidence is not clear.","That is not my problem.","I have never thought about it."],"correct":1,"explain":"to some extent = موافقة جزئية."},{"id":"q26","stem":"Which question asks for clarification?","options":["Do you like the topic?","When did you read it?","Who wrote the article?","What exactly do you mean by \"well-being\"?"],"correct":3,"explain":"طلب التوضيح = تسأل عن معنى كلمة بالتحديد."},{"id":"q27","stem":"Which sentence expresses doubt?","options":["The figures are completely reliable.","I'm not entirely convinced that the figures are reliable.","I collected the figures yesterday.","The figures appear in the report."],"correct":1,"explain":"not entirely convinced = شك وعدم اقتناع كامل."},{"id":"q28","stem":"Which sentence makes a suggestion?","options":["We compared the two studies.","The studies are different.","Why don't we compare the two studies?","Both studies were published."],"correct":2,"explain":"Why don't we … = اقتراح."}]}]};
+var PARTS_INDEX = [{"id":"p1","n":1,"title":"الجزء ١ — كلمات الوحدة الأولى (Vocabulary)","total":60,"min":60,"url":"/exams/2bac-u1-story1-p1/"},{"id":"p2","n":2,"title":"الجزء ٢ — الجرامر: Participial phrases + Relative clauses","total":40,"min":40,"url":"/exams/2bac-u1-story1-p2/"},{"id":"p3","n":3,"title":"الجزء ٣ — الجرامر: Conditionals + Hedging & Persuasive language","total":32,"min":35,"url":"/exams/2bac-u1-story1-p3/"},{"id":"p4","n":4,"title":"الجزء ٤ — المهارات: Reading + Listening + Language functions","total":28,"min":35,"url":"/exams/2bac-u1-story1-p4/"},{"id":"p5","n":5,"title":"الجزء ٥ — أسئلة كتاب التقييمات (Unit 1)","total":38,"min":40,"url":"/exams/2bac-u1-story1-p5/"},{"id":"p6","n":6,"title":"الجزء ٦ — القصة: The Lost World — Chapter 1","total":27,"min":25,"url":"/exams/2bac-u1-story1-p6/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycbwfKVf8OIQL5PDQyPbkWrhTR8mbo4P5LyATySORqW8U8__O73iX7dGWTUC1hAp5mbJE/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  var pb=$('passageBox');
+  if(sec.passage){ pb.classList.remove('hide');
+    pb.innerHTML='<div class="ph"><span>'+esc(sec.passage.label)+'</span><button type="button" id="pToggle">إظهار / إخفاء</button></div>'+
+      '<div class="ptx" id="ptx">'+esc(sec.passage.text)+'</div>';
+    $('pToggle').onclick=function(){ var t=$('ptx'); t.style.display=(t.style.display==='none'?'block':'none'); };
+  } else { pb.classList.add('hide'); pb.innerHTML=''; }
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
