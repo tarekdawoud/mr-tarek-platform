@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٣ — الوحدة ١ / الدرس ٣: Sir Magdy Yacoub + اختبار الوحدة ١ | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">١ إعدادي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٣ — الوحدة ١ / الدرس ٣: Sir Magdy Yacoub + اختبار الوحدة ١</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">65 دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> 69 سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part":"g7p3","n":3,"title":"الجزء ٣ — الوحدة ١ / الدرس ٣: Sir Magdy Yacoub + اختبار الوحدة ١","grade":"١ إعدادي أزهر — المستوى الرفيع (Advanced)","head":"مراجعة شاملة الترم الأول — الوحدة الأولى والثانية","headSub":"الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice","timeLimitMin":65,"total":69,"screens":[{"key":"U1L3-Vocabulary","book":"SB","lesson":"L3","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الطالب","items":[{"id":"u1l3-v1","stem":"………… is a group of cells in the body that work together, like skin or a muscle.","options":["Area","Tissue","Defect","Source"],"correct":1,"explain":"tissue = نسيج؛ مجموعة خلايا بتشتغل مع بعض."},{"id":"u1l3-v2","stem":"………… is a medical operation to fix or remove something in the body.","options":["Surgery","Treatment","Tissue","Defect"],"correct":0,"explain":"surgery = جراحة/عملية جراحية."},{"id":"u1l3-v3","stem":"………… is the care or medicine given to help someone feel better.","options":["Surgery","Treatment","Source","Area"],"correct":1,"explain":"treatment = علاج."},{"id":"u1l3-v4","stem":"An ……… is a specific place or part of something.","options":["area","defect","source","tissue"],"correct":0,"explain":"area = منطقة أو جزء محدد."},{"id":"u1l3-v5","stem":"The ……… is the starting point or where something comes from.","options":["defect","area","tissue","source"],"correct":3,"explain":"source = المصدر/نقطة البداية."},{"id":"u1l3-v6","stem":"A ……… is a problem or fault that makes something not work correctly.","options":["source","defect","area","treatment"],"correct":1,"explain":"defect = عيب أو خلل."}]},{"key":"U1L3-PreListening","book":"SB","lesson":"L3","section":"PreReading","title":"أسئلة ما قبل القراءة","bookAr":"كتاب الطالب","items":[{"id":"u1l3-pr1","stem":"Who is Sir Magdi Yacoub, and what country was he born in?","options":["A famous heart surgeon born in Egypt","A football player born in Brazil","A writer born in France","A pilot born in Japan"],"correct":0,"explain":"سير مجدي يعقوب جرّاح قلب عالمي مولود في مصر."},{"id":"u1l3-pr2","stem":"What does it mean to transplant a heart?","options":["To take a healthy heart and put it in a patient who needs it","To draw a picture of the heart","To study the heart in a book","To stop the heart from beating"],"correct":0,"explain":"transplant = نقل عضو من شخص لمريض محتاجه."},{"id":"u1l3-pr3","stem":"How can pioneer doctors develop medical centres?","options":["By doing research, training doctors and getting support","By closing hospitals","By refusing to treat patients","By avoiding new ideas"],"correct":0,"explain":"الرواد بيطوّروا المراكز بالبحث والتدريب والدعم."}]},{"key":"U1L3-Listening","book":"SB","lesson":"L3","section":"Listening","title":"استماع — Listening","bookAr":"كتاب الطالب","items":[{"id":"u1l3-l1","stem":"When was Sir Magdi Yacoub born?","options":["On November 16, 1953","On December 16, 1935","On November 16, 1935","In 1992"],"correct":2,"explain":"النص: مولود 16 نوفمبر 1935."},{"id":"u1l3-l10","stem":"He established the Magdi Yacoub Institute and the Aswan Heart Centre in ……… .","options":["Egypt","the United Kingdom","France","America"],"correct":0,"explain":"الاتنين في مصر."},{"id":"u1l3-l11","stem":"According to the passage, Sir Magdi also trains doctors to ……… .","options":["improve heart care around the world","become teachers of English","build new hospitals only","write books about history"],"correct":0,"explain":"هو بيدرّب جرّاحين قلب في العالم كله."},{"id":"u1l3-l12","stem":"What does Sir Magdi want everyone to have?","options":["Free medicine for all diseases","Access to good heart treatments","A big house","A car"],"correct":1,"explain":"عايز كل الناس توصل لعلاج كويس للقلب."},{"id":"u1l3-l2","stem":"Where did Sir Magdi get his medical degree?","options":["From Oxford University","From Cairo University","From Aswan University","From Al-Azhar University"],"correct":1,"explain":"اتخرج من جامعة القاهرة سنة 1957."},{"id":"u1l3-l3","stem":"Why did he move to the United Kingdom?","options":["To study Arabic","To work on heart surgery","To teach English","To build a mosque"],"correct":1,"explain":"سافر بريطانيا يكمل شغل جراحة القلب."},{"id":"u1l3-l4","stem":"The major achievement that Sir Magdi Yacoub accomplished in 1980 was that ……… .","options":["he moved to the United Kingdom","he developed the first artificial heart","he established the Magdi Yacoub Institute","he performed the UK's first heart transplant"],"correct":3,"explain":"سنة 1980 عمل أول عملية زرع قلب في بريطانيا."},{"id":"u1l3-l5","stem":"What is one of Sir Magdi Yacoub's contributions to heart surgery for children?","options":["Developing new types of heart medication","Performing life-saving surgeries for birth defects in the heart","Inventing a new surgical instrument","Writing a textbook on heart surgery"],"correct":1,"explain":"هو بيعمل عمليات تنقذ حياة الأطفال اللي عندهم عيوب خلقية في القلب."},{"id":"u1l3-l6","stem":"What is the purpose of the Magdi Yacoub Institute and the Aswan Heart Centre?","options":["To provide general healthcare only","To offer online courses for medical students","To focus on heart care research, training and high-quality heart treatments","To promote traditional Egyptian medicine"],"correct":2,"explain":"الاتنين بيركّزوا على البحث والتدريب والعلاج الجيد للقلب."},{"id":"u1l3-l7","stem":"\"The car company found several defects in the products.\" The word \"defects\" means ……… .","options":["improvements","flaws","features","designs"],"correct":1,"explain":"defects = عيوب (flaws)."},{"id":"u1l3-l8","stem":"Sir Magdi Yacoub helped ……… with heart problems.","options":["children","old soldiers","teachers","farmers"],"correct":0,"explain":"النص بيركّز إنه ساعد أطفال عندهم مشاكل في القلب."},{"id":"u1l3-l9","stem":"The highest award that Sir Magdi received was ……… .","options":["the Nobel Prize","the Aswan Medal","being knighted by Queen Elizabeth II","the Cairo University Prize"],"correct":2,"explain":"اتقلّد لقب فارس من الملكة إليزابيث التانية سنة 1992."}]},{"key":"U1L3-Syllables","book":"SB","lesson":"L3","section":"Syllables","title":"المقاطع والنبر — Syllables","bookAr":"كتاب الطالب","items":[{"id":"u1l3-s1","stem":"How many syllables are in the word \"area\"?","options":["Two","Four","Five","Three"],"correct":3,"explain":"ar-e-a = تلات مقاطع."},{"id":"u1l3-s2","stem":"Which syllable is stressed in the word \"tissues\"?","options":["The first syllable","The second syllable","The third syllable","No stress"],"correct":0,"explain":"TISsues، النبر على الأول."},{"id":"u1l3-s3","stem":"How many syllables are in the word \"defect\"?","options":["One","Two","Three","Four"],"correct":1,"explain":"de-fect، مقطعين."},{"id":"u1l3-s4","stem":"Which syllable is stressed in the word \"organs\"?","options":["The second syllable","The third syllable","No stress","The first syllable"],"correct":3,"explain":"ORgans، النبر على الأول."},{"id":"u1l3-s5","stem":"How many syllables are in the word \"role\"?","options":["Two","One","Three","Four"],"correct":1,"explain":"role مقطع واحد."}]},{"key":"U1L3-VocabPractice","book":"SB","lesson":"L3","section":"VocabPractice","title":"تدريب على المفردات","bookAr":"كتاب الطالب","items":[{"id":"u1l3-a1","stem":"Which word means a group of cells, like skin or a muscle?","options":["Area","Defect","Surgery","Tissue"],"correct":3,"explain":"tissue = نسيج."},{"id":"u1l3-a2","stem":"If someone breaks a bone, they might need ……… to fix it.","options":["area","surgery","defect","source"],"correct":1,"explain":"كسر العظم بيتعالج بعملية (surgery)."},{"id":"u1l3-a3","stem":"When you have a cold, you might get medicine as a kind of ……… .","options":["defect","area","surgery","treatment"],"correct":3,"explain":"العلاج (treatment) ممكن يكون دوا."},{"id":"u1l3-a4","stem":"Which word is used to describe a specific part of a town?","options":["Tissue","Surgery","Area","Defect"],"correct":2,"explain":"area = منطقة."},{"id":"u1l3-a5","stem":"Where does the river begin? It starts at the ……… .","options":["source","treatment","veins","defect"],"correct":0,"explain":"source = المصدر/المنبع."},{"id":"u1l3-a6","stem":"A small crack in a new car part would be a ……… .","options":["defect","surgery","area","source"],"correct":0,"explain":"الشرخ عيب (defect)."}]},{"key":"U1L3-Writing","book":"SB","lesson":"L3","section":"Writing","title":"كتابة — Writing","bookAr":"كتاب الطالب","items":[{"id":"u1l3-w1","stem":"What is the main topic of the paragraph about Magdy Yacoub?","options":["The pioneer of heart surgery, Magdy Yacoub","How to build a hospital","The history of Cairo University","Famous football players"],"correct":0,"explain":"الموضوع الرئيسي: رائد جراحة القلب مجدي يعقوب."},{"id":"u1l3-w2","stem":"Which of these is a category from the paragraph about Dr Yacoub?","options":["Favourite food","Early life and education","Football teams","Holiday plans"],"correct":1,"explain":"من الفئات: حياته المبكرة وتعليمه."},{"id":"u1l3-w3","stem":"Which example belongs to the category \"his work\"?","options":["He was born on November 16, 1935","He trained in heart surgery in the United Kingdom","He loved learning about the human body as a kid","He studied at Cairo University"],"correct":1,"explain":"تدريبه في بريطانيا مثال على شغله."},{"id":"u1l3-w4","stem":"A fact file is a quick way to ……… .","options":["write a long story","draw a picture of a car","practise grammar only","organize key details about a person"],"correct":3,"explain":"الـfact file بينظّم أهم التفاصيل عن الشخص."},{"id":"u1l3-w5","stem":"Which detail belongs in the \"Job\" section of Sir Magdi's fact file?","options":["Football coach","English teacher","Heart surgeon","Bus driver"],"correct":2,"explain":"وظيفته جرّاح قلب."},{"id":"u1l3-w6","stem":"Which detail belongs in the \"Place and date of birth\" section of the fact file?","options":["Egypt, November 16, 1935","London, 1980","Aswan, 1992","Cairo, 1957"],"correct":0,"explain":"اتولد في مصر 16 نوفمبر 1935."}]},{"key":"U1L3-IslamicValues","book":"SB","lesson":"L3","section":"IslamicValues","title":"القيم الإسلامية","bookAr":"كتاب الطالب","items":[{"id":"u1l3-iv1","stem":"The Prophet (peace be upon him) said: \"Indeed, there is a piece of flesh in the body; if it is sound, the entire body is sound…\" What is it?","options":["The liver","The brain","The heart","The stomach"],"correct":2,"explain":"الحديث بيتكلم عن القلب: «ألا وهي القلب»."},{"id":"u1l3-iv2","stem":"The narration about the heart was narrated by ……… .","options":["Ibn Khaldun","Al-Mutanabbi","Ibn Sina","Al-Bukhari and Muslim"],"correct":3,"explain":"الحديث متفق عليه: رواه البخاري ومسلم."},{"id":"u1l3-iv3","stem":"What does the narration teach us?","options":["The body has no connection to the heart","Only doctors should care about the heart","If the heart is good, the whole body is good","The heart is not important"],"correct":2,"explain":"صلاح القلب معناه صلاح الجسد كله."},{"id":"u1l3-iv4","stem":"How does the narration connect to modern science?","options":["Science shows that the heart affects our emotions and our health","Science says the heart has no effect on health","Science ignores the heart completely","Science proves the heart is not in the body"],"correct":0,"explain":"العلم الحديث بيربط بين القلب والمشاعر والصحة، وده يتوافق مع الحديث."},{"id":"u1l3-iv5","stem":"In the project, students should present their findings as ……… .","options":["a maths test","a poster, infographic or group discussion","a football match","a silent reading lesson"],"correct":1,"explain":"المشروع بيتقدّم في صورة بوستر أو إنفوجرافيك أو مناقشة جماعية."}]},{"key":"U1L3-PBVocab","book":"PB","lesson":"L3","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l3-1","stem":"Which word means \"the care given to a person to cure or manage an illness\"?","options":["Surgery","Source","Area","Treatment"],"correct":3,"explain":"treatment = العلاج/الرعاية للمريض."},{"id":"pb-u1l3-2","stem":"Which word means \"where something comes from or begins\"?","options":["Defect","Source","Tissue","Area"],"correct":1,"explain":"source = المصدر."},{"id":"pb-u1l3-3","stem":"Which word means \"a group of cells working together in the body\"?","options":["Tissue","Area","Defect","Source"],"correct":0,"explain":"tissue = نسيج."},{"id":"pb-u1l3-4","stem":"Which word means \"a problem or fault that makes something not work correctly\"?","options":["Source","Defect","Treatment","Surgery"],"correct":1,"explain":"defect = عيب/خلل."},{"id":"pb-u1l3-5","stem":"Which word means \"a specific part of a place or thing\"?","options":["Tissue","Source","Surgery","Area"],"correct":3,"explain":"area = منطقة/جزء محدد."},{"id":"pb-u1l3-6","stem":"Which word means \"a medical operation to fix or remove something in the body\"?","options":["Surgery","Treatment","Tissue","Defect"],"correct":0,"explain":"surgery = عملية جراحية."}]},{"key":"U1L3-Test","book":"PB","lesson":"L3","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1t-3","stem":"The word \"circulate\" most closely means to ……… .","options":["stop moving","move around a system","store in one place","break down into pieces"],"correct":1,"explain":"circulate = يتحرك في دورة داخل نظام."},{"id":"pb-u1t-4","stem":"Veins bring blood without oxygen back to the ……… .","options":["heart","lungs","brain","skin"],"correct":0,"explain":"الأوردة بترجّع الدم للقلب."},{"id":"pb-u1t-5","stem":"The synonym of the word \"guide\" is ……… .","options":["block","lead","ignore","separate"],"correct":1,"explain":"guide = lead = يوجّه/يقود."},{"id":"pb-u1t-10","stem":"Which foods help keep the heart healthy?","options":["Fried food and sweets","Fruits, vegetables, whole grains and healthy fats","Soda and processed snacks","Only red meat"],"correct":1,"explain":"النص: فواكه وخضار وحبوب كاملة ودهون صحية."},{"id":"pb-u1t-11","stem":"Why should a person have regular check-ups?","options":["To make the heart beat faster","To monitor the heart and prevent serious problems","To stop exercising","To avoid sleeping"],"correct":1,"explain":"المتابعة الدورية بتراقب القلب وتمنع المشاكل قبل ما تكبر."},{"id":"pb-u1t-12","stem":"Which of the following is best for heart health?","options":["smoking","excessive sugar intake","regular exercise","skipping meals"],"correct":2,"explain":"الرياضة المنتظمة أحسن حاجة لصحة القلب."},{"id":"pb-u1t-13","stem":"The most beneficial food for the health of the heart is ……… .","options":["fried foods","processed snacks","fruits and vegetables","soda"],"correct":2,"explain":"الفواكه والخضار هي الأفيد للقلب."},{"id":"pb-u1t-9","stem":"What are aerobic activities?","options":["Activities like sleeping and resting","Activities that need no movement","Activities like walking, swimming or cycling that strengthen the heart","Activities that weaken the heart"],"correct":2,"explain":"النص: الأنشطة الهوائية زي المشي والسباحة والعجلة."},{"id":"pb-u1t-1","stem":"A: ……… ?  B: I suffer from blood pressure.","options":["What is the matter with you","Where do you live","What is your favourite food","How old are you"],"correct":0,"explain":"الرد بيتكلم عن مرض، فالسؤال عن الحالة الصحية."},{"id":"pb-u1t-2","stem":"A: How many hours should one sleep to keep healthy?  B: ………","options":["I slept in a hotel.","Sleep is a room.","About seven to eight hours a day.","Yes, I sleep."],"correct":2,"explain":"الرد المنطقي عدد ساعات النوم الصحي."},{"id":"pb-u1t-6","stem":"Which sentence gives advice correctly using \"should\"?","options":["You should to exercise more to stay healthy.","You should studying so late at night.","You should drink plenty of water every day.","You should be avoid junk food."],"correct":2,"explain":"should + مصدر من غير to أو ing."},{"id":"pb-u1t-7","stem":"Identify the sentence that gives negative advice using \"shouldn't\" correctly:","options":["Shouldn't you try harder to achieve your goals?","You shouldn't skip breakfast; it's important for your health.","She shouldn't helping you with the project.","You shouldn't takes a break when you feel tired."],"correct":1,"explain":"shouldn't + مصدر: shouldn't skip."},{"id":"pb-u1t-8","stem":"You ……… bring an umbrella; it's going to rain later.","options":["can't","should","shouldn't","mustn't"],"correct":1,"explain":"المطر جاي، فالنصيحة الإيجابية: should bring."},{"id":"pb-u1t-14","stem":"The heart is like a car engine which keeps our bodies working. — Translate into Arabic:","options":["القلب أسرع من السيارة في الطريق.","المحرك هو الذي يقود السيارة.","القلب مثل محرك السيارة الذي يحافظ على عمل أجسامنا.","القلب عضو صغير جدًا في الجسم."],"correct":2,"explain":"الترجمة الصح: القلب مثل محرك السيارة الذي يحافظ على عمل أجسامنا."},{"id":"pb-u1t-15","stem":"\"يلعب الجهاز الدوري دورًا هامًا في الحفاظ على جسم صحي\" — Translate into English:","options":["The digestive system plays a role in cooking food.","The heart is a small organ in the body.","The circulatory system plays an important role in keeping the body healthy.","The blood vessels are very long roads."],"correct":2,"explain":"الترجمة: The circulatory system plays an important role in keeping the body healthy."}]},{"key":"U1L3-PBFunctions","book":"PB","lesson":"L3","section":"LanguageFunctions","title":"وظائف لغوية — Mini-dialogues","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l3-7","stem":"A: What would you like to be after finishing school?  B: ………","options":["I would like to be a heart surgeon.","I finished school last year.","Yes, I do.","It is on the table."],"correct":0,"explain":"الرد المناسب على سؤال عن المهنة المستقبلية."},{"id":"pb-u1l3-8","stem":"A: ……… ?  B: Sir Magdi Yacoub is the pioneer of heart surgery in the world.","options":["Where is the hospital","When did you travel","Who is Sir Magdi Yacoub","What is your name"],"correct":2,"explain":"الرد بيعرّف بشخص، فالسؤال عنه بـ Who."}]},{"key":"U1L3-PBWriting","book":"PB","lesson":"L3","section":"Writing","title":"كتابة — Writing","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l3-10","stem":"What did Sir Magdy start to help children with heart conditions?","options":["A football club","A school of music","A travel agency","Charities"],"correct":3,"explain":"بدأ جمعيات خيرية تساعد الأطفال."},{"id":"pb-u1l3-11","stem":"Why did Sir Magdy receive several awards and honours?","options":["For his travel stories","For writing poems","For his medical and humanitarian work","For playing sports"],"correct":2,"explain":"اتكرّم بسبب شغله الطبي والإنساني."},{"id":"pb-u1l3-9","stem":"According to the paragraph, where did Sir Magdy work and perform thousands of heart surgeries?","options":["In France","In America","In the United Kingdom","In Japan"],"correct":2,"explain":"النص بيقول إنه اشتغل في بريطانيا."}]}]};
+var PARTS_INDEX = [{"id":"g7p1","n":1,"title":"الجزء ١ — الوحدة ١ / الدرس ١: The Engine's Job","total":74,"min":70,"url":"/exams/1prep-al-p1/"},{"id":"g7p2","n":2,"title":"الجزء ٢ — الوحدة ١ / الدرس ٢: The Heart","total":67,"min":65,"url":"/exams/1prep-al-p2/"},{"id":"g7p3","n":3,"title":"الجزء ٣ — الوحدة ١ / الدرس ٣: Sir Magdy Yacoub + اختبار الوحدة ١","total":69,"min":65,"url":"/exams/1prep-al-p3/"},{"id":"g7p4","n":4,"title":"الجزء ٤ — الوحدة ٢ / الدرس ١: Al-Azhar Mosque Throughout History","total":72,"min":70,"url":"/exams/1prep-al-p4/"},{"id":"g7p5","n":5,"title":"الجزء ٥ — الوحدة ٢ / الدرس ٢: The Anniversary of Founding Al-Azhar Mosque","total":68,"min":65,"url":"/exams/1prep-al-p5/"},{"id":"g7p6","n":6,"title":"الجزء ٦ — الوحدة ٢ / الدرس ٣: The Foundation of Al-Azhar Mosque + اختبار الوحدة ٢","total":67,"min":65,"url":"/exams/1prep-al-p6/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycbxVY1xHd89cY8nvO8cHjsjBDMtat_27NHNOsM7n6vvFHyeHwAFcugTIY_8Jz9ij0vPtZA/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
