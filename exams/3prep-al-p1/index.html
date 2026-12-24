@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ١ — الوحدة ١ / الدرس ١: The Wonders of the Human Brain | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">٣ إعدادي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ١ — الوحدة ١ / الدرس ١: The Wonders of the Human Brain</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">70 دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> 73 سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part":"p1","n":1,"title":"الجزء ١ — الوحدة ١ / الدرس ١: The Wonders of the Human Brain","grade":"٣ إعدادي أزهر — المستوى الرفيع (Advanced)","head":"مراجعة شاملة الترم الأول — الوحدة الأولى والثانية","headSub":"الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice","timeLimitMin":70,"total":73,"screens":[{"key":"U1L1-Vocabulary","book":"SB","lesson":"L1","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الطالب","items":[{"id":"u1l1-v1","stem":"To ……… means to guide or manage something.","options":["heal","control","protect","store"],"correct":1,"explain":"control = يتحكم أو يوجّه."},{"id":"u1l1-v2","stem":"\"Responsible for\" means ……… .","options":["having the duty of making sure something happens or is done","being afraid of something","being tired of something","being late for something"],"correct":0,"explain":"responsible for = مسؤول عن."},{"id":"u1l1-v3","stem":"………… are tiny bursts of energy that send messages in the body or machines.","options":["Fluids","Lobes","Skulls","Electrical signals"],"correct":3,"explain":"electrical signals = إشارات كهربائية."},{"id":"u1l1-v4","stem":"A ……… is a round part of something, like a part of the brain.","options":["skull","lobe","fluid","signal"],"correct":1,"explain":"lobe = فص؛ جزء مستدير من عضو."},{"id":"u1l1-v5","stem":"The ……… is the bone that protects your brain.","options":["skull","lobe","fluid","signal"],"correct":0,"explain":"skull = الجمجمة اللي بتحمي المخ."},{"id":"u1l1-v6","stem":"A ……… is a substance like water or blood.","options":["lobe","skull","fluid","signal"],"correct":2,"explain":"fluid = سائل زي الماء أو الدم."}]},{"key":"U1L1-PreReading","book":"SB","lesson":"L1","section":"PreReading","title":"أسئلة ما قبل القراءة","bookAr":"كتاب الطالب","items":[{"id":"u1l1-pr1","stem":"What do you think is the most important organ in your body?","options":["The hair, because it looks nice","The nail, because it grows","The ear, because it hears music","The brain, because it controls everything we do"],"correct":3,"explain":"المخ هو أهم عضو لأنه بيتحكم في كل حاجة."},{"id":"u1l1-pr2","stem":"Name something you recently learned. How did you feel when you learned it?","options":["I felt sad because learning is bad","I felt proud and happy because I learned something new","I felt nothing at all","I felt angry because I learned"],"correct":1,"explain":"الإجابة المنطقية: الشعور بالفخر والفرح عند التعلم."}]},{"key":"U1L1-Reading","book":"SB","lesson":"L1","section":"Reading","title":"قراءة وفهم","bookAr":"كتاب الطالب","items":[{"id":"u1l1-r1","stem":"What is the main idea of the text about the human brain?","options":["The brain is the smallest organ in the body","The brain has no connection with learning","The brain never changes","The brain is an amazing organ that controls everything we do"],"correct":3,"explain":"الفكرة الرئيسية: المخ عضو مذهل بيتحكم في كل حاجة."},{"id":"u1l1-r10","stem":"Which lobe is responsible for seeing?","options":["The frontal lobe","The parietal lobe","The occipital lobe","The temporal lobe"],"correct":2,"explain":"الفص القذالي (occipital) للبصر."},{"id":"u1l1-r11","stem":"Which lobe helps us hear and understand language?","options":["The frontal lobe","The temporal lobe","The parietal lobe","The occipital lobe"],"correct":1,"explain":"الفص الصدغي (temporal) للسمع وفهم اللغة."},{"id":"u1l1-r12","stem":"Which part of the brain is important for memory and learning?","options":["The skull","The fluid","The hippocampus","The frontal lobe"],"correct":2,"explain":"الـhippocampus مهم للذاكرة والتعلم."},{"id":"u1l1-r13","stem":"What protects the brain?","options":["Only the hair","The skin only","The skull and a surrounding fluid","The muscles of the face"],"correct":2,"explain":"الجمجمة والسائل اللي حواليه بيحميوه."},{"id":"u1l1-r14","stem":"Injuries like ……… affect how we think and act.","options":["headaches only","concussions","colds","allergies"],"correct":1,"explain":"الارتجاج (concussions) بيأثر على التفكير والسلوك."},{"id":"u1l1-r15","stem":"Why is it important to protect our brains from injury?","options":["Because the brain is not important","Because brain injuries can change how we think, feel and act","Because injuries only affect the skin","Because the brain repairs itself instantly"],"correct":1,"explain":"إصابات المخ بتأثر على التفكير والمشاعر والسلوك."},{"id":"u1l1-r16","stem":"How does neuroplasticity explain that people of different ages can become experts?","options":["Because only children can learn","Because the brain keeps forming and strengthening connections with practice at any age","Because experts are born that way","Because practice has no effect"],"correct":1,"explain":"المخ بيكوّن وصلات جديدة بالتمرين في أي سن."},{"id":"u1l1-r2","stem":"What is the brain compared to in the text?","options":["A small machine in the leg","A library with no books","A car engine","The command centre of our body"],"correct":3,"explain":"التشبيه: مركز القيادة (command centre) بتاع الجسم."},{"id":"u1l1-r3","stem":"The brain is responsible for ……… .","options":["digesting food only","pumping blood","growing hair","our thoughts, feelings and actions"],"correct":3,"explain":"المخ مسؤول عن التفكير والمشاعر والأفعال."},{"id":"u1l1-r4","stem":"The brain is made up of billions of nerve cells called ……… .","options":["neurons","lobes","fluids","signals"],"correct":0,"explain":"الخلايا العصبية اسمها neurons."},{"id":"u1l1-r5","stem":"How do neurons communicate with each other?","options":["Using sound waves","Using light signals only","Using water","Using electrical signals and chemicals called neurotransmitters"],"correct":3,"explain":"الاتصال بإشارات كهربائية وكيماويات اسمها neurotransmitters."},{"id":"u1l1-r6","stem":"What is neuroplasticity?","options":["The brain's ability to change and learn","The brain's ability to stop working","A disease of the brain","A type of brain surgery"],"correct":0,"explain":"neuroplasticity = قدرة المخ على التغيير والتعلم."},{"id":"u1l1-r7","stem":"What happens in the brain when we learn something new?","options":["It forms new connections that become stronger with practice","It stops working for a while","It loses old memories","It gets smaller"],"correct":0,"explain":"المخ بيكوّن وصلات جديدة بتقوى بالتمرين."},{"id":"u1l1-r8","stem":"Which lobe helps us make decisions and control emotions?","options":["The parietal lobe","The occipital lobe","The temporal lobe","The frontal lobe"],"correct":3,"explain":"الفص الأمامي (frontal) للقرارات والمشاعر."},{"id":"u1l1-r9","stem":"Which lobe helps us feel touch and temperature?","options":["The frontal lobe","The occipital lobe","The temporal lobe","The parietal lobe"],"correct":3,"explain":"الفص الجداري (parietal) للإحساس باللمس والحرارة."}]},{"key":"U1L1-VocabPractice","book":"SB","lesson":"L1","section":"VocabPractice","title":"تدريب على المفردات","bookAr":"كتاب الطالب","items":[{"id":"u1l1-a1","stem":"The ……… in your brain helps you to think and process information.","options":["skull","lobe","memory","fluid"],"correct":2,"explain":"الذاكرة (memory) بتساعدك تفكر وتعالج المعلومات."},{"id":"u1l1-a2","stem":"Your ……… protects your brain from injury.","options":["skull","lobe","fluid","memory"],"correct":0,"explain":"الجمجمة بتحمي المخ."},{"id":"u1l1-a3","stem":"The brain uses ……… to communicate with the body.","options":["fluid","electrical signals","skull","memory"],"correct":1,"explain":"المخ بيستخدم إشارات كهربائية للتواصل مع الجسم."},{"id":"u1l1-a4","stem":"The heart pumps ……… through the blood vessels.","options":["lobe","signal","fluid","skull"],"correct":2,"explain":"القلب بيضخ السوائل (الدم) في الأوعية."},{"id":"u1l1-a5","stem":"She is ……… organizing the school event this year.","options":["afraid of","tired of","responsible for","late for"],"correct":2,"explain":"هي مسؤولة عن تنظيم الحدث."},{"id":"u1l1-a6","stem":"In stressful situations, it can be hard to stay in ……… of your emotions.","options":["control","fluid","lobe","skull"],"correct":0,"explain":"التحكم في المشاعر = in control of."}]},{"key":"U1L1-Quantifiers","book":"SB","lesson":"L1","section":"NounQuantifiers","title":"المحددات الكمية — Noun Quantifiers","bookAr":"كتاب الطالب","items":[{"id":"u1l1-q1","stem":"Which quantifier is used with countable nouns?","options":["Many","Much","A little","A bit of"],"correct":0,"explain":"many بتستخدم مع الأسماء اللي بتتعد."},{"id":"u1l1-q10","stem":"Which quantifier can be used with both countable and uncountable nouns?","options":["Many","A few","Some","Several"],"correct":2,"explain":"some بتستخدم مع الاتنين."},{"id":"u1l1-q11","stem":"There's a ……… of milk in the fridge.","options":["piece","slice","kilo","bottle"],"correct":3,"explain":"milk سائل ووحدته a bottle of."},{"id":"u1l1-q12","stem":"He ate a ……… of cake.","options":["bottle","glass","slice","bag"],"correct":2,"explain":"cake وحدته a slice of."},{"id":"u1l1-q2","stem":"Which quantifier is used with uncountable nouns?","options":["Many","A little","Several","A number of"],"correct":1,"explain":"a little مع غير المعدود."},{"id":"u1l1-q3","stem":"There are ……… apples in the basket.","options":["a little","a few","much","a bit of"],"correct":1,"explain":"apples جمع معدود → a few."},{"id":"u1l1-q4","stem":"She has ……… books on the shelf.","options":["many","much","a little","a piece of"],"correct":0,"explain":"books معدود → many."},{"id":"u1l1-q5","stem":"There is ……… sugar in the bowl.","options":["many","a little","several","a number of"],"correct":1,"explain":"sugar غير معدود → a little."},{"id":"u1l1-q6","stem":"We don't have ……… time.","options":["many","much","several","a few"],"correct":1,"explain":"time غير معدود → much."},{"id":"u1l1-q7","stem":"He gave me a ……… of advice.","options":["bottle","slice","piece","kilo"],"correct":2,"explain":"advice غير معدود ووحدته a piece of."},{"id":"u1l1-q8","stem":"She drank a ……… of water.","options":["glass","piece","slice","loaf"],"correct":0,"explain":"water سائل ووحدته a glass of."},{"id":"u1l1-q9","stem":"I bought a ……… of rice.","options":["slice","piece","bag","glass"],"correct":2,"explain":"rice وحدته a bag of."}]},{"key":"U1L1-Writing","book":"SB","lesson":"L1","section":"DiaryEntry","title":"كتابة مذكرات — Diary Entry","bookAr":"كتاب الطالب","items":[{"id":"u1l1-w1","stem":"A diary entry is usually written to ……… .","options":["report news to the public","record personal moments and feelings","explain a scientific law","advertise a product"],"correct":1,"explain":"المذكرات لتسجيل لحظات ومشاعر شخصية."},{"id":"u1l1-w2","stem":"Which of these is a good moment for a diary entry?","options":["Overcoming a fear or a memorable achievement","The number of pages in a book","A list of grammar rules","The price of a phone"],"correct":0,"explain":"لحظة مهمة زي التغلب على خوف أو إنجاز."},{"id":"u1l1-w3","stem":"A diary entry should include ……… .","options":["only the date","only a title","a bibliography","Wh- details and your mood at the time"],"correct":3,"explain":"تفاصيل من، ماذا، أين، متى + حالتك النفسية."},{"id":"u1l1-w4","stem":"When revising a diary entry, you should ……… .","options":["delete all feelings","remove the date","improve voice, organization, word choice and ideas","change the topic"],"correct":2,"explain":"المراجعة بتحسّن الأسلوب والتنظيم واختيار الكلمات والأفكار."}]},{"key":"U1L1-PBVocab","book":"PB","lesson":"L1","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l1-1","stem":"The brain is protected by the ……… .","options":["skull","lobe","fluid","signal"],"correct":0,"explain":"الجمجمة بتحمي المخ."},{"id":"pb-u1l1-10","stem":"A team leader is ……… for managing tasks and ensuring the project is completed on time.","options":["keen","angry","busy","responsible"],"correct":3,"explain":"القائد مسؤول (responsible) عن المهام."},{"id":"pb-u1l1-11","stem":"The cerebrospinal ……… cushions the brain, protecting it from impacts.","options":["fluid","signal","skull","lobe"],"correct":0,"explain":"السائل النخاعي (fluid) بيحمي المخ من الصدمات."},{"id":"pb-u1l1-12","stem":"The manager has complete ……… over the factory and its activities.","options":["system","control","skill","fluid"],"correct":1,"explain":"المدير عنده تحكم كامل (control)."},{"id":"pb-u1l1-2","stem":"The doctor explained that a ……… is a part of the brain.","options":["lobe","skull","fluid","signal"],"correct":0,"explain":"الفص (lobe) جزء من المخ."},{"id":"pb-u1l1-3","stem":"Nerves use ……… to send messages to the brain.","options":["fluid","skull","lobes","electrical signals"],"correct":3,"explain":"الأعصاب بتبعت إشارات كهربائية."},{"id":"pb-u1l1-4","stem":"Water is an example of a ……… .","options":["lobe","skull","signal","fluid"],"correct":3,"explain":"الماء سائل (fluid)."},{"id":"pb-u1l1-5","stem":"The teacher is ……… the classroom.","options":["afraid of","tired of","late for","responsible for"],"correct":3,"explain":"المدرس مسؤول عن الفصل."},{"id":"pb-u1l1-6","stem":"He is ……… locking the door before leaving.","options":["afraid of","responsible for","tired of","late for"],"correct":1,"explain":"هو المسؤول عن قفل الباب."},{"id":"pb-u1l1-7","stem":"The brain's ……… processes specific functions, such as vision or memory.","options":["skull","fluid","signal","lobe"],"correct":3,"explain":"الفص (lobe) بيعالج وظايف معينة زي البصر والذاكرة."},{"id":"pb-u1l1-8","stem":"The ……… is a hard structure that protects the brain and gives the head its shape.","options":["fluid","heart","mouth","skull"],"correct":3,"explain":"الجمجمة تركيب صلب بيحمي المخ."},{"id":"pb-u1l1-9","stem":"Nerves send electrical ……… through the body to control actions and relay information.","options":["fluids","needs","emails","signals"],"correct":3,"explain":"إشارات كهربائية (signals)."}]},{"key":"U1L1-PBReading","book":"PB","lesson":"L1","section":"Reading","title":"قراءة وفهم","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l1-23","stem":"According to the passage, what is the brain responsible for?","options":["Only pumping blood","Only digesting food","Only moving the arms","Regulating vital functions, processing information and enabling thought, learning and memory"],"correct":3,"explain":"المخ مسؤول عن الوظايف الحيوية والمعلومات والتعلم والذاكرة."},{"id":"pb-u1l1-24","stem":"How does the brain communicate with different parts of the body?","options":["By sending letters","By sending electrical signals through the nervous system","By using light signals","By using sound waves"],"correct":1,"explain":"بإشارات كهربائية عبر الجهاز العصبي."},{"id":"pb-u1l1-25","stem":"The brain communicates with the body through ……… .","options":["sound waves","electrical signals","the heart","light signals"],"correct":1,"explain":"إشارات كهربائية."},{"id":"pb-u1l1-26","stem":"The brain is made up of ……… of neurons.","options":["millions only","thousands","billions","hundreds"],"correct":2,"explain":"النص: بلايين الخلايا العصبية."},{"id":"pb-u1l1-27","stem":"What is the role of electrical signals?","options":["They make the body cold","They stop the heart","They create light","They help the brain coordinate actions, responses and emotions"],"correct":3,"explain":"بتساعد المخ ينسّق الأفعال والاستجابات والمشاعر."}]},{"key":"U1L1-PBQuant","book":"PB","lesson":"L1","section":"NounQuantifiers","title":"المحددات الكمية — Noun Quantifiers","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l1-13","stem":"Which sentence correctly uses a quantifier?","options":["She has much friends in the city.","They have much children in their family.","He drinks a lot of water every day.","There are less apples in the basket."],"correct":2,"explain":"a lot of صح مع غير المعدود water."},{"id":"pb-u1l1-14","stem":"\"There are ……… reasons to be optimistic.\"","options":["much","many","a little","less"],"correct":1,"explain":"reasons معدود → many."},{"id":"pb-u1l1-15","stem":"Which sentence uses a quantifier incorrectly?","options":["There was a great deal of traffic this morning.","She has much money saved for vacation.","I have a little ideas for the project.","We need more information before proceeding."],"correct":2,"explain":"a little ما تجيش مع ideas (معدود) — الصح a few ideas."},{"id":"pb-u1l1-16","stem":"\"I have enjoyed ……… of the books you recommended.\"","options":["many","much","a little","less"],"correct":0,"explain":"books معدود → many of the books."},{"id":"pb-u1l1-17","stem":"Which option uses a quantifier correctly?","options":["She gave less examples to illustrate her point.","He rarely has few time to relax.","We found several interesting places to visit.","They bought a lot furniture for their new house."],"correct":2,"explain":"several + جمع معدود صح."},{"id":"pb-u1l1-18","stem":"She has ……… talent for music.","options":["a few","a lot","many","very little"],"correct":3,"explain":"talent غير معدود → very little talent."},{"id":"pb-u1l1-19","stem":"Correct the mistake: \"There are much cars in the parking lot.\"","options":["cars → car","are → is","in → on","much → many"],"correct":3,"explain":"cars معدود فالصح many."},{"id":"pb-u1l1-20","stem":"Correct the mistake: \"I don't have many milk left in the fridge.\"","options":["many → much","milk → milks","have → has","left → leaving"],"correct":0,"explain":"milk غير معدود فالصح much."},{"id":"pb-u1l1-21","stem":"Correct the mistake: \"She gave me a little apples from her basket.\"","options":["apples → apple","gave → give","from → of","a little → a few"],"correct":3,"explain":"apples معدود فالصح a few."},{"id":"pb-u1l1-22","stem":"Correct the mistake: \"There are much people waiting in line.\"","options":["people → person","much → many","are → is","in → at"],"correct":1,"explain":"people جمع فالصح many."}]}]};
+var PARTS_INDEX = [{"id":"p1","n":1,"title":"الجزء ١ — الوحدة ١ / الدرس ١: The Wonders of the Human Brain","total":73,"min":70,"url":"/exams/3prep-al-p1/"},{"id":"p2","n":2,"title":"الجزء ٢ — الوحدة ١ / الدرس ٢: Keep Your Brain Healthy","total":51,"min":50,"url":"/exams/3prep-al-p2/"},{"id":"p3","n":3,"title":"الجزء ٣ — الوحدة ١ / الدرس ٣: A Sound Mind in a Sound Body + اختبار الوحدة ١","total":41,"min":40,"url":"/exams/3prep-al-p3/"},{"id":"p4","n":4,"title":"الجزء ٤ — الوحدة ٢ / الدرس ١: The Holy Mosque","total":41,"min":40,"url":"/exams/3prep-al-p4/"},{"id":"p5","n":5,"title":"الجزء ٥ — الوحدة ٢ / الدرس ٢: Pilgrimage - Hajj","total":45,"min":45,"url":"/exams/3prep-al-p5/"},{"id":"p6","n":6,"title":"الجزء ٦ — الوحدة ٢ / الدرس ٣: Al-Masjid an-Nabawi + اختبار الوحدة ٢","total":31,"min":30,"url":"/exams/3prep-al-p6/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycbww_UX4rVuokwqxvSpFmGwXiXvyxxraWfZ7bQlrUThMmjFPAaMZJI7Bfy8g3getCocq/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
