@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٢ — الوحدة ١ / الدرس ٢: The Heart | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">١ إعدادي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٢ — الوحدة ١ / الدرس ٢: The Heart</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">65 دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> 67 سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part":"g7p2","n":2,"title":"الجزء ٢ — الوحدة ١ / الدرس ٢: The Heart","grade":"١ إعدادي أزهر — المستوى الرفيع (Advanced)","head":"مراجعة شاملة الترم الأول — الوحدة الأولى والثانية","headSub":"الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice","timeLimitMin":65,"total":67,"screens":[{"key":"U1L2-Vocabulary","book":"SB","lesson":"L2","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الطالب","items":[{"id":"u1l2-v1","stem":"………… is good judgement and knowledge that comes from experience.","options":["Power","Laughter","Wisdom","Vein"],"correct":2,"explain":"wisdom = حكمة؛ حُكم سليم ومعرفة من الخبرة."},{"id":"u1l2-v2","stem":"To ……… means to change or make a difference to something.","options":["fade","affect","spread","pump"],"correct":1,"explain":"affect = يأثر في أو يغيّر حاجة."},{"id":"u1l2-v3","stem":"………… is the ability to do something or make things happen.","options":["Wisdom","Power","Laughter","Process"],"correct":1,"explain":"power = قوة/قدرة على عمل حاجة."},{"id":"u1l2-v4","stem":"To ……… means to move or cover a larger area.","options":["fade","affect","regulate","spread"],"correct":3,"explain":"spread = ينتشر ويغطي مساحة أكبر."},{"id":"u1l2-v5","stem":"………… is the sound you make when something is funny.","options":["Laughter","Wisdom","Power","Loop"],"correct":0,"explain":"laughter = الضحك؛ الصوت اللي بتعمله لما حاجة تكون مضحكة."},{"id":"u1l2-v6","stem":"To ……… means to slowly disappear or become less strong.","options":["spread","fade","affect","pump"],"correct":1,"explain":"fade = يبهت أو يقلّ مع الوقت."}]},{"key":"U1L2-PreReading","book":"SB","lesson":"L2","section":"PreReading","title":"أسئلة ما قبل القراءة","bookAr":"كتاب الطالب","items":[{"id":"u1l2-pr1","stem":"What do you think makes a place joyful and happy?","options":["People who are kind and cheerful","Dark clouds and silence","Angry people shouting","Empty streets at night"],"correct":0,"explain":"الفرح في المكان بيجي من الناس الطيبة والبسمة."},{"id":"u1l2-pr2","stem":"How does someone's mood affect others around them?","options":["It never affects anyone else","It only affects the weather","It only affects animals","It can change how the people around them feel"],"correct":3,"explain":"مزاج الشخص بينتقل للناس اللي حواليه."},{"id":"u1l2-pr3","stem":"\"Happiness brings happiness, sadness brings more sadness.\" What does this mean?","options":["Sad people are always alone","Happiness is impossible","Feelings spread from one person to another","Feelings never change"],"correct":2,"explain":"المعنى إن المشاعر بتنتشر بين الناس."}]},{"key":"U1L2-Reading","book":"SB","lesson":"L2","section":"Reading","title":"قراءة وفهم","bookAr":"كتاب الطالب","items":[{"id":"u1l2-r1","stem":"What happened to the land when Mona was sad?","options":["It became even more vibrant.","It stayed the same.","It grew gloomy and the sun hid.","It filled with laughter and joy."],"correct":2,"explain":"لما مونا زعلت الأرض بقت كئيبة والشمس اختفت."},{"id":"u1l2-r10","stem":"What did people do after Mona brought happiness back?","options":["They left the land","They thanked her for bringing happiness","They hid from her","They asked the owl to leave"],"correct":1,"explain":"الناس شكرتها لأنها رجّعت الفرح."},{"id":"u1l2-r2","stem":"How did Mona bring back happiness to the land?","options":["By casting a magical spell.","By asking the wise owl to fix everything.","By thinking of happy times and spreading joy.","By leaving the land."],"correct":2,"explain":"هي فكّرت في الأوقات الحلوة وقلبها بدأ يلمع فرجّعت الفرح."},{"id":"u1l2-r3","stem":"What lesson did Mona learn about the power of her heart?","options":["That her heart controls the weather","That the owl was more powerful than her","That sadness is stronger than happiness","That her feelings affect others, so she should keep her heart full of kindness and love"],"correct":3,"explain":"اتعلمت إن قلبها بيأثر على غيرها، فلازم يفضل مليان طيبة وحب."},{"id":"u1l2-r4","stem":"What is the main idea of the text?","options":["The text highlights how our feelings affect the people and the world around us","The text highlights how to build a house","The text highlights the life of an owl","The text highlights how to grow plants"],"correct":0,"explain":"الفكرة الرئيسية إن مشاعرنا بتأثر على اللي حوالينا."},{"id":"u1l2-r5","stem":"Who helped Mona understand that her heart affects others?","options":["Her teacher","A friend from school","The sun","A wise owl"],"correct":3,"explain":"البومة الحكيمة هي اللي قالتلها."},{"id":"u1l2-r6","stem":"In the story, the owl is described as an owl ……… wisdom was renowned.","options":["whose","which","who","where"],"correct":0,"explain":"بنستخدم whose للملكية: اللي حكمتها مشهورة."},{"id":"u1l2-r7","stem":"\"Mona's heart, which was special, spread joy when she was happy.\" The word \"which\" refers to ……… .","options":["Mona's heart","the land","the owl","the clouds"],"correct":0,"explain":"الضمير which بيرجع على القلب."},{"id":"u1l2-r8","stem":"What does the word \"gloomy\" mean in the story?","options":["Bright and cheerful","Dark and sad","Loud and noisy","Cold and wet"],"correct":1,"explain":"gloomy = كئيب/مظلم وحزين."},{"id":"u1l2-r9","stem":"What did Mona think about to make the clouds disappear?","options":["Her homework","The owl’s feathers","The dark sky","Happy times with friends, sharing stories and helping others"],"correct":3,"explain":"افتكرت اللحظات الحلوة مع أصحابها والقصص والمساعدة."}]},{"key":"U1L2-Speaking","book":"SB","lesson":"L2","section":"Speaking","title":"تحدث — Speaking","bookAr":"كتاب الطالب","items":[{"id":"u1l2-sp1","stem":"The heart is located in ……… .","options":["the head","the chest","the stomach","the leg"],"correct":1,"explain":"القلب موجود في الصدر."},{"id":"u1l2-sp2","stem":"The heart's function is to ……… .","options":["digest food","make us breathe air","pump blood around the body","store sugar in the liver"],"correct":2,"explain":"وظيفة القلب ضخ الدم في الجسم."},{"id":"u1l2-sp3","stem":"Your heart is important because it ……… .","options":["helps you see colours","makes your hair grow","gives you your voice","keeps blood and oxygen moving to every part of the body"],"correct":3,"explain":"القلب مهم لأنه بيوصّل الدم والأكسجين لكل الجسم."},{"id":"u1l2-sp4","stem":"To keep your heart healthy, you should ……… .","options":["eat lots of fast food","sleep all day","exercise and eat healthy food","never move"],"correct":2,"explain":"الرياضة والأكل الصحي بيحافظوا على القلب."}]},{"key":"U1L2-VocabPractice","book":"SB","lesson":"L2","section":"VocabPractice","title":"تدريب على المفردات","bookAr":"كتاب الطالب","items":[{"id":"u1l2-a1","stem":"Which word means \"the ability to do something or make things happen\"?","options":["Laughter","Fade","Wisdom","Power"],"correct":3,"explain":"power = القدرة على عمل حاجة."},{"id":"u1l2-a2","stem":"Which word means \"to slowly disappear or become less strong\"?","options":["Spread","Affect","Fade","Pump"],"correct":2,"explain":"fade = يبهت بالتدريج."},{"id":"u1l2-a3","stem":"Which word means \"to move or cover a larger area\"?","options":["Fade","Spread","Affect","Regulate"],"correct":1,"explain":"spread = ينتشر."},{"id":"u1l2-a4","stem":"Which word means \"to change or make a difference to something\"?","options":["Affect","Fade","Spread","Store"],"correct":0,"explain":"affect = يأثر في."},{"id":"u1l2-a5","stem":"Which word means \"the sound you make when something is funny\"?","options":["Wisdom","Power","Laughter","Process"],"correct":2,"explain":"laughter = الضحك."},{"id":"u1l2-a6","stem":"Which word means \"good judgement and knowledge from experience\"?","options":["Power","Laughter","Loop","Wisdom"],"correct":3,"explain":"wisdom = الحكمة."}]},{"key":"U1L2-Grammar","book":"SB","lesson":"L2","section":"Grammar","title":"قواعد — Grammar","bookAr":"كتاب الطالب","items":[{"id":"u1l2-g1","stem":"The man ……… job is to guard the house is away today.","options":["which","who","where","whose"],"correct":3,"explain":"الملكية (وظيفته) → whose."},{"id":"u1l2-g2","stem":"This is the factory ……… produces toys.","options":["whose","who","which","where"],"correct":2,"explain":"بنوصف حاجة غير عاقل ونضيف معلومة → which."},{"id":"u1l2-g3","stem":"Don't answer the questions ……… are underlined.","options":["which","whose","who","whom"],"correct":0,"explain":"أسئلة (غير عاقل) + فعل are → which."},{"id":"u1l2-g4","stem":"I helped the man ……… car broke down yesterday.","options":["whose","which","who","where"],"correct":0,"explain":"عربية الراجل → ملكية → whose."},{"id":"u1l2-g5","stem":"I want to buy the shirt ……… is red.","options":["whose","who","whom","which"],"correct":3,"explain":"قميص + فعل is → which."},{"id":"u1l2-g6","stem":"\"Whose\" is used to show ……… .","options":["a place","possession","a time","a reason"],"correct":1,"explain":"whose بتوضّح الملكية."},{"id":"u1l2-g7","stem":"\"Which\" is used to give extra information about ……… .","options":["people only","things, not people","places only","times only"],"correct":1,"explain":"which بتستخدم مع الأشياء مش مع الناس."},{"id":"u1l2-g8","stem":"The tree, ……… leaves had fallen, looked bare.","options":["which","whose","who","where"],"correct":1,"explain":"أوراق الشجرة ملكها → whose."}]},{"key":"U1L2-Writing","book":"SB","lesson":"L2","section":"Writing","title":"كتابة — Writing","bookAr":"كتاب الطالب","items":[{"id":"u1l2-w1","stem":"The lights on the front of a car look like a person's ……… .","options":["eyes","teeth","lungs","brain"],"correct":0,"explain":"الأنوار زي العينين."},{"id":"u1l2-w2","stem":"The grill between the lights seems to be someone's ……… .","options":["eyes","chest","teeth","heart"],"correct":2,"explain":"الشبكة زي الأسنان."},{"id":"u1l2-w3","stem":"A car's computer is compared to the body's ……… .","options":["brain","heart","lungs","liver"],"correct":0,"explain":"كمبيوتر العربية = المخ."},{"id":"u1l2-w4","stem":"A car's engine is compared to the body's ……… .","options":["lungs","chest","heart","eyes"],"correct":2,"explain":"محرّك العربية = القلب."},{"id":"u1l2-w5","stem":"The car's exhaust system releases pollution, just as the ……… let go of gas we cannot breathe.","options":["eyes","teeth","lungs","heart"],"correct":2,"explain":"العادم زي الرئتين اللي بتطلع الغاز اللي مش بنقدر نتنفسه."},{"id":"u1l2-w6","stem":"The hood of the car is compared to the body's ……… .","options":["teeth","eyes","chest","brain"],"correct":2,"explain":"الغطاء الأمامي = الصدر."}]},{"key":"U1L2-PBVocab","book":"PB","lesson":"L2","section":"Vocabulary","title":"مفردات — Target Vocabulary","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l2-1","stem":"The old man shared his ……… with the young travelers, teaching them important lessons about life.","options":["laughter","vein","power","wisdom"],"correct":3,"explain":"الحكمة (wisdom) هي اللي بتتشارك كدروس في الحياة."},{"id":"pb-u1l2-2","stem":"The loud music didn't ……… her ability to focus; she continued working calmly.","options":["fade","affect","spread","pump"],"correct":1,"explain":"affect = يأثر في؛ الموسيقى مأثرتش على تركيزها."},{"id":"pb-u1l2-3","stem":"Electricity gives us the ……… to run machines and light our homes.","options":["power","wisdom","laughter","loop"],"correct":0,"explain":"power = القدرة/الطاقة لتشغيل الأجهزة."},{"id":"pb-u1l2-4","stem":"The news about the school event began to ……… quickly among the students.","options":["fade","affect","store","spread"],"correct":3,"explain":"spread = ينتشر بسرعة بين الناس."},{"id":"pb-u1l2-5","stem":"The children's ……… filled the park, making everyone feel happy.","options":["wisdom","power","laughter","vein"],"correct":2,"explain":"laughter = ضحك الأطفال اللي ملى الجنينة."},{"id":"pb-u1l2-6","stem":"Over time, the colours of the painting started to ……… because of the sunlight.","options":["spread","fade","pump","affect"],"correct":1,"explain":"fade = الألوان بتبهت مع الشمس."}]},{"key":"U1L2-PBReading","book":"PB","lesson":"L2","section":"Reading","title":"قراءة وفهم","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l2-10","stem":"The source of life is the heart.","options":["False","The text does not say","Only for old people","True"],"correct":3,"explain":"النص بيقول إن القلب مصدر الحياة — العبارة صح."},{"id":"pb-u1l2-11","stem":"To keep your heart working well, you shouldn't do regular check-ups.","options":["False","True","The text does not say","Only for children"],"correct":0,"explain":"العكس صح: لازم تعمل متابعة دورية، فالعبارة غلط."},{"id":"pb-u1l2-7","stem":"Where is the heart located in the body?","options":["In the head","In the stomach","In the chest area","In the leg"],"correct":2,"explain":"النص: القلب موجود في منطقة الصدر."},{"id":"pb-u1l2-8","stem":"What is the result of a defect in the heart?","options":["It makes the body stronger","It can disrupt blood flow and lead to serious health problems","It helps the body sleep better","Nothing happens at all"],"correct":1,"explain":"الخلل في القلب بيوقف سير الدم وممكن يعمل مشاكل صحية خطيرة."},{"id":"pb-u1l2-9","stem":"What is the importance of regular check-ups?","options":["They make the heart bigger","They replace the heart","They stop the blood flow","They help detect any problems early"],"correct":3,"explain":"المتابعة الدورية بتكشف المشاكل بدري."}]},{"key":"U1L2-PBGrammar","book":"PB","lesson":"L2","section":"Grammar","title":"قواعد — Grammar","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l2-12","stem":"………… book is this? It's lying on the table.","options":["Who","Which","Whom","Whose"],"correct":3,"explain":"بنسأل عن صاحب الكتاب (ملكية) → Whose."},{"id":"pb-u1l2-13","stem":"Identify the correct sentence:","options":["This is the house whose roof is blue.","This is the house which roof is blue.","This is the house whom roof is blue.","This is the house where roof is blue."],"correct":0,"explain":"الملكية (سقفها) → whose."},{"id":"pb-u1l2-14","stem":"………… of these pens would you like to use?","options":["Who","Which","Whose","Whom"],"correct":1,"explain":"الاختيار من مجموعة أشياء → Which."},{"id":"pb-u1l2-15","stem":"The teacher asked, \"………… assignment is missing?\"","options":["Who","Whose","Which","Whom"],"correct":1,"explain":"بنسأل عن صاحب الواجب → Whose."},{"id":"pb-u1l2-16","stem":"Select the sentence that uses the correct relative pronoun:","options":["The man, which car was stolen, is talking to the police.","The man, whom car was stolen, is talking to the police.","The man, whose car was stolen, is talking to the police.","The man, who car was stolen, is talking to the police."],"correct":2,"explain":"عربية الراجل → ملكية → whose."},{"id":"pb-u1l2-17","stem":"………… of these paintings was created by Van Gogh?","options":["Who","Whose","Whom","Which"],"correct":3,"explain":"اختيار من بين لوحات → Which."}]},{"key":"U1L2-PBWriting","book":"PB","lesson":"L2","section":"Writing","title":"كتابة — Writing","bookAr":"كتاب الـPractice","items":[{"id":"pb-u1l2-18","stem":"The brain helps us move, understands what we see and hear, and ……… emotions like happiness and anger.","options":["controls","fades","spreads","pumps"],"correct":0,"explain":"المخ بيتحكم في المشاعر زي الفرح والغضب."},{"id":"pb-u1l2-19","stem":"The brain has three ……… : the cerebrum, the cerebellum and the brainstem.","options":["loops","veins","parts","hormones"],"correct":2,"explain":"المخ ليه تلات أجزاء رئيسية."},{"id":"pb-u1l2-20","stem":"To keep the brain ……… , we should exercise and eat healthy food.","options":["sad","slow","healthy","empty"],"correct":2,"explain":"بنحافظ على صحة المخ بالرياضة والأكل الصحي."},{"id":"pb-u1l2-21","stem":"To keep the brain healthy we should ……… regularly.","options":["exercise","smoke","skip breakfast","stay up late"],"correct":0,"explain":"الرياضة المنتظمة بتحافظ على المخ."},{"id":"pb-u1l2-22","stem":"We should eat foods like nuts and fish, and get ……… sleep.","options":["enough","no","little","bad"],"correct":0,"explain":"محتاجين نوم كافي."},{"id":"pb-u1l2-23","stem":"According to the mind map, the brain uses a lot of ……… .","options":["energy","water","salt","air"],"correct":0,"explain":"الـmind map بتقول Energy consumption — المخ بيستهلك طاقة كبيرة."},{"id":"pb-u1l2-24","stem":"The part of the brain that keeps us balanced is the ……… .","options":["cerebrum","brainstem","heart","cerebellum"],"correct":3,"explain":"الـcerebellum هو المسؤول عن التوازن."}]}]};
+var PARTS_INDEX = [{"id":"g7p1","n":1,"title":"الجزء ١ — الوحدة ١ / الدرس ١: The Engine's Job","total":74,"min":70,"url":"/exams/1prep-al-p1/"},{"id":"g7p2","n":2,"title":"الجزء ٢ — الوحدة ١ / الدرس ٢: The Heart","total":67,"min":65,"url":"/exams/1prep-al-p2/"},{"id":"g7p3","n":3,"title":"الجزء ٣ — الوحدة ١ / الدرس ٣: Sir Magdy Yacoub + اختبار الوحدة ١","total":69,"min":65,"url":"/exams/1prep-al-p3/"},{"id":"g7p4","n":4,"title":"الجزء ٤ — الوحدة ٢ / الدرس ١: Al-Azhar Mosque Throughout History","total":72,"min":70,"url":"/exams/1prep-al-p4/"},{"id":"g7p5","n":5,"title":"الجزء ٥ — الوحدة ٢ / الدرس ٢: The Anniversary of Founding Al-Azhar Mosque","total":68,"min":65,"url":"/exams/1prep-al-p5/"},{"id":"g7p6","n":6,"title":"الجزء ٦ — الوحدة ٢ / الدرس ٣: The Foundation of Al-Azhar Mosque + اختبار الوحدة ٢","total":67,"min":65,"url":"/exams/1prep-al-p6/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycbxVY1xHd89cY8nvO8cHjsjBDMtat_27NHNOsM7n6vvFHyeHwAFcugTIY_8Jz9ij0vPtZA/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
