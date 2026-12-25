@@ -96,7 +96,7 @@ table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;
   <section id="resultView" class="hide">
     <h2 class="sec" data-en="Exam Submitted">تم تسليم الامتحان</h2>
     <div class="card">
-      <div class="score"><span id="scoreNum">–</span><small data-en="out of 60 (auto-graded)">من ٦٠ (التصحيح الآلي)</small></div>
+      <div class="score"><span id="scoreNum" dir="ltr" style="display:inline-block">–</span><small data-en="out of 60 (auto-graded)">من ٦٠ (التصحيح الآلي)</small></div>
       <div class="msg ok" id="resMsg"></div>
       <div class="pctline" id="pctLine"></div>
       <table class="res" id="resTable"></table>
@@ -510,7 +510,7 @@ function showResult(d, auto){
       var v = d.perSection[k];
       var sec = null;
       S.sections.forEach(function(s){ if (s.id === k) sec = s; });
-      rows += '<tr><td>' + esc(sec ? sec.title : k) + '</td><td>' + ar(v.marks) + ' / ' + ar(v.max) + '</td></tr>';
+      rows += '<tr><td>' + esc(sec ? sec.title : k) + '</td><td dir="ltr">' + ar(v.marks) + ' / ' + ar(v.max) + '</td></tr>';
     });
   }
   $('resTable').innerHTML = rows;
