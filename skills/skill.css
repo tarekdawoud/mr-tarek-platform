@@ -1,7 +1,7 @@
 /* منصة مستر طارق داود — تنسيق مشترك لصفحات المهارات التفاعلية */
 *{box-sizing:border-box}
 body{margin:0;background:var(--mtp-bg);color:var(--mtp-ink);
-  font-family:'Hamdeen Bold','Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:18px;line-height:1.8}
+  font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:18px;line-height:1.9}
 header.sk{background:var(--mtp-bar);color:var(--mtp-bar-ink);text-align:center;padding:22px 16px 18px}
 header.sk h1{margin:0 0 4px;font-size:27px;font-weight:900;color:#fff}
 header.sk p{margin:0;font-size:15px;opacity:.92;color:#eaf1fb}
