@@ -61,7 +61,7 @@
     h += '<div class="sh"><span class="n">'+(done?'✔':(i+1))+'</span><h2>'+esc(T(s.t))+'</h2></div>';
     if(open){
       h += '<p class="d">'+T(s.d)+'</p>';
-      if(s.ex) h += '<div class="ex"><b>'+t('why').replace('؟','')+'</b> '+(L()==='en'?'<span class="lb">Example</span>':'<span class="lb">مثال</span>')+'<div class="exb">'+T(s.ex)+'</div></div>';
+      if(s.ex) h += '<div class="ex"><span class="lb">'+(L()==='en'?'Example':'مثال')+'</span><div class="exb">'+T(s.ex)+'</div></div>';
       h += '<div class="q"><div class="stem">'+T(s.q.q)+'</div><div class="opts">';
       for(var k=0;k<s.q.opts.length;k++){
         h += '<button type="button" class="opt" data-step="'+i+'" data-opt="'+k+'">'+esc(T(s.q.opts[k]))+'</button>';
