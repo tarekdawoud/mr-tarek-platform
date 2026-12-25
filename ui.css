@@ -54,3 +54,9 @@ img.mtp-ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em
   #mtpbar .mtp-clock span{font-size:9.5px}
   body.mtp-hasbar{padding-top:44px}
 }
+/* ===== 2026-12-25: الاختيار المحدد في صفحات الامتحانات يبان بوضوح في الوضعين ===== */
+.opt.sel::after{content:"✓";font-weight:900;margin-inline-start:8px}
+html[data-theme="dark"] .opt.sel{background:#2f6fb5!important;border-color:#a8d0ff!important;color:#fff!important;box-shadow:0 0 0 3px #a8d0ff55!important}
+html[data-theme="dark"] .opt.sel .k{color:#fff!important}
+html[data-theme="dark"] label.opt:has(input:checked){background:#2f6fb5!important;border-color:#a8d0ff!important;color:#fff!important;box-shadow:0 0 0 3px #a8d0ff55!important}
+html[data-theme="dark"] label.opt:has(input:checked) input{accent-color:#fff!important}
