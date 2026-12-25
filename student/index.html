@@ -1,270 +1,208 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#12355b"><title data-en="My Classes — Mr. Tarek Dawoud">حصتي — مستر طارق داود</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title data-en="My Classes — Mr. Tarek Dawoud">حصتي — مستر طارق داود</title>
 <style>
 *{box-sizing:border-box}
-body{padding-bottom:78px}
-body{font-family:Tahoma,Arial,sans-serif;background:#eef2f8;margin:0;color:#1d2a44;-webkit-tap-highlight-color:transparent}
-.top{background:linear-gradient(135deg,#12355b,#1b4d7f);color:#fff;padding:16px 14px;text-align:center}
-.top h1{margin:0;font-size:24px;letter-spacing:1px}
-.top p{margin:2px 0 0;font-size:13px;opacity:.85}
+body{font-family:Tahoma,Arial,sans-serif;background:#eef2f8;margin:0;color:#1d2a44}
+header.top{background:linear-gradient(135deg,#12355b,#1b4d7f);color:#fff;padding:16px 14px;text-align:center}
+header.top h1{margin:0;font-size:24px;letter-spacing:1px}
+header.top p{margin:3px 0 0;font-size:12px;opacity:.85}
 .wrap{max-width:620px;margin:0 auto;padding:0 10px}
 .card{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 5px #0001}
 h2{margin:0 0 10px;font-size:17px;color:#12355b}
 input{width:100%;padding:13px;font-size:18px;border:1px solid #c3ccda;border-radius:10px;text-align:center;letter-spacing:4px;background:#f8fafd;font-family:inherit}
 button.main{width:100%;margin-top:10px;padding:13px;font-size:18px;background:#d49a1f;color:#fff;border:0;border-radius:10px;font-weight:bold;font-family:inherit}
 .err{color:#c0392b;margin-top:8px;font-size:14px;min-height:18px}
-.who{background:#fff;border-radius:14px;padding:14px;margin:12px 0 0;box-shadow:0 1px 5px #0001}
 .who .nm{font-size:20px;font-weight:bold;color:#12355b}
 .who .mt{font-size:13px;color:#5b6b85;margin-top:3px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{background:#eaf1fb;color:#12355b;border-radius:20px;padding:5px 10px;font-size:13px;font-weight:bold}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:#eaf0f8;border-radius:20px;padding:6px 12px;font-size:13px}
 .chip.gold{background:#fdf3dc;color:#8a5b00}
-nav.tabs{position:sticky;top:0;z-index:9;display:flex;gap:6px;overflow-x:auto;background:#12355b;padding:8px 10px;margin-top:10px;box-shadow:0 2px 6px #0002}
-nav.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;border:0;background:#1e4b7a;color:#dbe7f5;padding:9px 12px;border-radius:20px;font-size:14px;font-family:inherit}
-.tab.on{background:#d49a1f;color:#fff;font-weight:bold}
-.pane{display:none}
-.pane.on{display:block}
-table{width:100%;border-collapse:collapse}
-td,th{padding:9px 6px;border-bottom:1px solid #eef1f6;text-align:right;font-size:14px}
-th{color:#5b6b85;font-weight:normal;font-size:13px}
-.ok{color:#1b8a3a;font-weight:bold}
-.no{color:#c0392b;font-weight:bold}
-.small{font-size:13px;color:#66768f}
-.empty{text-align:center;color:#66768f;padding:18px 0;font-size:14px}
-a{color:#12355b}
-.exm{border:1px solid #e3e9f2;border-radius:10px;padding:12px;margin-bottom:10px}
-.exm .t{font-weight:bold;font-size:15px;margin-bottom:4px}
-.exm a{display:inline-block;margin-top:8px;background:#12355b;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px}
-.grp{margin-bottom:12px}
-.grp .gt{font-weight:bold;color:#12355b;font-size:14px;margin-bottom:2px}
-.pill{display:inline-block;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:bold}
-.pill.ok{background:#e2f4e5;color:#1b8a3a}
-.pill.warn{background:#fdf3dc;color:#8a5b00}
-.pill.bad{background:#fde8e6;color:#b71c1c}
-.pill.mut{background:#eef1f6;color:#5b6b85}
-a.btn{display:inline-block;margin-top:8px;background:#1b8a3a;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:bold}
-.score{font-size:15px}
-.score b{color:#12355b}
-.qlink{display:block;text-decoration:none;background:#eaf1fb;color:#12355b;border-radius:10px;padding:12px;font-weight:bold;margin-bottom:8px}
-textarea{width:100%;padding:10px;font-size:15px;border:1px solid #c3ccda;border-radius:10px;background:#f8fafd;font-family:inherit;resize:vertical}
-input[type=file]{width:100%;padding:8px 0;font-size:14px}
-.hwform{margin-top:10px;border-top:1px dashed #dbe2ee;padding-top:10px}
-.hwform label{display:block;font-size:13px;color:#5b6b85;margin:8px 0 4px}
+.tabs{display:flex;gap:6px;margin:12px 0 0;flex-wrap:wrap}
+.tab{flex:1;min-width:80px;text-align:center;padding:10px;background:#fff;border-radius:10px;font-size:14px;color:#5b6b85;cursor:pointer;box-shadow:0 1px 3px #0001}
+.tab.on{background:#12355b;color:#fff}
+.pane{display:none}.pane.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:7px 4px;border-bottom:1px solid #eef2f8}
+.ok{color:#1e7d43;font-weight:bold}.no{color:#c0392b;font-weight:bold}
+.small{font-size:12px;color:#5b6b85}
+.grp{margin-bottom:10px}.gt{font-weight:bold;color:#12355b;margin:8px 0 4px}
+.empty{color:#5b6b85;font-size:14px;padding:8px 0}
+.badge{display:inline-block;margin-top:6px;font-size:11px;background:#eaf0f8;color:#12355b;border-radius:6px;padding:3px 8px}
 .hide{display:none}
-</style><link rel="stylesheet" href="/ui.css?v=3">
+.biglink{display:block;text-align:center;text-decoration:none;margin-top:10px;padding:13px;font-size:16px;background:#1b4d7f;color:#fff;border-radius:10px;font-weight:bold}
+.biglink.home{background:#fdf3dc;color:#8a5b00}
+.lnk{display:inline-block;margin:4px 0;color:#12355b;font-size:13px;text-decoration:none;border-bottom:1px solid #d49a1f}
+.chs{display:block;text-decoration:none;text-align:center;border-radius:12px;padding:16px;margin-bottom:10px;font-weight:bold}
+.chs.mat{background:#1d4e89;color:#fff}
+.chs.hs{background:#fff;color:#1d4e89;border:2px solid #1d4e89}
+.chs span.t1{display:block;font-size:19px}
+.chs span.t2{display:block;font-size:13px;margin-top:5px;font-weight:normal;opacity:.9}
+</style>
+<link rel="stylesheet" href="/ui.css?v=3">
+<script src="/ui.js?v=6"></script>
+<script src="/whoami.js?v=6"></script>
+<script src="/ask.js"></script>
 </head><body>
-<div class="top"><h1 data-en="My Classes">حصتي</h1><p data-en="Mr. Tarek Dawoud">مستر طارق داود</p></div>
+<header class="top"><h1 id="hTitle">حصتي</h1><p id="hSub">مستر طارق داود</p></header>
 <div class="wrap">
-  <div id="login" class="card">
-    <h2 data-en="Enter your student code">ادخل كود الطالب</h2>
-    <input id="code" inputmode="numeric" autocomplete="off" placeholder="الكود" data-en-ph="Code">
-    <button class="main" onclick="go()" data-en="Log in">دخول</button>
-    <div id="err" class="err"></div>
-    <div class="small" style="margin-top:4px" data-en="Each student sees only their own data.">كل طالب بيشوف بياناته هو بس.</div>
-    <a href="https://tarekdawoud.github.io/mr-tarek-parents/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px;padding:13px;font-size:17px;background:#1b4d7f;color:#fff;border-radius:10px;font-weight:bold" data-en="Parents Follow-up App">تطبيق متابعة أولياء الأمور</a>
+ <div class="card" id="login">
+  <h2 id="loginTitle">ادخل كود الطالب</h2>
+  <input id="code" inputmode="numeric" autocomplete="off" placeholder="الكود" maxlength="12">
+  <button class="main" id="go">دخول</button>
+  <div class="err" id="err"></div>
+  <div class="small" id="loginNote" style="margin-top:4px">كل طالب بيشوف بياناته هو بس.</div>
+  <a class="biglink" id="parents1" href="https://tarekdawoud.github.io/mr-tarek-parents/" target="_blank" rel="noopener">تطبيق متابعة أولياء الأمور</a>
+ </div>
+
+ <div class="card hide" id="choose">
+  <h2 id="chTitle">تحب تفتح إيه؟</h2>
+  <div class="nm" id="chName" style="margin:0 0 2px;font-size:20px;font-weight:bold;color:#12355b"></div>
+  <div class="mt" id="chMeta" style="margin:0 0 14px;font-size:13px;color:#5b6b85"></div>
+  <a class="chs mat" id="chMat" href="#"><span class="t1" id="chMatT">📚 مواد صفي</span><span class="t2" id="chMatS">امتحانات وفيديوهات وقصص ومراجعات صفك</span></a>
+  <a class="chs hs" id="chHs" href="#"><span class="t1" id="chHsT">🗓️ حصتي</span><span class="t2" id="chHsS">حضورك ودرجاتك وواجباتك</span></a>
+  <div class="small" id="chNote" style="margin-top:12px;text-align:center">هنفتكر اختيارك، وتقدر تغيّره في أي وقت.</div>
+ </div>
+
+ <div id="app" class="hide">
+  <div class="card who">
+   <div class="nm" id="nm"></div>
+   <div class="mt" id="mt"></div>
+   <div class="chips" id="chips"></div>
+   <div style="margin-top:6px"><a href="#" id="sw" style="font-size:13px;color:#1b4d7f">تغيير الاختيار</a></div>
   </div>
-  <div id="choose" class="card hide">
-    <h2 data-en="What do you want to open?">تحب تفتح إيه؟</h2>
-    <div class="nm" id="chName" style="margin:0 0 2px"></div>
-    <div class="mt" id="chMeta" style="margin:0 0 14px"></div>
-    <a id="chMat" href="#" style="display:block;text-decoration:none;text-align:center;background:#1d4e89;color:#fff;border-radius:12px;padding:16px;margin-bottom:10px;font-weight:bold">
-      <span style="display:block;font-size:19px" data-en="📚 My grade materials">📚 مواد صفي</span>
-      <span style="display:block;font-size:13px;opacity:.92;margin-top:5px;font-weight:normal" data-en="Exams, videos, stories and revisions for your grade">امتحانات وفيديوهات وقصص ومراجعات صفك</span>
-    </a>
-    <a id="chHs" href="#" style="display:block;text-decoration:none;text-align:center;background:#fff;color:#1d4e89;border:2px solid #1d4e89;border-radius:12px;padding:16px;font-weight:bold">
-      <span style="display:block;font-size:19px" data-en="🗓️ My attendance &amp; grades">🗓️ حصتي</span>
-      <span style="display:block;font-size:13px;opacity:.85;margin-top:5px;font-weight:normal" data-en="Your attendance, grades and homework">حضورك ودرجاتك وواجباتك</span>
-    </a>
-    <div class="small" style="margin-top:12px;text-align:center" data-en="We'll remember your choice — you can change it any time.">هنفتكر اختيارك، وتقدر تغيّره في أي وقت.</div>
+  <a class="biglink" id="parents2" href="https://tarekdawoud.github.io/mr-tarek-parents/" target="_blank" rel="noopener">تطبيق متابعة أولياء الأمور</a>
+  <a class="biglink home" id="homeLink" href="https://mrtarekdawoud.com/" target="_blank" rel="noopener">الصفحة الرئيسية للمنصة</a>
+  <div class="tabs">
+   <div class="tab on" data-p="att" id="tab-att">الحضور</div>
+   <div class="tab" data-p="abs" id="tab-abs">الغياب</div>
+   <div class="tab" data-p="rep" id="tab-rep">الدرجات</div>
+   <div class="tab" data-p="exm" id="tab-exm">الامتحانات</div>
+   <div class="tab" data-p="hw" id="tab-hw">الواجبات</div>
+   <div class="tab" data-p="fls" id="tab-fls">الملفات</div>
   </div>
-  <div id="app" class="hide">
-    <div class="who">
-      <div class="nm" id="nm"></div>
-      <div class="mt" id="mt"></div>
-      <div class="chips" id="chips"></div>
-      <a href="#" id="sw" onclick="openChooser();return false" style="display:inline-block;margin-top:8px;font-size:13px;color:#1b4d7f" data-en="Change choice">تغيير الاختيار</a>
-      <a href="https://tarekdawoud.github.io/mr-tarek-parents/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px;padding:13px;font-size:17px;background:#1b4d7f;color:#fff;border-radius:10px;font-weight:bold" data-en="Parents Follow-up App">تطبيق متابعة أولياء الأمور</a>
-    </div>
-    <div id="qlinks" class="card hide"><h2 data-en="🔗 Quick Links">🔗 روابط سريعة</h2><div id="qlinksBody"></div></div>
-    <nav class="tabs" id="tabs">
-      <button class="tab on" data-p="att" data-en="🗓️ Attendance">🗓️ الحضور</button>
-      <button class="tab" data-p="abs" data-en="🚫 Absences">🚫 الغياب</button>
-      <button class="tab" data-p="rep" data-en="📊 Report">📊 التقرير</button>
-      <button class="tab" data-p="exm" data-en="📝 Exams">📝 الامتحانات</button>
-      <button class="tab" data-p="eex" data-en="⚡ E-Exams">⚡ الإلكترونية</button>
-      <button class="tab" data-p="hw" data-en="📚 Homework">📚 الواجبات</button>
-      <button class="tab" data-p="fil" data-en="📁 Files">📁 الملفات</button>
-    </nav>
-    <div id="panes">
-      <div class="pane on" id="p-att"></div>
-      <div class="pane" id="p-abs"></div>
-      <div class="pane" id="p-rep"></div>
-      <div class="pane" id="p-exm"></div>
-      <div class="pane" id="p-eex"></div>
-      <div class="pane" id="p-hw"></div>
-      <div class="pane" id="p-fil"></div>
-    </div>
-    <button class="main" style="background:#5b6b85;margin:14px 0 30px" onclick="logout()" data-en="Log out">خروج</button>
-  </div>
+  <div class="pane on" id="p-att"></div>
+  <div class="pane" id="p-abs"></div>
+  <div class="pane" id="p-rep"></div>
+  <div class="pane" id="p-exm"></div>
+  <div class="pane" id="p-hw"></div>
+  <div class="pane" id="p-fls"></div>
+  <div class="card"><button class="main" id="out" style="background:#5b6b85">خروج</button></div>
+ </div>
 </div>
 <script>
 var D=null;
-var MYCODE='';
-/* ---------- الترجمة (English toggle) ---------- */
-var ST={
- EN:{
-  'اكتب الكود':'Enter the code',
-  'بنجيب بياناتك...':'Fetching your data...',
-  'مفيش رد — اتأكد من النت وجرّب تاني':'No response — check your connection and try again',
-  'مفيش رد من السيرفر':'No response from the server',
-  'حصل خطأ':'Something went wrong',
-  'حصل خطأ، جرّب تاني':'Something went wrong, try again',
-  ' (بيانات تجريبية)':' (demo data)',
-  'حضر {0} من {1} حصة':'Attended {0} of {1} sessions',
-  'غياب: {0}':'Absences: {0}',
-  'التقدير: {0}':'Grade: {0}',
-  '↩ الصفحة الرئيسية':'↩ Home Page',
-  'الحصص اللي حضرتها':'Sessions you attended',
-  'مفيش حصص متسجلة لسه':'No sessions recorded yet',
-  'الحصص اللي غبتها':'Sessions you missed',
-  'مفيش غياب 👏':'No absences 👏',
-  'حاضر':'Present',
-  'غائب':'Absent',
-  'تقرير الدرجات':'Grades Report',
-  'مفيش درجات متسجلة لسه':'No grades recorded yet',
-  'المجموع':'Total',
-  'التقدير':'Grade',
-  'الامتحانات المطلوبة منك':'Exams required of you',
-  'مفيش امتحانات مطلوبة حالياً':'No exams required right now',
-  'افتح الامتحان':'Open the exam',
-  'اللينك هيوصلك من المستر':'The link will come to you from Mr. Tarek',
-  'الامتحانات الإلكترونية المتاحة':'Available e-exams',
-  'الوقت: {0} دقيقة':'Time: {0} minutes',
-  'الخروج المسموح: {0}':'Allowed exits: {0}',
-  'متاح ':'Available ',
-  'من ':'from ',
-  ' لحد ':' to ',
-  'ابدأ الامتحان ←':'Start the exam →',
-  'تم التسليم ✓':'Submitted ✓',
-  'بدأت محاولة ولم تُسلَّم — تواصل مع المستر لإعادة فتحها':'You started an attempt that was not submitted — contact Mr. Tarek to reopen it',
-  'مغلق حالياً':'Currently closed',
-  'نتائجك في الامتحانات الإلكترونية':'Your e-exam results',
-  'لسه مفيش محاولات مسجلة':'No attempts recorded yet',
-  'تم التسليم':'Submitted',
-  'جارية — لم تُسلَّم':'In progress — not submitted',
-  'ملغاة':'Cancelled',
-  'الآلي: {0}':'Auto: {0}',
-  'المجموع: {0}':'Total: {0}',
-  'المجموع: بانتظار تصحيح الكتابة':'Total: waiting for writing correction',
-  'ملفات المجموعة':'Group files',
-  'مفيش ملفات':'No files',
-  'الواجبات':'Homework',
-  'مفيش واجبات':'No homework',
-  'موعد التسليم: {0}':'Due date: {0}',
-  'تم التصحيح ✓':'Graded ✓',
-  'الدرجة: {0}':'Score: {0}',
-  'ملاحظات المستر: {0}':"Mr. Tarek's notes: {0}",
-  'تاريخ التسليم: {0}':'Submission date: {0}',
-  'اتصحح — لو عايز تعديل كلّم المستر.':'Graded — if you want a change, talk to Mr. Tarek.',
-  'عدّل التسليم':'Edit submission',
-  'لم يُسلَّم':'Not submitted',
-  'سلّم الواجب':'Submit homework',
-  'اكتب إجابتك (اختياري لو هترفع صورة):':'Write your answer (optional if you upload a photo):',
-  'أو صوّر الواجب (صورة JPG/PNG لحد ٥ ميجا):':'Or photograph the homework (JPG/PNG photo up to 5 MB):',
-  'لو سلمت قبل كده ولسه متصححش، التسليم الجديد هيبدّل القديم. بعد التصحيح مينفعش تعدّل.':'If you submitted before and it is not graded yet, the new submission replaces the old one. After grading you cannot edit.',
-  'الصورة أكبر من ٥ ميجا، صغّرها وجرّب تاني':'The photo is larger than 5 MB, make it smaller and try again',
-  'اكتب الإجابة أو ارفع صورة الواجب':'Write the answer or upload a photo of the homework',
-  'بيسلّم…':'Submitting…',
-  'مقدرتش أقرا الصورة، جرّب تاني':'Could not read the photo, try again'
- },
- isEn:function(){ try { return localStorage.getItem('mtp_lang') === 'en'; } catch(e){ return false; } },
- t:function(s){ return (ST.isEn() && ST.EN[s]) ? ST.EN[s] : s; },
- f:function(s, a, b){ var r = ST.t(s); if (a !== undefined) r = r.replace('{0}', a); if (b !== undefined) r = r.replace('{1}', b); return r; }
+var MONTHS_AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var EN={
+ 'ادخل كود الطالب':'Enter your student code','الكود':'Code','دخول':'Log in',
+ 'كل طالب بيشوف بياناته هو بس.':'Each student sees only their own data.',
+ 'تطبيق متابعة أولياء الأمور':'Parents Follow-up App',
+ 'تحب تفتح إيه؟':'What do you want to open?',
+ '📚 مواد صفي':'📚 My grade materials','امتحانات وفيديوهات وقصص ومراجعات صفك':'Exams, videos, stories and revisions for your grade',
+ '🗓️ حصتي':'🗓️ My attendance & grades','حضورك ودرجاتك وواجباتك':'Your attendance, grades and homework',
+ 'هنفتكر اختيارك، وتقدر تغيّره في أي وقت.':"We'll remember your choice — you can change it any time.",
+ 'تغيير الاختيار':'Change choice','الصفحة الرئيسية للمنصة':'Platform home',
+ 'حصتي':'My Classes','مستر طارق داود':'Mr. Tarek Dawoud',
+ 
+ 'الحضور':'🗓️ Attendance','الغياب':'🚫 Absences','الدرجات':'📊 Report','الامتحانات':'📝 Exams','الملفات':'📁 Files',
+ 'الحصص اللي حضرتها':'Sessions you attended','مفيش حصص متسجلة لسه':'No sessions recorded yet',
+ 'الحصص اللي غبتها':'Sessions you missed','مفيش غياب 👏':'No absences 👏','حاضر':'Present','غائب':'Absent',
+ 'تقرير الدرجات':'Grades Report','مفيش درجات متسجلة لسه':'No grades recorded yet','المجموع':'Total','التقدير':'Grade',
+ 'الامتحانات الإلكترونية':'E-Exams','مفيش امتحانات متاحة لصفك حالياً':'No exams available for your grade right now',
+ 'محاولاتك':'Your attempts','ابدأ الامتحان ←':'Start the exam →','تم التسليم ✓':'Submitted ✓',
+ 'بدأت محاولة ولم تُسلَّم — كلم المستر':'You started an attempt that was not submitted — contact Mr. Tarek',
+ 'مغلق حالياً':'Currently closed','ملفات المجموعة':'Group files','مفيش ملفات':'No files','الواجبات':'📚 Homework','مفيش واجبات':'No homework','موعد التسليم':'Due date',
+ 'خروج':'Log out','اكتب الكود':'Enter the code','بنجيب بياناتك...':'Fetching your data...',
+ 'مفيش رد — اتأكد من النت وجرّب تاني':'No response — check your connection and try again',
+ 'الكود غير صحيح':'Incorrect code','الكود موقوف — كلّم المستر':'This code is stopped — contact Mr. Tarek',
+ 'محاولات كتير — استنى دقيقة وجرّب تاني':'Too many attempts — wait a minute and try again',
+ 'اكتب الكود صح':'Enter a valid code'
 };
-var tabsBound = false;
-var lastErr = null;
-function setErr(ar, en){ lastErr = { ar: ar, en: en }; document.getElementById('err').textContent = ST.isEn() ? en : ar; }
-window.addEventListener('mtp-lang', function(){
-  if (window.__mtpApplyLang) window.__mtpApplyLang();
-  if (D) {
-    var openHw = [];
-    for (var qi = 0; qi < D.hw.length; qi++) {
-      var ta = document.getElementById('hwtext' + qi);
-      if (ta) D.hw[qi].pt = ta.value;
-      var fm = document.getElementById('hwform' + qi);
-      if (fm && !fm.classList.contains('hide')) openHw.push(qi);
-    }
-    show(D);
-    for (var oi = 0; oi < openHw.length; oi++) hwToggle(openHw[oi]);
-  } else if (lastErr) {
-    var e = document.getElementById('err');
-    if (e) e.textContent = ST.isEn() ? lastErr.en : lastErr.ar;
+function lang(){ try{ return localStorage.getItem('mtp_lang')==='en'?'en':'ar' }catch(e){ return 'ar' } }
+function t(s){ var l=lang(); return (l==='en' && EN[s]) ? EN[s] : s }
+function f(s,a,b){ var r=t(s); if(a!==undefined) r=r.replace('{0}',a); if(b!==undefined) r=r.replace('{1}',b); return r }
+function MONTHS(){ return lang()==='en'?MONTHS_EN:MONTHS_AR }
+var GRADE_PAGES={G5:'/grades/primary/',G6:'/grades/primary/',G7:'/grades/1prep/',G8:'/grades/2prep/',G9:'/grades/3prep/',G10:'/grades/1sec/',G11:'/grades/2sec/',G11A:'/grades/2sec-azhar/',G12:'/grades/3sec/',G12A:'/grades/3sec-azhar/','بكالوريا':'/grades/bac2/'};
+var SITE='https://mrtarekdawoud.com';
+function fdate(s){
+  if(!s) return '';
+  s=String(s);
+  var M=MONTHS();
+  var m=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2}))?/);
+  if(m){
+    var out=(+m[3])+' '+(M[+m[2]-1]||m[2])+' '+m[1];
+    if(m[4]!==undefined){var h=+m[4],ap=h<12?'ص':'م',h12=h%12;if(h12===0)h12=12;out+=(lang()==='en'?', ':'، ')+h12+':'+m[5]+' '+(lang()==='en'?(h<12?'AM':'PM'):ap);}
+    return out;
   }
-});
-function hwPost(body,cb){
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
-    .then(function(r){ return r.json(); })
-    .then(function(d){ cb(d); })
-    .catch(function(){ cb(null); });
+  var m2=s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(ص|م)\s*(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+  if(m2){
+    var hh=+m2[1], ap2=m2[4]==='م'?'PM':'AM', hh12=hh%12; if(hh12===0)hh12=12;
+    return (+m2[7])+' '+(M[+m2[6]-1]||m2[6])+' '+m2[5]+(lang()==='en'?', ':'، ')+hh12+':'+m2[2]+' '+(lang()==='en'?ap2:m2[4]);
+  }
+  return s;
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var API='https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec';
-function api1(code,cb){
-  var name='hs'+Math.floor(Math.random()*1e9);
-  var sc=document.createElement('script'); var done=false;
-  function fin(d){ if(done) return; done=true; try{ delete window[name] }catch(e){ window[name]=null } if(sc.parentNode) sc.parentNode.removeChild(sc); cb(d) }
-  window[name]=function(d){ fin(d||{error:ST.t('مفيش رد من السيرفر')}) };
-  sc.onerror=function(){ fin(null) };
-  sc.src=API+'?api=1&act=studentdash&id='+encodeURIComponent('st'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(code)+'&callback='+name;
-  document.body.appendChild(sc);
-  setTimeout(function(){ fin(null) },45000);
-}
-function go(){
-  var el=document.getElementById('err'); el.textContent=''; lastErr=null;
-  var c=document.getElementById('code').value.replace(/\s/g,'');
-  if(!c){setErr('اكتب الكود','Enter the code');return}
-  MYCODE=c;
-  el.textContent=ST.t('بنجيب بياناتك...');
-  api1(c,function(d){
-    if(!d){ setErr('مفيش رد — اتأكد من النت وجرّب تاني','No response — check your connection and try again'); return }
-    if(d.error){ setErr(d.error, d.error); return }
-    el.textContent='';
-    try{ localStorage.setItem('studentCode', c) }catch(e){}
-    try{ localStorage.setItem('mtp_student', JSON.stringify({n:(d&&d.name)||'', g:(d&&d.grade)||'', gk:(d&&d.gk)||'', grp:(d&&d.group)||''})) }catch(e){}
-    route(d);
-  });
-}
-document.getElementById('code').addEventListener('keydown',function(e){ if(e.key==='Enter') go() });
-function stripCodeFromUrl(){
-  try{
-    if(location.search && /[?&]code=/.test(location.search)){
-      history.replaceState(null, '', location.pathname + (location.hash || ''));
-    }
-  }catch(e){}
-}
-function takeHandoff(){
-  var c='';
-  try{ if(window.name && window.name.indexOf('mtpcode:')===0){ c=window.name.slice(8); window.name=''; } }catch(e){}
-  return c;
-}
-(function initCode(){
-  var hc=takeHandoff();
-  var qm=(location.search||'').match(/[?&]code=([^&]+)/);
-  var qc='';
-  if(qm){ try{ qc=decodeURIComponent(qm[1]) }catch(e){ qc=qm[1] } }
-  stripCodeFromUrl();
-  var c=(hc||qc||'').replace(/\s/g,'');
-  if(c){ document.getElementById('code').value=c; go(); }
-})();
-var GRADE_PAGES={G5:'/grades/primary/',G6:'/grades/primary/',G7:'/grades/1prep/',G8:'/grades/2prep/',G9:'/grades/3prep/',G10:'/grades/1sec/',G11:'/grades/2sec/',G11A:'/grades/2sec-azhar/',G12:'/grades/3sec/',G12A:'/grades/3sec-azhar/','بكالوريا':'/grades/bac2/',BACC:'/grades/bac2/'};
+function setErr(t){document.getElementById('err').textContent=t||''}
 function prefGet(){ try{ return localStorage.getItem('mtp_after')||'' }catch(e){ return '' } }
-function prefSet(v){ try{ localStorage.setItem('mtp_after', v) }catch(e){} }
-function gradePage(d){ var k=String((d&&d.gk)||'').trim(); return GRADE_PAGES[k]||'' }
+function prefSet(v){ try{ localStorage.setItem('mtp_after',v) }catch(e){} }
+function gradePage(d){ var k=String((d&&d.gk)||'').trim(); var p=GRADE_PAGES[k]; return p?SITE+p:'' }
+function applyStatic(){
+  document.documentElement.lang=lang(); document.documentElement.dir=lang()==='en'?'ltr':'rtl';
+  document.title=t('حصتي')+' — Mr. Tarek Dawoud';
+  document.getElementById('hTitle').textContent=t('حصتي');
+  document.getElementById('hSub').textContent=t('مستر طارق داود');
+  document.getElementById('loginTitle').textContent=t('ادخل كود الطالب');
+  document.getElementById('code').placeholder=t('الكود');
+  document.getElementById('go').textContent=t('دخول');
+  document.getElementById('loginNote').textContent=t('كل طالب بيشوف بياناته هو بس.');
+  document.getElementById('parents1').textContent=t('تطبيق متابعة أولياء الأمور');
+  document.getElementById('parents2').textContent=t('تطبيق متابعة أولياء الأمور');
+  document.getElementById('homeLink').textContent=t('الصفحة الرئيسية للمنصة');
+  document.getElementById('chTitle').textContent=t('تحب تفتح إيه؟');
+  document.getElementById('chMatT').textContent=t('📚 مواد صفي');
+  document.getElementById('chMatS').textContent=t('امتحانات وفيديوهات وقصص ومراجعات صفك');
+  document.getElementById('chHsT').textContent=t('🗓️ حصتي');
+  document.getElementById('chHsS').textContent=t('حضورك ودرجاتك وواجباتك');
+  document.getElementById('chNote').textContent=t('هنفتكر اختيارك، وتقدر تغيّره في أي وقت.');
+  document.getElementById('sw').textContent=t('تغيير الاختيار');
+  document.getElementById('tab-att').textContent=t('الحضور');
+  document.getElementById('tab-abs').textContent=t('الغياب');
+  document.getElementById('tab-rep').textContent=t('الدرجات');
+  document.getElementById('tab-exm').textContent=t('الامتحانات');
+  document.getElementById('tab-hw').textContent=t('الواجبات');
+  document.getElementById('tab-fls').textContent=t('الملفات');
+  document.getElementById('out').textContent=t('خروج');
+}
+function rerender(){
+  applyStatic();
+  if(D){
+    if(!document.getElementById('app').classList.contains('hide')) show(D);
+    else if(!document.getElementById('choose').classList.contains('hide')) openChooser(D);
+  }
+}
+window.addEventListener('mtp-lang', rerender);
+function go(){
+  var c=(document.getElementById('code').value||'').replace(/\s/g,'');
+  setErr('');
+  if(!c){setErr(t('اكتب الكود'));return}
+  setErr(t('بنجيب بياناتك...'));
+  fetch('https://hasti-v2.mrtarekdawoud.workers.dev/api/student?code='+encodeURIComponent(c),{cache:'no-store'})
+   .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
+   .then(function(x){
+     if(x.s!==200){setErr(t(x.j.error||'الكود غير صحيح'));return}
+     setErr('');route(x.j);
+   })
+   .catch(function(){setErr(t('مفيش رد — اتأكد من النت وجرّب تاني'))});
+}
 function route(d){
   D=d;
+  try{ localStorage.setItem('mtp_student',JSON.stringify({n:d.name||'',g:d.grade||'',gk:d.gk||'',grp:d.group||''})) }catch(e){}
+  if(window.__mtWhoamiRefresh) { try{ window.__mtWhoamiRefresh() }catch(e){} }
   var p=prefGet();
-  if(p==='hasti'){ show(d); return }
-  if(p==='materials'){ var u=gradePage(d); if(u){ location.href=u; return } }
+  if(p==='hasti'){show(d);return}
+  if(p==='materials'){var u=gradePage(d); if(u){location.href=u;return}}
   openChooser(d);
 }
 function openChooser(d){
@@ -272,221 +210,113 @@ function openChooser(d){
   if(!D) return;
   document.getElementById('login').classList.add('hide');
   document.getElementById('app').classList.add('hide');
-  var box=document.getElementById('choose'); if(box) box.classList.remove('hide');
+  document.getElementById('choose').classList.remove('hide');
   document.getElementById('chName').textContent=D.name||'';
-  document.getElementById('chMeta').textContent=(D.grade||'')+(D.group?' \u2022 '+D.group:'');
-  var u=gradePage(D), mat=document.getElementById('chMat');
-  if(u){ mat.href=u; mat.classList.remove('hide') } else { mat.classList.add('hide') }
+  document.getElementById('chMeta').textContent=(D.grade||'')+(D.group?' • '+D.group:'');
   window.scrollTo(0,0);
 }
-function chooseMaterials(e){ if(e) e.preventDefault(); var u=gradePage(D); if(!u) return; prefSet('materials'); location.href=u; }
-function chooseHasti(e){ if(e) e.preventDefault(); prefSet('hasti'); document.getElementById('choose').classList.add('hide'); show(D); }
-(function(){ var m=document.getElementById('chMat'), h=document.getElementById('chHs');
-  if(m) m.addEventListener('click', chooseMaterials);
-  if(h) h.addEventListener('click', chooseHasti);
-})();
-function logout(){
-  try{ localStorage.removeItem('studentCode') }catch(e){}
-  try{ localStorage.removeItem('mtp_student') }catch(e){}
-  try{ document.getElementById('code').value='' }catch(e){}
-  try{ history.replaceState(null,'',location.pathname) }catch(e){}
-  location.reload();
-}
-function pick(p,btn){
-  var ts=document.querySelectorAll('.tab');
-  for(var i=0;i<ts.length;i++) ts[i].classList.remove('on');
-  btn.classList.add('on');
-  var ps=document.querySelectorAll('.pane');
-  for(var j=0;j<ps.length;j++) ps[j].classList.remove('on');
-  document.getElementById('p-'+p).classList.add('on');
-  window.scrollTo(0,0);
-}
+document.getElementById('chMat').addEventListener('click',function(e){
+  e.preventDefault();
+  var u=gradePage(D);
+  if(!u) return;
+  prefSet('materials');
+  location.href=u;
+});
+document.getElementById('chHs').addEventListener('click',function(e){
+  e.preventDefault();
+  prefSet('hasti');
+  document.getElementById('choose').classList.add('hide');
+  show(D);
+});
+document.getElementById('sw').addEventListener('click',function(e){e.preventDefault();openChooser();});
 function show(d){
-  if(!d||d.error){ var em=(d&&d.error)||'حصل خطأ'; setErr(em,(d&&d.error)||ST.t('حصل خطأ')); return }
   D=d;
   document.getElementById('login').classList.add('hide');
+  document.getElementById('choose').classList.add('hide');
   document.getElementById('app').classList.remove('hide');
   document.getElementById('nm').textContent=d.name;
-  document.getElementById('mt').textContent=(d.grade||'')+(d.group?' • '+d.group:'')+(d.demo?ST.t(' (بيانات تجريبية)'):'');
-  var ch=['<span class="chip gold">'+ST.f('حضر {0} من {1} حصة', esc(d.att.present), esc(d.att.total))+'</span>'];
-  if(d.att.absent) ch.push('<span class="chip">'+ST.f('غياب: {0}', esc(d.att.absent))+'</span>');
-  if(d.grades.rating) ch.push('<span class="chip">'+ST.f('التقدير: {0}', esc(d.grades.rating))+'</span>');
+  document.getElementById('mt').textContent=(d.grade||'')+(d.group?' • '+d.group:'');
+  var ch=['<span class="chip gold">'+esc(f('حضر {0} من {1} حصة',d.att.present,d.att.total))+'</span>'];
+  if(d.att.absent) ch.push('<span class="chip">'+esc(f('غياب: {0}',d.att.absent))+'</span>');
+  if(d.grades.rating) ch.push('<span class="chip">'+esc(f('التقدير: {0}',d.grades.rating))+'</span>');
   document.getElementById('chips').innerHTML=ch.join('');
-  var ql=d.links||[];
-  if(ql.length){
-    var qh='';
-    for(var li=0;li<ql.length;li++) qh+='<a class="qlink" href="'+esc(ql[li].u)+'" target="_blank">'+esc(ql[li].t)+' ←</a>';
-    qh+='<a class="qlink" href="/" style="background:#fdf3dc;color:#8a5b00">'+ST.t('↩ الصفحة الرئيسية')+'</a>';
-    document.getElementById('qlinksBody').innerHTML=qh;
-    document.getElementById('qlinks').classList.remove('hide');
-  }
-  var p=[], a=[];
+  var p=[],a=[];
   for(var i=0;i<d.att.sessions.length;i++){
     var s=d.att.sessions[i];
-    var row='<tr><td>'+esc(s.l)+(s.d?'<div class="small">'+esc(s.d)+'</div>':'')+'</td><td>'+(s.s==='absent'?'<span class="no">'+ST.t('غائب')+'</span>':'<span class="ok">'+ST.t('حاضر')+'</span>')+'</td></tr>';
+    var row='<tr><td>'+esc(s.l)+(s.d?'<div class="small">'+esc(fdate(s.d))+'</div>':'')+'</td><td>'+(s.s==='absent'?'<span class="no">'+esc(t('غائب'))+'</span>':'<span class="ok">'+esc(t('حاضر'))+'</span>')+'</td></tr>';
     if(s.s==='absent') a.push(row); else p.push(row);
   }
-  document.getElementById('p-att').innerHTML='<div class="card"><h2>'+ST.t('الحصص اللي حضرتها')+'</h2>'+(p.length?'<table>'+p.join('')+'</table>':'<div class="empty">'+ST.t('مفيش حصص متسجلة لسه')+'</div>')+'</div>';
-  document.getElementById('p-abs').innerHTML='<div class="card"><h2>'+ST.t('الحصص اللي غبتها')+'</h2>'+(a.length?'<table>'+a.join('')+'</table>':'<div class="empty">'+ST.t('مفيش غياب 👏')+'</div>')+'</div>';
+  document.getElementById('p-att').innerHTML='<div class="card"><h2>'+esc(t('الحصص اللي حضرتها'))+'</h2>'+(p.length?'<table>'+p.join('')+'</table>':'<div class="empty">'+esc(t('مفيش حصص متسجلة لسه'))+'</div>')+'</div>';
+  document.getElementById('p-abs').innerHTML='<div class="card"><h2>'+esc(t('الحصص اللي غبتها'))+'</h2>'+(a.length?'<table>'+a.join('')+'</table>':'<div class="empty">'+esc(t('مفيش غياب 👏'))+'</div>')+'</div>';
   var g='';
   for(var j=0;j<d.grades.groups.length;j++){
-    var grp=d.grades.groups[j];
-    g+='<div class="grp"><div class="gt">'+esc(grp.title)+'</div><table>';
-    for(var k=0;k<grp.items.length;k++){
-      var it=grp.items[k];
-      g+='<tr><td>'+esc(it.h)+'</td><td>'+(it.v?'<b>'+esc(it.v)+'</b>':'<span class="small">-</span>')+'</td></tr>';
-    }
+    var grp=d.grades.groups[j]; g+='<div class="grp"><div class="gt">'+esc(grp.title)+'</div><table>';
+    for(var k=0;k<grp.items.length;k++){var it=grp.items[k];
+      g+='<tr><td>'+esc(it.h)+'</td><td>'+(it.v?'<b>'+esc(it.v)+'</b>':'<span class="small">-</span>')+'</td></tr>';}
     g+='</table></div>';
   }
-  if(d.grades.total) g+='<table><tr><td><b>'+ST.t('المجموع')+'</b></td><td><b>'+esc(d.grades.total)+'</b></td></tr>'+(d.grades.rating?'<tr><td><b>'+ST.t('التقدير')+'</b></td><td><b>'+esc(d.grades.rating)+'</b></td></tr>':'')+'</table>';
-  document.getElementById('p-rep').innerHTML='<div class="card"><h2>'+ST.t('تقرير الدرجات')+'</h2>'+(g||'<div class="empty">'+ST.t('مفيش درجات متسجلة لسه')+'</div>')+'</div>';
-  var e='';
-  for(var m=0;m<d.exams.length;m++){
-    var x=d.exams[m];
-    e+='<div class="exm"><div class="t">'+esc(x.t||'امتحان')+'</div>'+(x.n?'<div class="small">'+esc(x.n)+'</div>':'')+(x.u?'<a href="'+esc(x.u)+'" target="_blank">'+ST.t('افتح الامتحان')+'</a>':'<div class="small">'+ST.t('اللينك هيوصلك من المستر')+'</div>')+'</div>';
-  }
-  document.getElementById('p-exm').innerHTML='<div class="card"><h2>'+ST.t('الامتحانات المطلوبة منك')+'</h2>'+(e||'<div class="empty">'+ST.t('مفيش امتحانات مطلوبة حالياً')+'</div>')+'</div>';
-  /* الامتحانات الإلكترونية: المتاحة لصفك + نتائج محاولاتك */
-  var ex2='';
+  if(d.grades.total) g+='<table><tr><td><b>'+esc(t('المجموع'))+'</b></td><td><b>'+esc(d.grades.total)+'</b></td></tr>'+(d.grades.rating?'<tr><td><b>'+esc(t('التقدير'))+'</b></td><td><b>'+esc(d.grades.rating)+'</b></td></tr>':'')+'</table>';
+  document.getElementById('p-rep').innerHTML='<div class="card"><h2>'+esc(t('تقرير الدرجات'))+'</h2>'+(g||'<div class="empty">'+esc(t('مفيش درجات متسجلة لسه'))+'</div>')+'</div>';
+  var ex='';
   var oe=d.openExams||[];
-  if(oe.length){
-    ex2+='<div class="card"><h2>'+ST.t('الامتحانات الإلكترونية المتاحة')+'</h2>';
-    for(var ei=0;ei<oe.length;ei++){
-      var o=oe[ei];
-      ex2+='<div class="exm"><div class="t">'+esc(o.title)+'</div>';
-      var meta=[];
-      if(o.mins!=null) meta.push(ST.f('الوقت: {0} دقيقة', esc(o.mins)));
-      if(o.maxsw!=null) meta.push(ST.f('الخروج المسموح: {0}', esc(o.maxsw)));
-      if(o.from||o.to){ var win=ST.t('متاح '); if(o.from) win+=ST.t('من ')+String(o.from).replace('T',' '); if(o.to) win+=ST.t(' لحد ')+String(o.to).replace('T',' '); meta.push(win); }
-      if(meta.length) ex2+='<div class="small">'+meta.join(' • ')+'</div>';
-      if(o.canStart){ ex2+='<a class="btn" href="'+esc(o.url)+'" target="_blank">'+ST.t('ابدأ الامتحان ←')+'</a>'; }
-      else if(o.attempt==='submitted'){ ex2+='<div style="margin-top:8px"><span class="pill ok">'+ST.t('تم التسليم ✓')+'</span></div>'; }
-      else if(o.attempt==='started'){ ex2+='<div style="margin-top:8px"><span class="pill warn">'+ST.t('بدأت محاولة ولم تُسلَّم — تواصل مع المستر لإعادة فتحها')+'</span></div>'; }
-      else if(!o.open){ ex2+='<div style="margin-top:8px"><span class="pill mut">'+ST.t('مغلق حالياً')+'</span></div>'; }
-      ex2+='</div>';
-    }
-    ex2+='</div>';
+  for(var ei=0;ei<oe.length;ei++){
+    var o=oe[ei];
+    ex+='<div class="grp"><div class="gt">'+esc(o.title)+'</div>';
+    var meta=[];
+    if(o.mins!=null) meta.push(f('الوقت: {0} دقيقة',o.mins));
+    if(o.maxsw!=null) meta.push(f('الخروج المسموح: {0}',o.maxsw));
+    if(o.from||o.to) meta.push((lang()==='en'?'Available from ':'متاح من ')+fdate(o.from)+(lang()==='en'?' to ':' إلى ')+fdate(o.to));
+    if(meta.length) ex+='<div class="small">'+esc(meta.join(' • '))+'</div>';
+    var eu=o.url||''; if(eu.charAt(0)==='/') eu=SITE+eu;
+    if(o.canStart) ex+='<a class="lnk" href="'+esc(eu)+'" target="_blank">'+esc(t('ابدأ الامتحان ←'))+'</a>';
+    else if(o.attempt==='submitted') ex+='<div class="small">'+esc(t('تم التسليم ✓'))+'</div>';
+    else if(o.attempt==='started') ex+='<div class="small">'+esc(t('بدأت محاولة ولم تُسلَّم — كلم المستر'))+'</div>';
+    else ex+='<div class="small">'+esc(t('مغلق حالياً'))+'</div>';
+    ex+='</div>';
   }
   var er=d.eresults||[];
-  ex2+='<div class="card"><h2>'+ST.t('نتائجك في الامتحانات الإلكترونية')+'</h2>';
-  if(!er.length){ ex2+='<div class="empty">'+ST.t('لسه مفيش محاولات مسجلة')+'</div>'; }
-  for(var ri=0;ri<er.length;ri++){
-    var r=er[ri];
-    var st=r.status==='submitted'?'<span class="pill ok">'+ST.t('تم التسليم')+'</span>':(r.status==='started'?'<span class="pill warn">'+ST.t('جارية — لم تُسلَّم')+'</span>':(r.status==='ملغي'?'<span class="pill bad">'+ST.t('ملغاة')+'</span>':'<span class="pill mut">'+esc(r.status)+'</span>'));
-    ex2+='<div class="exm"><div class="t">'+esc(r.title||r.exam)+'</div>';
-    ex2+='<div style="margin:4px 0">'+st+'</div>';
-    var sc2=[];
-    if(r.auto!==''&&r.auto!=null) sc2.push(ST.f('الآلي: {0}', '<b>'+esc(r.auto)+'</b>'));
-    if(r.total!==''&&r.total!=null) sc2.push(ST.f('المجموع: {0}', '<b>'+esc(r.total)+'</b>'));
-    else if(r.status==='submitted') sc2.push(ST.t('المجموع: بانتظار تصحيح الكتابة'));
-    if(sc2.length) ex2+='<div class="score">'+sc2.join(' • ')+'</div>';
-    var dt=r.submit||r.start;
-    if(dt) ex2+='<div class="small">'+esc(dt)+'</div>';
-    var secKeys=Object.keys(r.secs||{}).sort();
-    if(secKeys.length){
-      var secTxt=[];
-      for(var si=0;si<secKeys.length;si++){ var sq=r.secs[secKeys[si]]; secTxt.push(esc(secKeys[si].toUpperCase())+' '+esc(sq.got)+'/'+esc(sq.max)); }
-      ex2+='<div class="small" style="margin-top:4px">'+secTxt.join(' • ')+'</div>';
+  if(er.length){
+    ex+='<div class="gt">'+esc(t('محاولاتك'))+'</div><table>';
+    for(var ri=0;ri<er.length;ri++){
+      var r=er[ri];
+      ex+='<tr><td>'+(r.title?esc(r.title)+'<div class="small">'+esc(fdate(r.start))+'</div>':'<div class="small">'+esc(fdate(r.start))+'</div>')+'</td><td>'+esc(r.status)+(r.total?'<div class="small">'+esc(f('الدرجة: {0}',r.total))+'</div>':'')+'</td></tr>';
     }
-    ex2+='</div>';
+    ex+='</table>';
   }
-  ex2+='</div>';
-  document.getElementById('p-eex').innerHTML=ex2;
-  renderHw();
-  var f='', lastF=null;
-  for(var n=0;n<d.files.length;n++){
-    var fl=d.files[n];
-    if(fl.f && fl.f!==lastF){ if(lastF!==null) f+='</div>'; f+='<div class="grp"><div class="gt">'+esc(fl.f)+'</div>'; lastF=fl.f; }
-    f+='<p><a href="'+esc(fl.url)+'" target="_blank">'+esc(fl.name)+'</a></p>';
+  document.getElementById('p-exm').innerHTML='<div class="card"><h2>'+esc(t('الامتحانات الإلكترونية'))+'</h2>'+(ex||'<div class="empty">'+esc(t('مفيش امتحانات متاحة لصفك حالياً'))+'</div>')+'</div>';
+  var hws=d.hw||[],hwHtml='';
+  for(var hi=0;hi<hws.length;hi++){
+    var h=hws[hi];
+    hwHtml+='<div class="grp"><div class="gt">'+esc(h.t||'')+'</div>'+
+      (h.due?'<div class="small">'+esc(t('موعد التسليم'))+': '+esc(fdate(h.due))+'</div>':'')+
+      (h.d?'<div class="small">'+esc(h.d)+'</div>':'')+'</div>';
   }
-  if(lastF!==null) f+='</div>';
-  document.getElementById('p-fil').innerHTML='<div class="card"><h2>'+ST.t('ملفات المجموعة')+'</h2>'+(f||'<div class="empty">'+ST.t('مفيش ملفات')+'</div>')+'</div>';
-  if(!tabsBound){ tabsBound=true;
-  var tabs=document.querySelectorAll('.tab');
-  for(var z=0;z<tabs.length;z++) tabs[z].addEventListener('click',function(){pick(this.getAttribute('data-p'),this)});
-  }
-  if (window.__mtpApplyLang) window.__mtpApplyLang();
-}
-/* الواجبات: عرض الحالة + نموذج التسليم (نص و/أو صورة) */
-function renderHw(){
-  var d=D; if(!d) return;
-  var w='';
-  for(var q=0;q<d.hw.length;q++){
-    var h=d.hw[q];
-    w+='<div class="exm"><div class="t">'+esc(h.t)+'</div>'
-      +(h.d?'<div class="small">'+ST.f('موعد التسليم: {0}', esc(h.d))+'</div>':'')
-      +(h.n?'<div class="small">'+esc(h.n)+'</div>':'');
-    if(h.st==='graded'){
-      w+='<div style="margin-top:8px"><span class="pill ok">'+ST.t('تم التصحيح ✓')+'</span></div>'
-        +'<div class="score" style="margin-top:6px">'+ST.f('الدرجة: {0}', '<b>'+esc(h.g)+(ST.isEn()?' / 10':' / ١٠')+'</b>')+'</div>'
-        +(h.fb?'<div class="small" style="margin-top:4px">'+ST.f('ملاحظات المستر: {0}', esc(h.fb))+'</div>':'')
-        +(h.sd?'<div class="small">'+ST.f('تاريخ التسليم: {0}', esc(h.sd))+'</div>':'')
-        +'<div class="small" style="margin-top:6px">'+ST.t('اتصحح — لو عايز تعديل كلّم المستر.')+'</div>';
-    }else if(h.st==='submitted'){
-      w+='<div style="margin-top:8px"><span class="pill warn">'+ST.t('تم التسليم ✓')+'</span></div>'
-        +(h.sd?'<div class="small">'+ST.f('تاريخ التسليم: {0}', esc(h.sd))+'</div>':'')
-        +'<div style="margin-top:8px"><button class="main" style="background:#1b8a3a" onclick="hwToggle('+q+')">'+ST.t('عدّل التسليم')+'</button></div>';
-    }else{
-      w+='<div style="margin-top:8px"><span class="pill mut">'+ST.t('لم يُسلَّم')+'</span></div>'
-        +'<div style="margin-top:8px"><button class="main" style="background:#1b8a3a" onclick="hwToggle('+q+')">'+ST.t('سلّم الواجب')+'</button></div>';
+  document.getElementById('p-hw').innerHTML='<div class="card"><h2>'+esc(t('الواجبات'))+'</h2>'+(hwHtml||'<div class="empty">'+esc(t('مفيش واجبات'))+'</div>')+'</div>';
+  var fh='',bycat={},order=[];
+  var ff=d.files||[];
+  for(var fi=0;fi<ff.length;fi++){var c=ff[fi].f||'ملفات'; if(!bycat[c]){bycat[c]=[];order.push(c)} bycat[c].push(ff[fi]);}
+  for(var oi=0;oi<order.length;oi++){
+    var c2=order[oi];
+    fh+='<div class="grp"><div class="gt">'+esc(c2)+'</div><table>';
+    for(var k2=0;k2<bycat[c2].length;k2++){
+      var it2=bycat[c2][k2];
+      fh+='<tr><td><a class="lnk" href="'+esc(it2.url)+'" target="_blank">'+esc(it2.name)+'</a></td></tr>';
     }
-    w+='<div class="hwform hide" id="hwform'+q+'">'
-      +'<label>'+ST.t('اكتب إجابتك (اختياري لو هترفع صورة):')+'</label>'
-      +'<textarea id="hwtext'+q+'" rows="4" placeholder="اكتب إجابتك هنا..." data-en-ph="Write your answer here...">'+esc(h.pt||'')+'</textarea>'
-      +'<label>'+ST.t('أو صوّر الواجب (صورة JPG/PNG لحد ٥ ميجا):')+'</label>'
-      +'<input type="file" id="hwfile'+q+'" accept="image/jpeg,image/png,image/webp">'
-      +'<button class="main" style="background:#1b8a3a" id="hwbtn'+q+'" onclick="hwSend('+q+')">'+ST.t('سلّم الواجب')+'</button>'
-      +'<div class="err" id="hwmsg'+q+'"></div>'
-      +'<div class="small">'+ST.t('لو سلمت قبل كده ولسه متصححش، التسليم الجديد هيبدّل القديم. بعد التصحيح مينفعش تعدّل.')+'</div>'
-      +'</div></div>';
+    fh+='</table></div>';
   }
-  document.getElementById('p-hw').innerHTML='<div class="card"><h2>'+ST.t('الواجبات')+'</h2>'+(w||'<div class="empty">'+ST.t('مفيش واجبات')+'</div>')+'</div>';
-  if (window.__mtpApplyLang) window.__mtpApplyLang();
+  document.getElementById('p-fls').innerHTML='<div class="card"><h2>'+esc(t('ملفات المجموعة'))+'</h2>'+(fh||'<div class="empty">'+esc(t('مفيش ملفات'))+'</div>')+'</div>';
 }
-function hwToggle(i){
-  var f=document.getElementById('hwform'+i); if(!f) return;
-  f.classList.toggle('hide');
-  if(!f.classList.contains('hide')){ var t=document.getElementById('hwtext'+i); if(t) t.focus(); }
-}
-function hwSend(i){
-  var h=D.hw[i]; if(!h) return;
-  var msg=document.getElementById('hwmsg'+i), btn=document.getElementById('hwbtn'+i);
-  var txt=document.getElementById('hwtext'+i).value.replace(/^\s+|\s+$/g,'');
-  var file=document.getElementById('hwfile'+i).files[0];
-  msg.textContent='';
-  if(file && file.size>5000000){ msg.textContent=ST.t('الصورة أكبر من ٥ ميجا، صغّرها وجرّب تاني'); return; }
-  if(!txt && !file){ msg.textContent=ST.t('اكتب الإجابة أو ارفع صورة الواجب'); return; }
-  btn.disabled=true; btn.textContent=ST.t('بيسلّم…');
-  function doSend(photo){
-    hwPost({action:'hwsubmit',code:MYCODE,hwKey:h.k,text:txt,photo:photo},function(r){
-      btn.disabled=false; btn.textContent=ST.t('سلّم الواجب');
-      if(!r){ msg.textContent=ST.t('مفيش رد — اتأكد من النت وجرّب تاني'); return; }
-      if(!r.ok){ msg.textContent=r.error||ST.t('حصل خطأ، جرّب تاني'); return; }
-      msg.textContent=''; msg.className='err';
-      hwRefresh();
-    });
-  }
-  if(file){
-    var rd=new FileReader();
-    rd.onload=function(){ doSend({name:file.name,mime:file.type||'image/jpeg',data:rd.result}); };
-    rd.onerror=function(){ btn.disabled=false; btn.textContent=ST.t('سلّم الواجب'); msg.textContent=ST.t('مقدرتش أقرا الصورة، جرّب تاني'); };
-    rd.readAsDataURL(file);
-  }else{
-    doSend(null);
-  }
-}
-function hwRefresh(){
-  var name='hw'+Math.floor(Math.random()*1e9);
-  var sc=document.createElement('script'); var done=false;
-  function fin(d){ if(done) return; done=true; try{ delete window[name] }catch(e){ window[name]=null } if(sc.parentNode) sc.parentNode.removeChild(sc); if(!d||d.error) return; var m={}; for(var i=0;i<(d.subs||[]).length;i++) m[d.subs[i].k]=d.subs[i]; for(var j=0;j<D.hw.length;j++){ var s=m[D.hw[j].k]; if(s){ D.hw[j].st=s.status; D.hw[j].g=s.grade; D.hw[j].fb=s.fb; D.hw[j].sd=s.date; D.hw[j].ph=s.photo; D.hw[j].pt=s.text; } } renderHw(); }
-  window[name]=function(d){ fin(d||null) };
-  sc.onerror=function(){ fin(null) };
-  sc.src=API+'?api=1&act=hwstatus&id='+encodeURIComponent('st'+Math.random().toString(36).slice(2))+'&code='+encodeURIComponent(MYCODE)+'&callback='+name;
-  document.body.appendChild(sc);
-  setTimeout(function(){ fin(null) },45000);
-}
-
-</script><script src="/ui.js?v=6" defer></script>
-<script src="/ask.js" defer></script>
-<script src="/whoami.js?v=6" defer></script>
-</body></html>
+document.getElementById('go').addEventListener('click',go);
+document.getElementById('code').addEventListener('keydown',function(e){if(e.key==='Enter')go()});
+document.getElementById('out').addEventListener('click',function(){try{localStorage.removeItem('studentCode')}catch(e){} location.reload()});
+var tabs=document.querySelectorAll('.tab');
+for(var t2=0;t2<tabs.length;t2++){tabs[t2].addEventListener('click',function(){
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('on');
+  this.classList.add('on');
+  var ps=document.querySelectorAll('.pane');
+  for(var j=0;j<ps.length;j++)ps[j].classList.remove('on');
+  document.getElementById('p-'+this.getAttribute('data-p')).classList.add('on');
+});}
+applyStatic();
+(function(){var m=(location.search||'').match(/[?&]code=(\d+)/); if(m){document.getElementById('code').value=m[1]; go();}})();
+</script></body></html>
