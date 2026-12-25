@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>مهارة المقال التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface2:#eef3ee; --ink:#16241f; --muted:#5b6b63;
+  --line:#d8e0d8; --brand:#0c5b4c; --brand-ink:#ffffff; --accent:#d97706; --accent-soft:#fdf0dc;
+  --good:#157347; --good-soft:#e2f2e7; --bad:#b42318; --bad-soft:#fdecea; --en-bg:#f7f4ec;
+  --shadow:0 10px 30px rgba(18,50,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101613; --surface:#1a211d; --surface2:#222b26; --ink:#eef3ef; --muted:#a7b5ab;
+    --line:#33403a; --brand:#2ea88a; --brand-ink:#08130f; --accent:#f2a93b; --accent-soft:#3a2c14;
+    --good:#4cc38a; --good-soft:#173528; --bad:#ff8a7a; --bad-soft:#3d1f1a; --en-bg:#232720;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.en{direction:ltr;text-align:left;font-family:"Source Serif 4",Georgia,serif;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 64px}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+a{color:var(--brand);font-weight:700}
+/* hero */
+.hero{padding:34px 0 8px}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.3;margin:0 0 8px;font-weight:900}
+.hero h1 .hl{color:var(--brand)}
+.hero p.lead{color:var(--muted);font-size:17px;margin:0 0 18px;max-width:680px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.btn{border:0;border-radius:12px;padding:10px 20px;font-size:16px;font-weight:800;background:var(--brand);color:var(--brand-ink);text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.btn.ghost{background:var(--surface);color:var(--brand);border:2px solid var(--brand)}
+.btn.small{padding:6px 16px;font-size:15px;min-height:44px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.progress-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.progress-card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.progress-card b{font-size:17px}
+.bar{height:12px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:99px;transition:width .5s ease}
+.progress-note{color:var(--muted);font-size:14px;margin-top:6px}
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;display:flex;gap:8px;flex-wrap:wrap}
+nav.tabs a{flex:1;text-align:center;text-decoration:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  border-radius:12px;padding:10px 6px;font-weight:800;font-size:15px;min-height:48px;display:flex;align-items:center;justify-content:center}
+nav.tabs a:hover{border-color:var(--brand);color:var(--brand)}
+section{scroll-margin-top:84px;margin-top:34px}
+h2.sec{font-size:26px;font-weight:900;margin:0 0 4px}
+p.sec-sub{color:var(--muted);margin:0 0 18px}
+/* steps */
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow);position:relative}
+.step.locked{opacity:.55}
+.step-head{display:flex;gap:14px;align-items:flex-start}
+.step-num{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:var(--brand);color:var(--brand-ink);
+  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
+.step.done .step-num{background:var(--good)}
+.step h3{margin:2px 0 2px;font-size:21px;font-weight:900}
+.step .goal{color:var(--muted);margin:0;font-size:15px}
+.step .status{margin-inline-start:auto;font-weight:800;font-size:14px;color:var(--muted);white-space:nowrap;padding-top:8px}
+.step.done .status{color:var(--good)}
+.step-body{margin-top:14px}
+.step-body p{margin:0 0 12px}
+.step-body ul{margin:0 0 12px;padding-inline-start:22px}
+.step-body li{margin-bottom:4px}
+.example{background:var(--en-bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.example .tag{font-family:"Cairo",sans-serif;font-weight:800;font-size:13px;color:var(--accent);display:block;margin-bottom:6px;direction:rtl;text-align:right}
+.example p{margin:0 0 8px}
+.example p:last-child{margin-bottom:0}
+mark{background:var(--accent-soft);color:inherit;padding:0 4px;border-radius:4px;font-weight:700}
+table.links{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+table.links th,table.links td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+table.links th{background:var(--surface2);font-weight:800}
+table.links td.en{font-size:15px}
+.lock-msg{background:var(--surface2);border-radius:12px;padding:14px 16px;color:var(--muted);font-weight:700;margin-top:14px}
+/* questions */
+.q{border-top:1px dashed var(--line);padding-top:16px;margin-top:16px}
+.q .q-title{font-weight:800;margin:0 0 10px}
+.q .q-title .n{color:var(--accent)}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:16px;color:var(--ink);width:100%}
+.opt.en{font-size:16px}
+.opt:hover{border-color:var(--brand)}
+.opt.sel{border-color:var(--brand);background:var(--surface2)}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{display:none;border-radius:12px;padding:12px 14px;margin-top:10px;font-weight:700}
+.feedback.show{display:block}
+.feedback.ok{background:var(--good-soft);color:var(--good)}
+.feedback.no{background:var(--bad-soft);color:var(--bad)}
+.feedback .why{display:block;font-weight:600;color:var(--ink);margin-top:4px}
+/* workshop */
+.topic-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 18px;font-weight:800;font-size:15px}
+.chip.sel{border-color:var(--brand);background:var(--brand);color:var(--brand-ink)}
+.field{margin-bottom:16px}
+.field label{font-weight:800;display:block;margin-bottom:2px}
+.field .hint{color:var(--muted);font-size:14px;margin:0 0 6px}
+.field textarea{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);
+  padding:12px 14px;font-size:17px;font-family:"Source Serif 4",Georgia,serif;direction:ltr;text-align:left;resize:vertical;min-height:56px}
+.field textarea:focus{outline:none;border-color:var(--brand)}
+.checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.check{font-size:13px;font-weight:700;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px}
+.check.on{border-color:var(--good);color:var(--good);background:var(--good-soft)}
+.preview{background:var(--en-bg);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+.preview .tag{font-family:"Cairo",sans-serif;font-weight:800;font-size:13px;color:var(--accent);display:block;margin-bottom:8px;direction:rtl;text-align:right}
+.preview p{margin:0;font-size:18px;min-height:30px}
+.preview .placeholder{color:var(--muted);font-family:"Cairo",sans-serif;font-size:15px;direction:rtl;text-align:right}
+.wordcount{font-weight:800;color:var(--muted);font-size:14px}
+.wordcount b{color:var(--brand)}
+.result-box{display:none;border-radius:14px;padding:18px;margin-top:16px;background:var(--surface2);border:1px solid var(--line)}
+.result-box.show{display:block}
+.result-box .score{font-size:30px;font-weight:900;color:var(--brand)}
+.result-box ul{margin:8px 0 0;padding-inline-start:22px}
+/* test */
+.test-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.timer{font-weight:900;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:4px 16px;font-size:16px}
+.step-bars{display:grid;gap:10px;margin:14px 0}
+.step-bar-row{display:grid;grid-template-columns:150px 1fr 52px;gap:10px;align-items:center;font-size:14px;font-weight:700}
+@media(max-width:560px){.step-bar-row{grid-template-columns:104px 1fr 44px}}
+.step-bar-row .bar{margin:0}
+.review-q{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.review-q p{margin:0 0 4px}
+.review-q .ans-ok{color:var(--good);font-weight:800}
+.review-q .ans-bad{color:var(--bad);font-weight:800}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:44px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>مهارة <span class="hl">المقال</span> خطوة بخطوة</h1>
+    <p class="lead">امشِ في الخطوات الست بالترتيب: افهم نوع المقال، وابنِ مقدمة وفقرتين جسم وخاتمة متماسكة، وتأكد إنك أجبت صح قبل ما تنتقل للخطوة اللي بعدها. بعدين اكتب مقال كامل بنفسك في الورشة، وفي الآخر اختبر نفسك واعرف مستواك وأضعف خطوة عندك.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#path">ابدأ الخطوة الأولى</a>
+      <a class="btn ghost" href="#test">اختبر نفسك على طول</a>
+    </div>
+    <div class="progress-card">
+      <div class="row"><b>تقدّمك في المهارة</b><span id="progressPct" class="wordcount"><b>0%</b></span></div>
+      <div class="bar"><i id="progressBar"></i></div>
+      <div class="progress-note" id="progressNote">لسه ما بدأتش — الخطوة الأولى مستنياك.</div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="أقسام الصفحة">
+    <a href="#path">المسار · ٦ خطوات</a>
+    <a href="#workshop">ورشة الكتابة</a>
+    <a href="#test">اختبار المستوى</a>
+  </nav>
+
+  <section id="path">
+    <h2 class="sec">المسار التعليمي</h2>
+    <p class="sec-sub">كل خطوة فيها شرح قصير ومثال محلول وتدريب. الخطوة اللي بعدها بتتفتح لما تجاوب تدريب الخطوة الحالية صح.</p>
+    <div id="steps"></div>
+  </section>
+
+  <section id="workshop">
+    <h2 class="sec">ورشة الكتابة: اكتب مقالك</h2>
+    <p class="sec-sub">اختار موضوع، واكتب كل فقرة في خانتها بالإنجليزي. المقال هيتجمع قدامك أول بأول، والفحص التلقائي هينبهك للحرف الكبير والنقطة وكلمات الربط وطول كل فقرة.</p>
+    <div class="step" style="margin-bottom:0">
+      <div class="topic-chips" id="topicChips"></div>
+      <p id="topicPrompt" class="en example" style="margin-top:0"></p>
+      <div id="fields"></div>
+      <div class="preview">
+        <span class="tag">المقال بتاعك</span>
+        <p class="en" id="previewText"><span class="placeholder">ابدأ الكتابة في الخانات اللي فوق، والمقال هيظهر هنا…</span></p>
+      </div>
+      <p class="wordcount">عدد الكلمات: <b id="wordCount">0</b> — الهدف من ١٥٠ لـ ١٨٠ كلمة تقريبًا.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn" id="gradeBtn" type="button">قيّم مقالي</button>
+        <button class="btn ghost" id="modelBtn" type="button">شوف نموذج إجابة</button>
+      </div>
+      <div class="result-box" id="workshopResult"></div>
+      <div class="result-box" id="modelBox"></div>
+    </div>
+  </section>
+
+  <section id="test">
+    <h2 class="sec">اختبار قياس المستوى</h2>
+    <p class="sec-sub">١٢ سؤال بيغطوا الخطوات الست (سؤالين لكل خطوة). جاوب على الكل من غير ما تشوف الإجابات، وبعد التسليم هتعرف درجتك ومستواك وأضعف خطوة محتاجة شغل.</p>
+    <div class="step" style="margin-bottom:0">
+      <div class="test-head">
+        <b id="testStatus">جاهز؟ اضغط ابدأ الاختبار.</b>
+        <span class="timer" id="timer" hidden>00:00</span>
+      </div>
+      <div id="testArea"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" id="startTestBtn" type="button">ابدأ الاختبار</button>
+        <button class="btn" id="submitTestBtn" type="button" hidden>سلّم وشوف النتيجة</button>
+        <button class="btn ghost" id="retryTestBtn" type="button" hidden>أعد الاختبار</button>
+      </div>
+      <div class="result-box" id="testResult"></div>
+    </div>
+  </section>
+
+  <footer>منصة مستر طارق داود · مهارة المقال التفاعلية</footer>
+</div>
+
+<script>
+"use strict";
+/* ============ data ============ */
+var STEPS = [
+{
+  title:"افهم المطلوب ونوع المقال",
+  goal:"تحدد نوع المقال وعدد الكلمات وتعمل خطة من فقرتين",
+  body:'<p>المقال أطول من البراجراف ومحتاج خطة قبل الكتابة. اقرأ السؤال مرتين واسأل نفسك: <b>النوع إيه؟ مطلوب كام كلمة؟</b></p>'
+    +'<ul><li><b>رأي Opinion:</b> “Do you agree…? / Give your opinion…” — خد موقف واضح ودافع عنه.</li>'
+    +'<li><b>مناقشة Discursive:</b> “advantages and disadvantages” — فقرة لكل جانب.</li>'
+    +'<li><b>إقناع Persuasive:</b> “Why should we…?” — أقنع القارئ بموقفك بأدلة.</li></ul>'
+    +'<p>المقال في امتحان البكالوريا حوالي <b>١٨٠ كلمة (٥ درجات)</b> — يعني محتاج <b>مقدمة + فقرتين جسم + خاتمة</b>، وكل فقرة جسم فكرة واحدة.</p>',
+  example:'<span class="tag">مثال محلول — تحليل سؤال</span>'
+    +'<p class="en">Write an essay of about <mark>180 words</mark> on <mark>the advantages and disadvantages of social media</mark>.</p>'
+    +'<p>النوع: مناقشة · الطول: حوالي ١٨٠ كلمة · الخطة: فقرة مزايا (تواصل + معلومات) وفقرة عيوب (إدمان + أخبار كاذبة).</p>',
+  questions:[
+    {q:"السؤال ده نوعه إيه؟", en:"Write an essay giving your opinion on online learning.",
+     opts:["مناقشة — مزايا وعيوب","رأي — لازم تاخد موقف واضح","قصة في الماضي","وصف مكان"], a:1,
+     why:"giving your opinion معناها المقال رأي: لازم تعلن موقفك من أول المقدمة وتدافع عنه في كل فقرة."},
+    {q:"أحسن خطة لمقال عن «مزايا وعيوب التكنولوجيا»؟",
+     opts:["فقرة واحدة طويلة فيها كل حاجة","مقدمة + فقرة مزايا + فقرة عيوب + خاتمة","خاتمة بس من غير مقدمة","قصة عن أول موبايل اشتريته"], a:1,
+     why:"مقال المناقشة محتاج فقرة لكل جانب — المزايا في فقرة والعيوب في فقرة — عشان القارئ يفرّق بينهم."}
+  ]
+},
+{
+  title:"المقدمة: جملة عامة + الأطروحة",
+  goal:"تكتب مقدمة قصيرة تعلن موقفك وتلمّح لفقرات الجسم",
+  body:'<p>المقدمة فقرة قصيرة — جملتين أو تلاتة:</p>'
+    +'<ul><li><b>جملة عامة</b> عن الموضوع (hook) — تجذب القارئ.</li>'
+    +'<li><b>جملة الأطروحة Thesis statement</b> — بتعلن رأيك أو خطة المقال.</li>'
+    +'<li>الأطروحة الناجحة: <b>واضحة ومحددة</b>، وتغطي المقال كله، وممكن تلمّح لفقرات الجسم اللي جاية.</li></ul>'
+    +'<p>ما تحطش تفاصيل وأمثلة في المقدمة — مكانها فقرات الجسم.</p>',
+  example:'<span class="tag">مثال محلول</span>'
+    +'<p class="en">Social media has become a part of our daily life. <mark>In my opinion, it is a useful tool when we use it wisely, but it can be harmful when we spend too much time on it.</mark></p>'
+    +'<p>الأطروحة أعلنت الموقف (مفيد بشروط) ولمّحت للجانبين: المزايا والعيوب.</p>',
+  questions:[
+    {q:"أحسن جملة أطروحة لمقال رأي عن التعلم أونلاين؟",
+     opts:["I studied online yesterday and it was fun.","Online learning is a great way to learn because it is flexible and full of resources.","The internet was invented in the twentieth century.","Many students use computers at school."], a:1, enOpts:true,
+     why:"دي الجملة الوحيدة اللي بتعلن موقف واضح (طريقة عظيمة) وبتلمّح لسببين هيتشرحوا في فقرات الجسم."},
+    {q:"إيه اللي ما ينفعش يبقى في المقدمة؟",
+     opts:["جملة عامة عن الموضوع","جملة أطروحة واضحة","تفاصيل وأمثلة كاملة عن كل فكرة","تلميح لترتيب فقرات الجسم"], a:2,
+     why:"التفاصيل والأمثلة مكانها فقرات الجسم — المقدمة بس بتعلن الموضوع والموقف، ولو حطيت كل حاجة فيها مش هيفضل حاجة تتقال بعدها."}
+  ]
+},
+{
+  title:"فقرات الجسم: كل فقرة فكرة واحدة",
+  goal:"تبني فقرتين، كل فقرة بجملة موضوع ودعم بمثال أو دليل",
+  body:'<p>كل فقرة جسم = <b>فكرة واحدة بس</b>، من ٣ لـ ٥ جمل:</p>'
+    +'<ul><li><b>جملة موضوع Topic sentence</b> — بتفتح الفكرة.</li>'
+    +'<li><b>شرح أو سبب</b> — ليه الفكرة دي صح؟</li>'
+    +'<li><b>مثال أو دليل</b> — <span class="en">For example…</span> بحاجة ملموسة.</li>'
+    +'<li>رتّب الفقرات بترتيب منطقي: من الأهم للأقل، أو جانب بعد جانب في مقال المناقشة.</li>'
+    +'<li>كل جملة تخدم جملة موضوع الفقرة — لو جملة بره الفكرة، شيلها.</li></ul>',
+  example:'<span class="tag">مثال محلول — هيكل فقرة جسم</span>'
+    +'<p class="en"><mark>Firstly, social media helps us keep in touch.</mark> We can talk to friends and family at any time and in any place. <mark>For example</mark>, a student abroad can call his family every day for free.</p>'
+    +'<p>تلات جمل، فكرة واحدة، ودليل ملموس.</p>',
+  questions:[
+    {q:"جملة الأطروحة: «Online learning is a great way to learn.» أي جملة موضوع مناسبة لفقرة الجسم الأولى؟",
+     opts:["It gives students freedom to study at any time and in any place.","My cousin bought a new laptop last week.","The school bus arrives at seven o\'clock.","I like pizza and ice cream very much."], a:0, enOpts:true,
+     why:"بتفتح فكرة داعمة حقيقية (الحرية) وبتخدم الأطروحة مباشرة — الباقي بره الموضوع."},
+    {q:"إيه الغلطة في الفقرة دي؟", en:"Technology is useful. It is also harmful. My friend likes football. We should use it carefully.",
+     opts:["مفيش غلطة — الفقرة مظبوطة","فيه جملة بره الموضوع بتكسر وحدة الفقرة","كلمات الربط كتير أوي","الجمل قصيرة زيادة"], a:1,
+     why:"جملة «My friend likes football» ملهاش علاقة بالموضوع — فقرة الجسم لازم تبقى فكرة واحدة، وأي جملة بره الفكرة بتضعفها."}
+  ]
+},
+{
+  title:"كلمات الربط بين الفقرات والأفكار",
+  goal:"تربط الفقرات ببعض وتوضّح العلاقة بين الأفكار",
+  body:'<p>كلمات الربط <b>بين الفقرات</b> أهم من الربط جوه الفقرة الواحدة. اختار الكلمة حسب العلاقة:</p>'
+    +'<table class="links"><tr><th>العلاقة</th><th>كلمات الربط</th></tr>'
+    +'<tr><td>إضافة فكرة</td><td class="en">Firstly, Secondly, Moreover, In addition, Furthermore</td></tr>'
+    +'<tr><td>جانب مقابل</td><td class="en">On the one hand, On the other hand, However, In contrast</td></tr>'
+    +'<tr><td>سبب ونتيجة</td><td class="en">Because, So, Therefore, As a result</td></tr>'
+    +'<tr><td>مثال</td><td class="en">For example, For instance, Such as</td></tr>'
+    +'<tr><td>خاتمة</td><td class="en">In conclusion, In short, To sum up</td></tr></table>'
+    +'<p>ملحوظة: بعد <span class="en">Firstly / Moreover / However / On the other hand</span> في أول الجملة بنحط <b>فاصلة</b>.</p>',
+  example:'<span class="tag">مثال محلول</span>'
+    +'<p class="en"><mark>On the one hand</mark>, social media helps us keep in touch. <mark>On the other hand</mark>, it can waste our time. <mark>Therefore</mark>, we should use it wisely.</p>'
+    +'<p>On the one hand / On the other hand = فقرة مزايا وفقرة عيوب، وTherefore = نتيجة منطقية.</p>',
+  questions:[
+    {q:"اختر كلمة الربط الصح لبداية فقرة العيوب بعد فقرة المزايا:", en:"_____, spending too much time online can harm our eyes.",
+     opts:["Moreover","On the other hand","For example","Firstly"], a:1, enOpts:true,
+     why:"بعد فقرة المزايا جاي فقرة العيوب — يعني جانب مقابل = On the other hand."},
+    {q:"اختر كلمة الربط الصح:", en:"Online lessons save a lot of time. _____, many students prefer them.",
+     opts:["However","For example","As a result","On the other hand"], a:2, enOpts:true,
+     why:"تفضيل الطلبة نتيجة لتوفير الوقت = As a result."}
+  ]
+},
+{
+  title:"الخاتمة: إعادة صياغة + رأي أخير",
+  goal:"تقفل المقال بإعادة الأطروحة بكلمات جديدة وتوصية أو رأي أخير",
+  body:'<p>الخاتمة فقرة قصيرة — جملتين أو تلاتة:</p>'
+    +'<ul><li><b>أعد الأطروحة بكلمات مختلفة</b> — نفس الموقف، صياغة جديدة.</li>'
+    +'<li>لخّص أهم فكرة أو فكرتين باختصار.</li>'
+    +'<li>اختم بـ <b>رأي أخير أو توصية أو دعوة للعمل</b>.</li>'
+    +'<li><b>ما تدخلش فكرة جديدة</b> أبدًا في الخاتمة.</li></ul>',
+  example:'<span class="tag">مثال محلول</span>'
+    +'<p class="en"><mark>In conclusion</mark>, social media is a useful tool when we control it, but it becomes harmful when it controls us, so we should use it wisely and set clear limits for ourselves.</p>'
+    +'<p>نفس موقف الأطروحة بصياغة جديدة + توصية عملية.</p>',
+  questions:[
+    {q:"أحسن خاتمة لمقال عن حماية البيئة؟",
+     opts:["In conclusion, protecting the environment starts with each of us, so let us act today.","Factories also produce cars and mobile phones.","The environment is the environment and it is very environmental.","My uncle has a big garden behind his house."], a:0, enOpts:true,
+     why:"بتعيد الفكرة الرئيسية بصياغة جديدة وبتقفل بتوصية — من غير أي فكرة جديدة."},
+    {q:"إيه الغلطة في الخاتمة دي؟", en:"In conclusion, we should save water. Also, space travel will be very common in the future.",
+     opts:["مفيش غلطة","دخلت فكرة جديدة (السفر للفضاء) ما اتشرحتش في المقال","الخاتمة قصيرة زيادة","كلمة In conclusion غلط"], a:1,
+     why:"أي فكرة جديدة في الخاتمة بتفضل من غير شرح — الخاتمة بتلخّص بس اللي اتقال."}
+  ]
+},
+{
+  title:"راجع وصحّح قبل التسليم",
+  goal:"تتأكد من التماسك بين الفقرات وعدد الكلمات والأخطاء الشائعة",
+  body:'<p>قبل ما تسلّم، اقرأ المقال كامل ودور على:</p>'
+    +'<ul><li><b>حرف كبير</b> في أول كل جملة، و<span class="en">I</span> دايمًا كبيرة.</li>'
+    +'<li><b>نقطة</b> في آخر كل جملة، وفاصلة بعد كلمات الربط الافتتاحية.</li>'
+    +'<li><b>اتفاق الفعل مع الفاعل:</b> <span class="en">He/She/It + verb-s</span> — <span class="en">Online learning <mark>helps</mark> us.</span></li>'
+    +'<li><b>زمن واحد</b> مناسب: الحقائق في المضارع، والقصة في الماضي.</li>'
+    +'<li><b>تماسك الفقرات:</b> كل فقرة فكرة واحدة، والأطروحة والخاتمة بيقولوا نفس الموقف.</li>'
+    +'<li><b>عدد الكلمات:</b> حوالي ١٨٠ في امتحان البكالوريا — عدّ الكلمات قبل ما تسلّم.</li></ul>',
+  example:'<span class="tag">مثال محلول — قبل وبعد</span>'
+    +'<p class="en">✗ in my opinion online learning are useful because it help students</p>'
+    +'<p class="en">✓ <mark>In</mark> my opinion<mark>,</mark> online learning <mark>is</mark> useful because it <mark>helps</mark> students<mark>.</mark></p>'
+    +'<p>أربع تصليحات: حرف كبير، فاصلة، is بدل are، helps بالـ s، ونقطة في الآخر.</p>',
+  questions:[
+    {q:"أي جملة صحيحة تمامًا؟",
+     opts:["in my opinion, technology are useful.","In my opinion, technology is useful.","In my opinion technology is useful","In my opinion, technology are useful."], a:1, enOpts:true,
+     why:"حرف كبير في الأول + فاصلة بعد In my opinion + is لأن technology مفرد + نقطة في الآخر. كل شرط لازم يتحقق."},
+    {q:"أي غلطة في المقال ده؟", en:"I think online learning is great. It saves time. It is boring. Therefore, schools should use it.",
+     opts:["مفيش غلطة","جملة «It is boring» بتناقض الأطروحة من غير ما تتشرح","كلمة Therefore غلط","المقال قصير زيادة"], a:1,
+     why:"جملة بتقول عكس الموقف من غير شرح بتكسر تماسك المقال — يا تشيلها يا تشرحها كعيب في فقرة العيوب."}
+  ]
+}
+];
+
+var TOPICS = [
+ {id:"social", label:"مزايا وعيوب السوشيال ميديا", prompt:"Write an essay of about 180 words on the advantages and disadvantages of social media.",
+  guide:["المقدمة: قدّم الموضوع وأعلن موقفك — مفيد بشروط","الفقرة الأولى: المزايا — تواصل + معلومات + مثال","الفقرة الثانية: العيوب — إدمان + أخبار كاذبة + مثال","الخاتمة: أعد الموقف + توصية باستخدام حكيم"],
+  model:"Social media has become a part of our daily life, and students are among its biggest users, so people disagree about its value. On the one hand, it helps us keep in touch with friends and family at any time and in any place. It also gives us quick access to news, lessons and useful information. For instance, a student can join a study group online and ask his teacher a question in seconds. On the other hand, spending too much time online can waste our time and harm our eyes and sleep. It can also spread false news and make some people compare their lives with others. Young people may also become addicted to their phones and spend less time with their families. In conclusion, social media is a useful tool when we control it, but it becomes harmful when it controls us, so we should use it wisely and set clear limits for ourselves."},
+ {id:"env", label:"حماية البيئة", prompt:"Write a persuasive essay of about 180 words on why we should protect the environment.",
+  guide:["المقدمة: البيئة بيتنا وحمايتها واجب على الكل","الفقرة الأولى: الخطر — التلوث وأثره على الصحة والطبيعة","الفقرة الثانية: الحل — أفعال بسيطة + دور المصانع والمدارس","الخاتمة: أعد الفكرة + دعوة للعمل دلوقتي"],
+  model:"The environment is our home, and protecting it is a duty for all of us. First, pollution is destroying our air, water and land, and it threatens our health and the life of animals and plants. Second, simple actions can make a real difference: planting trees, saving water and using less plastic every day. For example, if every family planted one tree and recycled its rubbish, our streets would become cleaner and our air fresher. Third, factories should reduce their smoke and waste, and governments should support clean energy such as solar power. Moreover, schools can teach children to protect nature from an early age, so the next generation grows up caring for the planet. Some people say one person cannot change anything, but millions of small actions together can save our planet. In conclusion, protecting the environment starts with each of us, so let us act today before it is too late."},
+ {id:"online", label:"التعلم أونلاين", prompt:"Write an essay of about 180 words giving your opinion on online learning.",
+  guide:["المقدمة: أعلن رأيك — طريقة عظيمة للتعلم","الفقرة الأولى: المزايا — حرية + مصادر + توفير وقت","الفقرة الثانية: العيوب — وحدة + انضباط ذاتي","الخاتمة: أعد رأيك + الحل الوسط (مزيج من الاتنين)"],
+  model:"Online learning has become very popular in recent years, and I believe it is a great way to learn. First, it gives students freedom: they can study at any time and in any place, and they can watch a lesson again until they understand it. This freedom helps students who live far from good schools. Second, it offers many resources, such as videos, quizzes and online books, which make learning more interesting. For example, a shy student who never speaks in class may ask questions more easily in an online chat. Third, it saves time and money: there is no travel to school, and many online lessons are cheaper than private lessons. However, online learning has some problems: students may feel lonely without classmates, and they need strong self-discipline to finish their lessons. Teachers may also find it hard to follow every student. In my opinion, the advantages are greater than the disadvantages, and the best choice is to mix online lessons with classroom learning."}
+];
+var FIELD_DEFS = [
+ {key:"intro", label:"١ · المقدمة (جملة عامة + الأطروحة)", starter:"", min:15, link:["in my opinion","i believe","in my view"]},
+ {key:"body1", label:"٢ · فقرة الجسم الأولى", starter:"Firstly, ", min:30, link:["firstly","first of all","on the one hand","first"]},
+ {key:"body2", label:"٣ · فقرة الجسم الثانية", starter:"Secondly, ", min:30, link:["secondly","moreover","on the other hand","however","in contrast","second"]},
+ {key:"concl", label:"٤ · الخاتمة", starter:"In conclusion, ", min:12, link:["in conclusion","in short","to sum up","therefore"]}
+];
+
+var TEST = [
+ {step:0,q:"السؤال ده بيطلب إيه؟",en:"Write an essay of about 180 words on the advantages and disadvantages of mobile phones.",
+  opts:["قصة عن أول موبايل","مزايا وعيوب الموبايل — فقرة لكل جانب","رأيك إن الموبايل أحسن اختراع بس","وصف موبايلك بالتفصيل"],a:1,
+  why:"advantages and disadvantages = مقال مناقشة بفقرتين."},
+ {step:0,q:"المقال في امتحان البكالوريا حوالي كام كلمة؟",
+  opts:["٥٠ كلمة","٩٠ كلمة","حوالي ١٨٠ كلمة","٣٠٠ كلمة"],a:2,
+  why:"مواصفات الامتحان الرسمية: مقال حوالي ١٨٠ كلمة (٥ درجات)."},
+ {step:1,q:"أحسن جملة أطروحة لمقال عن أهمية القراءة؟",
+  opts:["I read a book yesterday.","Reading is a very useful habit because it increases our knowledge and improves our language.","Books are made of paper.","My school library is very big."],a:1,enOpts:true,
+  why:"بتعلن موقف واضح وبتلمّح لسببين هيتشرحوا في فقرات الجسم."},
+ {step:1,q:"المقدمة لازم تكون…",
+  opts:["أطول فقرة في المقال","فيها كل الأمثلة والتفاصيل","قصيرة: جملة عامة + أطروحة واضحة","سؤال من غير إجابة"],a:2,
+  why:"المقدمة بتعلن الموضوع والموقف بس — التفاصيل مكانها فقرات الجسم."},
+ {step:2,q:"الأطروحة: «Technology has changed our lives for the better.» أي جملة موضوع مناسبة لفقرة جسم؟",
+  opts:["It helps us learn, work and communicate faster.","My brother bought a new phone yesterday.","The weather is very hot today.","I like playing football with my friends."],a:0,enOpts:true,
+  why:"بتفتح فكرة داعمة (تعلّم وشغل وتواصل) وبتخدم الأطروحة مباشرة."},
+ {step:2,q:"وظيفة المثال (For example) في فقرة الجسم؟",
+  opts:["يبدأ موضوع جديد","يثبت الفكرة الداعمة بدليل ملموس","يكرر جملة الموضوع بنفس الكلمات","يملأ مكان فاضي"],a:1,
+  why:"المثال بيحوّل الفكرة العامة لحاجة القارئ يقدر يشوفها."},
+ {step:3,q:"اختر كلمة الربط الصح:",en:"Social media is useful. _____, it can waste our time.",
+  opts:["Moreover","For example","However","Firstly"],a:2,enOpts:true,
+  why:"فيه تناقض بين «مفيد» و«بيضيع الوقت» = However."},
+ {step:3,q:"اختر كلمة الربط الصح لبداية فقرة العيوب بعد فقرة المزايا:",en:"_____, spending too much time online can harm our eyes.",
+  opts:["Moreover","On the other hand","For example","Firstly"],a:1,enOpts:true,
+  why:"الجانب المقابل بعد المزايا = On the other hand."},
+ {step:4,q:"أحسن خاتمة لمقال عن أهمية الوقت؟",
+  opts:["In short, time is precious and we must use it wisely.","My grandfather gave me a watch on my birthday.","Time, time, time is a very important time.","Next year I will travel to Alexandria."],a:0,enOpts:true,
+  why:"إعادة صياغة للفكرة الرئيسية من غير فكرة جديدة."},
+ {step:4,q:"الخاتمة الصح ما ينفعش…",
+  opts:["تبدأ بـ In conclusion","تعيد الأطروحة","تدخل فكرة جديدة ما اتشرحتش","تضيف توصية أخيرة"],a:2,
+  why:"أي فكرة جديدة في الخاتمة بتفضل من غير شرح وبتضعف المقال."},
+ {step:5,q:"أي جملة صحيحة تمامًا؟",
+  opts:["she don't like coffee.","She doesn't like coffee.","She doesn't likes coffee","She doesnt like coffee."],a:1,enOpts:true,
+  why:"حرف كبير + doesn't + فعل من غير s + نقطة."},
+ {step:5,q:"الغلطة في الجملة دي فين؟",en:"Online learning are useful for students.",
+  opts:["useful لازم تكون usefully","are لازم تكون is لأن الفاعل مفرد","students لازم تكون student","مفيش غلطة"],a:1,
+  why:"الفاعل Online learning مفرد فالفعل is مش are."}
+];
+
+/* ============ state ============ */
+var unlocked = 0;                 // highest step index open
+var stepCorrect = STEPS.map(function(){return [false,false];});
+var workshopDone = false, testDone = false;
+
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+function updateProgress(){
+  var doneSteps = stepCorrect.filter(function(s){return s[0]&&s[1];}).length;
+  var total = 6 + 2, done = doneSteps + (workshopDone?1:0) + (testDone?1:0);
+  var pct = Math.round(done/total*100);
+  $("progressBar").style.width = pct+"%";
+  $("progressPct").innerHTML = "<b>"+pct+"%</b>";
+  $("progressNote").textContent =
+    pct===0 ? "لسه ما بدأتش — الخطوة الأولى مستنياك." :
+    pct===100 ? "خلصت كل حاجة — الخطوات والورشة والاختبار. أحسنت!" :
+    "أنجزت "+doneSteps+" من ٦ خطوات"+(workshopDone?" + ورشة الكتابة":"")+(testDone?" + اختبار المستوى":"")+". كمّل!";
+}
+
+/* ============ steps ============ */
+function renderSteps(){
+  var host = $("steps"); host.innerHTML = "";
+  STEPS.forEach(function(step, i){
+    var done = stepCorrect[i][0] && stepCorrect[i][1];
+    var locked = i > unlocked;
+    var card = document.createElement("article");
+    card.className = "step" + (done?" done":"") + (locked?" locked":"");
+    card.id = "step-"+i;
+    var html = '<div class="step-head"><div class="step-num">'+(done?"✓":(i+1))+'</div>'
+      +'<div><h3>الخطوة '+(i+1)+' · '+esc(step.title)+'</h3><p class="goal">'+esc(step.goal)+'</p></div>'
+      +'<div class="status">'+(done?"تمت ✓":locked?"مقفولة":"جارية")+'</div></div>';
+    if(locked){
+      html += '<div class="lock-msg">خلّص تدريب الخطوة اللي قبلها صح، والخطوة دي هتتفتح لوحدها.</div>';
+    } else {
+      html += '<div class="step-body">'+step.body
+        +'<div class="example">'+step.example+'</div>';
+      step.questions.forEach(function(q, qi){
+        html += '<div class="q" data-step="'+i+'" data-q="'+qi+'">'
+          +'<p class="q-title"><span class="n">تدريب '+(qi+1)+'.</span> '+esc(q.q)+'</p>'
+          +(q.en?'<p class="en example" style="margin:0 0 10px">'+esc(q.en)+'</p>':"")
+          +'<div class="opts">';
+        q.opts.forEach(function(opt, oi){
+          html += '<button type="button" class="opt'+(q.enOpts?" en":"")+'" data-opt="'+oi+'">'+esc(opt)+'</button>';
+        });
+        html += '</div><div class="feedback" role="status"></div></div>';
+      });
+      html += '</div>';
+    }
+    card.innerHTML = html;
+    host.appendChild(card);
+  });
+  host.querySelectorAll(".q").forEach(function(qEl){
+    var i = +qEl.dataset.step, qi = +qEl.dataset.q, q = STEPS[i].questions[qi];
+    var fb = qEl.querySelector(".feedback");
+    if(stepCorrect[i][qi]){
+      qEl.querySelectorAll(".opt").forEach(function(b){
+        b.disabled = true;
+        if(+b.dataset.opt === q.a) b.classList.add("correct");
+      });
+      fb.className = "feedback show ok";
+      fb.innerHTML = "إجابة صحيحة ✓<span class='why'>"+esc(q.why)+"</span>";
+    }
+    qEl.querySelectorAll(".opt").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if(stepCorrect[i][qi]) return;
+        var pick = +btn.dataset.opt;
+        qEl.querySelectorAll(".opt").forEach(function(b){b.classList.remove("sel","wrong");});
+        if(pick === q.a){
+          stepCorrect[i][qi] = true;
+          btn.classList.add("correct");
+          qEl.querySelectorAll(".opt").forEach(function(b){b.disabled = true;});
+          fb.className = "feedback show ok";
+          fb.innerHTML = "إجابة صحيحة ✓<span class='why'>"+esc(q.why)+"</span>";
+          if(stepCorrect[i][0] && stepCorrect[i][1] && i === unlocked && unlocked < STEPS.length-1){
+            unlocked++;
+            setTimeout(function(){
+              renderSteps(); updateProgress();
+              var next = $("step-"+(i+1));
+              if(next) next.scrollIntoView({behavior:"smooth", block:"start"});
+            }, 900);
+          } else { updateProgress(); }
+          if(i === STEPS.length-1 && stepCorrect[i][0] && stepCorrect[i][1]){
+            setTimeout(function(){ renderSteps(); updateProgress(); }, 900);
+          }
+        } else {
+          btn.classList.add("wrong");
+          fb.className = "feedback show no";
+          fb.innerHTML = "مش دي — فكّر تاني وحاول مرة كمان.";
+        }
+      });
+    });
+  });
+}
+
+/* ============ workshop ============ */
+var currentTopic = 0;
+function renderTopics(){
+  var host = $("topicChips"); host.innerHTML = "";
+  TOPICS.forEach(function(t, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (i===currentTopic?" sel":"");
+    b.textContent = t.label;
+    b.addEventListener("click", function(){
+      currentTopic = i; renderTopics(); renderFields(); refreshPreview();
+      $("modelBox").className = "result-box"; $("workshopResult").className = "result-box";
+    });
+    host.appendChild(b);
+  });
+  $("topicPrompt").textContent = TOPICS[currentTopic].prompt;
+}
+function renderFields(){
+  var host = $("fields"); host.innerHTML = "";
+  FIELD_DEFS.forEach(function(f, i){
+    var div = document.createElement("div"); div.className = "field";
+    div.innerHTML = '<label for="field-'+f.key+'">'+esc(f.label)+'</label>'
+      +'<p class="hint">'+esc(TOPICS[currentTopic].guide[i])+'</p>'
+      +'<textarea id="field-'+f.key+'" rows="2" placeholder="'+esc(f.starter)+'..."></textarea>'
+      +'<div class="checks" id="checks-'+f.key+'"></div>';
+    host.appendChild(div);
+    div.querySelector("textarea").addEventListener("input", refreshPreview);
+  });
+}
+function fieldChecks(f, text){
+  var t = text.trim();
+  var words = t ? t.split(/\s+/).length : 0;
+  var list = [
+    {label:"بدأت بحرف كبير", on:/^[A-Z]/.test(t)},
+    {label:"انتهت بنقطة", on:/[.!?]$/.test(t)},
+    {label:"طول كافٍ ("+(f.min||5)+" كلمات على الأقل)", on:words>=(f.min||5)}
+  ];
+  if(f.link) list.push({label:"فيها كلمة ربط", on:f.link.some(function(w){return t.toLowerCase().indexOf(w)>-1;})});
+  return list;
+}
+function refreshPreview(){
+  var parts = [], totalWords = 0;
+  FIELD_DEFS.forEach(function(f){
+    var ta = $("field-"+f.key); if(!ta) return;
+    var t = ta.value.trim();
+    if(t) parts.push(t);
+    totalWords += t ? t.split(/\s+/).length : 0;
+    var checks = fieldChecks(f, ta.value);
+    $("checks-"+f.key).innerHTML = checks.map(function(c){
+      return '<span class="check'+(c.on?" on":"")+'">'+(c.on?"✓ ":"")+esc(c.label)+'</span>';
+    }).join("");
+  });
+  $("previewText").innerHTML = parts.length ? esc(parts.join(" "))
+    : '<span class="placeholder">ابدأ الكتابة في الخانات اللي فوق، والمقال هيظهر هنا…</span>';
+  $("wordCount").textContent = totalWords;
+  return totalWords;
+}
+$("gradeBtn").addEventListener("click", function(){
+  var score = 0, max = 0, notes = [], totalWords = 0;
+  FIELD_DEFS.forEach(function(f){
+    var ta = $("field-"+f.key), t = ta.value.trim();
+    totalWords += t ? t.split(/\s+/).length : 0;
+    fieldChecks(f, ta.value).forEach(function(c){
+      max++; if(c.on) score++;
+      else notes.push(f.label+": "+c.label+" — لسه ناقصة.");
+    });
+  });
+  max++; if(totalWords>=150 && totalWords<=180){ score++; }
+  else notes.push("طول المقال: "+totalWords+" كلمة — الهدف من ١٥٠ لـ ١٨٠ كلمة تقريبًا، فزوّد شرح أو اختصر حسب الحاجة.");
+  var pct = Math.round(score/max*100);
+  var verdict = pct>=85 ? "مقال متماسك — الهيكل والترقيم والربط في مكانهم." :
+                pct>=60 ? "أساس كويس — صلّح النقط اللي تحت وهيبقى أقوى بكتير." :
+                          "لسه في أول الطريق — املأ الخانات الخمسة وراجع الفحص التلقائي تحت كل خانة.";
+  var box = $("workshopResult");
+  box.className = "result-box show";
+  box.innerHTML = '<div class="score">'+pct+'%</div><p style="margin:4px 0 0"><b>'+esc(verdict)+'</b></p>'
+    + (notes.length ? '<ul>'+notes.map(function(n){return "<li>"+esc(n)+"</li>";}).join("")+'</ul>'
+                    : '<p style="margin:8px 0 0">مفيش ملاحظات — قارن مقالك بنموذج الإجابة وشوف لو تقدر تزوّد مفردات أقوى.</p>');
+  workshopDone = true; updateProgress();
+  box.scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+$("modelBtn").addEventListener("click", function(){
+  var box = $("modelBox");
+  var words = TOPICS[currentTopic].model.split(/\s+/).length;
+  box.className = "result-box show";
+  box.innerHTML = '<b>نموذج إجابة — '+esc(TOPICS[currentTopic].label)+' ('+words+' كلمة)</b>'
+    +'<p class="en" style="margin:10px 0 0;font-size:17px">'+esc(TOPICS[currentTopic].model)+'</p>'
+    +'<p style="margin:10px 0 0;color:var(--muted)">لاحظ الهيكل: جملة موضوع ← Firstly ← Moreover ← For example ← In conclusion. قارن جملك بيه جملة جملة.</p>';
+});
+
+/* ============ test ============ */
+var testAnswers = TEST.map(function(){return -1;});
+var timerId = null, seconds = 0;
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function renderTest(){
+  var host = $("testArea"); host.innerHTML = "";
+  TEST.forEach(function(q, qi){
+    var div = document.createElement("div"); div.className = "q"; div.id = "tq-"+qi;
+    var html = '<p class="q-title"><span class="n">سؤال '+(qi+1)+' من '+TEST.length+'.</span> '+esc(q.q)+'</p>'
+      +(q.en?'<p class="en example" style="margin:0 0 10px">'+esc(q.en)+'</p>':"")
+      +'<div class="opts">';
+    q.opts.forEach(function(opt, oi){
+      html += '<button type="button" class="opt'+(q.enOpts?" en":"")+'" data-opt="'+oi+'">'+esc(opt)+'</button>';
+    });
+    html += '</div>';
+    div.innerHTML = html;
+    div.querySelectorAll(".opt").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        testAnswers[qi] = +btn.dataset.opt;
+        div.querySelectorAll(".opt").forEach(function(b){b.classList.toggle("sel", b===btn);});
+        var answered = testAnswers.filter(function(a){return a>-1;}).length;
+        $("testStatus").textContent = "جاوبت على "+answered+" من "+TEST.length+" سؤال.";
+      });
+    });
+    host.appendChild(div);
+  });
+}
+$("startTestBtn").addEventListener("click", function(){
+  testAnswers = TEST.map(function(){return -1;});
+  seconds = 0; $("timer").hidden = false; $("timer").textContent = "00:00";
+  clearInterval(timerId);
+  timerId = setInterval(function(){ seconds++; $("timer").textContent = fmtTime(seconds); }, 1000);
+  renderTest();
+  $("testStatus").textContent = "جاوبت على 0 من "+TEST.length+" سؤال.";
+  $("startTestBtn").hidden = true; $("retryTestBtn").hidden = true;
+  $("submitTestBtn").hidden = false;
+  $("testResult").className = "result-box";
+});
+$("retryTestBtn").addEventListener("click", function(){ $("startTestBtn").click(); });
+$("submitTestBtn").addEventListener("click", function(){
+  var missing = testAnswers.findIndex(function(a){return a===-1;});
+  if(missing > -1){
+    $("testStatus").textContent = "لسه فيه أسئلة من غير إجابة — أولها سؤال "+(missing+1)+".";
+    $("tq-"+missing).scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  clearInterval(timerId);
+  var score = 0, perStep = STEPS.map(function(){return {ok:0,total:0};});
+  TEST.forEach(function(q, qi){
+    perStep[q.step].total++;
+    if(testAnswers[qi] === q.a){ score++; perStep[q.step].ok++; }
+  });
+  var pct = Math.round(score/TEST.length*100);
+  var level = pct>=85 ? "ممتاز — جاهز تكتب مقال كامل بثقة" :
+              pct>=65 ? "جيد — أساس قوي ولسه فيه خطوة أو اتنين تتظبط" :
+              pct>=45 ? "في الطريق — راجع الخطوات الضعيفة وجرّب تاني" :
+                        "ابدأ من المسار — امشِ الخطوات الست بالترتيب وبعدين ارجع للاختبار";
+  var weakest = 0;
+  perStep.forEach(function(s,i){ if(s.ok < perStep[weakest].ok) weakest = i; });
+  var bars = perStep.map(function(s,i){
+    var p = Math.round(s.ok/s.total*100);
+    return '<div class="step-bar-row"><span>'+(i+1)+' · '+esc(STEPS[i].title)+'</span>'
+      +'<span class="bar"><i style="width:'+p+'%"></i></span><span>'+s.ok+'/'+s.total+'</span></div>';
+  }).join("");
+  var review = TEST.map(function(q, qi){
+    var ok = testAnswers[qi] === q.a;
+    return '<div class="review-q"><p><b>سؤال '+(qi+1)+'.</b> '+esc(q.q)+(q.en?' <span class="en">'+esc(q.en)+'</span>':"")+'</p>'
+      +(ok ? '<p class="ans-ok">✓ إجابتك صح: <span class="'+(q.enOpts?"en":"")+'">'+esc(q.opts[q.a])+'</span></p>'
+           : '<p class="ans-bad">✗ إجابتك: <span class="'+(q.enOpts?"en":"")+'">'+esc(q.opts[testAnswers[qi]])+'</span></p>'
+             +'<p class="ans-ok">الصح: <span class="'+(q.enOpts?"en":"")+'">'+esc(q.opts[q.a])+'</span></p>')
+      +'<p style="color:var(--muted)">'+esc(q.why)+'</p></div>';
+  }).join("");
+  var box = $("testResult");
+  box.className = "result-box show";
+  box.innerHTML = '<div class="score">'+score+' / '+TEST.length+' · '+pct+'%</div>'
+    +'<p style="margin:4px 0 0"><b>'+esc(level)+'</b> · الوقت: '+fmtTime(seconds)+'</p>'
+    +'<div class="step-bars">'+bars+'</div>'
+    +(pct===100 ? '<p><b>علامة كاملة — مفيش خطوة ضعيفة.</b> جرّب موضوع أصعب في ورشة الكتابة.</p>'
+                : '<p><b>أضعف خطوة عندك: الخطوة '+(weakest+1)+' · '+esc(STEPS[weakest].title)+'</b> — ارجع لها في المسار فوق، وبعدين أعد الاختبار.</p>')
+    +'<h3 style="margin:18px 0 0">مراجعة الإجابات</h3>'+review;
+  $("submitTestBtn").hidden = true; $("retryTestBtn").hidden = false;
+  $("testStatus").textContent = "خلصت الاختبار — نتيجتك تحت.";
+  testDone = true; updateProgress();
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* init */
+renderSteps();
+renderTopics();
+renderFields();
+refreshPreview();
+updateProgress();
+</script>
+</body>
+</html>
