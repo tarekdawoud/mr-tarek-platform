@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="New Exam Every Time — 3rd Prep — Units 1–6 | Mr. Tarek Dawoud Platform">امتحان جديد كل مرة — تالتة إعدادي — الوحدات ١–٦ | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#1d4e89">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ui.css?v=5">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#1b2a41;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:#1d4e89;color:#fff;text-align:center;padding:22px 16px 18px}
+header h1{margin:0 0 6px;font-size:24px;font-weight:900}
+header p{margin:0;font-size:15px;opacity:.92;line-height:1.7}
+main{max-width:780px;margin:0 auto;padding:16px 14px 40px}
+h2.sec{font-size:21px;font-weight:900;color:#1d4e89;margin:16px 0 10px;padding:8px 12px;background:#e3ecf7;border-radius:10px;text-align:center}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #1d4e8922;padding:22px 18px}
+.note{font-size:13px;color:#7b8aa3;text-align:center;margin-top:14px;line-height:1.7}
+.hide{display:none}
+input.code{width:100%;text-align:center;font-size:24px;font-weight:900;letter-spacing:3px;padding:14px;border:2px solid #cfdcee;border-radius:12px;font-family:inherit;color:#1d4e89;margin:10px 0}
+.btn{display:block;width:100%;background:#1d4e89;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:10px}
+.btn.ghost{background:#fff;color:#1d4e89;border:2px solid #cfdcee}
+.btn[disabled]{opacity:.45}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px}
+.msg.err{color:#b0543a}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33475f}
+.rules b{color:#1d4e89}
+.timerbar{display:flex;justify-content:space-between;align-items:center;background:#1d4e89;color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:900}
+.timerbar .t{font-size:22px;direction:ltr}
+.timerbar .t.low{color:#ffb3a7}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px;text-align:center}
+.q{margin-bottom:18px}
+.q .stem{font-size:18px;font-weight:900;color:#1d4e89;line-height:1.8;margin-bottom:10px}
+.q .stem u{color:#b0543a}
+.passage{background:#eef4fc;border-radius:12px;padding:14px;line-height:1.9;font-size:16px;color:#1b2a41;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfdcee;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;font-weight:700;color:#1d4e89;cursor:pointer;margin-bottom:8px;min-height:52px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(29,78,137,.18);-webkit-user-select:none;user-select:none;line-height:1.7}
+.opt.sel{background:#1d4e89;border-color:#1d4e89;color:#fff}
+.opt .k{display:inline-block;min-width:26px;font-weight:900}
+input.txt,textarea.txt{width:100%;border:2px solid #cfdcee;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;font-weight:700;color:#1b2a41;margin-top:6px}
+textarea.txt{min-height:130px;line-height:1.8;resize:vertical}
+input.txt[dir="ltr"]{direction:ltr;text-align:left}
+.dlg{line-height:2.1;font-size:16px}
+.dlg b{color:#1d4e89}
+.dlg input{display:inline-block;width:200px;max-width:90%;border:0;border-bottom:2px solid #1d4e89;border-radius:0;padding:4px 6px;font-family:inherit;font-size:15px;font-weight:700;color:#b0543a;background:#fdf6ec}
+.idea{display:inline-block;background:#eef4fc;color:#1d4e89;border-radius:20px;padding:4px 12px;font-size:13px;margin:2px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef2f7;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#1d4e89}
+.score{font-size:42px;font-weight:900;color:#1d4e89;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#7b8aa3}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#1d4e89}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfdcee;background:#fff;color:#1d4e89;border-radius:8px;padding:5px 10px;cursor:pointer}
+.rvt.on{background:#1d4e89;color:#fff;border-color:#1d4e89}
+.rvq{background:#fff;border:2px solid #eef2f7;border-radius:10px;padding:10px 12px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#1b2a41;line-height:1.7}
+.rvq .st .num{color:#1d4e89}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.7}
+.rvq .ln .lbl{color:#7b8aa3;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b0543a;font-weight:900}
+.rvq .ln .mut{color:#5b6b82}
+.matchbox{background:#f7fafd;border:2px solid #e2ebf5;border-radius:12px;padding:10px 12px}
+.mrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #dbe7f5;flex-wrap:wrap}
+.mrow:last-child{border-bottom:0}
+.ml{font-weight:900;color:#1d4e89;font-size:16px;flex:1 1 40%}
+select.msel{font-family:inherit;font-size:15px;font-weight:700;color:#1b2a41;border:2px solid #cfdcee;border-radius:10px;padding:9px 10px;background:#fff;flex:1 1 48%;max-width:100%}
+</style>
+<header>
+  <h1 data-en="New Exam Every Time — 3rd Prep — Units 1–6">امتحان جديد كل مرة — تالتة إعدادي — الوحدات ١–٦</h1>
+  <p data-en="80 multiple-choice questions drawn from a bank of 549 questions — a different paper every time — 60 minutes — self-graded">٨٠ سؤال اختيار من متعدد من بنك 549 سؤال — ورقة مختلفة كل مرة — ٦٠ دقيقة — تصحيح ذاتي</p>
+</header>
+<main>
+
+  <section id="loginView">
+    <h2 class="sec" data-en="Enter the Exam">دخول الامتحان</h2>
+    <div class="card">
+      <p style="text-align:center;margin:0 0 4px" data-en="Enter your login code (8 digits)">اكتب كود الدخول الخاص بك (٨ أرقام)</p>
+      <input class="code" id="codeInp" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••••••">
+      <button class="btn" id="startBtn" data-en="Start the Exam">ابدأ الامتحان</button>
+      <div class="msg" id="loginMsg"></div>
+      <div style="text-align:center;font-size:12px;color:#7b8aa3;margin-top:6px">إصدار الصفحة: 2026-12-25-01</div>
+      <div class="rules">
+        <b data-en="Time:">الزمن:</b> <span data-en="60 minutes — the timer starts as soon as you enter.">٦٠ دقيقة — يبدأ العدّاد فور الدخول.</span><br>
+        <b data-en="Score:">الدرجة:</b> <span data-en="80 marks — 80 multiple-choice questions, one mark each.">٨٠ درجة — ٨٠ سؤال اختيار من متعدد، درجة لكل سؤال.</span><br>
+        <b data-en="A new paper every time:">ورقة جديدة كل مرة:</b> <span data-en="the questions are drawn from the whole bank of units 1–6 in a different order each time.">الأسئلة بتتسحب من بنك الوحدات ١–٦ كله وبترتيب مختلف كل مرة.</span><br>
+        <b data-en="After you submit:">بعد التسليم:</b> <span data-en="you see your score, your percentage, and a review of the wrong answers with the correct answer and an Arabic explanation.">بتشوف درجتك ونسبتك ومراجعة الغلط بالإجابة الصح وشرح عربي لكل سؤال.</span><br>
+        <b data-en="Leaving the page or switching apps">الخروج من الصفحة أو تبديل التطبيق</b> <span data-en="counts — after 10 times the exam is submitted automatically.">يُحسب — بعد ١٠ مرات يُسلَّم الامتحان تلقائيا.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="examView" class="hide">
+    <div class="timerbar"><span id="progLbl">سؤال ١ من ٨٠</span><span class="t" id="timerLbl">60:00</span></div>
+    <div class="warn hide" id="switchWarn"></div>
+    <h2 class="sec" id="secTitle"></h2>
+    <div class="card" id="qBox"></div>
+    <button class="btn" id="nextBtn">التالي ←</button>
+    <p class="note" style="font-size:11px;opacity:.65">إصدار الصفحة: 2026-12-25-01</p>
+    <p class="note" data-en="Your answers are saved on this device — if the page closes, enter your code again and you will continue where you stopped.">إجاباتك بتتحفظ على الجهاز — لو الصفحة قفلت، ادخل بالكود تاني وهتكمل من حيث وقفت.</p>
+  </section>
+
+  <section id="resultView" class="hide">
+    <h2 class="sec" data-en="Exam Submitted">تم تسليم الامتحان</h2>
+    <div class="card">
+      <div class="score"><span id="scoreNum">–</span><small id="scoreSub" data-en="out of 80 (auto-graded)">من ٨٠ (التصحيح الآلي)</small></div>
+      <div class="msg ok" id="resMsg"></div>
+      <table class="res" id="resTable"></table>
+      <div id="reviewWrap" class="hide">
+        <div class="rvbar">
+          <b>مراجعة إجاباتك</b>
+          <span class="rvbtns">
+            <button type="button" class="rvt" id="rvWrong">الغلط بس</button>
+            <button type="button" class="rvt" id="rvAll">الكل</button>
+          </span>
+        </div>
+        <div id="reviewBox"></div>
+      </div>
+      <p class="note" style="font-size:12px;opacity:.75">إصدار الصفحة: 2026-12-25-01</p>
+      <a class="btn ghost" href="/" style="text-align:center;text-decoration:none;display:block" data-en="Back to Platform">رجوع للمنصة</a>
+      <button class="btn" id="againBtn" style="margin-top:10px" data-en="A new exam ↻">امتحان جديد ↻</button>
+    </div>
+  </section>
+
+</main>
+<style>
+.why{background:#f4f8fd;border-radius:10px;padding:9px 11px;margin-top:8px;font-size:14px;line-height:1.9;color:#28405c}
+.why b{color:#1d4e89}
+.src{font-size:12px;color:#7b8aa3;margin-top:4px}
+.passage{white-space:pre-wrap}
+</style>
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbz3iekB5ygohRCXoKJa-CbtfVUxYMOG7-hIoHBUX-XPZMn8YbWM6rxMTbsuoC0nao3O/exec';
+var TIME_LIMIT_MIN = 60;
+var MAX_SWITCHES = 10;
+var PASSAGES = {"who":{"t":"Who I Am Beyond My Looks","x":"At school, many students think they must look or act a certain way to fit in. But I have learned that my identity is not about what others see — it is about who I really am inside. I am Ahmed, 15 years old, and I live in Giza. My background is simple: I come from a family that values hard work and kindness. These beliefs shape my character and help me know what is right. I may not be the loudest person in class, but I believe listening is one of my strengths. Sometimes I feel stressed from social media to change how I act or dress, but I remind myself that being real is more important than being popular. Through self-discovery I have found more confidence. Being unique does not mean being strange; it means being real. With strength and self-respect, I can grow into the person I want to be."},"mirror":{"t":"The Mirror Moment","x":"On the first day of Grade 9, Nour stood in front of the mirror, adjusting her blazer for the fifth time. At school, Nour stayed quiet, blending into the background. Unlike the confident, outgoing students around her, she kept to herself, finding comfort only in her sketchbook. She loved drawing faces — not perfect ones, but real ones. One day Ms. Hanan introduced a project: Create your Identity Map and show us who you are. Nour panicked: Who am I? That night, going through her old sketches, she began drawing herself. The following week she stood before the class with a board of hand-drawn portraits. At the centre was her own face, glasses and curls included, with the words: Strong. Creative. Curious. The class clapped, and even Leila gave her a thumbs-up. Ms. Hanan told her: you showed us that being different is your strength."},"sahara":{"t":"The Sahara Desert","x":"The Sahara Desert is the largest hot desert in the world. It covers most of North Africa and is about 9 million square kilometres. The weather there is very hot during the day and cold at night. There is little rain, so not many plants can grow. However, some people live in the desert. They are called Bedouins. They move from place to place with their animals, especially camels. Camels can survive in the desert because they can go for days without water. Tourists sometimes visit the Sahara to see the beautiful sand dunes and experience desert life."},"silent":{"t":"The Silent Dinner","x":"Omar sat at the dinner table, pushing his food around with a fork. His parents were sitting across from him, quietly eating. The room was filled with silence — that strange, heavy kind of silence that made everything feel awkward. A year ago, Omar and his parents used to laugh together at dinner. But lately, things had changed. Due to school stress, phone distractions and arguments over small things, communication had almost disappeared. Everyone seemed frustrated, but no one said why. That night Omar decided to try something different. I miss how we used to talk, he said. I feel like we have all been strangers lately. His mother put down her fork: You are right, we have all been too busy or tired to talk. His father nodded: Let us fix that. It was not a long conversation, just a few honest words. From that night on, their dinners slowly became filled with laughter again."},"ai":{"t":"Artificial Intelligence","x":"Many people think robots and Artificial Intelligence (AI) are the same, but they are different. A robot is a machine that can move and do tasks. Some robots are very simple, like a machine in a factory that puts bottles in a box. Other robots are more advanced, like robot dogs that can walk, run and even play with people. AI is the brain that can go inside a robot. AI allows the robot to make decisions, learn from actions and change its behaviour. For example, a robot vacuum cleaner with AI can learn the shape of your room and clean it better each time. Without AI, the robot can only follow basic orders. Some robots with AI are used in hospitals: they bring medicine to patients or help during surgery. In schools, robots can help students learn languages or solve maths problems. Still, robots and AI have limits: they cannot truly understand emotions, and they often need humans to program them. Making smart robots can be very expensive. Not all AI is in robots, and not all robots are smart."},"robot":{"t":"A Robot Teacher","x":"One rainy morning, Sara walked into her classroom and saw something surprising. Her teacher was not there. Instead, a shiny robot stood at the front of the room. I am a robot teacher, it said. I will help each of you learn in a special way. The robot teacher knew what each student needed. It gave Sara extra grammar practice. Nader was given fun maths games. All homework was checked instantly. But after a few days, Sara missed her real teacher. The robot teacher was helpful, but it did not smile or notice when students felt tired or sad. By the time their human teacher returned, everyone had improved. But they had also learned something important: technology can help, but it cannot replace the care and connection of a real teacher."},"screen":{"t":"Screen Time","x":"Screen time means the total time a person spends looking at screens: phones, computers, tablets or TVs. But not all screen time is the same. Some of it is useful, like doing schoolwork or learning a new skill online. Other screen time, such as watching videos or playing games for hours, may not be helpful. Experts say young people should not spend more than two hours a day on entertainment screen time. It is important to balance screen use with physical activity, face-to-face time with friends and rest. Spending too much time on screens can affect your health physically and mentally. It causes tired eyes, headaches and trouble sleeping. It can also make it harder to focus and may make you stressed. To avoid these side effects, take short breaks during meals, before bedtime and while doing homework, and do other activities away from screens."},"balance":{"t":"Balancing Screen Time","x":"Last weekend I checked my screen time report. I was shocked — I used my phone for almost six hours each day! This week I made a new plan. I will only use my phone for one hour after school. I will turn off social media notifications and keep my phone away when I study. Before bedtime I will read a book or write in my journal. I also plan to spend more time outside and meet my friends in person. I hope this plan helps me sleep better, feel less stressed and have more time for fun activities. I know it will not be easy, but I want to feel more in control of my time. Little by little, I believe I can improve."},"designer":{"t":"Think Like a Designer","x":"Designers are everyday problem-solvers. They create things that are useful, easy to understand and fun to use. Whether it is a building, a phone app or a daily schedule, a designer asks important questions: Who will use it? What do they need? How can I make it better? Great designers do not just draw pictures; they explore ideas from different points of view and test simple models called prototypes. Creativity, listening and curiosity are important skills in design. Designers think about the function of things and how people interact with them. Designing a school backpack is not just about style: it is about comfort, weight, space and safety. Design thinking means caring about people and imagining better solutions. Anyone can be a designer — all you need is a creative mind and a need to improve the world around you."},"eyes":{"t":"See through Their Eyes","x":"Omar loved designing things. One day his teacher gave the class a challenge: How can we make life easier for new students at school? His teacher stopped him: First, see through their eyes. You need to understand how they feel. So Omar spent a day with a new student named Karim. Karim did not talk much. He looked confused and nervous. He did not know where to sit or what to do during the break. Omar felt sorry; he remembered how hard it was when he was new. Later Omar and his group wrote down everything they noticed and brainstormed ideas. They created a Welcome Buddy plan, a school map for new students and a break-time corner for newcomers. When they tested the idea, the new students smiled and felt more relaxed. Omar learned that good design starts with real people and real feelings."},"fox":{"t":"The Clever Fox","x":"Once upon a time in a far away forest, there was a clever fox. One day he saw a crow with a piece of cheese in her beak. The fox wanted the cheese very much. He smiled and said: Good morning, beautiful bird! The crow looked down and listened. Your voice must be as sweet as your looks, the fox continued. Can you sing a song to help me feel happy? The crow was happy and sang a song. As soon as she opened her beak, the cheese fell down. The fox quickly caught it and ran away."},"stories":{"t":"Stories Shape our Thinking","x":"Reading stories can greatly improve the way we think and understand the world around us. Through stories we enter the minds of different characters, face their challenges and see how they respond to difficult situations. This allows us to explore problems — emotional, social or moral — without having to go through them ourselves. Stories also introduce us to different points of view, cultures and lifestyles. As we read, we develop empathy and learn that problems can have more than one solution. Seeing how characters solve conflicts helps us think about our own lives and think critically about our choices. Stories spark our imagination and make learning more enjoyable. We often remember lessons better when they are part of a story. Reading stories is not just fun; it is a powerful way to become wiser and more aware of the world."},"ch1":{"t":"The School Garden Project — Chapter One: A New Challenge","x":"Zeina was a new student at a preparatory school. On her first day she looked around the school playground. It was large but empty and gray. The ground was all concrete and there were just a few old benches. Students threw their trash on the ground and no one seemed to care. This place could be so much better, Zeina thought. At lunch she sat with her new friend Nancy. I do not like this area, Nancy said. It is a little depressing. What if we planted a garden? Zeina asked. Nancy looked surprised: Do you know how to grow plants? Not really, Zeina said honestly, but I want to learn. We could learn together. Zeina imagined students eating lunch among flowers, plants and vegetables, and being proud of the place. She knew the idea was not easy: it would need time, hard work, help and maybe money. But it could bring the school together."},"ch2":{"t":"The School Garden Project — Chapter Two: Taking Initiative","x":"Zeina decided to take responsibility for her idea. She researched school gardens online and wrote a simple proposal, explaining both the good and the difficult sides. The next week she showed courage by speaking at the student council meeting. Her hands were shaking, but she believed in her plan. I want to create a garden behind our school, she said. It would be a beautiful place to eat lunch, and we could grow vegetables for the cafeteria. But I need help. Some students laughed: You are just a new student. Why should we listen to you? Zeina felt hurt, but she ignored the comment. This is my school too. Everyone deserves a nice place to learn and enjoy breaks. Ms. Hoda, the biology teacher, liked Zeina’s determination and helped her speak to different students. Zeina found that many students had talents: Nancy was good with tools, Noha loved painting, Amal was strong and Sarah was very organized. The garden became their shared project."},"ch3":{"t":"The School Garden Project — Chapter Three: Problems with Determination","x":"The project started, but it was not easy. First they needed money to buy seeds, tools and soil. Zeina showed initiative by asking the local community for donations, and she was always honest about how the money would be used. Then it rained for two weeks and some of their first plants died. Amal was upset: This is too hard. Maybe we should just quit. Zeina felt disappointed too, but instead of giving up she showed determination. I understand you are frustrated, she said kindly, but we are doing something good for the school. We cannot stop now. The team worked together: they researched which plants grow best in their climate, built a better watering system and learned how to care for different kinds of plants. Slowly the garden started to look better, and the team felt proud because they had solved the problems together."},"ch4":{"t":"The School Garden Project — Chapter Four: Growing Success","x":"After three months of hard work the garden finally looked amazing. Students started eating lunch outside, surrounded by fresh tomatoes, lettuce and colourful flowers. The cafeteria began using some of the garden vegetables, which made everyone feel proud. Zeina learned something new about being a leader: it did not mean she always had the answers. It meant being responsible for both the successes and the mistakes. When some plants did not grow well, she did not blame anyone; she worked with the team to find solutions. The students also learned about global responsibility. They used eco-friendly methods: no harmful chemicals, only natural fertilizers. This helped the soil and reduced trash. Students from other classes started visiting the garden and some asked how they could help. The students were no longer just classmates; they were a team with a shared purpose."},"ch5":{"t":"The School Garden Project — Chapter Five: The Impact of Growth","x":"At the end of the school year Zeina looked around the garden and smiled. It had started with just an idea. Now it was a real space full of green plants, colours and life. But the biggest change was not in the garden: it was in the students. They threw less trash on the ground and showed more respect for the environment. Nancy discovered a love for growing food and wanted to study agriculture. Noha’s signs and drawings made the garden beautiful and inspired others to add art around the school. Amal, who had almost quit, became one of the most dedicated gardeners and came early to water the plants. Zeina realized that being honest with others and with yourself helps people trust you. She had always talked about her limits and did not pretend to be perfect, and that made her a better leader."},"ch6":{"t":"The School Garden Project — Chapter Six: Looking Forward","x":"The next year Zeina was chosen president of the student council. She had learned a lot from the garden project, especially about being a real leader. It did not mean doing everything alone; it meant helping others and being honest when things were hard. Now her ambition was bigger than just a garden. She wanted to help students believe they could change their school — and maybe the world. Everyone has something special to offer, she told new students. When we work together with respect and determination, we can solve any problem. The garden continued to grow: students added more plants, painted benches and created quiet spaces for reading. It became a symbol of what students could do together. Zeina learned that growth does not happen only in plants; it happens in people. Small ideas can lead to big changes when people believe in them."},"ab_ai":{"t":"Artificial Intelligence (assessment book)","x":"Artificial Intelligence (AI) is the ability of machines to think and learn like humans. It is used in many areas such as medicine, education and business. AI helps doctors find diseases quickly and allows companies to understand customer needs better. It can also make learning easier for students by offering smart learning programs. However, some people worry that AI might replace many jobs in the future."},"ab_shop":{"t":"Online shopping (assessment book)","x":"Online shopping is a form of electronic commerce which allows customers to buy goods or services from a seller over the internet using a web browser or a mobile app. Customers find a product by visiting the website of the sellers directly or by searching among many of them using a shopping search engine. Customers can shop online using desktop computers, laptops, tablets and smart phones. Online stores usually enable shoppers to use search features to find specific models, brands or items. Online customers must have access to the internet and a valid method of payment such as a credit card, a debit card or a service such as PayPal. Online shopping can be done anytime, but you need to be careful where you shop from: buy from trusted sources and read the user reviews of both the seller and the product."}};
+
+var S = { token:null, name:'', qs:[], i:0, answers:{}, switches:0, endAt:0, timerInt:null, submitted:false, startedAt:0 };
+
+function $(id){ return document.getElementById(id); }
+function mtpEn(){ try { return localStorage.getItem('mtp_lang') === 'en'; } catch(e){ return false; } }
+function L(a,b){ return mtpEn() ? b : a; }
+function ar(n){ if (mtpEn()) return String(n); return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function apiGet(params){ return fetch(API_URL+'?'+params).then(function(r){ return r.json(); }); }
+function apiPost(obj){ return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(obj)}).then(function(r){ return r.json(); }); }
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick = function(){
+  var code = $('codeInp').value.replace(/\s/g,'');
+  if (code.length < 4) { say('loginMsg', L('اكتب الكود كاملا','Enter the full code'), 'err'); return; }
+  say('loginMsg', L('جارٍ التحقق من الكود...','Checking your code...'), '');
+  $('startBtn').disabled = true;
+  var dev = JSON.stringify({ua:navigator.userAgent, platform:navigator.platform||'', screen:(screen.width+'x'+screen.height), lang:navigator.language||'', tz:-new Date().getTimezoneOffset()/60});
+  apiGet('action=start&code='+encodeURIComponent(code)+'&device='+encodeURIComponent(dev)).then(function(d){
+    $('startBtn').disabled = false;
+    if (!d || d.ok === false) { say('loginMsg',(d && d.error) || L('حصل خطأ، جرّب تاني','Something went wrong, try again'),'err'); return; }
+    S.token = d.token; S.name = d.name || '';
+    S.qs = d.qs || [];
+    S.timeLimit = d.timeLimitMin || TIME_LIMIT_MIN;
+    S.maxSwitches = parseInt(d.maxSwitches,10) || MAX_SWITCHES;
+    S.startedAt = Date.now();
+    var leftSec = parseInt(d.remainingSec,10);
+    if (isNaN(leftSec) || leftSec <= 0 || leftSec > S.timeLimit*60) leftSec = S.timeLimit*60;
+    S.endAt = Date.now() + leftSec*1000;
+    S.answers = {};
+    try {
+      var ls = JSON.parse(localStorage.getItem('mtp_bank_'+S.token) || 'null');
+      if (ls && ls.a) { for (var k in ls.a) S.answers[k] = ls.a[k]; }
+    } catch(e){}
+    $('loginView').classList.add('hide');
+    $('examView').classList.remove('hide');
+    S.i = 0;
+    renderQ();
+    startTimer();
+    armAntiCheat();
+  }).catch(function(){
+    $('startBtn').disabled = false;
+    say('loginMsg', L('مشكلة في النت، جرّب تاني','Connection problem, try again'),'err');
+  });
+};
+$('codeInp').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left = S.endAt - Date.now();
+    if (left <= 0) { $('timerLbl').textContent='00:00'; submitExam(true); return; }
+    var m = Math.floor(left/60000), s = Math.floor((left%60000)/1000);
+    $('timerLbl').textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    $('timerLbl').className = 't' + (left < 10*60000 ? ' low' : '');
+  }
+  tick();
+  S.timerInt = setInterval(tick, 1000);
+}
+
+/* ---------- منع الغش ---------- */
+var SWITCH_GAP_MS = 2000, lastSwitchAt = 0;
+function armAntiCheat(){
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) onSwitch(); });
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+}
+function onSwitch(){
+  if (S.submitted || $('examView').classList.contains('hide')) return;
+  var now = Date.now();
+  if (lastSwitchAt && (now-lastSwitchAt) < SWITCH_GAP_MS) return;
+  lastSwitchAt = now;
+  S.switches++;
+  var w = $('switchWarn');
+  w.classList.remove('hide');
+  w.style.position='sticky'; w.style.top='0'; w.style.zIndex='50';
+  if (S.switches >= S.maxSwitches){
+    w.textContent = L('تم تجاوز عدد مرات الخروج المسموح ('+ar(S.maxSwitches)+') — يُسلَّم الامتحان الآن.','You exceeded the allowed number of exits ('+S.maxSwitches+') — the exam will be submitted now.');
+    setTimeout(function(){ submitExam(true); }, 800);
+  } else if (S.switches >= S.maxSwitches-1){
+    w.textContent = L('تحذير أخير: خرجت من صفحة الامتحان ('+ar(S.switches)+' من '+ar(S.maxSwitches)+') — الخروج مرة كمان هيسلّم الامتحان تلقائياً.','Final warning: you left the exam page ('+S.switches+' of '+S.maxSwitches+') — one more exit will submit it.');
+  } else {
+    w.textContent = L('تنبيه: خرجت من صفحة الامتحان ('+ar(S.switches)+' من '+ar(S.maxSwitches)+') — تكرار الخروج يسلّم الامتحان تلقائيا.','Warning: you left the exam page ('+S.switches+' of '+S.maxSwitches+') — leaving again will submit it.');
+  }
+}
+
+/* ---------- عرض السؤال ---------- */
+function renderQ(){
+  var q = S.qs[S.i];
+  if (!q) return;
+  $('progLbl').textContent = L('سؤال '+ar(S.i+1)+' من '+ar(S.qs.length), 'Question '+(S.i+1)+' of '+S.qs.length);
+  $('secTitle').textContent = L('الوحدة '+ar(q.u), 'Unit '+q.u);
+  var h = '';
+  if (q.p && PASSAGES[q.p]) {
+    h += '<div class="passage"><b>'+esc(PASSAGES[q.p].t)+'</b>\n'+esc(PASSAGES[q.p].x)+'</div>';
+  }
+  h += '<div class="q"><div class="stem" dir="ltr" style="text-align:left">'+esc(q.q)+'</div>';
+  var letters = ['a','b','c','d'];
+  q.o.forEach(function(o,k){
+    var sel = (S.answers[q.id] === k) ? ' sel' : '';
+    h += '<button type="button" class="opt'+sel+'" data-qid="'+q.id+'" data-k="'+k+'"><span class="k">'+letters[k]+')</span> <span dir="ltr" style="display:inline-block;text-align:left">'+esc(o)+'</span></button>';
+  });
+  h += '</div>';
+  $('qBox').innerHTML = h;
+  $('nextBtn').textContent = (S.i === S.qs.length-1) ? L('تسلّم الامتحان ✓','Submit the Exam ✓') : L('التالي ←','Next →');
+  $('nextBtn').style.background = '';
+  var box = $('qBox');
+  box.querySelectorAll('button.opt').forEach(function(b){
+    var pick = function(ev){
+      if (ev) { try { ev.preventDefault(); } catch(e){} }
+      var qid = b.getAttribute('data-qid');
+      box.querySelectorAll('button.opt[data-qid="'+qid+'"]').forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+      S.answers[qid] = parseInt(b.getAttribute('data-k'),10);
+      saveLocal();
+    };
+    var last = 0;
+    var fire = function(ev){ var t=Date.now(); if (t-last<250) return; last=t; pick(ev); };
+    b.addEventListener('pointerup', fire);
+    b.addEventListener('touchend', fire, {passive:false});
+    b.addEventListener('click', fire);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function saveLocal(){
+  try { localStorage.setItem('mtp_bank_'+S.token, JSON.stringify({a:S.answers})); } catch(e){}
+}
+
+var SUBMIT_ARM_MS = 60000, submitArmedAt = 0;
+$('nextBtn').onclick = function(){
+  if (S.i < S.qs.length-1){ S.i++; renderQ(); return; }
+  var now = Date.now();
+  if (!submitArmedAt || (now-submitArmedAt) > SUBMIT_ARM_MS){
+    submitArmedAt = now;
+    var b = $('nextBtn');
+    b.textContent = L('اضغط تاني للتأكيد ✓','Tap again to confirm ✓');
+    b.style.background = '#b91c1c';
+    var w = $('switchWarn');
+    w.textContent = L('متأكد إنك عايز تسلّم؟ مش هتقدر ترجع تعدّل بعد التسليم — اضغط زرار التسليم تاني للتأكيد.','Are you sure you want to submit? You cannot edit after submitting — tap the submit button again.');
+    w.classList.remove('hide');
+    return;
+  }
+  submitArmedAt = 0;
+  submitExam(false);
+};
+
+/* ---------- التسليم ---------- */
+function submitExam(auto){
+  if (S.submitted) return;
+  S.submitted = true;
+  if (S.timerInt) clearInterval(S.timerInt);
+  var btn = $('nextBtn');
+  btn.disabled = true;
+  btn.textContent = L('جارٍ التسليم...','Submitting...');
+  var durationSec = Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec = Math.max(0, Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit', token:S.token, answers:S.answers, switches:S.switches, durationSec:durationSec, remainingSec:remainingSec, auto:!!auto})
+    .then(function(d){ showResult(d, auto); })
+    .catch(function(){
+      $('examView').classList.add('hide');
+      $('resultView').classList.remove('hide');
+      $('scoreNum').textContent = '؟';
+      say('resMsg', L('تم استلام إجاباتك لكن تعذّر عرض الدرجة الآن — راجع المعلم.','Your answers were received but the score could not be shown now — ask your teacher.'),'err');
+    });
+}
+function showResult(d, auto){
+  S._lastRes = {d:d, auto:auto};
+  $('examView').classList.add('hide');
+  $('resultView').classList.remove('hide');
+  if (!d || d.ok === false){
+    $('scoreNum').textContent = '؟';
+    say('resMsg',(d && d.error) || L('حصل خطأ أثناء التسليم — راجع المعلم.','An error happened during submission — ask your teacher.'),'err');
+    return;
+  }
+  $('scoreNum').textContent = ar(d.score) + ' / ' + ar(d.total);
+  $('scoreSub').textContent = L('من '+ar(d.total)+' — النسبة '+ar(d.pct)+'٪ (التصحيح الآلي)','out of '+d.total+' — '+d.pct+'% (auto-graded)');
+  say('resMsg',(auto ? L('انتهى الوقت وتم تسليم الامتحان تلقائيا. ','Time is up and the exam was submitted automatically. ') : '') + (d.message || ''), 'ok');
+  var rows = '';
+  if (d.perUnit){
+    Object.keys(d.perUnit).sort().forEach(function(k){
+      var v = d.perUnit[k];
+      rows += '<tr><td>'+L('الوحدة '+ar(k),'Unit '+k)+'</td><td>'+ar(v.score)+' / '+ar(v.max)+'</td></tr>';
+    });
+  }
+  $('resTable').innerHTML = rows;
+  renderReview(d.review || []);
+}
+
+var RV = {list:[], mode:'wrong'};
+function renderReview(list){
+  RV.list = list || [];
+  if (!RV.list.length){ $('reviewWrap').classList.add('hide'); return; }
+  $('reviewWrap').classList.remove('hide');
+  var html = '';
+  RV.list.forEach(function(it){
+    if (RV.mode === 'wrong' && it.ok) return;
+    html += '<div class="rvq '+(it.ok?'good':'bad')+'">';
+    html += '<div class="st"><span class="num">'+ar(it.n)+'.</span> <span dir="ltr" style="display:inline-block">'+esc(it.stem)+'</span></div>';
+    html += '<div class="ln"><span class="lbl">إجابتك:</span> '
+          + (it.ok ? '<span class="good" dir="ltr">'+esc(it.pick)+' ✓</span>'
+                   : '<span class="bad" dir="ltr">'+esc(it.pick || L('مفيش إجابة','No answer'))+' ✗</span>')
+          + '</div>';
+    if (!it.ok) html += '<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr">'+esc(it.correct)+'</span></div>';
+    if (it.why) html += '<div class="why"><b>ليه؟</b> '+esc(it.why)+'</div>';
+    if (it.src) html += '<div class="src">المصدر: '+esc(it.src)+'</div>';
+    html += '</div>';
+  });
+  if (!html) html = '<p class="note">مفيش أسئلة غلط — كل حاجة صح 🎉</p>';
+  $('reviewBox').innerHTML = html;
+  $('rvWrong').className = 'rvt' + (RV.mode==='wrong'?' on':'');
+  $('rvAll').className = 'rvt' + (RV.mode==='all'?' on':'');
+  $('rvWrong').onclick = function(){ RV.mode='wrong'; renderReview(RV.list); };
+  $('rvAll').onclick = function(){ RV.mode='all'; renderReview(RV.list); };
+}
+</script>
+<script src="/ui.js?v=9" defer></script>
+<script src="/whoami.js?v=9" defer></script>
+<script src="/exams/ask-embed.js?v=3" defer></script>
+<script>
+(function(){
+  var ab = document.getElementById('againBtn');
+  if (ab) ab.onclick = function(){ try { localStorage.removeItem('mtp_bank_'+S.token); } catch(e){} location.reload(); };
+})();
+</script>
