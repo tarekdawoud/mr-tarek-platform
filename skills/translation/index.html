@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>مهارة الترجمة التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface2:#eef3ee; --ink:#16241f; --muted:#5b6b63;
+  --line:#d8e0d8; --brand:#0c5b4c; --brand-ink:#ffffff; --accent:#d97706; --accent-soft:#fdf0dc;
+  --good:#157347; --good-soft:#e2f2e7; --bad:#b42318; --bad-soft:#fdecea; --en-bg:#f7f4ec;
+  --shadow:0 10px 30px rgba(18,50,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101613; --surface:#1a211d; --surface2:#222b26; --ink:#eef3ef; --muted:#a7b5ab;
+    --line:#33403a; --brand:#2ea88a; --brand-ink:#08130f; --accent:#f2a93b; --accent-soft:#3a2c14;
+    --good:#4cc38a; --good-soft:#173528; --bad:#ff8a7a; --bad-soft:#3d1f1a; --en-bg:#232720;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.en{direction:ltr;text-align:left;font-family:"Source Serif 4",Georgia,serif;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 64px}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+a{color:var(--brand);font-weight:700}
+/* hero */
+.hero{padding:34px 0 8px}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.3;margin:0 0 8px;font-weight:900}
+.hero h1 .hl{color:var(--brand)}
+.hero p.lead{color:var(--muted);font-size:17px;margin:0 0 18px;max-width:680px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.btn{border:0;border-radius:12px;padding:10px 20px;font-size:16px;font-weight:800;background:var(--brand);color:var(--brand-ink);text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.btn.ghost{background:var(--surface);color:var(--brand);border:2px solid var(--brand)}
+.btn.small{padding:6px 16px;font-size:15px;min-height:44px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.progress-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.progress-card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.progress-card b{font-size:17px}
+.bar{height:12px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:99px;transition:width .5s ease}
+.progress-note{color:var(--muted);font-size:14px;margin-top:6px}
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;display:flex;gap:8px;flex-wrap:wrap}
+nav.tabs a{flex:1;text-align:center;text-decoration:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  border-radius:12px;padding:10px 6px;font-weight:800;font-size:15px;min-height:48px;display:flex;align-items:center;justify-content:center}
+nav.tabs a:hover{border-color:var(--brand);color:var(--brand)}
+section{scroll-margin-top:84px;margin-top:34px}
+h2.sec{font-size:26px;font-weight:900;margin:0 0 4px}
+p.sec-sub{color:var(--muted);margin:0 0 18px}
+/* steps */
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow);position:relative}
+.step.locked{opacity:.55}
+.step-head{display:flex;gap:14px;align-items:flex-start}
+.step-num{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:var(--brand);color:var(--brand-ink);
+  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
+.step.done .step-num{background:var(--good)}
+.step h3{margin:2px 0 2px;font-size:21px;font-weight:900}
+.step .goal{color:var(--muted);margin:0;font-size:15px}
+.step .status{margin-inline-start:auto;font-weight:800;font-size:14px;color:var(--muted);white-space:nowrap;padding-top:8px}
+.step.done .status{color:var(--good)}
+.step-body{margin-top:14px}
+.step-body p{margin:0 0 12px}
+.step-body ul{margin:0 0 12px;padding-inline-start:22px}
+.step-body li{margin-bottom:4px}
+.example{background:var(--en-bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.example .tag{font-family:"Cairo",sans-serif;font-weight:800;font-size:13px;color:var(--accent);display:block;margin-bottom:6px;direction:rtl;text-align:right}
+.example p{margin:0 0 8px}
+.example p:last-child{margin-bottom:0}
+mark{background:var(--accent-soft);color:inherit;padding:0 4px;border-radius:4px;font-weight:700}
+table.links{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+table.links th,table.links td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+table.links th{background:var(--surface2);font-weight:800}
+table.links td.en{font-size:15px}
+.lock-msg{background:var(--surface2);border-radius:12px;padding:14px 16px;color:var(--muted);font-weight:700;margin-top:14px}
+/* questions */
+.q{border-top:1px dashed var(--line);padding-top:16px;margin-top:16px}
+.q:first-child{border-top:0;padding-top:0;margin-top:0}
+.q .q-title{font-weight:800;margin:0 0 10px}
+.q .q-title .n{color:var(--accent)}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:16px;color:var(--ink);width:100%}
+.opt.en{font-size:16px}
+.opt:hover{border-color:var(--brand)}
+.opt.sel{border-color:var(--brand);background:var(--surface2)}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{display:none;border-radius:12px;padding:12px 14px;margin-top:10px;font-weight:700}
+.feedback.show{display:block}
+.feedback.ok{background:var(--good-soft);color:var(--good)}
+.feedback.no{background:var(--bad-soft);color:var(--bad)}
+.feedback .why{display:block;font-weight:600;color:var(--ink);margin-top:4px}
+/* workshop */
+.field{margin-bottom:16px}
+.field label{font-weight:800;display:block;margin-bottom:2px}
+.field .hint{color:var(--muted);font-size:14px;margin:0 0 6px}
+.field textarea{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);
+  padding:12px 14px;font-size:17px;font-family:"Source Serif 4",Georgia,serif;direction:ltr;text-align:left;resize:vertical;min-height:56px}
+.field textarea.ar{direction:rtl;text-align:right;font-family:"Cairo",system-ui,sans-serif}
+.field textarea:focus{outline:none;border-color:var(--brand)}
+.ws-src{margin:0 0 10px;font-size:18px}
+.ws-model{display:none;background:var(--good-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.ws-model.show{display:block}
+.ws-model p{margin:6px 0 0}
+.result-box{display:none;border-radius:14px;padding:18px;margin-top:16px;background:var(--surface2);border:1px solid var(--line)}
+.result-box.show{display:block}
+.result-box .score{font-size:30px;font-weight:900;color:var(--brand)}
+.result-box ul{margin:8px 0 0;padding-inline-start:22px}
+.wordcount{font-weight:800;color:var(--muted);font-size:14px}
+.wordcount b{color:var(--brand)}
+/* test */
+.test-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.timer{font-weight:900;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:4px 16px;font-size:16px}
+.step-bars{display:grid;gap:10px;margin:14px 0}
+.step-bar-row{display:grid;grid-template-columns:150px 1fr 52px;gap:10px;align-items:center;font-size:14px;font-weight:700}
+@media(max-width:560px){.step-bar-row{grid-template-columns:104px 1fr 44px}}
+.step-bar-row .bar{margin:0}
+.review-q{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.review-q p{margin:0 0 4px}
+.review-q .ans-ok{color:var(--good);font-weight:800}
+.review-q .ans-bad{color:var(--bad);font-weight:800}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:44px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>مهارة <span class="hl">الترجمة</span> خطوة بخطوة</h1>
+    <p class="lead">امشِ في الخطوات الست بالترتيب: افهم المعنى الأول، ورتّب الجملة صح، وظبّط الزمن والمتلازمات والتعابير، وبعدين راجع ترجمتك قبل ما تسلّمها. بعدين ترجم جمل بنفسك في الورشة — من الإنجليزية للعربية ومن العربية للإنجليزية — وفي الآخر اختبر نفسك واعرف مستواك وأضعف خطوة عندك.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#path">ابدأ الخطوة الأولى</a>
+      <a class="btn ghost" href="#test">اختبر نفسك على طول</a>
+    </div>
+    <div class="progress-card">
+      <div class="row"><b>تقدّمك في المهارة</b><span id="progressPct" class="wordcount"><b>0%</b></span></div>
+      <div class="bar"><i id="progressBar"></i></div>
+      <div class="progress-note" id="progressNote">لسه ما بدأتش — الخطوة الأولى مستنياك.</div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="أقسام الصفحة">
+    <a href="#path">المسار · ٦ خطوات</a>
+    <a href="#workshop">ورشة الترجمة</a>
+    <a href="#test">اختبار المستوى</a>
+  </nav>
+
+  <section id="path">
+    <h2 class="sec">المسار التعليمي</h2>
+    <p class="sec-sub">كل خطوة فيها شرح قصير ومثال محلول وتدريب. الخطوة اللي بعدها بتتفتح لما تجاوب تدريب الخطوة الحالية صح.</p>
+    <div id="steps"></div>
+  </section>
+
+  <section id="workshop">
+    <h2 class="sec">ورشة الترجمة: ترجم بنفسك</h2>
+    <p class="sec-sub">٨ جمل على طريقة أسئلة الترجمة في الامتحان — ٤ من الإنجليزية إلى العربية و٤ من العربية إلى الإنجليزية. اكتب ترجمتك في الخانة واضغط «قيّم ترجمتي»؛ الفحص التلقائي هيشوف الكلمات المفتاحية ويوريك نموذج الإجابة.</p>
+    <div class="step" style="margin-bottom:0">
+      <div id="wsItems"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" id="gradeAllBtn" type="button">قيّم كل الجمل</button>
+      </div>
+      <div class="result-box" id="workshopResult"></div>
+    </div>
+  </section>
+
+  <section id="test">
+    <h2 class="sec">اختبار قياس المستوى</h2>
+    <p class="sec-sub">١٢ سؤال بيغطوا الخطوات الست (سؤالين لكل خطوة). جاوب على الكل من غير ما تشوف الإجابات، وبعد التسليم هتعرف درجتك ومستواك وأضعف خطوة محتاجة شغل.</p>
+    <div class="step" style="margin-bottom:0">
+      <div class="test-head">
+        <b id="testStatus">جاهز؟ اضغط ابدأ الاختبار.</b>
+        <span class="timer" id="timer" hidden>00:00</span>
+      </div>
+      <div id="testArea"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" id="startTestBtn" type="button">ابدأ الاختبار</button>
+        <button class="btn" id="submitTestBtn" type="button" hidden>سلّم وشوف النتيجة</button>
+        <button class="btn ghost" id="retryTestBtn" type="button" hidden>أعد الاختبار</button>
+      </div>
+      <div class="result-box" id="testResult"></div>
+    </div>
+  </section>
+
+  <footer>منصة مستر طارق داود · مهارة الترجمة التفاعلية</footer>
+</div>
+
+<script>
+"use strict";
+/* ============ data ============ */
+var STEPS = [
+{
+  title:"افهم المعنى الأول — لا تترجم كلمة كلمة",
+  goal:"تقرأ الجملة كلها وتفهم معناها قبل ما تترجم أي كلمة",
+  body:'<p>الترجمة نقل <b>معنى</b> مش نقل كلمات. قبل ما تكتب أي حاجة، اقرأ الجملة كلها واسأل نفسك: <b>الكاتب عايز يقول إيه؟</b></p>'
+    +'<ul><li>الترجمة الحرفية كلمة كلمة بتطلع جملة غريبة أو غلط — خصوصًا مع التعابير.</li>'
+    +'<li>افهم المعنى الأول، وبعدين اختار الكلمات العربية أو الإنجليزية اللي توصّله.</li>'
+    +'<li>لو فيه كلمة مش عارفها، خمّن معناها من سياق الجملة قبل ما تبحث عنها.</li></ul>',
+  example:'<span class="tag">مثال محلول</span>'
+    +'<p class="en">It is raining <mark>cats and dogs</mark>.</p>'
+    +'<p>✗ ترجمة حرفية: «إنها تمطر قططًا وكلابًا» — جملة بلا معنى.<br>✓ الترجمة الصحيحة: <b>«إنها تمطر بغزارة.»</b> — لأن التعبير معناه مطر شديد.</p>',
+  questions:[
+    {q:"ما الترجمة الصحيحة للجملة دي؟", en:"It is raining cats and dogs.",
+     opts:["إنها تمطر قططًا وكلابًا.","إنها تمطر بغزارة.","القطط والكلاب تمطر في الشارع.","المطر يحب القطط والكلاب."], a:1,
+     why:"cats and dogs تعبير معناه مطر شديد — نترجم المعنى مش الكلمات."},
+    {q:"أول خطوة قبل ما تترجم أي جملة؟",
+     opts:["ترجم أول كلمة فورًا","اقرأ الجملة كلها وافهم معناها","ابحث عن أصعب كلمة في القاموس","عدّ كلمات الجملة"], a:1,
+     why:"فهم المعنى الكامل أولًا هو اللي بيخلي الترجمة صحيحة وطبيعية."}
+  ]
+},
+{
+  title:"ترتيب الجملة وبنية الجملة",
+  goal:"ترتّب الجملة المترجمة زي ما اللغة التانية بترتّبها",
+  body:'<p>الإنجليزية والعربية بيرتّبوا الجملة بطريقة مختلفة — المترجم الشاطر بيعيد الترتيب:</p>'
+    +'<ul><li><b>الإنجليزية:</b> فاعل + فعل + مفعول — <span class="en">The student <mark>wrote</mark> the lesson.</span></li>'
+    +'<li><b>العربية:</b> ممكن تبدأ بالفعل — «كتب الطالب الدرس» — أو بالفاعل: «الطالب كتب الدرس».</li>'
+    +'<li><b>الصفة:</b> في الإنجليزية قبل الاسم — <span class="en">a <mark>beautiful</mark> garden</span> — وفي العربية بعد الاسم: «حديقة <mark>جميلة</mark>».</li>'
+    +'<li><b>حرف التعريف:</b> <span class="en">the</span> = «الـ»، و«الـ» في العربية تتلزق في الكلمة.</li></ul>',
+  example:'<span class="tag">مثال محلول</span>'
+    +'<p class="en">The <mark>clever</mark> student won the first prize.</p>'
+    +'<p>✓ «فاز الطالب <mark>الذكي</mark> بالجائزة الأولى.» — الصفة «clever» جات بعد الاسم في العربية، والفعل جاي في الأول.</p>',
+  questions:[
+    {q:"ما الترجمة الصحيحة؟", en:"The clever student won the first prize.",
+     opts:["الذكي الطالب فاز الجائزة الأولى.","فاز الطالب الذكي بالجائزة الأولى.","الطالب فاز الأولى الجائزة الذكي.","الجائزة الأولى فاز الطالب الذكي بها."], a:1,
+     why:"الترتيب العربي الطبيعي: فعل + فاعل + صفة بعد الاسم."},
+    {q:"ترجم «a beautiful garden» — الصفة في العربية بتيجي…",
+     opts:["قبل الاسم: «جميلة حديقة»","بعد الاسم: «حديقة جميلة»","في أول الجملة","العربية مفيهاش صفة"], a:1,
+     why:"الصفة في العربية بتيجي بعد الموصوف — عكس الإنجليزية."}
+  ]
+},
+{
+  title:"الأزمنة وصيغ الأفعال",
+  goal:"تختار الزمن العربي الصح المقابل للزمن الإنجليزي",
+  body:'<p>كل زمن إنجليزي ليه مقابل عربي — وغلطة الزمن بتغيّر المعنى:</p>'
+    +'<table class="links"><tr><th>الزمن الإنجليزي</th><th>المقابل العربي</th></tr>'
+    +'<tr><td class="en">Present simple (facts / habits)</td><td>مضارع — «يدرس كل يوم»</td></tr>'
+    +'<tr><td class="en">Past simple</td><td>ماضٍ — «درس أمس»</td></tr>'
+    +'<tr><td class="en">Present perfect (have + p.p.)</td><td>ماضٍ قريب — «لقد درس للتو»</td></tr>'
+    +'<tr><td class="en">Future (will)</td><td>«سوف / سـ» — «سوف يدرس غدًا»</td></tr></table>'
+    +'<p>انتبه: المضارع التام <span class="en">have lived</span> معناه الفعل لسه مستمر — «تعيش هنا منذ عشر سنوات» مش «عاشت».</p>',
+  example:'<span class="tag">مثال محلول</span>'
+    +'<p class="en">I <mark>have just finished</mark> my homework.</p>'
+    +'<p>✓ «<mark>لقد أنهيت</mark> واجبي <mark>للتو</mark>.» — have just = لقد + للتو.</p>',
+  questions:[
+    {q:"ما الترجمة الصحيحة؟", en:"She has lived here for ten years.",
+     opts:["هي عاشت هنا لمدة عشر سنوات.","هي تعيش هنا منذ عشر سنوات.","ستعيش هنا عشر سنوات.","هي عاشت هنا قبل عشر سنوات."], a:1,
+     why:"has lived = لسه عايشة لحد دلوقتي — فالمعنى مضارع مستمر: «تعيش هنا منذ عشر سنوات»."},
+    {q:"ما الترجمة الصحيحة؟", en:"The train will arrive at six.",
+     opts:["القطار وصل في السادسة.","القطار يصل في السادسة.","سوف يصل القطار في السادسة.","القطار كان يصل في السادسة."], a:2,
+     why:"will = مستقبل — «سوف» أو «سـ»."}
+  ]
+},
+{
+  title:"المتلازمات اللفظية والتعبيرات الثابتة",
+  goal:"تختار الكلمة اللي «بتمشي» مع الكلمة اللي جنبها في اللغة التانية",
+  body:'<p>بعض الكلمات «بتحب» تمشي مع كلمات معينة — دي المتلازمات اللفظية <span class="en">collocations</span>:</p>'
+    +'<ul><li><span class="en">make a decision</span> مش <span class="en">do a decision</span> — وبالعربي «اتخذ قرارًا» مش «عمل قرارًا».</li>'
+    +'<li><span class="en">heavy rain</span> = «مطر غزير» مش «مطر ثقيل».</li>'
+    +'<li><span class="en">pay attention</span> = «انتبه» مش «ادفع انتباه».</li>'
+    +'<li>الترجمة الحرفية للتعبير الثابت بتطلع غلط حتى لو كل كلمة لوحدها صح.</li></ul>',
+  example:'<span class="tag">مثال محلول</span>'
+    +'<p class="en">He <mark>made a big mistake</mark>.</p>'
+    +'<p>✗ «هو عمل غلطة كبيرة.» — make ≠ عمل هنا.<br>✓ «لقد <mark>ارتكب خطأً كبيرًا</mark>.» — make a mistake = ارتكب خطأً.</p>',
+  questions:[
+    {q:"ما الترجمة الصحيحة؟", en:"He made a big mistake.",
+     opts:["هو عمل غلطة كبيرة.","لقد ارتكب خطأً كبيرًا.","هو صنع خطأ كبيرًا.","هو أخذ خطأ كبيرًا."], a:1,
+     why:"make a mistake تعبير ثابت = ارتكب خطأً."},
+    {q:"«heavy rain» بالعربية:",
+     opts:["مطر قوي","مطر غزير","مطر ثقيل","مطر كبير"], a:1,
+     why:"المتلازمة الثابتة في العربية: مطر غزير."}
+  ]
+},
+{
+  title:"التعابير الاصطلاحية والتعبيرات المرتبطة بالثقافة",
+  goal:"تترجم معنى التعبير الاصطلاحي مش كلماته",
+  body:'<p>التعبير الاصطلاحي <span class="en">idiom</span> معناه مش مجموع معاني كلماته — لازم تعرف معناه الأول:</p>'
+    +'<ul><li><span class="en">It costs an arm and a leg.</span> = ثمنه باهظ جدًا (مش «يكلف ذراعًا وساقًا»).</li>'
+    +'<li><span class="en">Once in a blue moon</span> = نادرًا جدًا.</li>'
+    +'<li><span class="en">Break a leg!</span> (قبل عرض أو امتحان) = بالتوفيق!</li>'
+    +'<li>بعض التعابير ليها مقابل عربي جاهز — دور عليه؛ ولو مفيش، اشرح المعنى بجملة طبيعية.</li>'
+    +'<li>كلمات زي <span class="en">Good luck</span> مقابلها الطبيعي «بالتوفيق» مش «حظ سعيد» حرفيًا في كل سياق.</li></ul>',
+  example:'<span class="tag">مثال محلول</span>'
+    +'<p class="en">It <mark>costs an arm and a leg</mark>.</p>'
+    +'<p>✗ «يكلف ذراعًا وساقًا.»<br>✓ «<mark>ثمنه باهظ جدًا</mark>.» — المعنى: غالي أوي.</p>',
+  questions:[
+    {q:"ما الترجمة الصحيحة؟", en:"It costs an arm and a leg.",
+     opts:["يكلف ذراعًا وساقًا.","ثمنه باهظ جدًا.","يكلف يدًا ورجلًا.","سعره مثل الذراع والساق."], a:1,
+     why:"التعبير معناه «غالي جدًا» — نترجم المعنى مش الكلمات."},
+    {q:"«Break a leg!» قبل العرض معناها:",
+     opts:["اكسر ساقك!","بالتوفيق!","انتبه ولا تقع.","لا تتحرك من مكانك."], a:1,
+     why:"تعبير اصطلاحي للتمني بالتوفيق قبل الأداء."}
+  ]
+},
+{
+  title:"راجع وتأكد من ترجمتك",
+  goal:"تراجع ترجمتك بقائمة فحص قبل ما تسلّمها",
+  body:'<p>قبل ما تسلّم الترجمة، اقرأها كاملة ودور على:</p>'
+    +'<ul><li><b>المعنى كامل؟</b> مفيش كلمة أو فكرة ناقصة، ومفيش حاجة زايدة من عندك.</li>'
+    +'<li><b>اللغة طبيعية؟</b> اقرأ الترجمة بصوت عالٍ — لو سمعتها غريبة، أعد صياغتها.</li>'
+    +'<li><b>الزمن والترتيب؟</b> الفعل في زمنه الصح، والصفة في مكانها الصح.</li>'
+    +'<li><b>الإملاء والترقيم؟</b> في الإنجليزية: حرف كبير في أول الجملة و<span class="en">I</span> كبيرة ونقطة في الآخر. في العربية: همزة وتاء مربوطة مظبوطة.</li>'
+    +'<li><b>الأسماء والأرقام؟</b> اتأكد إنك نقلت كل اسم وكل رقم صح.</li></ul>',
+  example:'<span class="tag">مثال محلول — قبل وبعد</span>'
+    +'<p>✗ «المعلم سأل الطلاب يفتحوا كتبهم.» — سأل ≠ طلب، والتركيب مش طبيعي.</p>'
+    +'<p>✓ «<mark>طلب</mark> المعلم من الطلاب أن <mark>يفتحوا كتبهم</mark>.»</p>'
+    +'<p>الجملة الأصلية: <span class="en">The teacher asked the students to open their books.</span></p>',
+  questions:[
+    {q:"أي ترجمة كاملة وصحيحة؟", en:"Reading is the key to knowledge.",
+     opts:["القراءة مفتاح المعرفة.","القراءة هي مفتاح إلى المعرفة.","اقرأ لتتعلم.","المعرفة مفتاح القراءة."], a:0,
+     why:"معنى كامل وترتيب طبيعي: القراءة مفتاح المعرفة."},
+    {q:"أول حاجة تراجعها في ترجمتك؟",
+     opts:["عدد الكلمات فقط","أن المعنى كامل ولا شيء ناقص أو زائد","لون الخط وحجمه","اسم الكاتب"], a:1,
+     why:"اكتمال المعنى هو أهم حاجة — بعدها تيجي اللغة الطبيعية والإملاء."}
+  ]
+}
+];
+
+var WORKSHOP = [
+ {dir:"en-ar", src:"Honesty is the best policy.", model:"الصدق أفضل سياسة.",
+  keys:[["الصدق"],["أفضل","خير"],["سياسة"]]},
+ {dir:"en-ar", src:"We should protect our environment from pollution.", model:"يجب أن نحمي بيئتنا من التلوث.",
+  keys:[["نحمي","نحافظ"],["بيئة","بيئتنا"],["تلوث"]]},
+ {dir:"en-ar", src:"Education is the key to success in life.", model:"التعليم مفتاح النجاح في الحياة.",
+  keys:[["التعليم"],["مفتاح"],["النجاح"],["الحياة"]]},
+ {dir:"en-ar", src:"The Nile is the longest river in the world.", model:"النيل أطول أنهار العالم.",
+  keys:[["النيل"],["أطول"],["نهر","أنهار"],["العالم"]]},
+ {dir:"ar-en", src:"العلم نور يقودنا إلى التقدم.", model:"Knowledge is a light that leads us to progress.",
+  keys:[["knowledge"],["light"],["lead","leads"],["progress"]]},
+ {dir:"ar-en", src:"يجب على الطلاب أن يحترموا معلميهم.", model:"Students should respect their teachers.",
+  keys:[["students"],["should","must"],["respect"],["teachers"]]},
+ {dir:"ar-en", src:"مصر بلد عظيم بتاريخه وحضارته.", model:"Egypt is a great country with its history and civilisation.",
+  keys:[["egypt"],["great"],["country"],["history"],["civilisation","civilization"]]},
+ {dir:"ar-en", src:"الصحة تاج على رؤوس الأصحاء.", model:"Health is a crown on the heads of the healthy.",
+  keys:[["health"],["crown"],["head","heads"],["healthy"]]}
+];
+
+var TEST = [
+ {step:0,q:"ما الترجمة الصحيحة؟",en:"It's raining cats and dogs.",
+  opts:["إنها تمطر قططًا وكلابًا.","إنها تمطر بغزارة.","القطط والكلاب في المطر.","المطر يحب القطط والكلاب."],a:1,
+  why:"تعبير معناه مطر شديد — نترجم المعنى."},
+ {step:0,q:"قبل ما تترجم جملة، أول خطوة هي:",
+  opts:["ترجم كلمة كلمة من اليسار لليمين","اقرأ الجملة كلها وافهم معناها","ابحث عن أصعب كلمة في القاموس","اكتب أول ترجمة تخطر على بالك"],a:1,
+  why:"فهم المعنى الكامل أولًا هو أساس الترجمة الصحيحة."},
+ {step:1,q:"ما الترجمة الصحيحة؟",en:"A beautiful garden is near our school.",
+  opts:["جميلة حديقة قرب مدرستنا.","توجد حديقة جميلة بالقرب من مدرستنا.","الحديقة قريبة جميلة مدرستنا.","مدرستنا حديقة جميلة قريبة."],a:1,
+  why:"ترتيب عربي طبيعي: حديقة جميلة (الصفة بعد الاسم)."},
+ {step:1,q:"في العربية، الصفة بتيجي…",
+  opts:["قبل الاسم دائمًا","بعد الاسم","في أول الجملة","العربية مفيهاش صفة"],a:1,
+  why:"الصفة في العربية بعد الموصوف — عكس الإنجليزية."},
+ {step:2,q:"ما الترجمة الصحيحة؟",en:"I have just finished my homework.",
+  opts:["أنهيت واجبي الآن.","لقد أنهيت واجبي للتو.","سأنهي واجبي.","كنت أنهي واجبي."],a:1,
+  why:"have just = لقد + للتو (ماضٍ قريب)."},
+ {step:2,q:"ما الترجمة الصحيحة؟",en:"They will visit Cairo next week.",
+  opts:["زاروا القاهرة الأسبوع الماضي.","يزورون القاهرة كل أسبوع.","سوف يزورون القاهرة الأسبوع القادم.","زاروا القاهرة الأسبوع القادم."],a:2,
+  why:"will = مستقبل — «سوف»."},
+ {step:3,q:"ما الترجمة الصحيحة؟",en:"She made a decision quickly.",
+  opts:["هي عملت قرارًا بسرعة.","هي اتخذت قرارًا بسرعة.","هي صنعت قرارًا بسرعة.","هي أخذت قرارًا بسرعة."],a:1,
+  why:"make a decision = اتخذ قرارًا (تعبير ثابت)."},
+ {step:3,q:"«heavy traffic» بالعربية:",
+  opts:["مرور ثقيل","ازدحام مروري","مرور قوي","مرور كبير"],a:1,
+  why:"المتلازمة الثابتة: ازدحام مروري."},
+ {step:4,q:"ما الترجمة الصحيحة؟",en:"Once in a blue moon, we eat out.",
+  opts:["مرة في قمر أزرق نأكل خارجًا.","نادرًا جدًا نأكل خارج المنزل.","في القمر الأزرق نأكل.","كل شهر أزرق نأكل خارجًا."],a:1,
+  why:"once in a blue moon = نادرًا جدًا."},
+ {step:4,q:"«Good luck with your exam!» معناها:",
+  opts:["اكسر ساقك في الامتحان!","بالتوفيق في امتحانك!","حظك في الامتحان سيئ.","لا تذهب إلى الامتحان."],a:1,
+  why:"Good luck مقابلها الطبيعي في العربية: بالتوفيق."},
+ {step:5,q:"أي ترجمة كاملة وصحيحة؟",en:"Knowledge is power.",
+  opts:["المعرفة قوة.","المعرفة هي قوة إلى.","القوة معرفة.","اعرف لتقوى."],a:0,
+  why:"معنى كامل وترتيب طبيعي — من غير زيادة أو نقص."},
+ {step:5,q:"لما تراجع ترجمتك، أول حاجة تتأكد منها:",
+  opts:["عدد الكلمات فقط","أن المعنى كامل ولا شيء ناقص أو زائد","لون الخط وحجمه","اسم الكاتب"],a:1,
+  why:"اكتمال المعنى أولًا، وبعدها اللغة الطبيعية والإملاء."}
+];
+
+/* ============ state ============ */
+var LS_KEY = "mrtarek-skill-translation-v1";
+var unlocked = 0;                 // highest step index open
+var stepCorrect = STEPS.map(function(){return [false,false];});
+var workshopDone = false, testDone = false;
+
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+function saveProgress(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      unlocked:unlocked, stepCorrect:stepCorrect,
+      workshopDone:workshopDone, testDone:testDone
+    }));
+  }catch(e){}
+}
+function loadProgress(){
+  try{
+    var s = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+    if(!s) return;
+    if(typeof s.unlocked === "number") unlocked = Math.max(0, Math.min(STEPS.length-1, s.unlocked));
+    if(Array.isArray(s.stepCorrect)){
+      s.stepCorrect.forEach(function(sc, i){
+        if(stepCorrect[i] && Array.isArray(sc)){
+          stepCorrect[i][0] = !!sc[0]; stepCorrect[i][1] = !!sc[1];
+        }
+      });
+      while(unlocked < STEPS.length-1 && stepCorrect[unlocked][0] && stepCorrect[unlocked][1]) unlocked++;
+    }
+    workshopDone = !!s.workshopDone; testDone = !!s.testDone;
+  }catch(e){}
+}
+
+function updateProgress(){
+  var doneSteps = stepCorrect.filter(function(s){return s[0]&&s[1];}).length;
+  var total = 6 + 2, done = doneSteps + (workshopDone?1:0) + (testDone?1:0);
+  var pct = Math.round(done/total*100);
+  $("progressBar").style.width = pct+"%";
+  $("progressPct").innerHTML = "<b>"+pct+"%</b>";
+  $("progressNote").textContent =
+    pct===0 ? "لسه ما بدأتش — الخطوة الأولى مستنياك." :
+    pct===100 ? "خلصت كل حاجة — الخطوات والورشة والاختبار. أحسنت!" :
+    "أنجزت "+doneSteps+" من ٦ خطوات"+(workshopDone?" + ورشة الترجمة":"")+(testDone?" + اختبار المستوى":"")+". كمّل!";
+  saveProgress();
+}
+
+/* ============ steps ============ */
+function renderSteps(){
+  var host = $("steps"); host.innerHTML = "";
+  STEPS.forEach(function(step, i){
+    var done = stepCorrect[i][0] && stepCorrect[i][1];
+    var locked = i > unlocked;
+    var card = document.createElement("article");
+    card.className = "step" + (done?" done":"") + (locked?" locked":"");
+    card.id = "step-"+i;
+    var html = '<div class="step-head"><div class="step-num">'+(done?"✓":(i+1))+'</div>'
+      +'<div><h3>الخطوة '+(i+1)+' · '+esc(step.title)+'</h3><p class="goal">'+esc(step.goal)+'</p></div>'
+      +'<div class="status">'+(done?"تمت ✓":locked?"مقفولة":"جارية")+'</div></div>';
+    if(locked){
+      html += '<div class="lock-msg">خلّص تدريب الخطوة اللي قبلها صح، والخطوة دي هتتفتح لوحدها.</div>';
+    } else {
+      html += '<div class="step-body">'+step.body
+        +'<div class="example">'+step.example+'</div>';
+      step.questions.forEach(function(q, qi){
+        html += '<div class="q" data-step="'+i+'" data-q="'+qi+'">'
+          +'<p class="q-title"><span class="n">تدريب '+(qi+1)+'.</span> '+esc(q.q)+'</p>'
+          +(q.en?'<p class="en example" style="margin:0 0 10px">'+esc(q.en)+'</p>':"")
+          +'<div class="opts">';
+        q.opts.forEach(function(opt, oi){
+          html += '<button type="button" class="opt'+(q.enOpts?" en":"")+'" data-opt="'+oi+'">'+esc(opt)+'</button>';
+        });
+        html += '</div><div class="feedback" role="status"></div></div>';
+      });
+      html += '</div>';
+    }
+    card.innerHTML = html;
+    host.appendChild(card);
+  });
+  host.querySelectorAll(".q").forEach(function(qEl){
+    var i = +qEl.dataset.step, qi = +qEl.dataset.q, q = STEPS[i].questions[qi];
+    var fb = qEl.querySelector(".feedback");
+    if(stepCorrect[i][qi]){
+      qEl.querySelectorAll(".opt").forEach(function(b){
+        b.disabled = true;
+        if(+b.dataset.opt === q.a) b.classList.add("correct");
+      });
+      fb.className = "feedback show ok";
+      fb.innerHTML = "إجابة صحيحة ✓<span class='why'>"+esc(q.why)+"</span>";
+    }
+    qEl.querySelectorAll(".opt").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if(stepCorrect[i][qi]) return;
+        var pick = +btn.dataset.opt;
+        qEl.querySelectorAll(".opt").forEach(function(b){b.classList.remove("sel","wrong");});
+        if(pick === q.a){
+          stepCorrect[i][qi] = true;
+          btn.classList.add("correct");
+          qEl.querySelectorAll(".opt").forEach(function(b){b.disabled = true;});
+          fb.className = "feedback show ok";
+          fb.innerHTML = "إجابة صحيحة ✓<span class='why'>"+esc(q.why)+"</span>";
+          if(stepCorrect[i][0] && stepCorrect[i][1] && i === unlocked && unlocked < STEPS.length-1){
+            unlocked++;
+            setTimeout(function(){
+              renderSteps(); updateProgress();
+              var next = $("step-"+(i+1));
+              if(next) next.scrollIntoView({behavior:"smooth", block:"start"});
+            }, 900);
+          } else { updateProgress(); }
+          if(i === STEPS.length-1 && stepCorrect[i][0] && stepCorrect[i][1]){
+            setTimeout(function(){ renderSteps(); updateProgress(); }, 900);
+          }
+        } else {
+          btn.classList.add("wrong");
+          fb.className = "feedback show no";
+          fb.innerHTML = "مش دي — فكّر تاني وحاول مرة كمان.";
+        }
+      });
+    });
+  });
+}
+
+/* ============ workshop ============ */
+var wsDone = WORKSHOP.map(function(){return false;});
+var wsScores = WORKSHOP.map(function(){return -1;});
+
+function normAr(s){
+  return s.replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+    .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/[^\u0600-\u06FF\s]/g," ").replace(/\s+/g," ").trim();
+}
+function normEn(s){
+  return s.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+}
+
+function renderWorkshop(){
+  var host = $("wsItems"); host.innerHTML = "";
+  WORKSHOP.forEach(function(w, i){
+    var div = document.createElement("div"); div.className = "q"; div.id = "ws-"+i;
+    var dirLabel = w.dir === "en-ar" ? "من الإنجليزية إلى العربية" : "من العربية إلى الإنجليزية";
+    div.innerHTML = '<p class="q-title"><span class="n">جملة '+(i+1)+'.</span> '+esc(dirLabel)+'</p>'
+      +'<p class="'+(w.dir==="en-ar"?"en":"")+' example ws-src">'+esc(w.src)+'</p>'
+      +'<div class="field"><label for="ws-ta-'+i+'">ترجمتك:</label>'
+      +'<textarea id="ws-ta-'+i+'" class="'+(w.dir==="en-ar"?"ar":"")+'" rows="2" placeholder="'
+      +(w.dir==="en-ar"?"اكتب الترجمة بالعربية…":"Write your translation in English…")+'"></textarea></div>'
+      +'<button type="button" class="btn small" data-ws="'+i+'">قيّم ترجمتي</button>'
+      +'<div class="feedback" id="ws-fb-'+i+'" role="status"></div>'
+      +'<div class="ws-model" id="ws-model-'+i+'"><b>نموذج إجابة:</b><p class="'+(w.dir==="en-ar"?"":"en")+'">'+esc(w.model)+'</p></div>';
+    host.appendChild(div);
+  });
+  host.querySelectorAll("[data-ws]").forEach(function(btn){
+    btn.addEventListener("click", function(){ evalItem(+btn.dataset.ws); });
+  });
+}
+
+function evalItem(i){
+  var w = WORKSHOP[i];
+  var ta = $("ws-ta-"+i);
+  var text = ta.value.trim();
+  var fb = $("ws-fb-"+i), model = $("ws-model-"+i);
+  if(!text){
+    fb.className = "feedback show no";
+    fb.innerHTML = "اكتب ترجمتك الأول في الخانة.";
+    return false;
+  }
+  var norm = w.dir === "en-ar" ? normAr(text) : normEn(text);
+  var hits = 0, missing = [];
+  w.keys.forEach(function(group){
+    var ok = group.some(function(v){
+      var nv = w.dir === "en-ar" ? normAr(v) : normEn(v);
+      return norm.indexOf(nv) > -1;
+    });
+    if(ok) hits++; else missing.push(group[0]);
+  });
+  var pct = Math.round(hits / w.keys.length * 100);
+  wsScores[i] = pct; wsDone[i] = true;
+  var verdict = pct === 100 ? "ترجمة ممتازة — كل الكلمات المفتاحية موجودة ✓" :
+                pct >= 60 ? "ترجمة جيدة — راجع الكلمات الناقصة وقارن بالنموذج." :
+                            "حاول مرة تانية — قارن ترجمتك بنموذج الإجابة تحت.";
+  fb.className = "feedback show " + (pct >= 60 ? "ok" : "no");
+  fb.innerHTML = "نتيجتك: <b>"+pct+"%</b> — "+esc(verdict)
+    + (missing.length ? '<span class="why">كلمات مفتاحية ناقصة: '+esc(missing.join("، "))+'</span>' : "");
+  model.className = "ws-model show";
+  if(wsDone.every(function(d){return d;})){
+    workshopDone = true; updateProgress();
+  }
+  return true;
+}
+
+$("gradeAllBtn").addEventListener("click", function(){
+  var total = 0, count = 0;
+  WORKSHOP.forEach(function(w, i){
+    if($("ws-ta-"+i).value.trim()){
+      if(evalItem(i)){ total += wsScores[i]; count++; }
+    }
+  });
+  var box = $("workshopResult");
+  if(!count){
+    box.className = "result-box show";
+    box.innerHTML = "<b>لسه ما كتبتش أي ترجمة.</b><p style='margin:6px 0 0'>اكتب ترجمة جملة واحدة على الأقل واضغط «قيّم ترجمتي».</p>";
+    return;
+  }
+  var avg = Math.round(total / count);
+  var verdict = avg >= 80 ? "مستوى ممتاز في الترجمة — جرّب جمل أصعب من كتاب المدرسة." :
+                avg >= 60 ? "مستوى جيد — راجع نماذج الإجابات للجمل اللي ناقصها كلمات." :
+                            "لسه في أول الطريق — قارن ترجماتك بالنماذج جملة جملة وحاول تاني.";
+  box.className = "result-box show";
+  box.innerHTML = '<div class="score">'+avg+'%</div><p style="margin:4px 0 0"><b>'+esc(verdict)+'</b></p>'
+    +'<p style="margin:8px 0 0">قيّمت '+count+' من '+WORKSHOP.length+' جمل.</p>';
+  if(count === WORKSHOP.length){ workshopDone = true; updateProgress(); }
+  box.scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+
+/* ============ test ============ */
+var testAnswers = TEST.map(function(){return -1;});
+var timerId = null, seconds = 0;
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function renderTest(){
+  var host = $("testArea"); host.innerHTML = "";
+  TEST.forEach(function(q, qi){
+    var div = document.createElement("div"); div.className = "q"; div.id = "tq-"+qi;
+    var html = '<p class="q-title"><span class="n">سؤال '+(qi+1)+' من '+TEST.length+'.</span> '+esc(q.q)+'</p>'
+      +(q.en?'<p class="en example" style="margin:0 0 10px">'+esc(q.en)+'</p>':"")
+      +'<div class="opts">';
+    q.opts.forEach(function(opt, oi){
+      html += '<button type="button" class="opt'+(q.enOpts?" en":"")+'" data-opt="'+oi+'">'+esc(opt)+'</button>';
+    });
+    html += '</div>';
+    div.innerHTML = html;
+    div.querySelectorAll(".opt").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        testAnswers[qi] = +btn.dataset.opt;
+        div.querySelectorAll(".opt").forEach(function(b){b.classList.toggle("sel", b===btn);});
+        var answered = testAnswers.filter(function(a){return a>-1;}).length;
+        $("testStatus").textContent = "جاوبت على "+answered+" من "+TEST.length+" سؤال.";
+      });
+    });
+    host.appendChild(div);
+  });
+}
+$("startTestBtn").addEventListener("click", function(){
+  testAnswers = TEST.map(function(){return -1;});
+  seconds = 0; $("timer").hidden = false; $("timer").textContent = "00:00";
+  clearInterval(timerId);
+  timerId = setInterval(function(){ seconds++; $("timer").textContent = fmtTime(seconds); }, 1000);
+  renderTest();
+  $("testStatus").textContent = "جاوبت على 0 من "+TEST.length+" سؤال.";
+  $("startTestBtn").hidden = true; $("retryTestBtn").hidden = true;
+  $("submitTestBtn").hidden = false;
+  $("testResult").className = "result-box";
+});
+$("retryTestBtn").addEventListener("click", function(){ $("startTestBtn").click(); });
+$("submitTestBtn").addEventListener("click", function(){
+  var missing = testAnswers.findIndex(function(a){return a===-1;});
+  if(missing > -1){
+    $("testStatus").textContent = "لسه فيه أسئلة من غير إجابة — أولها سؤال "+(missing+1)+".";
+    $("tq-"+missing).scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  clearInterval(timerId);
+  var score = 0, perStep = STEPS.map(function(){return {ok:0,total:0};});
+  TEST.forEach(function(q, qi){
+    perStep[q.step].total++;
+    if(testAnswers[qi] === q.a){ score++; perStep[q.step].ok++; }
+  });
+  var pct = Math.round(score/TEST.length*100);
+  var level = pct>=85 ? "ممتاز — جاهز تترجم جمل أصعب بثقة" :
+              pct>=65 ? "جيد — أساس قوي ولسه فيه خطوة أو اتنين تتظبط" :
+              pct>=45 ? "في الطريق — راجع الخطوات الضعيفة وجرّب تاني" :
+                        "ابدأ من المسار — امشِ الخطوات الست بالترتيب وبعدين ارجع للاختبار";
+  var weakest = 0;
+  perStep.forEach(function(s,i){ if(s.ok < perStep[weakest].ok) weakest = i; });
+  var bars = perStep.map(function(s,i){
+    var p = Math.round(s.ok/s.total*100);
+    return '<div class="step-bar-row"><span>'+(i+1)+' · '+esc(STEPS[i].title)+'</span>'
+      +'<span class="bar"><i style="width:'+p+'%"></i></span><span>'+s.ok+'/'+s.total+'</span></div>';
+  }).join("");
+  var review = TEST.map(function(q, qi){
+    var ok = testAnswers[qi] === q.a;
+    return '<div class="review-q"><p><b>سؤال '+(qi+1)+'.</b> '+esc(q.q)+(q.en?' <span class="en">'+esc(q.en)+'</span>':"")+'</p>'
+      +(ok ? '<p class="ans-ok">✓ إجابتك صح: <span class="'+(q.enOpts?"en":"")+'">'+esc(q.opts[q.a])+'</span></p>'
+           : '<p class="ans-bad">✗ إجابتك: <span class="'+(q.enOpts?"en":"")+'">'+esc(q.opts[testAnswers[qi]])+'</span></p>'
+             +'<p class="ans-ok">الصح: <span class="'+(q.enOpts?"en":"")+'">'+esc(q.opts[q.a])+'</span></p>')
+      +'<p style="color:var(--muted)">'+esc(q.why)+'</p></div>';
+  }).join("");
+  var box = $("testResult");
+  box.className = "result-box show";
+  box.innerHTML = '<div class="score">'+score+' / '+TEST.length+' · '+pct+'%</div>'
+    +'<p style="margin:4px 0 0"><b>'+esc(level)+'</b> · الوقت: '+fmtTime(seconds)+'</p>'
+    +'<div class="step-bars">'+bars+'</div>'
+    +(pct===100 ? '<p><b>علامة كاملة — مفيش خطوة ضعيفة.</b> جرّب جمل أصعب من كتاب المدرسة في ورشة الترجمة.</p>'
+                : '<p><b>أضعف خطوة عندك: الخطوة '+(weakest+1)+' · '+esc(STEPS[weakest].title)+'</b> — ارجع لها في المسار فوق، وبعدين أعد الاختبار.</p>')
+    +'<h3 style="margin:18px 0 0">مراجعة الإجابات</h3>'+review;
+  $("submitTestBtn").hidden = true; $("retryTestBtn").hidden = false;
+  $("testStatus").textContent = "خلصت الاختبار — نتيجتك تحت.";
+  testDone = true; updateProgress();
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* init */
+loadProgress();
+renderSteps();
+renderWorkshop();
+updateProgress();
+</script>
+</body>
+</html>
