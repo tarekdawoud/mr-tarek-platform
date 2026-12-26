@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة الوحدة ٢ — Climate Change — أولى ثانوي أزهر (رفيع) | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:22px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.warn{background:#fff4e0;border:2px solid #f0c27a;color:#8a5300;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;line-height:1.7}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left;white-space:pre-wrap}
+.stem.ar{direction:rtl;text-align:right}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt.ar{direction:rtl;text-align:right}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.passage{background:#f6faf7;border:2px solid #dcebe2;border-radius:14px;padding:14px;margin-bottom:14px}
+.passage h3{margin:0 0 8px;font-size:15px;color:#0b6246}
+.passage p{margin:0;direction:ltr;text-align:left;font-size:15px;line-height:1.95;font-weight:600;white-space:pre-wrap}
+.score{text-align:center;font-size:40px;font-weight:900;color:#b91c1c;line-height:1.3}
+.score small{display:block;font-size:15px;color:#6b8175;font-weight:700;margin-top:2px}
+table.res{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+table.res th,table.res td{border:1px solid #dcebe2;padding:8px;text-align:center}
+table.res th{background:#e3f2e9;color:#0b6246}
+.rvbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{background:#fff;border:2px solid #cfe3d7;color:#0b6246;border-radius:10px;padding:7px 12px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border-radius:12px;padding:12px 13px;margin-bottom:9px;border-right:5px solid #cfe3d7;font-size:15px;line-height:1.8}
+.rvq.bad{border-right-color:#b91c1c}.rvq.good{border-right-color:#0f7b57}
+.rvq .st{font-weight:900;margin-bottom:6px;direction:ltr;text-align:left;white-space:pre-wrap}
+.rvq .st.ar{direction:rtl;text-align:right}
+.rvq .ln{margin-top:4px}
+.rvq .lbl{color:#6b8175;font-size:13px}
+.rvq .good{color:#0f7b57}.rvq .bad{color:#b91c1c}
+.nav{display:flex;gap:8px}
+.nav .btn{margin-top:0}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:16px 0 26px;line-height:1.9}
+</style></head><body>
+<header>
+  <div class="kicker">١ ثانوي أزهر — المستوى الرفيع (Advanced) — الوحدة ٢</div>
+  <h1>مراجعة الوحدة ٢ — Climate Change — أولى ثانوي أزهر (رفيع)</h1>
+  <p>شيت الوحدة ٢ — كتاب الطالب + كتاب الـPractice — ١٣٤ سؤال اختيار من متعدد</p>
+</header>
+<main>
+
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <p style="text-align:center;margin:0 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة إلكترونية من شيت الوحدة ٢ — <b>تقدر تعيدها أكثر من مرة</b>.<br>
+      <b>عدد الأسئلة:</b> ١٣٤ سؤال اختيار من متعدد (درجة لكل سؤال).<br>
+      <b>الزمن:</b> <span id="ruleTime">١٢٠ دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — تظهر الإجابة الصح بعد كل سؤال، وفي آخر المراجعة تشوف الغلط بس أو الكل.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<section id="examView" class="hide">
+  <div class="bar"><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div id="qPassage"></div>
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <div class="nav" style="margin-top:10px">
+    <button class="btn ghost" id="prevBtn" style="flex:0 0 38%">→ السابق</button>
+    <button class="btn" id="nextBtn" style="flex:1" disabled>التالي ←</button>
+  </div>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/exams/1sec-al/" style="text-align:center;text-decoration:none">باقي أجزاء المراجعة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية<br>Mr. Tarek Dawoud · 01005445395</footer>
+</main>
+
+<script>
+var DATA = {"id":"1sec-al-u2-sheet","title":"مراجعة الوحدة ٢ — Climate Change","grade":"١ ثانوي أزهر — المستوى الرفيع (Advanced)","head":"مراجعة إلكترونية — الوحدة ٢ (Climate Change)","headSub":"شيت الوحدة ٢ — كتاب الطالب + كتاب الـPractice — كل الأسئلة اختيار من متعدد","timeLimitMin":120,"total":134,"screens":[{"key":"Vocab","title":"الكلمات — Vocabulary","bookAr":"كلمات","items":[{"id":"ex1q1","stem":"The …………… of greenhouse gases has led to global warming.","options":["emissions","droughts","barriers","crops"],"correct":0},{"id":"ex1q2","stem":"…………… is a major cause of soil degradation in many regions.","options":["Overgrazing","Irrigating","Accumulation","Shortage"],"correct":0},{"id":"ex1q3","stem":"Many countries face a …………… of clean water because of climate change.","options":["contributor","barrier","shortage","erosion"],"correct":2},{"id":"ex1q4","stem":"The …………… of carbon dioxide in the atmosphere is increasing.","options":["accumulation","degradation","irrigation","productivity"],"correct":0},{"id":"ex1q5","stem":"…………… is the process of turning fertile land into desert.","options":["Deforestation","Erosion","Desertification","Irrigation"],"correct":2},{"id":"ex1q6","stem":"The …………… of trees in the Amazon is a global concern.","options":["degradation","deforestation","accumulation","salinity"],"correct":1},{"id":"ex1q7","stem":"Poor farming practices can lead to soil …………… .","options":["accumulation","irrigation","degradation","emission"],"correct":2},{"id":"ex1q8","stem":"The …………… of water in agriculture is essential for crop growth.","options":["emitting","irrigating","overgrazing","eroding"],"correct":1},{"id":"ex1q9","stem":"…………… are a major problem in areas where water is scarce.","options":["Droughts","Overgrazing","Emissions","Barriers"],"correct":0},{"id":"ex1q10","stem":"A …………… is anything that blocks progress or makes it difficult.","options":["contributor","shortage","barrier","crop"],"correct":2},{"id":"ex1q11","stem":"The …………… global temperature has risen by about 0.85°C in a hundred years.","options":["ambiguous","fertile","renewable","average"],"correct":3},{"id":"ex1q12","stem":"Carbon dioxide is the main …………… to the greenhouse effect.","options":["contributor","barrier","shortage","crop"],"correct":0},{"id":"ex1q13","stem":"Coal, oil and natural gas are called …………… .","options":["renewable sources","greenhouse gases","crops","fossil fuels"],"correct":3},{"id":"ex1q14","stem":"Children in poor areas suffer from …………… when there is not enough food.","options":["accumulation","malnutrition","irrigation","adaptation"],"correct":1},{"id":"ex1q15","stem":"Wind and water cause soil …………… , which reduces productivity.","options":["emission","erosion","salinity","barrier"],"correct":1},{"id":"ex1q16","stem":"The meaning of the last sentence was …………… , so nobody understood it.","options":["ambiguous","irrigated","renewable","average"],"correct":0},{"id":"ex1q17","stem":"Farmers are …………… their fields to help the crops grow in dry seasons.","options":["emitting","grazing","eroding","irrigating"],"correct":3},{"id":"ex1q18","stem":"…………… gases trap heat in the atmosphere.","options":["Renewable","Greenhouse","Fertile","Waterborne"],"correct":1},{"id":"ex1q19","stem":"…………… energy comes from the sun, the wind and water.","options":["Fossil","Extreme","Irrigated","Renewable"],"correct":3},{"id":"ex1q20","stem":"Cutting down forests destroys the …………… of the planet.","options":["salinity","emission","adaptation","biodiversity"],"correct":3},{"id":"ex1q21","stem":"Rising …………… levels may force people to leave coastal areas.","options":["sea","soil","crop","heat"],"correct":0},{"id":"ex1q22","stem":"…………… is the process of removing salt from sea water.","options":["Desalination","Deforestation","Irrigation","Erosion"],"correct":0},{"id":"ex1q23","stem":"Cattle produce …………… , another greenhouse gas.","options":["salinity","methane","erosion","productivity"],"correct":1},{"id":"ex1q24","stem":"…………… development meets today's needs without harming the future.","options":["Ambiguous","Sustainable","Average","Extreme"],"correct":1},{"id":"ex1q25","stem":"Climate …………… means the changes people make to live with a warmer world.","options":["salinity","erosion","adaptation","crop"],"correct":2},{"id":"ex1q26","stem":"Too much salt in irrigated land lowers soil …………… .","options":["adaptation","barrier","emission","productivity"],"correct":3},{"id":"ex1q27","stem":"…………… diseases are spread through dirty water.","options":["Renewable","Waterborne","Fertile","Major"],"correct":1},{"id":"ex1q28","stem":"Heavy rain, floods and heat waves are examples of …………… weather.","options":["fertile","renewable","extreme","average"],"correct":2},{"id":"ex1q29","stem":"…………… is the increase in the Earth's average temperature.","options":["Deforestation","Irrigation","Erosion","Global warming"],"correct":3},{"id":"ex1q30","stem":"…………… land produces good crops.","options":["Ambiguous","Extreme","Fertile","Waterborne"],"correct":2}]},{"key":"Idioms","title":"التعبيرات — Idioms and expressions","bookAr":"تعبيرات","items":[{"id":"ex2q1","stem":"After being blamed for the mistake, Omar was clearly …………… .","options":["in hot water","burning the candle at both ends","the calm before the storm","hot under the collar"],"correct":0},{"id":"ex2q2","stem":"The teacher was …………… when the class would not stop talking.","options":["in hot water","every cloud has a silver lining","the calm before the storm","hot under the collar"],"correct":3},{"id":"ex2q3","stem":"Even though she lost the match, she said, “…………… , I have learned what to improve.”","options":["In hot water","The calm before the storm","Burning the candle at both ends","Every cloud has a silver lining"],"correct":3},{"id":"ex2q4","stem":"The house was peaceful before the guests arrived — it felt like …………… .","options":["in hot water","the calm before the storm","hot under the collar","a silver lining"],"correct":1},{"id":"ex2q5","stem":"You will get ill if you keep …………… with your studies and your part-time job.","options":["in hot water","the calm before the storm","burning the candle at both ends","hot under the collar"],"correct":2},{"id":"ex2q6","stem":"It was quiet in the hall, but I could feel …………… as we waited for the results.","options":["the calm before the storm","every cloud has a silver lining","in hot water","hot under the collar"],"correct":0},{"id":"ex2q7","stem":"When things went wrong, she stayed positive and believed that …………… .","options":["every cloud has a silver lining","she was in hot water","she was hot under the collar","she was burning the candle at both ends"],"correct":0},{"id":"ex2q8","stem":"He is …………… again — sleeping only three hours a night to finish his project.","options":["in hot water","burning the candle at both ends","the calm before the storm","hot under the collar"],"correct":1},{"id":"ex2q9","stem":"After missing the deadline, Rami found himself …………… with his boss.","options":["the calm before the storm","in hot water","hot under the collar","every cloud has a silver lining"],"correct":1},{"id":"ex2q10","stem":"She was …………… when she saw the broken window.","options":["in hot water","burning the candle at both ends","hot under the collar","every cloud has a silver lining"],"correct":2}]},{"key":"Gram1","title":"القواعد — المصدر كفاعل (Gerund as subject)","bookAr":"قواعد ١","items":[{"id":"ex3q1","stem":"…………… fossil fuels increases the average global temperature.","options":["Burn","Burned","Burning","Burns"],"correct":2},{"id":"ex3q2","stem":"…………… deforestation leads to desertification in many regions.","options":["Encourage","Encouraged","Encouraging","Encourages"],"correct":2},{"id":"ex3q3","stem":"…………… trees helps reduce carbon dioxide in the atmosphere.","options":["Plant","Planting","Planted","Plants"],"correct":1},{"id":"ex3q4","stem":"…………… water efficiently is essential in areas facing droughts.","options":["Utilizing","Utilize","Utilized","Utilizes"],"correct":0},{"id":"ex3q5","stem":"…………… soil erosion is a major challenge for farmers.","options":["Preventing","Prevent","Prevented","Prevents"],"correct":0},{"id":"ex3q6","stem":"…………… forests is essential for maintaining biodiversity.","options":["Preserve","Preserving","Preserved","Preserves"],"correct":1},{"id":"ex3q7","stem":"…………… sustainable practices is key to reducing environmental damage.","options":["Adopting","Adopt","Adopted","Adopts"],"correct":0},{"id":"ex3q8","stem":"…………… renewable energy sources is crucial for a greener future.","options":["Use","Using","Used","Uses"],"correct":1},{"id":"ex3q9","stem":"…………… land degradation requires effective land management.","options":["Combat","Combated","Combats","Combating"],"correct":3},{"id":"ex3q10","stem":"…………… greenhouse gases is a major cause of global warming.","options":["Emit","Emitted","Emits","Emitting"],"correct":3}]},{"key":"Gram2","title":"القواعد — فعل/حرف جر + مصدر (Verb / preposition + gerund)","bookAr":"قواعد ٢","items":[{"id":"ex4q1","stem":"I'm really looking forward to …………… your new book.","options":["reading","read","to read","having read"],"correct":0},{"id":"ex4q2","stem":"She admitted …………… the documents without permission.","options":["steal","to steal","stealing","to stealing"],"correct":2},{"id":"ex4q3","stem":"They are interested in …………… more about environmental issues.","options":["learn","learning","to learn","having learned"],"correct":1},{"id":"ex4q4","stem":"He is afraid of …………… in public.","options":["speaking","speak","to speak","having spoken"],"correct":0},{"id":"ex4q5","stem":"We stopped …………… because the teacher asked us to be quiet.","options":["talk","talking","to talk","talked"],"correct":1},{"id":"ex4q6","stem":"She's used to …………… late because of her busy schedule.","options":["work","to work","have worked","working"],"correct":3},{"id":"ex4q7","stem":"I regret …………… you that the event has been cancelled.","options":["inform","informing","to informing","to inform"],"correct":3},{"id":"ex4q8","stem":"After …………… the exam, we went out to celebrate.","options":["finish","finishing","to finish","finished"],"correct":1},{"id":"ex4q9","stem":"They suggested …………… to the park instead of staying indoors.","options":["go","to go","going","gone"],"correct":2},{"id":"ex4q10","stem":"He denied …………… the vase, but everybody saw him.","options":["break","to break","having broken","to have broken"],"correct":2},{"id":"ex4q11","stem":"Countries can prevent malnutrition by …………… food shortages with better planning.","options":["solve","solved","solves","solving"],"correct":3},{"id":"ex4q12","stem":"Reducing methane emissions involves …………… cattle more efficiently.","options":["raising","raise","raised","raises"],"correct":0}]},{"key":"Gram3","title":"القواعد — المصدر التام والمبني للمجهول (Perfect & passive gerund)","bookAr":"قواعد ٣","items":[{"id":"ex5q1","stem":"He denied …………… to his parents, but the truth appeared later.","options":["lie","having lied","to lie","to have lied"],"correct":1},{"id":"ex5q2","stem":"She is proud of …………… the first prize in the competition.","options":["win","having won","to win","to have won"],"correct":1},{"id":"ex5q3","stem":"I don't mind …………… the truth about the accident by the police.","options":["tell","to tell","telling","being told"],"correct":3},{"id":"ex5q4","stem":"The children enjoy …………… by their teacher.","options":["being praised","praise","to praise","praising"],"correct":0},{"id":"ex5q5","stem":"He apologized for …………… the window with the ball.","options":["break","to break","having broken","to have broken"],"correct":2},{"id":"ex5q6","stem":"Nobody likes …………… at by other people.","options":["being laughed","laugh","to laugh","laughing"],"correct":0}]},{"key":"Mistake","title":"اختار الجزء الغلط — Find the mistake","bookAr":"تصحيح","items":[{"id":"ex6q1","stem":"Despite to having completed (a) the assignment early (b), she stayed late (c) to revise it again (d).","options":["the assignment early","she stayed late","Despite to having completed","to revise it again"],"correct":2},{"id":"ex6q2","stem":"One of the major contributors (a) are (b) clean energy sources (c) in many countries (d).","options":["One of the major contributors","are","clean energy sources","in many countries"],"correct":1},{"id":"ex6q3","stem":"The desertification of farmland (a) is usually caused (b) by overgraze the land (c) too frequently (d).","options":["The desertification of farmland","is usually caused","by overgraze the land","too frequently"],"correct":2},{"id":"ex6q4","stem":"They are considering (a) relocating the factory (b) because of (c) environment concerns (d).","options":["They are considering","relocating the factory","because of","environment concerns"],"correct":3},{"id":"ex6q5","stem":"Work (a) under pressure is (b) something I'm used to (c) after years in this job (d).","options":["under pressure is","Work","something I'm used to","after years in this job"],"correct":1},{"id":"ex6q6","stem":"We look forward to (a) attend (b) the conference (c) and present our research (d).","options":["attend","We look forward to","the conference","and present our research"],"correct":0},{"id":"ex6q7","stem":"Forests (a) absorb carbon dioxide (b) and are emitted oxygen (c) into the air (d).","options":["and are emitted oxygen","Forests","absorb carbon dioxide","into the air"],"correct":0},{"id":"ex6q8","stem":"Malnutrition often results (a) from a shortage of food (b) in poor regions (c) who suffer from droughts (d).","options":["Malnutrition often results","from a shortage of food","in poor regions","who suffer from droughts"],"correct":3}]},{"key":"Trans","title":"الترجمة — Translation","bookAr":"ترجمة","items":[{"id":"ex7q1","stem":"Droughts and desertification are serious consequences of climate change.","options":["الجفاف والتصحر من أسباب التغير المناخي الرئيسية.","الفيضانات والتصحر من العواقب الخطيرة للتغير المناخي.","الجفاف والتصحر من العواقب الخطيرة للتغير المناخي.","الجفاف وإزالة الغابات من نتائج التغير المناخي البسيطة."],"correct":2},{"id":"ex7q2","stem":"The burning of fossil fuels is a major contributor to air pollution.","options":["حرق الوقود الأحفوري سبب رئيسي في تلوث الهواء.","حرق الوقود الأحفوري يقلل من تلوث الهواء.","استخدام الطاقة المتجددة سبب رئيسي في تلوث الهواء.","حرق الوقود الأحفوري سبب بسيط في تلوث الماء."],"correct":0},{"id":"ex7q3","stem":"Reducing greenhouse gas emissions is crucial but challenging.","options":["زيادة انبعاثات الغازات الدفيئة أمر حاسم لكنه سهل.","تقليل انبعاثات الغازات الدفيئة أمر حاسم لكنه صعب.","تقليل انبعاثات الغازات الدفيئة أمر بسيط وغير مهم.","تقليل استهلاك المياه أمر حاسم لكنه صعب."],"correct":1},{"id":"ex7q4","stem":"Planting more trees is one of the best solutions to global warming.","options":["قطع مزيد من الأشجار من أفضل الحلول للاحتباس الحراري.","زراعة مزيد من الأشجار من أفضل الحلول للاحتباس الحراري.","زراعة مزيد من الأشجار من أسوأ الحلول للاحتباس الحراري.","زراعة مزيد من الأشجار من أفضل الحلول للتصحر فقط."],"correct":1},{"id":"ex7q5","stem":"إزالة الغابات من الأسباب الرئيسية لتدهور التربة.","options":["Deforestation is one of the main results of soil degradation.","Deforestation is the only cause of air pollution.","Irrigation is one of the main causes of soil degradation.","Deforestation is one of the main causes of soil degradation."],"correct":3},{"id":"ex7q6","stem":"يؤدي التصحر إلى تدهور التربة وفقدان الأراضي الزراعية.","options":["Desertification leads to fertile land and heavy rainfall.","Deforestation leads to soil degradation and the loss of farmland.","Desertification leads to soil degradation and the loss of farmland.","Desertification prevents soil degradation and protects farmland."],"correct":2},{"id":"ex7q7","stem":"يساعد ترشيد استخدام المياه على مواجهة الجفاف.","options":["Using water wisely helps to face droughts.","Wasting water helps to face droughts.","Using water wisely causes desertification.","Burning fossil fuels helps to face droughts."],"correct":0},{"id":"ex7q8","stem":"يُعد الاحتباس الحراري من أخطر المشكلات التي تواجه كوكبنا.","options":["Global warming is one of the simplest problems facing our planet.","Desertification is one of the most serious problems facing our planet.","Global warming is the only problem facing our planet.","Global warming is one of the most serious problems facing our planet."],"correct":3}]},{"key":"Read1","title":"قطعة الفهم (١) — Reading comprehension","bookAr":"فهم ١","items":[{"id":"ex8q1","stem":"What is the main idea of the passage?","options":["The process of desertification and nothing else.","The history of Egyptian agriculture.","The importance of the Suez Canal for trade.","The causes and impacts of global warming and how its effects can be reduced."],"correct":3},{"id":"ex8q2","stem":"According to the passage, global warming means …………… .","options":["the drop in the Earth's temperature in winter","the rise in the Earth's average temperature because of greenhouse gases","the increase of fresh water in the oceans","the movement of animals to new habitats"],"correct":1},{"id":"ex8q3","stem":"What is the “blanket” that the writer describes?","options":["a real woollen blanket used by farmers","the clouds that bring heavy rain","the layer of greenhouse gases around the Earth","the dust that comes from deserts"],"correct":2},{"id":"ex8q4","stem":"Carbon dioxide contributes …………… to the greenhouse effect.","options":["40%","4%","80%","20%"],"correct":3},{"id":"ex8q5","stem":"The global average concentration of carbon dioxide in May 2022 was …………… .","options":["421 ppm (0.04%)","20 ppm (0.4%)","421 ppm (4%)","210 ppm (0.02%)"],"correct":0},{"id":"ex8q6","stem":"Which of the following is NOT mentioned in the passage as an impact of global warming?","options":["rising sea levels","volcanic eruptions","heat waves and droughts","a shortage of fresh water"],"correct":1},{"id":"ex8q7","stem":"According to the passage, desertification happens because of …………… .","options":["heavy rain and snowfall","drought, deforestation and overgrazing","surface irrigation and drip irrigation","renewable energy and sustainable lifestyles"],"correct":1},{"id":"ex8q8","stem":"Why do farmers use new irrigation methods?","options":["Because water becomes cheaper every year.","Because irrigation increases malnutrition.","Because some regions become too dry for farming.","Because floods destroy the pipes."],"correct":2},{"id":"ex8q9","stem":"The word “traps” in the passage means …………… .","options":["keeps the heat and does not let it out","releases the heat quickly","measures the heat exactly","removes the heat completely"],"correct":0},{"id":"ex8q10","stem":"Which solution is mentioned in the passage?","options":["Switching to renewable energy sources.","Increasing the burning of coal and oil.","Cutting down forests to build farms.","Stopping all irrigation projects."],"correct":0}],"passage":"Read the passage, then choose the correct answer:","ptitle":"Read the passage, then choose the correct answer"},{"key":"UnitRev","title":"مراجعة الوحدة — Unit review","bookAr":"مراجعة الوحدة","items":[{"id":"ex9q1","stem":"…………… gases trap heat and raise the Earth's temperature.","options":["Fertile","Waterborne","Greenhouse","Average"],"correct":2},{"id":"ex9q2","stem":"One of the main causes of desertification is …………… , when animals eat the grass too much.","options":["irrigating","desalination","overgrazing","adaptation"],"correct":2},{"id":"ex9q3","stem":"…………… forests helps keep biodiversity.","options":["Protect","Protecting","Protected","Protects"],"correct":1},{"id":"ex9q4","stem":"She is good at …………… environmental problems.","options":["solve","to solve","solving","solved"],"correct":2},{"id":"ex9q5","stem":"They insisted on …………… the project today.","options":["finish","to finish","finished","finishing"],"correct":3},{"id":"ex9q6","stem":"Instead of …………… fossil fuels, we should use renewable energy.","options":["burn","burning","to burn","burned"],"correct":1},{"id":"ex9q7","stem":"I don't remember …………… him before.","options":["meeting","meet","to meet","met"],"correct":0},{"id":"ex9q8","stem":"The teacher praised him for …………… the highest mark.","options":["getting","get","to get","got"],"correct":0},{"id":"ex9q9","stem":"We are looking forward to …………… the new recycling project.","options":["start","starting","to start","started"],"correct":1},{"id":"ex9q10","stem":"He has been …………… to finish his research on time.","options":["in hot water","the calm before the storm","hot under the collar","burning the candle at both ends"],"correct":3},{"id":"ex9q11","stem":"Don't worry; …………… — things will improve soon.","options":["the calm before the storm","you are in hot water","you are hot under the collar","every cloud has a silver lining"],"correct":3},{"id":"ex9q12","stem":"Water …………… is a serious problem in desert areas.","options":["shortage","biodiversity","adaptation","salinity"],"correct":0}]},{"key":"RevTest","title":"اختبار مراجعة — كلمات وقواعد (Review test)","bookAr":"اختبار","items":[{"id":"ex10q1","stem":"The …………… number of students in each class was 25.","options":["maximum","average","total","final"],"correct":1},{"id":"ex10q2","stem":"Pollution from factories is a major …………… to climate change.","options":["contributor","receiver","detector","outsider"],"correct":0},{"id":"ex10q3","stem":"Cars and power plants release harmful gases when burning …………… .","options":["fossil fuels","solar panels","wood chips","bio-plastics"],"correct":0},{"id":"ex10q4","stem":"Farmers are …………… their crops during the dry season to ensure growth.","options":["harvesting","irrigating","fertilizing","storing"],"correct":1},{"id":"ex10q5","stem":"Overgrazing by animals is …………… the quality of the soil.","options":["damage","damages","damaged","damaging"],"correct":3},{"id":"ex10q6","stem":"…………… harmful gases into the air causes climate change.","options":["Emitting","Emitted","Emits","Emit"],"correct":0},{"id":"ex10q7","stem":"…………… fossil fuels increases the level of carbon dioxide in the atmosphere.","options":["Burns","Burn","Burned","Burning"],"correct":3},{"id":"ex10q8","stem":"…………… the land helps the crops grow in dry seasons.","options":["Irrigate","Irrigated","Irrigating","Irrigates"],"correct":2},{"id":"ex10q9","stem":"Deforestation …………… the amount of carbon dioxide that trees can absorb.","options":["reduce","reduces","reducing","to reduce"],"correct":1},{"id":"ex10q10","stem":"Many species are in danger because their …………… are disappearing.","options":["barriers","emissions","habitats","shortages"],"correct":2},{"id":"ex10q11","stem":"Switching to …………… energy sources reduces pollution.","options":["fossil","extreme","renewable","waterborne"],"correct":2},{"id":"ex10q12","stem":"Governments must …………… urgent action to limit global warming.","options":["do","make","put","take"],"correct":3}]},{"key":"Read2","title":"قطعة الفهم (٢) — Reading comprehension (2)","bookAr":"فهم ٢","items":[{"id":"ex11q1","stem":"What is climate change, according to the passage?","options":["A short period of very hot weather in summer.","The movement of people from one country to another.","Long-term shifts in temperature, weather patterns and sea levels caused mainly by human activities.","The increase of salt in irrigated farmland."],"correct":2},{"id":"ex11q2","stem":"Which gas is most associated with global warming in the passage?","options":["Carbon dioxide","Oxygen","Nitrogen","Helium"],"correct":0},{"id":"ex11q3","stem":"Why are glaciers melting?","options":["Because the Earth's average temperature is rising.","Because the sea level is falling.","Because forests are growing quickly.","Because the Paris Agreement was signed."],"correct":0},{"id":"ex11q4","stem":"What is one major goal of the Paris Agreement?","options":["Increasing the production of fossil fuels.","Reducing global greenhouse gas emissions.","Expanding urban development in developing countries.","Stopping international trade between countries."],"correct":1},{"id":"ex11q5","stem":"Why do developing countries suffer the most?","options":["They produce most of the world's greenhouse gases.","They suffer the most although they contribute the least to emissions.","They refuse to sign international agreements.","They have no agriculture or forests."],"correct":1},{"id":"ex11q6","stem":"Which of the following is NOT mentioned as a solution in the passage?","options":["Switching to renewable energy sources.","Protecting forests.","Improving energy efficiency.","Increasing the burning of fossil fuels."],"correct":3},{"id":"ex11q7","stem":"The word “urgent” in the last sentence means …………… .","options":["taking a very long time","causing no real problem","needing immediate action","happening by chance"],"correct":2},{"id":"ex11q8","stem":"What does the writer say about cooperation?","options":["Only governments can solve the problem.","Businesses alone are responsible for the problem.","Individuals cannot do anything useful.","Governments, businesses and individuals must work together."],"correct":3}],"passage":"Read the passage, then choose the correct answer:","ptitle":"Read the passage, then choose the correct answer"},{"key":"VocabAr","title":"الكلمات — من الإنجليزي للعربي (English into Arabic)","bookAr":"كلمات/عربي","items":[{"id":"ex12q1","stem":"The correct Arabic meaning of “desertification” is …………… .","options":["التصحر","التدهور","التآكل","الانبعاثات"],"correct":0},{"id":"ex12q2","stem":"The correct Arabic meaning of “overgrazing” is …………… .","options":["الري السطحي","الرعي الجائر","تحلية المياه","إزالة الغابات"],"correct":1},{"id":"ex12q3","stem":"The correct Arabic meaning of “emissions” is …………… .","options":["الفيضانات","المحاصيل","الملوحة","الانبعاثات"],"correct":3},{"id":"ex12q4","stem":"The correct Arabic meaning of “erosion” is …………… .","options":["التكيّف","التراكم","التآكل","النقص"],"correct":2},{"id":"ex12q5","stem":"The correct Arabic meaning of “ambiguous” is …………… .","options":["غامض","خصب","مستدام","رئيسي"],"correct":0},{"id":"ex12q6","stem":"The correct Arabic meaning of “adaptation” is …………… .","options":["التصحر","التكيّف","الاحتباس الحراري","الملوحة"],"correct":1},{"id":"ex12q7","stem":"The correct Arabic meaning of “shortage” is …………… .","options":["التراكم","الحاجز","النقص","الانبعاث"],"correct":2},{"id":"ex12q8","stem":"The correct Arabic meaning of “biodiversity” is …………… .","options":["الوقود الأحفوري","الطاقة المتجددة","الماشية","التنوع البيولوجي"],"correct":3}]}]};
+var API_URL = 'https://script.google.com/macros/s/AKfycbz-w_HmQnUPDWc4GyKAMs4lRgX98GMHEe7iUb2LhF9x5CfDKqjvq9a1m-jNjBB8UwmA/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_rev_'+DATA.id)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_rev_'+DATA.id, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_rev_'+DATA.id); }catch(e){} }
+
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+function isArabic(s){ return /[\u0600-\u06FF]/.test(String(s||'')); }
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',exam:DATA.id,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+var lastSw=0;
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  var pas=$('qPassage');
+  if(sec.passage){
+    pas.innerHTML='<div class="passage"><h3>'+esc(sec.ptitle||'Read the passage')+'</h3><p>'+esc(sec.passage)+'</p></div>';
+  } else { pas.innerHTML=''; }
+  var st=$('qStem');
+  st.textContent=it.stem;
+  st.className='stem'+(isArabic(it.stem)?' ar':'');
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt'+(isArabic(o)?' ar':'');
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  $('prevBtn').disabled=(S.idx===0);
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){ return '<div class="bub ok"><b>صح ✓</b></div>'; }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="auto">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+$('prevBtn').onclick=function(){
+  if(S.idx>0){ S.idx--; render(); save(); }
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  $('prevBtn').disabled=true;
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',exam:DATA.id,token:S.token,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var max=d.max||S.order.length;
+  var pct=Math.round(d.score/max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪'+(auto?' — انتهى الوقت':'');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round((d.durationSec||0)/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st'+(isArabic(it.stem)?' ar':'')+'">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="auto" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="auto" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0; S.token=null;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+  window.scrollTo(0,0);
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
