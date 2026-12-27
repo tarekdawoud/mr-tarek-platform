@@ -139,3 +139,78 @@
     };
   }
 })();
+
+/* حفظ تلقائي + استئناف + حماية الخروج — الحفظ يشتغل بس لو المحرك رجّع autosave:true */
+(function () {
+  if (window.__mtpAutosave) return;
+  window.__mtpAutosave = 1;
+  var last = 0, busy = false;
+  function rem() { try { if (window.S && S.endAt) return Math.max(0, Math.round((S.endAt - Date.now()) / 1000)); } catch (e) {} return null; }
+  function dur() { try { return (window.S && S.startedAt) ? Math.round((Date.now() - S.startedAt) / 1000) : null; } catch (e) { return null; } }
+  function secIdx() { try { return (window.S && S.i != null) ? Number(S.i) : 0; } catch (e) { return 0; } }
+  function live() { var St = window.S; return !!(St && St.token && !St.submitted); }
+  function send(imm) {
+    if (!live()) return;
+    var t = Date.now();
+    if (!imm && t - last < 24000) return;
+    if (busy) return;
+    last = t; busy = true;
+    var p = { action: 'save', token: S.token, answers: S.answers || {}, switches: S.switches || 0, durationSec: dur(), remainingSec: rem() };
+    try {
+      var r = (typeof apiPost === 'function') ? apiPost(p) : null;
+      Promise.resolve(r).catch(function () {}).then(function () { busy = false; });
+    } catch (e) { busy = false; }
+  }
+  // عند الخروج: إيقاف مؤقت (يحفظ الإجابات والوقت ورقم السؤال) — المحرك بيرجّع نفس المحاولة لما يرجع
+  function pause() {
+    if (!live()) return;
+    var p = { action: 'pause', token: S.token, answers: S.answers || {}, switches: S.switches || 0,
+      remainingSec: rem(), secIdx: secIdx(), durationSec: dur() };
+    try {
+      if (navigator.sendBeacon && window.API_URL) {
+        navigator.sendBeacon(API_URL, new Blob([JSON.stringify(p)], { type: 'text/plain' }));
+        return;
+      }
+    } catch (e) {}
+    try { if (typeof apiPost === 'function') apiPost(p).catch(function () {}); } catch (e) {}
+  }
+  setInterval(function () { send(false); }, 25000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') pause(); });
+  window.addEventListener('pagehide', function () { pause(); });
+  window.addEventListener('beforeunload', function (e) {
+    if (!live()) return;
+    pause();
+    e.preventDefault();
+    e.returnValue = 'إجاباتك لسه مسلّمتش — متأكد إنك عايز تخرج؟';
+    return e.returnValue;
+  });
+  function hook(name) {
+    if (typeof window[name] !== 'function') return;
+    var orig = window[name];
+    window[name] = function (o) {
+      var r = orig.apply(this, arguments);
+      try {
+        Promise.resolve(r).then(function (d) {
+          if (d && d.resume) {
+            var tries = 0, setEnd = false;
+            var iv = setInterval(function () {
+              try {
+                if (window.S && S.token) {
+                  if (d.answers) S.answers = d.answers;
+                  if (d.secIdx != null) S.i = Number(d.secIdx) || 0;
+                  if (!setEnd && d.remainingSec != null) { S.endAt = Date.now() + Number(d.remainingSec) * 1000; setEnd = true; }
+                  if (typeof renderSection === 'function') renderSection();
+                }
+              } catch (e) {}
+              if (++tries > 8) clearInterval(iv);
+            }, 250);
+          }
+          return d;
+        });
+      } catch (e) {}
+      return r;
+    };
+  }
+  hook('apiGet');
+  hook('apiPost');
+})();
