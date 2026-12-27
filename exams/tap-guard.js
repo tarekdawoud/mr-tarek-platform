@@ -140,32 +140,39 @@
   }
 })();
 
-/* حفظ تلقائي + استئناف + حماية الخروج — الحفظ يشتغل بس لو المحرك رجّع autosave:true */
+/* حفظ تلقائي + استئناف + حماية الخروج */
 (function () {
   if (window.__mtpAutosave) return;
   window.__mtpAutosave = 1;
+  var KEY = 'mtp_resume_' + (location.pathname.split('/').filter(Boolean).pop() || 'x');
   var last = 0, busy = false;
   function rem() { try { if (window.S && S.endAt) return Math.max(0, Math.round((S.endAt - Date.now()) / 1000)); } catch (e) {} return null; }
   function dur() { try { return (window.S && S.startedAt) ? Math.round((Date.now() - S.startedAt) / 1000) : null; } catch (e) { return null; } }
   function secIdx() { try { return (window.S && S.i != null) ? Number(S.i) : 0; } catch (e) { return 0; } }
   function live() { var St = window.S; return !!(St && St.token && !St.submitted); }
-  function send(imm) {
+  function saveLocal() {
+    try {
+      if (!live()) return;
+      localStorage.setItem(KEY, JSON.stringify({ token: S.token, answers: S.answers || {}, remainingSec: rem(), secIdx: secIdx(), at: Date.now() }));
+    } catch (e) {}
+  }
+  function send() {
     if (!live()) return;
     var t = Date.now();
-    if (!imm && t - last < 24000) return;
+    if (t - last < 24000) return;
     if (busy) return;
     last = t; busy = true;
+    saveLocal();
     var p = { action: 'save', token: S.token, answers: S.answers || {}, switches: S.switches || 0, durationSec: dur(), remainingSec: rem() };
     try {
       var r = (typeof apiPost === 'function') ? apiPost(p) : null;
       Promise.resolve(r).catch(function () {}).then(function () { busy = false; });
     } catch (e) { busy = false; }
   }
-  // عند الخروج: إيقاف مؤقت (يحفظ الإجابات والوقت ورقم السؤال) — المحرك بيرجّع نفس المحاولة لما يرجع
   function pause() {
     if (!live()) return;
-    var p = { action: 'pause', token: S.token, answers: S.answers || {}, switches: S.switches || 0,
-      remainingSec: rem(), secIdx: secIdx(), durationSec: dur() };
+    saveLocal();
+    var p = { action: 'pause', token: S.token, answers: S.answers || {}, switches: S.switches || 0, remainingSec: rem(), secIdx: secIdx(), durationSec: dur() };
     try {
       if (navigator.sendBeacon && window.API_URL) {
         navigator.sendBeacon(API_URL, new Blob([JSON.stringify(p)], { type: 'text/plain' }));
@@ -174,9 +181,9 @@
     } catch (e) {}
     try { if (typeof apiPost === 'function') apiPost(p).catch(function () {}); } catch (e) {}
   }
-  setInterval(function () { send(false); }, 25000);
+  setInterval(send, 25000);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') pause(); });
-  window.addEventListener('pagehide', function () { pause(); });
+  window.addEventListener('pagehide', pause);
   window.addEventListener('beforeunload', function (e) {
     if (!live()) return;
     pause();
@@ -184,33 +191,26 @@
     e.returnValue = 'إجاباتك لسه مسلّمتش — متأكد إنك عايز تخرج؟';
     return e.returnValue;
   });
-  function applyResume(d) {
-    if (!d || !d.resume) return;
-    var tries = 0, setEnd = false;
-    var iv = setInterval(function () {
-      try {
-        if (window.S && S.token) {
-          if (d.answers) S.answers = d.answers;
-          if (d.secIdx != null) S.i = Number(d.secIdx) || 0;
-          if (!setEnd && d.remainingSec != null) { S.endAt = Date.now() + Number(d.remainingSec) * 1000; setEnd = true; }
-          if (typeof renderSection === 'function') renderSection();
+  var done = false, n = 0;
+  var iv = setInterval(function () {
+    try {
+      if (done) { clearInterval(iv); return; }
+      if (window.S && S.token) {
+        done = true;
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var o = JSON.parse(raw);
+          if (o && o.token === S.token) {
+            if (o.answers && Object.keys(o.answers).length) S.answers = o.answers;
+            if (o.remainingSec != null) S.endAt = Date.now() + Number(o.remainingSec) * 1000;
+            if (o.secIdx != null) S.i = Number(o.secIdx) || 0;
+            if (typeof renderSection === 'function') renderSection();
+          }
+          localStorage.removeItem(KEY);
         }
-      } catch (e) {}
-      if (++tries > 8) clearInterval(iv);
-    }, 250);
-  }
-  function hook(name) {
-    var f = window[name];
-    if (typeof f !== 'function' || f.__mtpHooked) return;
-    var w = function (o) {
-      var r = f.apply(this, arguments);
-      try { Promise.resolve(r).then(applyResume); } catch (e) {}
-      return r;
-    };
-    w.__mtpHooked = true;
-    window[name] = w;
-  }
-  hook('apiGet'); hook('apiPost');
-  var hk = 0;
-  var piv = setInterval(function () { hook('apiGet'); hook('apiPost'); if (++hk > 120) clearInterval(piv); }, 500);
+        clearInterval(iv);
+      }
+    } catch (e) {}
+    if (++n > 150) clearInterval(iv);
+  }, 400);
 })();
