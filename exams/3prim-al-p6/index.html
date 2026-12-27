@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٦ — الوحدة ٢ / الدرس ٣+٤: Giant Sea Animals + Endangered Animals | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">٣ ابتدائي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٦ — الوحدة ٢ / الدرس ٣+٤: Giant Sea Animals + Endangered Animals</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">٤٥ دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> ٤٩ سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part": "g3p6", "n": 6, "title": "الجزء ٦ — الوحدة ٢ / الدرس ٣+٤: Giant Sea Animals + Endangered Animals", "grade": "٣ ابتدائي أزهر — المستوى الرفيع (Advanced)", "head": "مراجعة شاملة الترم الأول — الوحدة الأولى والثانية", "headSub": "الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice", "timeLimitMin": 45, "total": 49, "screens": [{"key": "U2L3-Concepts", "book": "SB", "lesson": "L3", "section": "Vocabulary", "title": "مفردات — الثدييات البحرية", "bookAr": "كتاب الطالب", "items": [{"id": "u2l3-c1", "stem": "A sea mammal is an animal that lives in the sea like the ……… .", "options": ["dolphin and whale", "lion and tiger", "dog and cat", "cow and sheep"], "correct": 0, "explain": "الثدييات البحرية زي الدلفين والحوت (SB ص ٦١)."}, {"id": "u2l3-c2", "stem": "Sea mammals are warm-blooded and do NOT ……… .", "options": ["lay eggs", "swim", "eat fish", "live in the sea"], "correct": 0, "explain": "الثدييات البحرية مش بتبيض (do not lay eggs) زي السمك (SB ص ٦١)."}, {"id": "u2l3-c3", "stem": "Fish are NOT sea mammals because they ……… .", "options": ["lay eggs", "are warm-blooded", "live in the sea", "are big"], "correct": 0, "explain": "السمك بيبيض، فمش من الثدييات البحرية (SB ص ٦١)."}, {"id": "u2l3-c4", "stem": "'What do you mean by a sea mammal?' — we use this question to ……… .", "options": ["seek information about something", "say goodbye", "ask the time", "give an order"], "correct": 0, "explain": "السؤال ده بنستخدمه عشان نستفسر عن معنى حاجة (SB ص ٦١)."}]}, {"key": "U2L3-Dialogue", "book": "SB", "lesson": "L3", "section": "Reading", "title": "قراءة — حوار عن الحيوانات البحرية", "bookAr": "كتاب الطالب", "items": [{"id": "u2l3-d1", "stem": "The father and son are watching a program about ……… .", "options": ["sea animals", "farm animals", "birds", "plants"], "correct": 0, "explain": "بيتفرجوا على برنامج عن الحيوانات البحرية (SB ص ٦٢)."}, {"id": "u2l3-d2", "stem": "Which is a sea mammal?", "options": ["Fish", "Crocodile", "Dolphin", "Shark"], "correct": 2, "explain": "الدلفين من الثدييات البحرية؛ السمك والتمساح والقرش لأ (SB ص ٦٢)."}, {"id": "u2l3-d3", "stem": "Most crocodiles live ……… .", "options": ["in the sea", "on land or in rivers and lakes", "in the desert", "in trees"], "correct": 1, "explain": "معظم التماسيح بتعيش على اليابسة أو في الأنهار والبحيرات (SB ص ٦٢)."}, {"id": "u2l3-d4", "stem": "The shark is a kind of ……… .", "options": ["mammal", "fish", "bird", "reptile"], "correct": 1, "explain": "القرش نوع من السمك مش من الثدييات (SB ص ٦٢)."}, {"id": "u2l3-d5", "stem": "When are they watching TV?", "options": ["In the morning", "In the evening", "At night", "At noon"], "correct": 1, "explain": "الحوار بيبدأ بـ Good evening؛ بيتفرجوا بالليل (SB ص ٦٢)."}]}, {"key": "U2L3-ShortForms", "book": "SB", "lesson": "L3", "section": "Grammar", "title": "قواعد — الصور المختصرة", "bookAr": "كتاب الطالب", "items": [{"id": "u2l3-s1", "stem": "The short form of 'They are' is ……… .", "options": ["They're", "They've", "They'll", "Their"], "correct": 0, "explain": "They are = They're (SB ص ٦٣)."}, {"id": "u2l3-s2", "stem": "The short form of 'She is' is ……… .", "options": ["She's", "She've", "She'll", "Her"], "correct": 0, "explain": "She is = She's (SB ص ٦٣)."}, {"id": "u2l3-s3", "stem": "The short form of 'It is' is ……… .", "options": ["It's", "Its", "It've", "It'll"], "correct": 0, "explain": "It is = It's (SB ص ٦٣)."}, {"id": "u2l3-s4", "stem": "The short form of 'We are' is ……… .", "options": ["We're", "We've", "We'll", "Our"], "correct": 0, "explain": "We are = We're (SB ص ٦٣)."}, {"id": "u2l3-s5", "stem": "Short forms are commonly used in ……… English.", "options": ["spoken", "written", "formal", "old"], "correct": 0, "explain": "الاختصارات بنستخدمها في الكلام (spoken English)، والصور الكاملة في الكتابة (SB ص ٦٣)."}]}, {"key": "U2L3-Whales", "book": "SB", "lesson": "L3", "section": "Reading", "title": "قراءة وفهم — الحيتان", "bookAr": "كتاب الطالب", "items": [{"id": "u2l3-w1", "stem": "Sea animals are creatures that live in the ……… .", "options": ["forests", "oceans", "mountains", "deserts"], "correct": 1, "explain": "الحيوانات البحرية بتعيش في المحيطات والبحار (SB ص ٦٥)."}, {"id": "u2l3-w2", "stem": "Which of the following is an example of a sea animal?", "options": ["Lion", "Starfish", "Elephant", "Monkey"], "correct": 1, "explain": "نجم البحر (starfish) حيوان بحري (SB ص ٦٥)."}, {"id": "u2l3-w3", "stem": "Whales are the ……… animals in the ocean and on Earth.", "options": ["smallest", "fastest", "most enormous", "weakest"], "correct": 2, "explain": "الحيتان أكبر الحيوانات في المحيط وعلى الأرض (SB ص ٦٥)."}, {"id": "u2l3-w4", "stem": "What do whales use to communicate?", "options": ["Hopping", "Flying", "Calls like singing", "Crawling"], "correct": 2, "explain": "الحيتان بتتواصل بأصوات زي الغنا (calls like singing) — SB ص ٦٥."}, {"id": "u2l3-w5", "stem": "The blue whale is ……… .", "options": ["the smallest whale", "the fastest whale", "the biggest whale", "the most common whale"], "correct": 2, "explain": "الحوت الأزرق أكبر حوت ومهدد بالانقراض (SB ص ٦٥)."}, {"id": "u2l3-w6", "stem": "Whales feed on ……… and other sea creatures.", "options": ["krill", "grass", "leaves", "rice"], "correct": 0, "explain": "الحيتان بتتغذى على الكريل (krill) وكائنات بحرية تانية (SB ص ٦٤)."}]}, {"key": "U2L3-Phonics", "book": "SB", "lesson": "L3", "section": "Phonics", "title": "صوتيات — Magic 'e' (u-e)", "bookAr": "كتاب الطالب", "items": [{"id": "u2l3-ph1", "stem": "Which word has magic 'e' (u-e)?", "options": ["cut", "cute", "cub", "hug"], "correct": 1, "explain": "cute فيها u-e؛ cut من غير e (SB ص ٦٥)."}, {"id": "u2l3-ph2", "stem": "'Tub' with magic 'e' becomes ……… .", "options": ["tube", "tub", "tab", "top"], "correct": 0, "explain": "tub + e = tube (SB ص ٦٥)."}, {"id": "u2l3-ph3", "stem": "'Us' with magic 'e' becomes ……… .", "options": ["use", "us", "bus", "ups"], "correct": 0, "explain": "us + e = use (SB ص ٦٥)."}, {"id": "u2l3-ph4", "stem": "In the sentence 'I can use this cube', the words with magic 'e' are ……… .", "options": ["use and cube", "can and this", "I and use", "this and cube"], "correct": 0, "explain": "use وcube فيهم u-e (SB ص ٦٥)."}]}, {"key": "U2L4-Dialogue", "book": "SB", "lesson": "L4", "section": "Reading", "title": "قراءة — حيوانات مهددة ومنقرضة", "bookAr": "كتاب الطالب", "items": [{"id": "u2l4-e1", "stem": "Endangered animals are animals that ……… .", "options": ["have died out", "are almost gone in the wild", "live on farms", "are pets"], "correct": 1, "explain": "الحيوانات المهددة بالانقراض على وشك الاختفاء من البرية (SB ص ٦٨)."}, {"id": "u2l4-e2", "stem": "What makes animals endangered?", "options": ["Hunting, pollution, and climate change", "Eating grass", "Living in zoos", "Sleeping a lot"], "correct": 0, "explain": "الصيد والتلوث وتغير المناخ بيخلي الحيوانات مهددة (SB ص ٦٨)."}, {"id": "u2l4-e3", "stem": "Which animals are endangered?", "options": ["Red panda and blue whale", "Dinosaur and dodo", "Lion and tiger", "Dog and cat"], "correct": 0, "explain": "الباندا الحمرا والحوت الأزرق مهددين بالانقراض (SB ص ٦٨)."}, {"id": "u2l4-e4", "stem": "Which animals are extinct?", "options": ["Red panda and blue whale", "Dinosaur and dodo", "Lion and tiger", "Dog and cat"], "correct": 1, "explain": "الديناصور والدودو انقرضوا (SB ص ٦٨)."}, {"id": "u2l4-e5", "stem": "We should help save the animals and stop ……… them.", "options": ["killing or hunting", "feeding", "watching", "drawing"], "correct": 0, "explain": "لازم نساعد ونوقف قتل وصيد الحيوانات (SB ص ٦٨)."}]}, {"key": "U2L4-Match", "book": "SB", "lesson": "L4", "section": "Vocabulary", "title": "تدريب — وصّل الكلمة بمعناها", "bookAr": "كتاب الطالب", "items": [{"id": "u2l4-m1", "stem": "'Endangered' means ……… .", "options": ["animals at high risk", "animals that have died out", "animals to play with at home", "animals on the farm"], "correct": 0, "explain": "endangered يعني حيوانات في خطر كبير (SB ص ٦٩)."}, {"id": "u2l4-m2", "stem": "'Extinct' means ……… .", "options": ["animals at high risk", "animals that have died out", "animals to play with at home", "animals in the jungle"], "correct": 1, "explain": "extinct يعني حيوانات ماتت وانقرضت (SB ص ٦٩)."}, {"id": "u2l4-m3", "stem": "'Pets' are ……… .", "options": ["animals at high risk", "animals that have died out", "animals to play with at home", "animals in the jungle"], "correct": 2, "explain": "pets حيوانات أليفة بنلعب معاها في البيت (SB ص ٦٩)."}, {"id": "u2l4-m4", "stem": "'Wild' animals are animals ……… .", "options": ["on the farm", "to play with at home", "in the jungle", "that have died out"], "correct": 2, "explain": "الحيوانات البرية بتعيش في الغابة (jungle) — SB ص ٦٩."}]}, {"key": "U2L4-StopIng", "book": "SB", "lesson": "L4", "section": "Grammar", "title": "قواعد — Stop + verb + ing", "bookAr": "كتاب الطالب", "items": [{"id": "u2l4-st1", "stem": "People should stop ……… water.", "options": ["pollute", "polluting", "polluted", "pollution"], "correct": 1, "explain": "بعد stop بييجي الفعل + ing: stop polluting (SB ص ٧٠)."}, {"id": "u2l4-st2", "stem": "People should stop ……… down trees.", "options": ["cut", "cutting", "cuts", "cutted"], "correct": 1, "explain": "stop + cutting down (SB ص ٧٠)."}, {"id": "u2l4-st3", "stem": "People should stop ……… trash in the water.", "options": ["throw", "throwing", "threw", "throws"], "correct": 1, "explain": "stop + throwing (SB ص ٧٠)."}, {"id": "u2l4-st4", "stem": "People should stop ……… animals.", "options": ["kill and hunt", "killing and hunting", "killed and hunted", "kills and hunts"], "correct": 1, "explain": "بعد stop الفعلين بياخدوا ing: killing and hunting (SB ص ٧٠)."}, {"id": "u2l4-st5", "stem": "The rule is: Stop + verb + ……… .", "options": ["ed", "ing", "s", "es"], "correct": 1, "explain": "القاعدة: Stop + الفعل + ing (SB ص ٧٠)."}]}, {"key": "U2L4-Phonics", "book": "SB", "lesson": "L4", "section": "Phonics", "title": "صوتيات — Magic 'e' (o-e)", "bookAr": "كتاب الطالب", "items": [{"id": "u2l4-o1", "stem": "Which word has magic 'e' (o-e)?", "options": ["not", "note", "hop", "cop"], "correct": 1, "explain": "note فيها o-e (SB ص ٧١)."}, {"id": "u2l4-o2", "stem": "'Hop' with magic 'e' becomes ……… .", "options": ["hope", "hap", "hip", "heap"], "correct": 0, "explain": "hop + e = hope (SB ص ٧١)."}, {"id": "u2l4-o3", "stem": "'Rob' with magic 'e' becomes ……… .", "options": ["robe", "rub", "rib", "rob"], "correct": 0, "explain": "rob + e = robe (SB ص ٧١)."}]}, {"key": "PB-U2L3-Dialogue", "book": "PB", "lesson": "L3", "section": "Reading", "title": "قراءة — حوار عن الحيوانات البحرية", "bookAr": "كتاب الـPractice", "items": [{"id": "pb-u2l3-d1", "stem": "Mona likes turtles. They're ……… .", "options": ["nice", "dangerous", "afraid", "angry"], "correct": 0, "explain": "السلاحف لطيفة (nice) — PB ص ٢٣."}, {"id": "pb-u2l3-d2", "stem": "Dolphins are ……… .", "options": ["dangerous", "cute", "afraid", "angry"], "correct": 1, "explain": "الدلافين لطيفة (cute) — PB ص ٢٣."}, {"id": "pb-u2l3-d3", "stem": "Sharks are fish. They're ……… .", "options": ["cute", "nice", "dangerous", "friendly"], "correct": 2, "explain": "القروش خطيرة (dangerous) — PB ص ٢٣."}, {"id": "pb-u2l3-d4", "stem": "Mona is ……… of the octopus.", "options": ["afraid", "happy", "proud", "tired"], "correct": 0, "explain": "مونا خايفة من الأخطبوط (afraid of it) — PB ص ٢٣."}]}, {"key": "PB-U2L4-Dodo", "book": "PB", "lesson": "L4", "section": "Reading", "title": "قراءة وفهم — طائر الدودو", "bookAr": "كتاب الـPractice", "items": [{"id": "pb-u2l4-dd1", "stem": "The dodo was an extinct ……… .", "options": ["bird", "fish", "mammal", "reptile"], "correct": 0, "explain": "الدودو طائر منقرض (PB ص ٢٦)."}, {"id": "pb-u2l4-dd2", "stem": "The dodo lived on the island of ……… .", "options": ["Madagascar", "Mauritius", "Cyprus", "Malta"], "correct": 1, "explain": "الدودو عاش في جزيرة موريشيوس (PB ص ٢٦)."}, {"id": "pb-u2l4-dd3", "stem": "The dodo weighed about ……… kg.", "options": ["23", "13", "33", "3"], "correct": 0, "explain": "الدودو كان وزنه حوالي ٢٣ كيلو (PB ص ٢٦)."}, {"id": "pb-u2l4-dd4", "stem": "The last dodo was killed in ……… .", "options": ["1681", "1581", "1781", "1881"], "correct": 0, "explain": "آخر دودو اتقتل سنة ١٦٨١ (PB ص ٢٦)."}]}]};
+var PARTS_INDEX = [{"id": "g3p1", "n": 1, "title": "الجزء ١ — الوحدة ١ / الدرس ١: A Happy Family", "total": 42, "min": 40, "url": "/exams/3prim-al-p1/"}, {"id": "g3p2", "n": 2, "title": "الجزء ٢ — الوحدة ١ / الدرس ٢: A Family Picnic", "total": 40, "min": 40, "url": "/exams/3prim-al-p2/"}, {"id": "g3p3", "n": 3, "title": "الجزء ٣ — الوحدة ١ / الدرس ٣+٤: My Best Friend + Friends Forever", "total": 46, "min": 45, "url": "/exams/3prim-al-p3/"}, {"id": "g3p4", "n": 4, "title": "الجزء ٤ — الوحدة ٢ / الدرس ١: Domestic and Wild Animals", "total": 43, "min": 40, "url": "/exams/3prim-al-p4/"}, {"id": "g3p5", "n": 5, "title": "الجزء ٥ — الوحدة ٢ / الدرس ٢: Farm Animals", "total": 43, "min": 40, "url": "/exams/3prim-al-p5/"}, {"id": "g3p6", "n": 6, "title": "الجزء ٦ — الوحدة ٢ / الدرس ٣+٤: Giant Sea Animals + Endangered Animals", "total": 49, "min": 45, "url": "/exams/3prim-al-p6/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycbwf0DjOLYaLRdZ8dvSpu0ai1jhn99Sy4PNkY9lLOhbuTsxli6oqKzV3JxVwyrZmhfsV/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
+
