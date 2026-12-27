@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٦ — الوحدة ٢ / الدرس ٣+٤: Come and See! + Good Friends + اختبار الوحدة ٢ | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">٤ ابتدائي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٦ — الوحدة ٢ / الدرس ٣+٤: Come and See! + Good Friends + اختبار الوحدة ٢</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">٤٥ دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> ٤٤ سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part": "g4p6", "n": 6, "title": "الجزء ٦ — الوحدة ٢ / الدرس ٣+٤: Come and See! + Good Friends + اختبار الوحدة ٢", "grade": "٤ ابتدائي أزهر — المستوى الرفيع (Advanced)", "head": "مراجعة شاملة الترم الأول — الوحدة الأولى والثانية", "headSub": "الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice", "timeLimitMin": 45, "total": 44, "screens": [{"key": "U2L3-Fish", "book": "SB", "lesson": "L3", "section": "Reading", "title": "قراءة وفهم — السمك: طبق ولا حوض؟", "bookAr": "كتاب الطالب", "items": [{"id": "g4p6-r1", "stem": "If you are a beginner fish owner, what fish is a good choice?", "options": ["A shark.", "A goldfish.", "A whale.", "A dolphin."], "correct": 1, "explain": "النص: If you are a beginner fish owner, a goldfish will be a good choice. (SB p.48)"}, {"id": "g4p6-r2", "stem": "A goldfish can live in a large bowl with just ………", "options": ["food", "water", "sand", "air"], "correct": 1, "explain": "النص: A goldfish can live in a large bowl with just water. (SB p.48)"}, {"id": "g4p6-r3", "stem": "Why is an aquarium better than a bowl?", "options": ["It is cheaper.", "There is more space for the fish to swim.", "It needs no water.", "It is smaller."], "correct": 1, "explain": "النص: an aquarium is better because there is more space for the fish to swim. (SB p.48)"}, {"id": "g4p6-r4", "stem": "What can you use with an aquarium to make the water warm?", "options": ["A water heater.", "A water filter only.", "Ice.", "A fan."], "correct": 0, "explain": "النص: you can use a water heater with an aquarium. (SB p.48)"}, {"id": "g4p6-r5", "stem": "If your fish is in a bowl, you will need to change the water ………", "options": ["daily", "weekly", "monthly", "yearly"], "correct": 1, "explain": "النص: If your fish is in a bowl, you will need to change the water weekly. (SB p.48)"}, {"id": "g4p6-r6", "stem": "If you use an aquarium, you will need a ………", "options": ["water filter", "water heater only", "bowl", "net"], "correct": 0, "explain": "النص: If you use an aquarium, you will need a water filter. (SB p.48)"}]}, {"key": "U2L3-Conditional", "book": "SB", "lesson": "L3", "section": "Grammar", "title": "قواعد — الشرط الأول If", "bookAr": "كتاب الطالب", "items": [{"id": "g4p6-g1", "stem": "If I am hungry, I ……… eat.", "options": ["would", "will", "am", "was"], "correct": 1, "explain": "القاعدة في الكتاب: If I am hungry, I will eat. (SB p.49)"}, {"id": "g4p6-g2", "stem": "If he sleeps late, he ……… get up early.", "options": ["will", "won’t", "is", "was"], "correct": 1, "explain": "الكتاب: If he sleeps late, he won’t get up early. (SB p.49)"}, {"id": "g4p6-g3", "stem": "If your fish lives in an aquarium, it will have more space to ………", "options": ["swim", "swims", "swam", "swimming"], "correct": 0, "explain": "الجملة في الكتاب: If your fish lives in an aquarium, it will have more space to swim. (SB p.49)"}, {"id": "g4p6-g4", "stem": "If the water is too hot, it ……… the fish.", "options": ["will cook", "cooks", "cooked", "cooking"], "correct": 0, "explain": "من تمرين الكتاب: If the water is too hot, it will cook the fish. (SB p.49)"}, {"id": "g4p6-g5", "stem": "If the water is too cold, you ……… a heater.", "options": ["will need", "needs", "needed", "needing"], "correct": 0, "explain": "من تمرين الكتاب: If the water is too cold, you will need a heater. (SB p.49)"}, {"id": "g4p6-g6", "stem": "If the water is clean, you ……… to change it.", "options": ["will not need", "will need", "needs", "needed"], "correct": 0, "explain": "من تمرين الكتاب: If the water is clean, you will not need to change it. (SB p.49)"}, {"id": "g4p6-g7", "stem": "If the water is not clean, you ……… a filter.", "options": ["will need", "will not need", "needs", "needed"], "correct": 0, "explain": "من تمرين الكتاب: If the water is not clean, you will need a filter. (SB p.49)"}]}, {"key": "U2L3-FrWords", "book": "SB", "lesson": "L3", "section": "Phonics", "title": "صوتيات — كلمات /fr/", "bookAr": "كتاب الطالب", "items": [{"id": "g4p6-ph1", "stem": "Which word has the /fr/ blend?", "options": ["Frog.", "Dog.", "Cat.", "Fish only."], "correct": 0, "explain": "كلمات /fr/ في الدرس: frog, friends, free, fruits, fries, frame, France, Friday, frown. (SB p.50)"}, {"id": "g4p6-ph2", "stem": "Which word has the /fr/ blend?", "options": ["Friends.", "People.", "Teachers.", "Students."], "correct": 0, "explain": "friends من كلمات /fr/ في الدرس. (SB p.50)"}, {"id": "g4p6-ph3", "stem": "Frank lives in ……… Frank likes French fries.", "options": ["France", "Egypt", "Italy", "Spain"], "correct": 0, "explain": "النص: Frank lives in France. Frank likes French fries. (SB p.51)"}, {"id": "g4p6-ph4", "stem": "If Frank does not have French fries, he will ………", "options": ["smile", "frown", "laugh", "sing"], "correct": 1, "explain": "النص: If Frank does not have French fries, he will frown. (SB p.51)"}, {"id": "g4p6-ph5", "stem": "Fred is a frog. Fred likes to be ………", "options": ["free", "busy", "sad", "tired"], "correct": 0, "explain": "النص: He is a frog. His name is Fred. Fred likes to be free. (SB p.51)"}]}, {"key": "U2L4-Story", "book": "SB", "lesson": "L4", "section": "Reading", "title": "قراءة — قصة فلورا وفريدي صديقين", "bookAr": "كتاب الطالب", "items": [{"id": "g4p6-s1", "stem": "What is the FIRST event in the story?", "options": ["Flora thanks Freddy.", "A man puts a net in water.", "A crocodile hides in the pond.", "Freddy thanks Flora."], "correct": 1, "explain": "أول حدث في القصة (رقم 1 في الكتاب): A man puts a net in water. (SB p.54)"}, {"id": "g4p6-s2", "stem": "What does Freddy do when he sees the net?", "options": ["He swims away.", "He tells Flora: “Stop! If you go in the water, a net will trap you.”", "He eats the net.", "He sleeps."], "correct": 1, "explain": "فريدي قال لفلورا: Stop! If you go in the water, Flora, a net will trap you. (SB p.53)"}, {"id": "g4p6-s3", "stem": "What happens the next Friday?", "options": ["Flora flies away forever.", "Flora sees a big crocodile open its mouth in the water.", "Freddy leaves the pond.", "The man comes back."], "correct": 1, "explain": "النص: The next Friday, Flora is drinking at the pond and she sees a big crocodile open its mouth in the water. (SB p.53)"}, {"id": "g4p6-s4", "stem": "What does Flora tell Freddy about the crocodile?", "options": ["“Freddy! If you don’t stop, the crocodile will eat you.”", "“Freddy! The water is cold.”", "“Freddy! Let’s play.”", "“Freddy! I am hungry.”"], "correct": 0, "explain": "فلورا قالت: Freddy! If you don’t stop, the crocodile will eat you. (SB p.53)"}, {"id": "g4p6-s5", "stem": "What is the moral of the story?", "options": ["Good friends help each other.", "Friends never talk.", "Animals are dangerous.", "Never drink water."], "correct": 0, "explain": "الدرس مكتوب عليه: Good friends help each other. (SB p.52)"}]}, {"key": "U2L4-Sequencing", "book": "SB", "lesson": "L4", "section": "Writing", "title": "كتابة — كلمات الترتيب والروتين اليومي", "bookAr": "كتاب الطالب", "items": [{"id": "g4p6-w1", "stem": "Which word tells the order FIRST in a routine?", "options": ["Finally.", "Later.", "First.", "After that."], "correct": 2, "explain": "كلمات الترتيب: First, next, then, after that, later, and finally. (SB p.54)"}, {"id": "g4p6-w2", "stem": "Making a cup of tea: First, put some water in a kettle and boil it. Next, put some sugar and tea in a cup. Then, pour the boiling water in the cup. After that, stir your tea. Finally, ………", "options": ["enjoy your cup of tea.", "throw the tea away.", "sleep.", "go to school."], "correct": 0, "explain": "المثال في الكتاب: Finally, enjoy your cup of tea. (SB p.54)"}, {"id": "g4p6-w3", "stem": "What do you do after you wake up? — I pray. Then, I ………", "options": ["go to bed.", "get dressed.", "eat lunch.", "watch TV."], "correct": 1, "explain": "الحوار في الكتاب: What do you do after you wake up؟ — I pray. Then, I get dressed. (SB p.55)"}, {"id": "g4p6-w4", "stem": "Which is a correct order for a morning routine?", "options": ["Have breakfast, wake up, pray.", "Wake up, pray, brush my teeth, get dressed, have breakfast.", "Get dressed, wake up, pray.", "Brush my teeth, sleep, wake up."], "correct": 1, "explain": "الروتين الصح: wake up → pray → brush teeth → get dressed → have breakfast (كلمات الصندوق في الكتاب ص.55)."}]}, {"key": "PB-U2L3", "book": "PB", "lesson": "L3", "section": "Reading", "title": "كتاب الـPractice — حوار محل أحواض السمك", "bookAr": "كتاب الـPractice", "items": [{"id": "g4p6-p1", "stem": "Mahmoud is looking for a fish ………", "options": ["bowl only", "aquarium", "cage", "farm"], "correct": 1, "explain": "الحوار: Hello! I'm looking for a fish aquarium. (PB p.25)"}, {"id": "g4p6-p2", "stem": "Mahmoud likes the aquarium because it is ……… enough for lots of fish.", "options": ["small", "big", "old", "cheap"], "correct": 1, "explain": "الحوار: I like this one! It's big enough for lots of fish. (PB p.25)"}, {"id": "g4p6-p3", "stem": "How does Mahmoud take care of the fish?", "options": ["Feed them every day and clean their water once a week.", "Never feed them.", "Change the water every day.", "Keep them in the sun."], "correct": 0, "explain": "البائع: feed them every day and clean their water once a week. (PB p.25)"}]}, {"key": "PB-U2L3-Odd", "book": "PB", "lesson": "L3", "section": "Vocabulary", "title": "كتاب الـPractice — الكلمة المختلفة", "bookAr": "كتاب الـPractice", "items": [{"id": "g4p6-o1", "stem": "Circle the odd one out: flag — float — fry — fly", "options": ["Flag.", "Float.", "Fry.", "Fly."], "correct": 2, "explain": "fry بتبدأ بـ /fr/، والباقي بيبدأ بـ /fl/. (PB p.25)"}, {"id": "g4p6-o2", "stem": "Circle the odd one out: March — May — Friday — June", "options": ["March.", "May.", "Friday.", "June."], "correct": 2, "explain": "Friday يوم من أيام الأسبوع، والباقي شهور. (PB p.25)"}, {"id": "g4p6-o3", "stem": "Circle the odd one out: happy — funny — glad — frown", "options": ["Happy.", "Funny.", "Glad.", "Frown."], "correct": 3, "explain": "frown (تكشيرة/عبوس) معناها سلبي، والباقي مشاعر إيجابية. (PB p.25)"}]}, {"key": "PB-U2L4-Kitten", "book": "PB", "lesson": "L4", "section": "Reading", "title": "كتاب الـPractice — قصة مايا والقطة الصغيرة", "bookAr": "كتاب الـPractice", "items": [{"id": "g4p6-p4", "stem": "Where did the story take place?", "options": ["In a school.", "In a park.", "In a house.", "In a library."], "correct": 1, "explain": "القصة: First, Maya was playing in the park when she saw a tiny kitten. (PB p.27)"}, {"id": "g4p6-p5", "stem": "Who were the main characters in the story?", "options": ["Maya and Yassin.", "Maya and Yasmin.", "Maya and her brother.", "Yassin and his sister."], "correct": 0, "explain": "القصة: Maya and her friend Yassin. (PB p.27)"}, {"id": "g4p6-p6", "stem": "What did Maya do when she saw the scared kitten?", "options": ["She ignored it.", "She started crying.", "She ran away.", "She tried to call it out."], "correct": 3, "explain": "القصة: she tried to call out the kitten, but it was scared to come out. (PB p.27)"}, {"id": "g4p6-p7", "stem": "What is the main lesson of the story?", "options": ["Always be kind to animals.", "Friends help each other.", "It’s important to share.", "Don’t be afraid to ask for help."], "correct": 1, "explain": "القصة: They learned that friends help each other. (PB p.27)"}]}, {"key": "PB-U2L4-Fr", "book": "PB", "lesson": "L4", "section": "Phonics", "title": "كتاب الـPractice — أكمل بكلمات /fr/", "bookAr": "كتاب الـPractice", "items": [{"id": "g4p6-p8", "stem": "Complete: “My ……… are going to meet next Friday.”", "options": ["Friends", "Frogs", "Fries", "Frames"], "correct": 0, "explain": "من كلمات الصندوق (French fries - France - Friday - Frozen fruits - Friends - fried): My Friends are going to meet next Friday. (PB p.28)"}, {"id": "g4p6-p9", "stem": "Complete: “Kareem likes ……… with ketchup.”", "options": ["French fries", "frozen fruits", "fried frog legs", "France"], "correct": 0, "explain": "من كلمات الصندوق: Kareem likes French fries with ketchup. (PB p.28)"}]}, {"key": "Review1-U2", "book": "SB", "lesson": "Review", "section": "Review", "title": "مراجعة الوحدة ٢ — Review One (الدرس ٢)", "bookAr": "كتاب الطالب", "items": [{"id": "g4p6-rv1", "stem": "Correct the underlined word: “Areej played careful with the dog.”", "options": ["carefully", "careful", "care", "caring"], "correct": 0, "explain": "الحال من careful هو carefully: Areej played carefully with the dog. (SB Review p.60)"}, {"id": "g4p6-rv2", "stem": "Correct the underlined word: “We should be quietly at the school library.”", "options": ["quiet", "quietly", "quieter", "quietness"], "correct": 0, "explain": "بعد be بنستخدم الصفة quiet: We should be quiet at the school library. (SB Review p.60)"}, {"id": "g4p6-rv3", "stem": "Correct the underlined word: “Ahmed ran fastly to catch the train.”", "options": ["fast", "fastly", "faster", "fastness"], "correct": 0, "explain": "fast حال شاذ: Ahmed ran fast to catch the train. (SB Review p.60)"}, {"id": "g4p6-rv4", "stem": "Choose the correct answer: “If you have a problem, I ……… you.”", "options": ["help", "will help", "helped", "helping"], "correct": 1, "explain": "الشرط الأول: If you have a problem, I will help you. (SB Review p.60)"}, {"id": "g4p6-rv5", "stem": "Choose the correct answer: “If it rains, we ……… at home.”", "options": ["stay", "will stay", "stayed", "staying"], "correct": 1, "explain": "الشرط الأول: If it rains, we will stay at home. (SB Review p.60)"}]}]};
+var PARTS_INDEX = [{"id": "g4p1", "n": 1, "title": "الجزء ١ — الوحدة ١ / الدرس ١: Lunch is Ready", "total": 40, "min": 40, "url": "/exams/4prim-al-p1/"}, {"id": "g4p2", "n": 2, "title": "الجزء ٢ — الوحدة ١ / الدرس ٢: Let's Be Healthy", "total": 38, "min": 40, "url": "/exams/4prim-al-p2/"}, {"id": "g4p3", "n": 3, "title": "الجزء ٣ — الوحدة ١ / الدرس ٣+٤: Dairy Products + A Vegan or Non-Vegan? + اختبار الوحدة ١", "total": 44, "min": 45, "url": "/exams/4prim-al-p3/"}, {"id": "g4p4", "n": 4, "title": "الجزء ٤ — الوحدة ٢ / الدرس ١: Animal World", "total": 40, "min": 40, "url": "/exams/4prim-al-p4/"}, {"id": "g4p5", "n": 5, "title": "الجزء ٥ — الوحدة ٢ / الدرس ٢: Do You Want a Tortoise?", "total": 32, "min": 35, "url": "/exams/4prim-al-p5/"}, {"id": "g4p6", "n": 6, "title": "الجزء ٦ — الوحدة ٢ / الدرس ٣+٤: Come and See! + Good Friends + اختبار الوحدة ٢", "total": 44, "min": 45, "url": "/exams/4prim-al-p6/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycby4_vgNIxET6bvzbCajVpJJgKYln2oJldWLd1kqzXRclgNOZwNnUSxOHVLEstqP5UBr/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
+

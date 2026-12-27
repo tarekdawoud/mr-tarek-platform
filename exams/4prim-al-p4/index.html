@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٤ — الوحدة ٢ / الدرس ١: Animal World | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">٤ ابتدائي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٤ — الوحدة ٢ / الدرس ١: Animal World</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">٤٠ دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> ٤٠ سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part": "g4p4", "n": 4, "title": "الجزء ٤ — الوحدة ٢ / الدرس ١: Animal World", "grade": "٤ ابتدائي أزهر — المستوى الرفيع (Advanced)", "head": "مراجعة شاملة الترم الأول — الوحدة الأولى والثانية", "headSub": "الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice", "timeLimitMin": 40, "total": 40, "screens": [{"key": "U2L1-Riddles", "book": "SB", "lesson": "L1", "section": "Vocabulary", "title": "مفردات — ألغاز الحيوانات", "bookAr": "كتاب الطالب", "items": [{"id": "g4p4-v1", "stem": "It is small and has a short tail. It is yellow with no legs and lives in water. What is it?", "options": ["A turtle.", "A fish.", "A cat.", "A dog."], "correct": 1, "explain": "اللغز رقم 1 في الكتاب: صغير، ديل قصير، أصفر، من غير رجلين، عايش في الماية = سمكة. (SB p.39)"}, {"id": "g4p4-v2", "stem": "It walks slowly and eats plants. It has a shell. What is it?", "options": ["A parrot.", "A turtle.", "A dog.", "A fish."], "correct": 1, "explain": "اللغز رقم 2: بيمشي ببطء، بياكل نباتات، وعنده صدفة = سلحفاة. (SB p.39)"}, {"id": "g4p4-v3", "stem": "It is a colorful bird that can imitate people’s speech. What is it?", "options": ["A cat.", "A parrot.", "A turtle.", "A dog."], "correct": 1, "explain": "اللغز رقم 3: طائر ملوّن بيقلّد كلام الناس = بغبغان. (SB p.39)"}, {"id": "g4p4-v4", "stem": "It is soft and has four legs. It is very friendly and drinks milk. What is it?", "options": ["A fish.", "A parrot.", "A cat.", "A turtle."], "correct": 2, "explain": "اللغز رقم 4: ناعم، أربع رجلين، ودود، بيشرب لبن = قطة. (SB p.39)"}, {"id": "g4p4-v5", "stem": "It has four legs and eats meat. It can be your friend and guard you. What is it?", "options": ["A dog.", "A cat.", "A fish.", "A parakeet."], "correct": 0, "explain": "اللغز رقم 5: أربع رجلين، بياكل لحمة، صاحبك وبيحرسك = كلب. (SB p.39)"}, {"id": "g4p4-v6", "stem": "They are small and colorful birds. They can make musical sounds. What are they?", "options": ["Dogs.", "Cats.", "Parakeets.", "Turtles."], "correct": 2, "explain": "اللغز رقم 6: طيور صغيرة ملوّنة بتعمل أصوات موسيقية = باراكيت. (SB p.39)"}]}, {"key": "U2L1-Parrot", "book": "SB", "lesson": "L1", "section": "Reading", "title": "قراءة وفهم — البغبغان في محل الحيوانات", "bookAr": "كتاب الطالب", "items": [{"id": "g4p4-r1", "stem": "Where is the parrot from?", "options": ["Egypt.", "Australia.", "France.", "India."], "correct": 1, "explain": "البائع: We brought it all the way from Australia. (SB p.40)"}, {"id": "g4p4-r2", "stem": "What colour is the parrot in the dialogue?", "options": ["Red.", "Green.", "Blue.", "Yellow."], "correct": 2, "explain": "سلمى: I really like the blue bird. — البغبغان الأزرق. (SB p.40)"}, {"id": "g4p4-r3", "stem": "What can the parrot do?", "options": ["It can swim and fly only.", "It can talk and imitate sounds.", "It can cook and clean.", "It can read and write."], "correct": 1, "explain": "البائع: It can talk and imitate sounds. Parrots also love to make musical sounds. (SB p.40)"}, {"id": "g4p4-r4", "stem": "How long can parrots live?", "options": ["Up to 5 years.", "Up to 10 years.", "Up to 50 years.", "Up to 100 years."], "correct": 2, "explain": "البائع: They can live up to 50 years. (SB p.40)"}, {"id": "g4p4-r5", "stem": "What do parrots eat?", "options": ["Only meat.", "Vegetables, fruits and nuts.", "Only fish.", "Only bread."], "correct": 1, "explain": "البائع: They eat vegetables like carrots. They love fruits like bananas and apples. They also like nuts. (SB p.40)"}, {"id": "g4p4-r6", "stem": "How should you take care of a parrot at night?", "options": ["Leave it outside in the cold.", "Cover its cage with a blanket.", "Give it ice cream.", "Let it fly away."], "correct": 1, "explain": "البائع: Cover its cage with a blanket at night. (SB p.40)"}, {"id": "g4p4-r7", "stem": "Salma says: “Parrots are a big ………”", "options": ["toy", "responsibility", "problem", "game"], "correct": 1, "explain": "سلمى: Wow! Parrots are a big responsibility. (SB p.40)"}]}, {"key": "U2L1-Adverbs", "book": "SB", "lesson": "L1", "section": "Grammar", "title": "قواعد — الصفة والحال (Adjectives and Adverbs)", "bookAr": "كتاب الطالب", "items": [{"id": "g4p4-g1", "stem": "Complete the table: quiet → ………", "options": ["quietly", "quietlyly", "quietness", "quieter"], "correct": 0, "explain": "بنضيف -ly للصفة: quiet / quietly. (SB p.41)"}, {"id": "g4p4-g2", "stem": "Complete the table: ……… → carefully", "options": ["careful", "carefullyly", "care", "caring"], "correct": 0, "explain": "carefully جاية من الصفة careful. (SB p.41)"}, {"id": "g4p4-g3", "stem": "Complete the table: heavy → ………", "options": ["heavily", "heavyly", "heavier", "heaviness"], "correct": 0, "explain": "الصفة اللي آخرها y بنشيل الـ y ونحط -ily: heavy / heavily. (SB p.41)"}, {"id": "g4p4-g4", "stem": "Complete the table: ……… → hard", "options": ["hardly", "hard", "harder", "hardness"], "correct": 1, "explain": "hard حال شاذ: الصفة hard والحال hard (مش hardly). (SB p.41)"}, {"id": "g4p4-g5", "stem": "Complete the table: beautiful → ………", "options": ["beautifully", "beautifly", "beauty", "beautifulness"], "correct": 0, "explain": "beautiful / beautifully — بنضيف -ly. (SB p.41)"}, {"id": "g4p4-g6", "stem": "Complete the table: ……… → properly", "options": ["proper", "properlyly", "properness", "properlyness"], "correct": 0, "explain": "properly جاية من الصفة proper. (SB p.41)"}, {"id": "g4p4-g7", "stem": "Complete the table: far → ………", "options": ["farly", "far", "farther", "farness"], "correct": 1, "explain": "far حال شاذ: الصفة far والحال far. (SB p.41)"}]}, {"key": "U2L1-Choose", "book": "SB", "lesson": "L1", "section": "Grammar", "title": "قواعد — اختار الكلمة الصح", "bookAr": "كتاب الطالب", "items": [{"id": "g4p4-c1", "stem": "Turtles walk ………", "options": ["slow", "slowly", "slower", "slowness"], "correct": 1, "explain": "الحال بيوصف الفعل walk: Turtles walk slowly. (SB p.42)"}, {"id": "g4p4-c2", "stem": "My brother sings ………", "options": ["good", "well", "better", "best"], "correct": 1, "explain": "الحال من good هو well: My brother sings well. (SB p.42)"}, {"id": "g4p4-c3", "stem": "Sarah has a ……… dress.", "options": ["beautiful", "beautifully", "beauty", "beautify"], "correct": 0, "explain": "الصفة بتوصف الاسم dress: a beautiful dress. (SB p.42)"}, {"id": "g4p4-c4", "stem": "He is a ……… driver.", "options": ["careful", "carefully", "care", "caring"], "correct": 0, "explain": "الصفة بتوصف الاسم driver: a careful driver. (SB p.42)"}, {"id": "g4p4-c5", "stem": "You need to take care of this pet ………", "options": ["proper", "properly", "properness", "properlyly"], "correct": 1, "explain": "الحال بيوصف الفعل take care: properly. (SB p.42)"}]}, {"key": "PB-U2L1-Sparrows", "book": "PB", "lesson": "L1", "section": "Reading", "title": "كتاب الـPractice — العصافير (House Sparrows)", "bookAr": "كتاب الـPractice", "items": [{"id": "g4p4-p1", "stem": "House Sparrows like to be ……… people.", "options": ["far from", "around", "afraid of", "away from"], "correct": 1, "explain": "النص: House Sparrows are friendly birds that love to be around people. (PB p.21)"}, {"id": "g4p4-p2", "stem": "Where can you often see House Sparrows?", "options": ["In forests and deserts.", "In cities, towns, and farms.", "Only in deserts.", "Only in forests."], "correct": 1, "explain": "النص: You will often see them in cities, towns, and farms, but not in forests or deserts. (PB p.21)"}, {"id": "g4p4-p3", "stem": "What do House Sparrows like to eat?", "options": ["Only meat.", "Seeds and grains.", "Only fish.", "Only bread."], "correct": 1, "explain": "النص: They like to eat seeds and grains, and sometimes even leftovers from our food. (PB p.21)"}, {"id": "g4p4-p4", "stem": "How do House Sparrows move on the ground?", "options": ["They run fast.", "They hop around.", "They swim.", "They fly on the ground."], "correct": 1, "explain": "النص: They hop around on the ground. (PB p.21)"}, {"id": "g4p4-p5", "stem": "House Sparrows make their nests in about ……… days.", "options": ["one", "14-10", "100", "30"], "correct": 1, "explain": "النص: House Sparrows make their nests in about 14-10 days. (PB p.21)"}]}, {"key": "PB-U2L1-Odd", "book": "PB", "lesson": "L1", "section": "Vocabulary", "title": "كتاب الـPractice — الكلمة المختلفة (Odd One Out)", "bookAr": "كتاب الـPractice", "items": [{"id": "g4p4-o1", "stem": "Circle the odd one out: parrot — cow — donkey — sheep", "options": ["Parrot.", "Cow.", "Donkey.", "Sheep."], "correct": 0, "explain": "الباروت طائر، والباقي حيوانات ثديية (بقر وحمار وخروف). (PB p.21)"}, {"id": "g4p4-o2", "stem": "Circle the odd one out: fish — cat — whale — shark", "options": ["Fish.", "Cat.", "Whale.", "Shark."], "correct": 1, "explain": "القطة حيوان برّي، والباقي بيعيش في الماية. (PB p.21)"}, {"id": "g4p4-o3", "stem": "Circle the odd one out: lion — tiger — turtle — cheetah", "options": ["Lion.", "Tiger.", "Turtle.", "Cheetah."], "correct": 2, "explain": "السلحفاة مش من القطط الكبيرة زي الأسد والنمر والفهد. (PB p.21)"}, {"id": "g4p4-o4", "stem": "Circle the odd one out: sparrow — parrot — parakeets — fish", "options": ["Sparrow.", "Parrot.", "Parakeets.", "Fish."], "correct": 3, "explain": "السمكة مش طائر زي العصفور والبغبغان والباراكيت. (PB p.21)"}, {"id": "g4p4-o5", "stem": "Circle the odd one out: dolphin — parakeets — crocodile — crab", "options": ["Dolphin.", "Parakeets.", "Crocodile.", "Crab."], "correct": 1, "explain": "الباراكيت طائر، والباقي حيوانات مائية. (PB p.21)"}]}, {"key": "PB-U2L1-Correct", "book": "PB", "lesson": "L1", "section": "Grammar", "title": "كتاب الـPractice — صحّح الغلط", "bookAr": "كتاب الـPractice", "items": [{"id": "g4p4-m1", "stem": "Correct the mistake: “My mom cares deep about me.”", "options": ["deeply", "deeper", "deepest", "deepness"], "correct": 0, "explain": "الحال من deep هو deeply: My mom cares deeply about me. (PB p.22)"}, {"id": "g4p4-m2", "stem": "Correct the mistake: “The car ran fastly towards us.”", "options": ["fast", "fastly", "faster", "fastness"], "correct": 0, "explain": "fast حال شاذ: الصفة fast والحال fast (مش fastly). (PB p.22)"}, {"id": "g4p4-m3", "stem": "Correct the mistake: “The dog barked loud when it saw the thieves.”", "options": ["loudly", "louder", "loudness", "loudest"], "correct": 0, "explain": "الحال من loud هو loudly: The dog barked loudly. (PB p.22)"}, {"id": "g4p4-m4", "stem": "Correct the mistake: “You should try hardly to get high marks.”", "options": ["hard", "hardly", "harder", "hardness"], "correct": 0, "explain": "hard حال شاذ: You should try hard — مش hardly. (PB p.22)"}, {"id": "g4p4-m5", "stem": "To describe your favourite pet, which question helps you?", "options": ["Where is this pet from?", "What is your name?", "How old are you?", "Where do you live?"], "correct": 0, "explain": "أسئلة وصف الحيوان المفضل في الكتاب: Where is this pet from؟ What color is it؟ What can it do؟ (PB p.22)"}]}]};
+var PARTS_INDEX = [{"id": "g4p1", "n": 1, "title": "الجزء ١ — الوحدة ١ / الدرس ١: Lunch is Ready", "total": 40, "min": 40, "url": "/exams/4prim-al-p1/"}, {"id": "g4p2", "n": 2, "title": "الجزء ٢ — الوحدة ١ / الدرس ٢: Let's Be Healthy", "total": 38, "min": 40, "url": "/exams/4prim-al-p2/"}, {"id": "g4p3", "n": 3, "title": "الجزء ٣ — الوحدة ١ / الدرس ٣+٤: Dairy Products + A Vegan or Non-Vegan? + اختبار الوحدة ١", "total": 44, "min": 45, "url": "/exams/4prim-al-p3/"}, {"id": "g4p4", "n": 4, "title": "الجزء ٤ — الوحدة ٢ / الدرس ١: Animal World", "total": 40, "min": 40, "url": "/exams/4prim-al-p4/"}, {"id": "g4p5", "n": 5, "title": "الجزء ٥ — الوحدة ٢ / الدرس ٢: Do You Want a Tortoise?", "total": 32, "min": 35, "url": "/exams/4prim-al-p5/"}, {"id": "g4p6", "n": 6, "title": "الجزء ٦ — الوحدة ٢ / الدرس ٣+٤: Come and See! + Good Friends + اختبار الوحدة ٢", "total": 44, "min": 45, "url": "/exams/4prim-al-p6/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycby4_vgNIxET6bvzbCajVpJJgKYln2oJldWLd1kqzXRclgNOZwNnUSxOHVLEstqP5UBr/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
+
