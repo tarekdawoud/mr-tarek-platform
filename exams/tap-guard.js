@@ -80,3 +80,62 @@
     (document.head || document.documentElement).appendChild(css);
   } catch (err) {}
 })();
+
+/* حفظ تلقائي + استئناف + حماية الخروج — الحفظ يشتغل بس لو المحرك رجّع autosave:true */
+(function () {
+  if (window.__mtpAutosave) return;
+  window.__mtpAutosave = 1;
+  var on = false, last = 0, busy = false;
+  function rem() { try { return (typeof remainingSec === 'function') ? remainingSec() : null; } catch (e) { return null; } }
+  function dur() { try { return (window.S && S.startedAt) ? Math.round((Date.now() - S.startedAt) / 1000) : null; } catch (e) { return null; } }
+  function send(imm) {
+    var St = window.S;
+    if (!on || !St || !St.token || St.submitted) return;
+    var t = Date.now();
+    if (!imm && t - last < 24000) return;
+    if (busy) return;
+    last = t; busy = true;
+    var p = { action: 'save', token: St.token, answers: St.answers || {}, switches: St.switches || 0, durationSec: dur(), remainingSec: rem() };
+    try {
+      if (imm && navigator.sendBeacon && window.API_URL) {
+        navigator.sendBeacon(API_URL, new Blob([JSON.stringify(p)], { type: 'text/plain' }));
+        busy = false; return;
+      }
+    } catch (e) {}
+    try {
+      var r = (typeof apiPost === 'function') ? apiPost(p) : null;
+      Promise.resolve(r).catch(function () {}).then(function () { busy = false; });
+    } catch (e) { busy = false; }
+  }
+  setInterval(function () { send(false); }, 25000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') send(true); });
+  window.addEventListener('pagehide', function () { send(true); });
+  window.addEventListener('beforeunload', function (e) {
+    var St = window.S;
+    if (!St || !St.token || St.submitted) return;
+    send(true);
+    e.preventDefault();
+    e.returnValue = 'إجاباتك لسه مسلّمتش — متأكد إنك عايز تخرج؟';
+    return e.returnValue;
+  });
+  if (typeof window.apiPost === 'function') {
+    var orig = window.apiPost;
+    window.apiPost = function (o) {
+      var r = orig.apply(this, arguments);
+      try {
+        Promise.resolve(r).then(function (d) {
+          if (d && d.autosave) on = true;
+          if (d && d.resumed) setTimeout(function () {
+            try {
+              if (d.answers && window.S) S.answers = d.answers;
+              if (d.remainingSec != null && window.S) S.endAt = Date.now() + Number(d.remainingSec) * 1000;
+              if (typeof renderSection === 'function' && S && S.i != null) renderSection();
+            } catch (e) {}
+          }, 0);
+          return d;
+        });
+      } catch (e) {}
+      return r;
+    };
+  }
+})();
