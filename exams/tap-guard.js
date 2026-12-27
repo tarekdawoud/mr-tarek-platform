@@ -184,33 +184,33 @@
     e.returnValue = 'إجاباتك لسه مسلّمتش — متأكد إنك عايز تخرج؟';
     return e.returnValue;
   });
-  function hook(name) {
-    if (typeof window[name] !== 'function') return;
-    var orig = window[name];
-    window[name] = function (o) {
-      var r = orig.apply(this, arguments);
+  function applyResume(d) {
+    if (!d || !d.resume) return;
+    var tries = 0, setEnd = false;
+    var iv = setInterval(function () {
       try {
-        Promise.resolve(r).then(function (d) {
-          if (d && d.resume) {
-            var tries = 0, setEnd = false;
-            var iv = setInterval(function () {
-              try {
-                if (window.S && S.token) {
-                  if (d.answers) S.answers = d.answers;
-                  if (d.secIdx != null) S.i = Number(d.secIdx) || 0;
-                  if (!setEnd && d.remainingSec != null) { S.endAt = Date.now() + Number(d.remainingSec) * 1000; setEnd = true; }
-                  if (typeof renderSection === 'function') renderSection();
-                }
-              } catch (e) {}
-              if (++tries > 8) clearInterval(iv);
-            }, 250);
-          }
-          return d;
-        });
+        if (window.S && S.token) {
+          if (d.answers) S.answers = d.answers;
+          if (d.secIdx != null) S.i = Number(d.secIdx) || 0;
+          if (!setEnd && d.remainingSec != null) { S.endAt = Date.now() + Number(d.remainingSec) * 1000; setEnd = true; }
+          if (typeof renderSection === 'function') renderSection();
+        }
       } catch (e) {}
+      if (++tries > 8) clearInterval(iv);
+    }, 250);
+  }
+  function hook(name) {
+    var f = window[name];
+    if (typeof f !== 'function' || f.__mtpHooked) return;
+    var w = function (o) {
+      var r = f.apply(this, arguments);
+      try { Promise.resolve(r).then(applyResume); } catch (e) {}
       return r;
     };
+    w.__mtpHooked = true;
+    window[name] = w;
   }
-  hook('apiGet');
-  hook('apiPost');
+  hook('apiGet'); hook('apiPost');
+  var hk = 0;
+  var piv = setInterval(function () { hook('apiGet'); hook('apiPost'); if (++hk > 120) clearInterval(piv); }, 500);
 })();
