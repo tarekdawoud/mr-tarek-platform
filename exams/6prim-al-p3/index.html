@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٣ — الوحدة ١ / الدرس ٣+٤: Human Fraternity Document + Charles Dickens + اختبار الوحدة ١ | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">٦ ابتدائي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٣ — الوحدة ١ / الدرس ٣+٤: Human Fraternity Document + Charles Dickens + اختبار الوحدة ١</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">٤٥ دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> ٤٩ سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part": "g6p3", "n": 3, "title": "الجزء ٣ — الوحدة ١ / الدرس ٣+٤: Human Fraternity Document + Charles Dickens + اختبار الوحدة ١", "grade": "٦ ابتدائي أزهر — المستوى الرفيع (Advanced)", "head": "مراجعة شاملة الترم الأول — الوحدة الأولى والثانية", "headSub": "الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice", "timeLimitMin": 45, "total": 49, "screens": [{"key": "U1L3-Reading", "book": "SB", "lesson": "L3", "section": "Reading", "title": "قراءة وفهم — Human Fraternity Document", "bookAr": "كتاب الطالب", "items": [{"id": "u1l3-r1", "stem": "Who signed the Human Fraternity Document?", "options": ["Dr. Ahmed Al-Tayeb, the Grand Imam of Al-Azhar, and Pope Francis", "The President of Egypt and the King of England", "Two teachers from Cairo", "The UN General Assembly"], "correct": 0, "explain": "النص: Dr. Ahmed Al-Tayeb, the Grand Imam of Al-Azhar met with His Holiness Pope Francis. They signed the ‘Human Fraternity Document.’"}, {"id": "u1l3-r2", "stem": "When was the Human Fraternity Document signed?", "options": ["On February 2, 2019", "On February 2, 2020", "On December 22, 2020", "On December 10, 1948"], "correct": 0, "explain": "النص: On the February 2, 2019, in the United Arab Emirates, there was an important meeting."}, {"id": "u1l3-r3", "stem": "Where was the Human Fraternity Document signed?", "options": ["In the United Arab Emirates", "In Egypt", "In France", "In New York"], "correct": 0, "explain": "النص: On the February 2, 2019, in the United Arab Emirates, there was an important meeting."}, {"id": "u1l3-r4", "stem": "What is the main reason for the Human Fraternity Document?", "options": ["The need for world peace and tolerance", "To build new schools", "To start a football team", "To open a new hospital"], "correct": 0, "explain": "النص: This document is about the need for world peace and tolerance."}, {"id": "u1l3-r6", "stem": "According to the document, all human beings are …", "options": ["equal in rights", "different in rights", "not free", "not brothers"], "correct": 0, "explain": "النص: All human beings are equal in rights."}, {"id": "u1l3-r7", "stem": "According to the document, Allah has called all people to live together as …", "options": ["brothers and sisters in peace", "enemies", "strangers", "workers only"], "correct": 0, "explain": "النص: Allah has called all people to live together as brothers and sisters in peace."}, {"id": "u1l3-r8", "stem": "The rights in the document are for all people, of any …", "options": ["nationality, religion or race", "age only", "city only", "school only"], "correct": 0, "explain": "النص: These rights are for all people, of any nationality, any religion or race."}, {"id": "u1l3-r10", "stem": "Choose the best title for the reading text.", "options": ["World peace", "The importance of the United Arab Emirates", "International Day of ‘Human Fraternity’", "Religious leaders sign the ‘Document of Human Fraternity’"], "correct": 3, "explain": "النص كله عن توقيع القادة الدينيين لوثيقة الأخوة الإنسانية؛ وهذا أنسب عنوان."}]}, {"key": "U1L3-Vocabulary", "book": "SB", "lesson": "L3", "section": "Vocabulary", "title": "مفردات — Human Fraternity Document", "bookAr": "كتاب الطالب", "items": [{"id": "u1l3-v1", "stem": "Islam is the religion of …", "options": ["peace", "war", "money", "sport"], "correct": 0, "explain": "الجملة في الكتاب: Islam is the religion of peace."}, {"id": "u1l3-v2", "stem": "Please sign this … and send it to me.", "options": ["document", "tolerance", "principle", "race"], "correct": 0, "explain": "الوثيقة اللي بتتوقّع = document."}, {"id": "u1l3-v4", "stem": "The important … of peace and equality are part of the United Nations.", "options": ["principles", "documents", "races", "tolerances"], "correct": 0, "explain": "principles = مبادئ؛ الجملة عن مبادئ السلام والمساواة."}, {"id": "u1l3-v6", "stem": "She is always angry. She has no … for anyone.", "options": ["tolerance", "document", "principle", "race"], "correct": 0, "explain": "tolerance = التسامح؛ ماعندهاش تسامح مع حد."}]}, {"key": "U1L3-Grammar", "book": "SB", "lesson": "L3", "section": "Grammar", "title": "قواعد — Nouns and Subject Pronouns", "bookAr": "كتاب الطالب", "items": [{"id": "u1l3-g1", "stem": "People love the Grand Imam. … love the Grand Imam.", "options": ["They", "He", "She", "It"], "correct": 0, "explain": "People جمع → الضمير They."}, {"id": "u1l3-g2", "stem": "Ahmed Zewail was a famous scientist. … was a famous scientist.", "options": ["He", "She", "They", "We"], "correct": 0, "explain": "Ahmed Zewail رجل واحد → الضمير He."}, {"id": "u1l3-g3", "stem": "My family and I live in Behira. … live in Behira.", "options": ["We", "They", "He", "She"], "correct": 0, "explain": "My family and I = إحنا → الضمير We."}, {"id": "u1l3-g4", "stem": "Yasmin is a clever person. … is a clever person.", "options": ["She", "He", "They", "It"], "correct": 0, "explain": "Yasmin بنت واحدة → الضمير She."}, {"id": "u1l3-g5", "stem": "Zeina and Hana are good pupils. … are good pupils.", "options": ["They", "She", "He", "It"], "correct": 0, "explain": "Zeina and Hana بنتان → الضمير They."}]}, {"key": "U1L4-Dickens", "book": "SB", "lesson": "L4", "section": "Reading", "title": "قراءة وفهم — Charles Dickens", "bookAr": "كتاب الطالب", "items": [{"id": "u1l4-r1", "stem": "What does “justice” mean?", "options": ["Fairness and equality", "Money and power", "Fame and glory", "Strength and speed"], "correct": 0, "explain": "النص: ‘Justice’ means fairness and equality."}, {"id": "u1l4-r2", "stem": "Charles Dickens was …", "options": ["an English author and a social justice campaigner", "an Egyptian teacher", "a famous doctor", "a football player"], "correct": 0, "explain": "الحوار: Charles Dickens. He was an English author. … he was a social justice campaigner."}, {"id": "u1l4-r3", "stem": "What does a social justice campaigner want?", "options": ["All people to have good lives: free education, healthy food and safe homes", "Only rich people to be happy", "Children to work all day", "People to live alone"], "correct": 0, "explain": "الحوار: A social justice campaigner wants all people to have good lives, for example, free education, healthy food and safe homes."}, {"id": "u1l4-r4", "stem": "Why was Charles Dickens a social justice campaigner?", "options": ["He wrote about social problems in his books", "He was a doctor", "He built hospitals", "He was a king"], "correct": 0, "explain": "الحوار: He wrote about those social problems in his books."}, {"id": "u1l4-r7", "stem": "Who wrote “David Copperfield”?", "options": ["Charles Dickens", "Taha Hussein", "Ahmed Zewail", "Sheikh Al-Sha’rawy"], "correct": 0, "explain": "النص: David Copperfield was written by Charles Dickens."}, {"id": "u1l4-r8", "stem": "What happened first in the story of David Copperfield?", "options": ["David’s mother married Mr. Murdstone", "David married Agnes", "David left school at 17", "David met Dora"], "correct": 0, "explain": "الملخص: David had a terrible life after his mother married Mr. Murdstone. هذا أول حدث في الترتيب."}, {"id": "u1l4-r9", "stem": "What did David do after his mother died?", "options": ["He ran away to live with his aunt", "He married Dora", "He became an author at once", "He went to London"], "correct": 0, "explain": "الملخص: Then, David’s mother and brother died. David was very sad and he ran away to live with his aunt."}, {"id": "u1l4-r10", "stem": "Who did David call his “good angel”?", "options": ["Agnes", "Dora", "His aunt", "Mr. Murdstone"], "correct": 0, "explain": "الملخص: He called Agnes his ‘good angel.’ She was very kind and looked after him."}]}, {"key": "U1L4-VocabSocial", "book": "SB", "lesson": "L4", "section": "Vocabulary", "title": "مفردات + مشكلات العدالة الاجتماعية", "bookAr": "كتاب الطالب", "items": [{"id": "u1l4-v1", "stem": "Charles Dickens was a social justice …", "options": ["campaigner", "doctor", "teacher", "farmer"], "correct": 0, "explain": "الجملة في الكتاب: Charles Dickens was a social justice campaigner."}, {"id": "u1l4-v2", "stem": "Goha is a funny …", "options": ["character", "author", "campaigner", "society"], "correct": 0, "explain": "الجملة في الكتاب: Goha is a funny character."}, {"id": "u1l4-v3", "stem": "Taha Hussein was a famous Egyptian …", "options": ["author", "character", "society", "terrible"], "correct": 0, "explain": "الجملة في الكتاب: Taha Hussein was a famous Egyptian author."}, {"id": "u1l4-v6", "stem": "Life in Charles Dickens’ … was difficult.", "options": ["society", "author", "character", "campaigner"], "correct": 0, "explain": "society = المجتمع؛ الجملة: Life in Charles’ Dickens’ society was difficult."}, {"id": "u1l4-v7", "stem": "The social justice issues in “David Copperfield” are …", "options": ["difficult (complex) to understand", "very easy to understand", "not important", "only about animals"], "correct": 0, "explain": "النص: The social justice issues are complex. Dickens wrote about the difficult lives of poor people."}, {"id": "u1l4-v8", "stem": "Was David Copperfield always poor?", "options": ["No, he was not poor at the beginning of the story", "Yes, he was always poor", "Yes, from the first page", "The text does not say"], "correct": 0, "explain": "النص: David Copperfield was not poor at the beginning of the story, but after his mother married Mr. Murdstone, he had a terrible life."}, {"id": "u1l4-v9", "stem": "After his mother died, David’s life …", "options": ["changed a lot; he suffered and had to work very hard", "became easy and happy", "stayed the same", "ended at once"], "correct": 0, "explain": "النص: After his mother died, his life changed a lot. He suffered and had to work very hard."}, {"id": "u1l4-v10", "stem": "The issues in “David Copperfield” are important in today’s world because …", "options": ["Dickens showed the struggles of poor people, and these issues are still relevant today", "the story is funny", "the story is short", "David was rich"], "correct": 0, "explain": "النص: These issues are relevant to today’s world."}]}, {"key": "PB-U1L3L4", "book": "PB", "lesson": "L3-L4", "section": "Practice", "title": "تدريبات — كتاب الـPractice", "bookAr": "كتاب الـPractice", "items": [{"id": "pb-u1l3-1", "stem": "The Human Fraternity Document is about …", "options": ["fraternity and tolerance", "football and sport", "money and trade", "food and cooking"], "correct": 0, "explain": "الحوار: It is about fraternity and tolerance."}, {"id": "pb-u1l3-4", "stem": "Who met at the meeting in the UAE?", "options": ["The Grand Imam and Pope Francis", "Leaders of all countries", "UN representatives", "Two students"], "correct": 1, "explain": "النص: The Grand Imam and Pope Francis met in the UAE and signed the document."}, {"id": "pb-u1l3-5", "stem": "What does the document promote?", "options": ["Peace, equality, and tolerance", "Division among people", "One religion for all", "War and fighting"], "correct": 1, "explain": "النص: It promotes world peace, equality, and tolerance."}, {"id": "pb-u1l3-6", "stem": "When did the UN decide to celebrate the International Day of Human Fraternity?", "options": ["2018", "2019", "2020", "2021"], "correct": 2, "explain": "النص: The UN declared February 4 as the International Day of Human Fraternity in 2020."}, {"id": "pb-u1l3-7", "stem": "Who signed the Human Fraternity Document?", "options": ["The Grand Imam", "February 4th", "The United Arab Emirates", "The UN"], "correct": 0, "explain": "المطابقة في الكتاب: The Grand Imam — signed the document."}, {"id": "pb-u1l3-8", "stem": "February 4th is the …", "options": ["International Day of Fraternity", "birthday of the Grand Imam", "first day of school", "UN foundation day"], "correct": 0, "explain": "المطابقة في الكتاب: February 4th — International Day of Fraternity."}, {"id": "pb-u1l4-3", "stem": "The conditions for poor people in Dickens’ time were …", "options": ["terrible", "wonderful", "easy", "happy"], "correct": 0, "explain": "التدريب: The conditions for poor people in Dickens’ time were terrible."}, {"id": "pb-u1l4-4", "stem": "Helpful people like to be social justice …", "options": ["campaigners", "doctors", "drivers", "cooks"], "correct": 0, "explain": "التدريب: Helpful people like to be social justice campaigners."}]}, {"key": "Review1-U1", "book": "SB", "lesson": "R1", "section": "Review", "title": "اختبار الوحدة ١ — Review 1", "bookAr": "كتاب الطالب", "items": [{"id": "r1-u1-2", "stem": "How many articles does the Universal Declaration of Human Rights include?", "options": ["20 articles", "30 articles", "10 articles", "50 articles"], "correct": 1, "explain": "الإعلان العالمي لحقوق الإنسان فيه 30 مادة؛ فجملة “includes 20 articles” غلط."}, {"id": "r1-u1-3", "stem": "Article 26 of the Universal Declaration of Human Rights is about …", "options": ["communication", "education", "health", "sport"], "correct": 1, "explain": "المادة 26 من الإعلان عن التعليم: School is free and required at the elementary stages."}, {"id": "r1-u1-4", "stem": "Who wrote “Oliver Twist”?", "options": ["Charles Dickens", "Taha Hussein", "Ahmed Zewail", "William Shakespeare"], "correct": 0, "explain": "Review 1: Oliver Twist is the main character in a famous novel by the author Charles Dickens."}, {"id": "r1-u1-6", "stem": "When Oliver ran away to London, he met a group of …", "options": ["thieves", "teachers", "doctors", "farmers"], "correct": 0, "explain": "النص: One day, Oliver runs away to London, where he meets a group of thieves."}, {"id": "r1-u1-7", "stem": "Who led the group of thieves in “Oliver Twist”?", "options": ["Fagin", "Mr. Brownlow", "Oliver", "Dickens"], "correct": 0, "explain": "النص: The thieves are led by a man called Fagin."}, {"id": "r1-u1-9", "stem": "What does the story of Oliver Twist teach us?", "options": ["Kindness, honesty, and the importance of helping others", "How to steal", "How to run away", "How to be rich"], "correct": 0, "explain": "النص: The story teaches us about kindness, honesty, and the importance of helping others."}, {"id": "r1-u1-12", "stem": "A “document” is …", "options": ["a paper or set of papers with written or printed information", "a person in a story", "a writer of a book", "the start of something"], "correct": 0, "explain": "المطابقة في Review 1: document — a paper or set of papers with written or printed information."}, {"id": "r1-u1-13", "stem": "An “author” is …", "options": ["a writer of a book, a novel or other written work", "a person in a story", "a paper with information", "the start of something"], "correct": 0, "explain": "المطابقة في Review 1: author — a writer of a book, a novel or other written work."}]}]};
+var PARTS_INDEX = [{"id": "g6p1", "n": 1, "title": "الجزء ١ — الوحدة ١ / الدرس ١: The Universal Declaration of Human Rights", "total": 43, "min": 40, "url": "/exams/6prim-al-p1/"}, {"id": "g6p2", "n": 2, "title": "الجزء ٢ — الوحدة ١ / الدرس ٢: Human Rights in Islam", "total": 38, "min": 40, "url": "/exams/6prim-al-p2/"}, {"id": "g6p3", "n": 3, "title": "الجزء ٣ — الوحدة ١ / الدرس ٣+٤: Human Fraternity Document + Charles Dickens + اختبار الوحدة ١", "total": 49, "min": 45, "url": "/exams/6prim-al-p3/"}, {"id": "g6p4", "n": 4, "title": "الجزء ٤ — الوحدة ٢ / الدرس ١: What is Going on?", "total": 45, "min": 40, "url": "/exams/6prim-al-p4/"}, {"id": "g6p5", "n": 5, "title": "الجزء ٥ — الوحدة ٢ / الدرس ٢: Decent Life Initiative “Hayah Kareema”", "total": 33, "min": 35, "url": "/exams/6prim-al-p5/"}, {"id": "g6p6", "n": 6, "title": "الجزء ٦ — الوحدة ٢ / الدرس ٣+٤: New Cities, New Life + Egypt is Making History Again! + اختبار الوحدة ٢", "total": 49, "min": 45, "url": "/exams/6prim-al-p6/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycbyxv2lh8CTNNeG1qbuNxBrKLJomGykzMcAgeO3_4Sv2ANK1MHxVvVb-gwEmyFj3bYYT/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
+
