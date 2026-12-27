@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزء ٢ — الوحدة ١ / الدرس ٢: Time Travelling Through School | منصة مستر طارق داود</title>
+<meta name="theme-color" content="#0f7b57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f4;color:#173226;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:17px}
+header{background:linear-gradient(180deg,#0f7b57,#0b6246);color:#fff;text-align:center;padding:20px 16px 16px}
+header .kicker{font-size:13px;opacity:.9;letter-spacing:.3px}
+header h1{margin:6px 0 4px;font-size:23px;font-weight:900;line-height:1.5}
+header p{margin:0;font-size:14px;opacity:.95;line-height:1.8}
+main{max-width:820px;margin:0 auto;padding:14px 13px 46px}
+h2.sec{font-size:19px;font-weight:900;color:#0b6246;margin:0 0 10px;padding:9px 12px;background:#e3f2e9;border-radius:12px;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5722;padding:20px 16px}
+.note{font-size:13px;color:#6b8175;text-align:center;margin-top:14px;line-height:1.8}
+.hide{display:none!important}
+input.f{width:100%;padding:13px;border:2px solid #cfe3d7;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;color:#173226;margin:6px 0 12px;background:#fff}
+input.f:focus{outline:none;border-color:#0f7b57}
+label.lb{display:block;font-size:15px;color:#2c5a45;margin-top:4px}
+.btn{display:block;width:100%;background:#0f7b57;color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:#0f7b57;border:2px solid #cfe3d7}
+.btn[disabled]{opacity:.45}
+.btn.red{background:#b91c1c}
+.msg{text-align:center;font-weight:900;margin-top:12px;min-height:24px;line-height:1.7}
+.msg.err{color:#b91c1c}.msg.ok{color:#0f7b57}
+.rules{font-size:14px;line-height:2;color:#33513f}
+.rules b{color:#0b6246}
+.bar{position:sticky;top:0;z-index:30;background:#0f7b57;color:#fff;border-radius:0 0 14px 14px;padding:9px 13px;margin:-14px -13px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;box-shadow:0 3px 10px #0f7b5740}
+.bar .lbl{font-size:13px;line-height:1.5}
+.bar .t{font-size:20px;direction:ltr;background:#ffffff22;padding:2px 9px;border-radius:9px}
+.bar .t.low{background:#b91c1c}
+.chip{display:inline-block;background:#e3f2e9;color:#0b6246;border-radius:20px;padding:5px 12px;font-size:13px;margin:0 0 8px}
+.qbox{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f7b5718;padding:18px 15px}
+.qnum{font-size:13px;color:#6b8175;margin-bottom:6px}
+.stem{font-size:18px;font-weight:900;color:#173226;line-height:1.9;margin-bottom:14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;direction:ltr;text-align:left;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:#173226;cursor:pointer;margin-bottom:8px;min-height:48px;line-height:1.55}
+.opt .k{display:inline-block;min-width:26px;font-weight:900;color:#0b6246}
+.opt.sel{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.sel .k{color:#fff}
+.opt.good{background:#0f7b57;border-color:#0f7b57;color:#fff}
+.opt.good .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#e59a94;color:#8f1d18}
+.opt.bad .k{color:#b91c1c}
+.opt[disabled]{cursor:default;opacity:1}
+.bub{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;animation:pop .18s ease-out}
+.bub.ok{background:#e8f6ee;border:2px solid #a9d9bf;color:#0b6246}
+.bub.bad{background:#fdf0ee;border:2px solid #efbdb7;color:#8f1d18}
+.bub b{font-weight:900}
+.bub .why{display:block;margin-top:6px;color:#2c5a45;font-weight:700}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.score{font-size:44px;font-weight:900;color:#0f7b57;text-align:center;line-height:1.2}
+.score small{display:block;font-size:15px;color:#6b8175;margin-top:4px}
+table.res{width:100%;border-collapse:collapse;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #eef4f0;padding:9px 6px;font-size:15px}
+table.res td:last-child,table.res th:last-child{text-align:left;font-weight:900;color:#0f7b57}
+.chooser{background:#f3f9f5;border:2px solid #dceee4;border-radius:14px;padding:12px 12px 6px}
+.chh{margin:0 0 10px;text-align:center;font-size:15px;font-weight:900;color:#0b6246}
+.pc{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cfe3d7;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer}
+.pc .t{display:block;font-size:15px;font-weight:900;color:#173226;line-height:1.7}
+.pc .m{display:block;font-size:12px;color:#6b8175;margin-top:3px}
+.pc.cur{background:#0f7b57;border-color:#0f7b57}
+.pc.cur .t,.pc.cur .m{color:#fff}
+.bkbtn{background:#ffffff22;border:0;color:#fff;font-family:inherit;font-weight:900;font-size:13px;padding:6px 10px;border-radius:9px;cursor:pointer}
+.rvw{margin-top:16px}
+.rvbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px;color:#0b6246;gap:8px;flex-wrap:wrap}
+.rvbtns{display:flex;gap:6px}
+.rvt{font-family:inherit;font-size:13px;font-weight:900;border:2px solid #cfe3d7;background:#fff;color:#0b6246;border-radius:9px;padding:5px 11px;cursor:pointer}
+.rvt.on{background:#0f7b57;color:#fff;border-color:#0f7b57}
+.rvq{background:#fff;border:2px solid #eef4f0;border-radius:12px;padding:11px 13px;margin-top:8px}
+.rvq.bad{border-color:#f0c9bd;background:#fdf7f5}
+.rvq.good{border-color:#cfe6d8;background:#f7fbf8}
+.rvq .st{font-weight:900;font-size:15px;color:#173226;line-height:1.8}
+.rvq .st .num{color:#0b6246}
+.rvq .ln{font-size:14px;margin-top:6px;line-height:1.8}
+.rvq .ln .lbl{color:#6b8175;font-weight:900}
+.rvq .ln .good{color:#0f7b57;font-weight:900}
+.rvq .ln .bad{color:#b91c1c;font-weight:900}
+.rvq .ln .mut{color:#4a6357}
+.warn{background:#fdf0e8;border:2px solid #e8a87c;color:#8a4a1f;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:center;line-height:1.8}
+footer{text-align:center;font-size:12px;color:#8aa397;padding:14px 0 26px}
+</style>
+</head><body>
+<header>
+  <div class="kicker">٥ ابتدائي أزهر — المستوى الرفيع (Advanced)</div>
+  <h1>مراجعة شاملة الترم الأول — الوحدة الأولى والثانية</h1>
+  <p>الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice</p>
+  <p style="margin-top:6px;font-weight:900">الجزء ٢ — الوحدة ١ / الدرس ٢: Time Travelling Through School</p>
+</header>
+<main>
+
+<!-- الدخول -->
+<section id="loginView">
+  <h2 class="sec">دخول المراجعة</h2>
+  <div class="card">
+    <div class="chooser">
+      <p class="chh">اختار الجزء اللي عايز تراجعه</p>
+      <div id="partList"></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 10px;font-size:15px;color:#2c5a45">اكتب اسمك وإيميلك — من غير كود</p>
+    <label class="lb">اسم الطالب</label>
+    <input class="f" id="nameInp" autocomplete="name" placeholder="اسم الطالب">
+    <label class="lb">الإيميل</label>
+    <input class="f" id="mailInp" inputmode="email" autocomplete="email" dir="ltr" placeholder="student@example.com">
+    <button class="btn" id="startBtn">ابدأ المراجعة</button>
+    <div class="msg" id="loginMsg"></div>
+    <div class="rules" style="margin-top:14px">
+      <b>النوع:</b> مراجعة — <b>محاولات مفتوحة</b>، تقدر تعيد الجزء أكثر من مرة.<br>
+      <b>الزمن:</b> <span id="ruleTime">٤٠ دقيقة</span> — يبدأ العدّاد فور الدخول.<br>
+      <b>التصحيح:</b> فوري — لو اخترت غلط تظهر لك الإجابة الصح وسبب مختصر.<br>
+      <b>عدد الأسئلة:</b> ٤٤ سؤال اختيار من متعدد.<br>
+      <b>النتيجة:</b> تتسجّل باسمك وإيميلك في شيت النتائج.
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="examView" class="hide">
+  <div class="bar"><button type="button" class="bkbtn" id="backBtn">الأجزاء ↩</button><span class="lbl" id="progLbl"></span><span class="t" id="timerLbl">--:--</span></div>
+  <div class="warn hide" id="switchWarn"></div>
+  <h2 class="sec" id="secTitle"></h2>
+  <div class="qbox">
+    <div class="qnum" id="qNum"></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qOpts"></div>
+    <div id="qBub"></div>
+  </div>
+  <button class="btn" id="nextBtn" disabled>التالي ←</button>
+  <p class="note">إجاباتك بتتحفظ على الجهاز — لو الصفحة اتقفلت تقدر ترجع وتكمل من نفس المكان.</p>
+</section>
+
+<!-- النتيجة -->
+<section id="resultView" class="hide">
+  <h2 class="sec">نتيجة المراجعة</h2>
+  <div class="card">
+    <div class="score"><span id="scoreNum">–</span><small id="scoreSub"></small></div>
+    <div class="msg ok" id="resMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div id="reviewBox"></div>
+    <button class="btn" id="againBtn" style="margin-top:16px">حاول تاني 🔁</button>
+    <button class="btn ghost" id="partsBtn" style="margin-top:10px">اختار جزء تاني</button>
+    <a class="btn ghost" href="https://mrtarekdawoud.com/" style="text-align:center;text-decoration:none">رجوع للمنصة</a>
+  </div>
+</section>
+
+<footer>منصة مستر طارق داود — مراجعة إلكترونية</footer>
+</main>
+
+<script>
+var DATA = {"part": "g5p2", "n": 2, "title": "الجزء ٢ — الوحدة ١ / الدرس ٢: Time Travelling Through School", "grade": "٥ ابتدائي أزهر — المستوى الرفيع (Advanced)", "head": "مراجعة شاملة الترم الأول — الوحدة الأولى والثانية", "headSub": "الأسئلة بمواصفات الامتحان — كتاب الطالب + كتاب الـPractice", "timeLimitMin": 40, "total": 44, "screens": [{"key": "U1L2-Dialogue", "book": "SB", "lesson": "L2", "section": "Reading", "title": "قراءة — الحوار", "bookAr": "كتاب الطالب", "items": [{"id": "g5p2-d1", "stem": "What subjects did Grandpa study at school?", "options": ["ICT, social studies and French", "Arabic, math, science, religion, music and art", "English, French and PE", "Discovery and ICT"], "correct": 1, "explain": "الجد: \"we had subjects like Arabic, math, science, religion, music, and art.\" (SB ص 18)"}, {"id": "g5p2-d2", "stem": "Which of these subjects does Malak study but Grandpa did NOT?", "options": ["Arabic", "Music", "ICT", "Religion"], "correct": 2, "explain": "ملك تدرس ICT ودراسات اجتماعية ولغات أجنبية وPE — مواد جديدة. (SB ص 18)"}, {"id": "g5p2-d3", "stem": "What does PE stand for?", "options": ["Physical education", "Primary education", "Personal English", "Practical exercise"], "correct": 0, "explain": "ملك: \"We also have PE, which stands for physical education.\" (SB ص 18)"}, {"id": "g5p2-d4", "stem": "How did Grandpa go to school?", "options": ["By car", "By bus", "He walked for an hour", "By train"], "correct": 2, "explain": "الجد: \"I used to walk for an hour to get to school.\" (SB ص 19)"}, {"id": "g5p2-d5", "stem": "How does Malak find information for her homework?", "options": ["In the school library", "On the internet, in a few minutes", "From her grandpa", "By hand"], "correct": 1, "explain": "ملك: \"I can easily find information on the internet and finish my homework in a few minutes.\" (SB ص 19)"}, {"id": "g5p2-d6", "stem": "What does Malak have at school besides exams?", "options": ["Only homework", "Projects, self assessment, and portfolios", "Only games", "Free time"], "correct": 1, "explain": "ملك: \"we have projects, self assessment, and portfolios. These are as important as exams.\" (SB ص 19)"}]}, {"key": "U1L2-Abbrev", "book": "SB", "lesson": "L2", "section": "Vocabulary", "title": "مفردات — الاختصارات", "bookAr": "كتاب الطالب", "items": [{"id": "g5p2-v1", "stem": "What does ICT stand for?", "options": ["Information Technology", "Information and Communication Technology", "International Communication Technology", "Internet and Computer Technology"], "correct": 1, "explain": "ملك: \"ICT. It is 'Information and Communication Technology'.\" (SB ص 18)"}, {"id": "g5p2-v2", "stem": "What does IT stand for?", "options": ["Information technology", "Internet time", "International telephone", "Information teacher"], "correct": 0, "explain": "في تمرين المطابقة: IT = information technology. (SB ص 20)"}, {"id": "g5p2-v3", "stem": "What does ESL stand for?", "options": ["English as a second language", "English as a simple language", "English school lessons", "English and science lessons"], "correct": 0, "explain": "في تمرين المطابقة: ESL = English as a second language. (SB ص 20)"}, {"id": "g5p2-v4", "stem": "What does EFL stand for?", "options": ["English for fun learning", "English as a foreign language", "English first language", "English for free lessons"], "correct": 1, "explain": "في تمرين المطابقة: EFL = English as a foreign language. (SB ص 20)"}, {"id": "g5p2-v5", "stem": "What does Lab stand for?", "options": ["Library", "Laboratory", "Labour", "Language"], "correct": 1, "explain": "في تمرين المطابقة: Lab = laboratory. (SB ص 20)"}, {"id": "g5p2-v6", "stem": "What does KG stand for?", "options": ["Kingdom", "Kindergarten", "Knowledge group", "Kids games"], "correct": 1, "explain": "في تمرين المطابقة: KG = kindergarten. (SB ص 20)"}]}, {"key": "U1L2-VerbForms", "book": "SB", "lesson": "L2", "section": "Grammar", "title": "قواعد — تصريفات الأفعال", "bookAr": "كتاب الطالب", "items": [{"id": "g5p2-g1", "stem": "What is the past of 'go'?", "options": ["goed", "went", "gone", "going"], "correct": 1, "explain": "الجدول: go — went — gone. (SB ص 21)"}, {"id": "g5p2-g2", "stem": "What is the past participle of 'eat'?", "options": ["ate", "eated", "eaten", "eating"], "correct": 2, "explain": "الجدول: eat — ate — eaten. (SB ص 21)"}, {"id": "g5p2-g3", "stem": "What is the past of 'drink'?", "options": ["drunk", "drinked", "drank", "drinking"], "correct": 2, "explain": "الجدول: drink — drank — drunk. (SB ص 21)"}, {"id": "g5p2-g4", "stem": "What is the past participle of 'do'?", "options": ["did", "done", "do", "doing"], "correct": 1, "explain": "الجدول: do — did — done. (SB ص 21)"}, {"id": "g5p2-g5", "stem": "What is the past of 'cut'?", "options": ["cutted", "cut", "cuts", "cuting"], "correct": 1, "explain": "الجدول: cut — cut — cut. (SB ص 21)"}, {"id": "g5p2-g6", "stem": "What is the past participle of 'have'?", "options": ["has", "having", "had", "have"], "correct": 2, "explain": "الجدول: have — had — had. (SB ص 21)"}]}, {"key": "U1L2-PPIdentify", "book": "SB", "lesson": "L2", "section": "Grammar", "title": "قواعد — المضارع التام: حدّد", "bookAr": "كتاب الطالب", "items": [{"id": "g5p2-g7", "stem": "Which sentence is in the present perfect tense?", "options": ["Mom cooks a delicious meal.", "Mom has cooked a delicious meal.", "Mom is cooking a delicious meal.", "Mom will cook a delicious meal."], "correct": 1, "explain": "الجملة في الكتاب: \"Mom has cooked a delicious meal.\" — has + التصريف الثالث. (SB ص 22)"}, {"id": "g5p2-g8", "stem": "Which sentence is in the present perfect tense?", "options": ["We watch an exciting game.", "We watched an exciting game.", "We've watched an exciting game.", "We are watching an exciting game."], "correct": 2, "explain": "الجملة في الكتاب: \"We've watched an exciting game.\" (SB ص 22)"}, {"id": "g5p2-g9", "stem": "Which sentence is in the present perfect tense?", "options": ["He is in London.", "He was in London.", "He's been to London.", "He goes to London."], "correct": 2, "explain": "الجملة في الكتاب: \"He's been to London.\" (SB ص 22)"}, {"id": "g5p2-g10", "stem": "Which sentence is in the present perfect tense?", "options": ["They do their homework.", "They did their homework.", "They have done their homework.", "They are doing their homework."], "correct": 2, "explain": "الجملة في الكتاب: \"They have done their homework.\" (SB ص 22)"}, {"id": "g5p2-g11", "stem": "Which sentence is in the present perfect tense?", "options": ["She cuts her finger.", "She cut her finger.", "She's cut her finger, so she is crying loudly.", "She will cut her finger."], "correct": 2, "explain": "الجملة في الكتاب: \"She's cut her finger, so she is crying loudly.\" (SB ص 22)"}]}, {"key": "U1L2-PPFill", "book": "SB", "lesson": "L2", "section": "Grammar", "title": "قواعد — المضارع التام: أكمل", "bookAr": "كتاب الطالب", "items": [{"id": "g5p2-g12", "stem": "You ……. (do) your homework correctly.", "options": ["have do", "have done", "has done", "did"], "correct": 1, "explain": "المضارع التام: have + التصريف الثالث done. (SB ص 22)"}, {"id": "g5p2-g13", "stem": "We ……. (score) two goals so far.", "options": ["have scored", "has scored", "scored", "have score"], "correct": 0, "explain": "so far + have + scored. (SB ص 22)"}, {"id": "g5p2-g14", "stem": "I ……. (eat) three sandwiches.", "options": ["have ate", "has eaten", "have eaten", "have eat"], "correct": 2, "explain": "have + eaten (التصريف الثالث من eat). (SB ص 22)"}, {"id": "g5p2-g15", "stem": "Mom ……. (buy) everything for the party.", "options": ["have bought", "has bought", "has buy", "have buy"], "correct": 1, "explain": "الفاعل Mom مفرد: has + bought. (SB ص 22)"}]}, {"key": "PB-U1L2-Reading", "book": "PB", "lesson": "L2", "section": "Reading", "title": "قراءة — التعليم في مصر", "bookAr": "كتاب الـPractice", "items": [{"id": "g5p2-pb1", "stem": "What did primary pupils study in the past?", "options": ["English, ICT and Discovery", "Arabic, mathematics, religion and art, and they did some sports", "French and PE", "Only religion"], "correct": 1, "explain": "النص: \"In the past, primary pupils used to study Arabic, mathematics and religion. They also had art and did some sports.\" (PB ص 9)"}, {"id": "g5p2-pb2", "stem": "What do pupils study now?", "options": ["Only Arabic and math", "Foreign languages such as English, ICT, and Discovery", "Only art and sports", "Only religion"], "correct": 1, "explain": "النص: \"Now, the pupils study foreign languages such as English, ICT, and Discovery.\" (PB ص 9)"}, {"id": "g5p2-pb3", "stem": "Which life skills are mentioned in the text?", "options": ["Cooking and cleaning", "Collaboration, communication and using technology", "Drawing and singing", "Running and jumping"], "correct": 1, "explain": "النص: \"important life skills, such as collaboration, communication and using technology.\" (PB ص 9)"}, {"id": "g5p2-pb4", "stem": "There have been ……. changes in the educational system.", "options": ["less", "many", "few", "no"], "correct": 1, "explain": "النص: \"There have been many changes in the educational system.\" (PB ص 9)"}, {"id": "g5p2-pb5", "stem": "Some parents believe that pupils today have ……. .", "options": ["more homework and more free time", "less homework and less free time", "more homework and less free time", "no homework and no free time"], "correct": 2, "explain": "النص: \"pupils today have more homework and less free time than before.\" (PB ص 9)"}, {"id": "g5p2-pb6", "stem": "Parents spend many hours helping their ……. with their homework.", "options": ["children", "neighbors", "students", "teachers"], "correct": 0, "explain": "النص: \"parents spend many hours helping their children with their homework.\" (PB ص 9)"}]}, {"key": "PB-U1L2-Abbrev", "book": "PB", "lesson": "L2", "section": "Vocabulary", "title": "مفردات — الاختصارات", "bookAr": "كتاب الـPractice", "items": [{"id": "g5p2-pb7", "stem": "What is the abbreviation for 'laboratory'?", "options": ["Lab", "Lib", "Laby", "Lao"], "correct": 0, "explain": "في التمرين: laboratory = Lab. (PB ص 9)"}, {"id": "g5p2-pb8", "stem": "What is the abbreviation for 'kindergarten'?", "options": ["Kinder", "KG", "Kdg", "Kind"], "correct": 1, "explain": "في التمرين: kindergarten = KG. (PB ص 9)"}, {"id": "g5p2-pb9", "stem": "What is the abbreviation for 'physical education'?", "options": ["PE", "PhE", "Phy", "PEd"], "correct": 0, "explain": "في التمرين: physical education = PE. (PB ص 9)"}, {"id": "g5p2-pb10", "stem": "What is the abbreviation for 'English as a foreign language'?", "options": ["ESL", "EFL", "EF", "Eng"], "correct": 1, "explain": "في التمرين: English as a foreign language = EFL. (PB ص 9)"}]}, {"key": "PB-U1L2-Verbs", "book": "PB", "lesson": "L2", "section": "Grammar", "title": "قواعد — تصريفات الأفعال", "bookAr": "كتاب الـPractice", "items": [{"id": "g5p2-pb11", "stem": "What is the past of 'get'?", "options": ["getted", "got", "gotten", "getting"], "correct": 1, "explain": "الجدول: get — got — got. (SB ص 21)"}, {"id": "g5p2-pb12", "stem": "What is the past of 'drink'?", "options": ["drunk", "drinked", "drank", "drinking"], "correct": 2, "explain": "الجدول: drink — drank — drunk. (SB ص 21)"}, {"id": "g5p2-pb13", "stem": "What is the past of 'skip'?", "options": ["skiped", "skipped", "skips", "skipping"], "correct": 1, "explain": "الجدول: skip — skipped — skipped. (SB ص 21)"}, {"id": "g5p2-pb14", "stem": "What is the past participle of 'have'?", "options": ["has", "having", "had", "have"], "correct": 2, "explain": "الجدول: have — had — had. (SB ص 21)"}]}, {"key": "PB-U1L2-Correct", "book": "PB", "lesson": "L2", "section": "Grammar", "title": "قواعد — صحّح الخطأ", "bookAr": "كتاب الـPractice", "items": [{"id": "g5p2-pb15", "stem": "Correct: I have buy a nice present for my sister.", "options": ["I have bought a nice present for my sister.", "I have buyed a nice present for my sister.", "I has bought a nice present for my sister.", "I have buying a nice present for my sister."], "correct": 0, "explain": "بعد have يأتي التصريف الثالث: bought. (PB ص 10)"}, {"id": "g5p2-pb16", "stem": "Correct: The player has score many wonderful goals.", "options": ["The player has scored many wonderful goals.", "The player has scoring many wonderful goals.", "The player have scored many wonderful goals.", "The player has scoreing many wonderful goals."], "correct": 0, "explain": "بعد has يأتي التصريف الثالث: scored. (PB ص 10)"}, {"id": "g5p2-pb17", "stem": "Correct: Mom have cooked lunch already.", "options": ["Mom have cook lunch already.", "Mom has cooked lunch already.", "Mom has cook lunch already.", "Mom have cooked lunch already."], "correct": 1, "explain": "الفاعل Mom مفرد: has cooked. (PB ص 10)"}]}]};
+var PARTS_INDEX = [{"id": "p1", "n": 1, "title": "الجزء ١ — الوحدة ١ / الدرس ١: Far Away is Minutes Away", "total": 40, "min": 40, "url": "/exams/5prim-al-p1/"}, {"id": "p2", "n": 2, "title": "الجزء ٢ — الوحدة ١ / الدرس ٢: Time Travelling Through School", "total": 44, "min": 40, "url": "/exams/5prim-al-p2/"}, {"id": "p3", "n": 3, "title": "الجزء ٣ — الوحدة ١ / الدرس ٣+٤: Grandma's Phone + Shopping with a Click + اختبار الوحدة ١", "total": 48, "min": 45, "url": "/exams/5prim-al-p3/"}, {"id": "p4", "n": 4, "title": "الجزء ٤ — الوحدة ٢ / الدرس ١: A Message to the Future", "total": 40, "min": 40, "url": "/exams/5prim-al-p4/"}, {"id": "p5", "n": 5, "title": "الجزء ٥ — الوحدة ٢ / الدرس ٢: A Cosmic Adventure!", "total": 44, "min": 40, "url": "/exams/5prim-al-p5/"}, {"id": "p6", "n": 6, "title": "الجزء ٦ — الوحدة ٢ / الدرس ٣+٤: A Job at NASA + AI is the Future + اختبار الوحدة ٢", "total": 48, "min": 45, "url": "/exams/5prim-al-p6/"}];
+var API_URL = 'https://script.google.com/macros/s/AKfycbyr7lkj38DwNoRppSG4l-376h-vx6LbbgwwWD9BaUnPw1bHO0jg9GOHEtcv0mFKu8ZXDg/exec';
+var S = { token:null, name:'', email:'', answers:{}, switches:0, endAt:0, startedAt:0,
+          idx:0, submitted:false, timerInt:null, order:[], answered:{} };
+
+function $(id){ return document.getElementById(id); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function say(id,t,cls){ var el=$(id); el.textContent=t; el.className='msg '+(cls||''); }
+function store(){ try{ return JSON.parse(localStorage.getItem('mtp_practice_'+DATA.part)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem('mtp_practice_'+DATA.part, JSON.stringify({
+  name:S.name,email:S.email,token:S.token,answers:S.answers,answered:S.answered,idx:S.idx,
+  endAt:S.endAt,switches:S.switches,startedAt:S.startedAt })); }catch(e){} }
+function clearSaved(){ try{ localStorage.removeItem('mtp_practice_'+DATA.part); }catch(e){} }
+
+/* ---------- بناء قائمة الأسئلة بالترتيب مع القسم لكل سؤال ---------- */
+(function buildOrder(){
+  var out=[];
+  DATA.screens.forEach(function(sc){
+    sc.items.forEach(function(it){ out.push({sec:sc, it:it}); });
+  });
+  S.order=out;
+})();
+
+function renderChooser(){
+  var h='';
+  PARTS_INDEX.forEach(function(p){
+    var cur=(p.id===DATA.part);
+    h+='<button type="button" class="pc'+(cur?' cur':'')+'" data-part="'+p.id+'">'+
+       '<span class="t">'+esc(p.title)+'</span>'+
+       '<span class="m">'+ar(p.total)+' سؤال • '+ar(p.min)+' دقيقة'+(cur?' • الجزء الحالي':'')+'</span></button>';
+  });
+  var box=$('partList'); box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('button.pc'),function(b){
+    b.onclick=function(){ goPart(b.getAttribute('data-part')); };
+  });
+}
+function goPart(id){
+  if(id===DATA.part){ window.scrollTo(0,0); return; }
+  var p=null; PARTS_INDEX.forEach(function(x){ if(x.id===id) p=x; });
+  if(p) location.href=p.url;
+}
+function backToParts(){
+  if(S.timerInt) clearInterval(S.timerInt);
+  S.timerInt=null; S.submitted=false;
+  $('examView').classList.add('hide'); $('resultView').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('startBtn').disabled=false;
+  $('nameInp').value=S.name||''; $('mailInp').value=S.email||'';
+  window.scrollTo(0,0);
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v||'').trim()); }
+
+function apiPost(obj){
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+    .then(function(r){ return r.json(); });
+}
+
+/* ---------- الدخول ---------- */
+$('startBtn').onclick=function(){
+  var nm=$('nameInp').value.trim(), em=$('mailInp').value.trim().toLowerCase();
+  if(nm.length<3){ say('loginMsg','اكتب اسم الطالب','err'); return; }
+  if(!validEmail(em)){ say('loginMsg','اكتب إيميل صحيح','err'); return; }
+  if(API_URL.indexOf('PASTE')>=0){ say('loginMsg','الصفحة لسه مش مربوطة بالسيرفر — راجع المعلم','err'); return; }
+  say('loginMsg','جارٍ تجهيز المراجعة...','');
+  $('startBtn').disabled=true;
+  apiPost({action:'start',part:DATA.part,name:nm,email:em}).then(function(d){
+    $('startBtn').disabled=false;
+    if(!d||d.ok===false){ say('loginMsg',(d&&d.error)||'حصل خطأ، جرّب تاني','err'); return; }
+    S.token=d.token; S.name=nm; S.email=em;
+    S.timeLimit=d.timeLimitMin||DATA.timeLimitMin;
+    S.maxSwitches=d.maxSwitches||10;
+    S.startedAt=Date.now(); S.endAt=Date.now()+S.timeLimit*60000;
+    S.idx=0; S.answers={}; S.answered={}; S.switches=0;
+    $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+    render(); startTimer(); armAntiCheat(); save();
+  }).catch(function(){ $('startBtn').disabled=false; say('loginMsg','مشكلة في النت، جرّب تاني','err'); });
+};
+$('mailInp').addEventListener('keydown',function(e){ if(e.key==='Enter') $('startBtn').click(); });
+
+/* ---------- المؤقّت ---------- */
+function startTimer(){
+  function tick(){
+    var left=S.endAt-Date.now();
+    if(left<=0){ $('timerLbl').textContent='00:00'; submit(true); return; }
+    var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    var t=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var el=$('timerLbl'); el.textContent=t;
+    el.className='t'+(left<5*60000?' low':'');
+  }
+  tick(); S.timerInt=setInterval(tick,1000);
+}
+
+/* ---------- عدّاد الخروج (تنبيه فقط — وضع مراجعة) ---------- */
+function armAntiCheat(){
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) onSwitch(); });
+}
+var lastSw=0;
+function onSwitch(){
+  if(S.submitted) return;
+  var now=Date.now(); if(lastSw&&(now-lastSw)<2000) return; lastSw=now;
+  S.switches++;
+  var w=$('switchWarn'); w.classList.remove('hide');
+  w.textContent='تنبيه: خرجت من صفحة المراجعة ('+ar(S.switches)+' مرة). خليك في الصفحة لحد ما تخلص.';
+  save();
+}
+
+/* ---------- عرض سؤال ---------- */
+function render(){
+  var cur=S.order[S.idx]; if(!cur) return;
+  var sec=cur.sec, it=cur.it;
+  $('progLbl').textContent='قسم '+ar(S.sectionNo(sec))+' من '+ar(DATA.screens.length)+' • سؤال '+ar(S.idx+1)+' من '+ar(S.order.length);
+  $('secTitle').textContent=sec.title;
+  $('qNum').textContent=sec.bookAr+' — '+ar(S.idx+1)+' / '+ar(S.order.length);
+  $('qStem').textContent=it.stem;
+  var chosen=S.answers[it.id];
+  var h='';
+  it.options.forEach(function(o,k){
+    var cls='opt';
+    if(chosen!==undefined){
+      if(k===it.correct) cls+=' good';
+      else if(k===chosen) cls+=' bad';
+    }
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+(chosen!==undefined?' disabled':'')+'>'+
+       '<span class="k">'+'abcd'[k]+'</span> '+esc(o)+'</button>';
+  });
+  $('qOpts').innerHTML=h;
+  Array.prototype.forEach.call($('qOpts').querySelectorAll('button.opt'),function(b){
+    b.onclick=function(){ pick(parseInt(b.getAttribute('data-k'),10)); };
+  });
+  $('qBub').innerHTML=(chosen!==undefined)?bubble(it,chosen):'';
+  $('nextBtn').disabled=(chosen===undefined);
+  $('nextBtn').textContent=(S.idx===S.order.length-1)?'خلّصت — اعرض النتيجة ✓':'التالي ←';
+  window.scrollTo(0,0);
+}
+S.sectionNo=function(sec){ for(var i=0;i<DATA.screens.length;i++){ if(DATA.screens[i].key===sec.key) return i+1; } return 1; };
+
+function bubble(it,chosen){
+  if(chosen===it.correct){
+    return '<div class="bub ok"><b>صح ✓</b>'+(it.explain?'<span class="why">'+esc(it.explain)+'</span>':'')+'</div>';
+  }
+  return '<div class="bub bad"><b>الإجابة الصح: </b><span dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span>'+
+         (it.explain?'<span class="why">ليه؟ '+esc(it.explain)+'</span>':'')+'</div>';
+}
+
+function pick(k){
+  var it=S.order[S.idx].it;
+  if(S.answers[it.id]!==undefined) return;
+  S.answers[it.id]=k; S.answered[it.id]=1;
+  render(); save();
+}
+
+$('nextBtn').onclick=function(){
+  if(S.idx<S.order.length-1){ S.idx++; render(); save(); return; }
+  submit(false);
+};
+
+/* ---------- التسليم ---------- */
+function submit(auto){
+  if(S.submitted) return;
+  S.submitted=true;
+  if(S.timerInt) clearInterval(S.timerInt);
+  var btn=$('nextBtn'); btn.disabled=true; btn.textContent='جارٍ التسليم...';
+  var durationSec=Math.round((Date.now()-S.startedAt)/1000);
+  var remainingSec=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  apiPost({action:'submit',token:S.token,part:DATA.part,name:S.name,email:S.email,
+           answers:S.answers,switches:S.switches,durationSec:durationSec,remainingSec:remainingSec})
+   .then(function(d){ showResult(d,auto); })
+   .catch(function(){
+     $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+     $('scoreNum').textContent='؟';
+     say('resMsg','تم استلام إجاباتك لكن تعذّر عرض النتيجة الآن — جرّب تحدّث الصفحة.','err');
+   });
+}
+
+function showResult(d,auto){
+  $('examView').classList.add('hide'); $('resultView').classList.remove('hide');
+  if(!d||d.ok===false){
+    $('scoreNum').textContent='؟';
+    say('resMsg',(d&&d.error)||'حصل خطأ أثناء التسليم.','err');
+    return;
+  }
+  clearSaved();
+  var pct=Math.round(d.score/d.max*100);
+  $('scoreNum').textContent=ar(d.score)+' / '+ar(d.max);
+  $('scoreSub').textContent='النسبة '+ar(pct)+'٪ — '+(auto?'انتهى الوقت':'مراجعة');
+  say('resMsg',(auto?'انتهى الوقت وتم تسليم إجاباتك. ':'')+(d.message||'تم تسجيل نتيجتك باسمك وإيميلك.'),'ok');
+  var rows='<tr><th>الحالة</th><th>الدرجة</th></tr>'+
+    '<tr><td>إجابات صح</td><td>'+ar(d.score)+'</td></tr>'+
+    '<tr><td>إجابات غلط</td><td>'+ar(d.max-d.score)+'</td></tr>'+
+    '<tr><td>المدة</td><td>'+ar(Math.round(d.durationSec/60))+' دقيقة</td></tr>'+
+    '<tr><td>مرات الخروج</td><td>'+ar(d.switches||0)+'</td></tr>';
+  $('resTable').innerHTML=rows;
+  renderReview();
+}
+
+/* ---------- مراجعة: الغلط بس / الكل ---------- */
+var RVMODE='wrong';
+function renderReview(){
+  var wrong=[], all=[];
+  S.order.forEach(function(o,idx){
+    var it=o.it, ch=S.answers[it.id];
+    if(ch===undefined) return;
+    all.push({o:o,ch:ch});
+    if(ch!==it.correct) wrong.push({o:o,ch:ch});
+  });
+  var list=(RVMODE==='wrong')?wrong:all;
+  var h='<div class="rvbar"><b>مراجعة إجاباتك</b><span class="rvbtns">'+
+        '<button type="button" class="rvt'+(RVMODE==='wrong'?' on':'')+'" id="rvW">الغلط بس ('+wrong.length+')</button>'+
+        '<button type="button" class="rvt'+(RVMODE==='all'?' on':'')+'" id="rvA">الكل ('+all.length+')</button></span></div>';
+  if(!list.length){ h+='<div class="rvq good"><div class="st">مفيش إجابات غلط — ممتاز 👏</div></div>'; }
+  list.forEach(function(x){
+    var it=x.o.it, ok=x.ch===it.correct;
+    h+='<div class="rvq '+(ok?'good':'bad')+'"><div class="st" dir="ltr" style="text-align:left">'+esc(it.stem)+'</div>'+
+       '<div class="ln"><span class="lbl">إجابتك:</span> <span class="'+(ok?'good':'bad')+'" dir="ltr" style="display:inline-block">'+'abcd'[x.ch]+') '+esc(it.options[x.ch])+'</span></div>'+
+       (ok?'':'<div class="ln"><span class="lbl">الصح:</span> <span class="good" dir="ltr" style="display:inline-block">'+'abcd'[it.correct]+') '+esc(it.options[it.correct])+'</span></div>')+
+       (it.explain?'<div class="ln"><span class="mut">'+esc(it.explain)+'</span></div>':'')+
+       '</div>';
+  });
+  $('reviewBox').innerHTML=h;
+  var w=$('rvW'), a=$('rvA');
+  if(w) w.onclick=function(){ RVMODE='wrong'; renderReview(); };
+  if(a) a.onclick=function(){ RVMODE='all'; renderReview(); };
+}
+
+$('backBtn').onclick=backToParts;
+$('partsBtn').onclick=backToParts;
+renderChooser();
+
+$('againBtn').onclick=function(){
+  clearSaved();
+  S.submitted=false; S.answers={}; S.answered={}; S.idx=0; S.switches=0;
+  $('resultView').classList.add('hide'); $('loginView').classList.remove('hide');
+  $('loginMsg').textContent='';
+  $('nameInp').value=S.name; $('mailInp').value=S.email;
+};
+
+/* ---------- استكمال محاولة محفوظة ---------- */
+(function resume(){
+  var st=store();
+  if(!st||!st.token) return;
+  if(!st.endAt||st.endAt<=Date.now()) { clearSaved(); return; }
+  S.token=st.token; S.name=st.name||''; S.email=st.email||'';
+  S.answers=st.answers||{}; S.answered=st.answered||{}; S.idx=st.idx||0;
+  S.endAt=st.endAt; S.switches=st.switches||0; S.startedAt=st.startedAt||Date.now();
+  S.timeLimit=DATA.timeLimitMin;
+  $('loginView').classList.add('hide'); $('examView').classList.remove('hide');
+  render(); startTimer(); armAntiCheat();
+})();
+</script>
+</body></html>
+
