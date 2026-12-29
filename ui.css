@@ -1,4 +1,4 @@
-/* منصة مستر طارق داود — شريط علوي مشترك: تاريخ وساعة، لغة، وضع فاتح/غامق، تواصل */
+/* منصة مستر طارق داود — شريط علوي مشترك: لغة، وضع فاتح/غامق، تواصل */
 :root{--mtp-blue:#1d4e89;--mtp-bar:#1d4e89;--mtp-bar-ink:#fff;--mtp-bg:#f4f7fb;--mtp-ink:#1b2a41;--mtp-card:#fff;--mtp-line:#dbe4f0}
 html[data-theme="dark"]{--mtp-bg:#0f1722;--mtp-ink:#e7edf6;--mtp-card:#17202e;--mtp-line:#2a3648;--mtp-bar:#12213a}
 html[data-theme="dark"] body{background:var(--mtp-bg)!important;color:var(--mtp-ink)!important}
@@ -18,11 +18,17 @@ html[data-theme="dark"] .tab.on{background:#1b2740!important;color:#fff!importan
 html[data-theme="dark"] .opt{background:#101a28!important;color:#e7edf6!important;border-color:#2a3648!important}
 html[data-theme="dark"] .exp{background:#2a2312!important;color:#f2e6c8!important}
 body.mtp-hasbar{padding-top:46px!important}
+@media (max-width:960px){
+  body:has(#mmenu) #mtpbar{display:none}
+  body:has(#mmenu){padding-top:0!important}
+  body.mtp-mobile-menu #mtpbar{display:none}
+  body.mtp-mobile-menu{padding-top:0!important}
+  #mmenu .mtp-ico-btn,#mmenu .mtp-lang,#mmenu .mtp-ct{display:flex;align-items:center;gap:8px;width:calc(100% - 40px);margin:6px 20px;padding:10px 14px;border:1px solid rgba(255,255,255,.35);border-radius:12px;background:rgba(255,255,255,.10);color:#fff;font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:.95rem;cursor:pointer}
+  #mmenu .mtp-ico-btn svg,#mmenu .mtp-ct svg{width:18px;height:18px;flex:none}
+  #mmenu .mtp-lang{min-width:0;justify-content:flex-start}
+}
 #mtpbar{position:fixed;inset:0 0 auto 0;height:46px;z-index:9999;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--mtp-bar);color:var(--mtp-bar-ink);font-family:'Cairo',Tahoma,Arial,sans-serif;font-weight:700;font-size:13px;box-shadow:0 2px 8px #0002}
 #mtpbar .mtp-sp{flex:1}
-#mtpbar .mtp-clock{display:flex;flex-direction:column;line-height:1.15;opacity:.98}
-#mtpbar .mtp-clock b{font-size:13px;font-weight:900}
-#mtpbar .mtp-clock span{font-size:11px;opacity:.85;font-weight:400}
 #mtpbar a,#mtpbar button{display:inline-flex;align-items:center;gap:5px;width:auto;height:32px;padding:0 9px;border:1px solid #ffffff44;border-radius:9px;background:#ffffff1a;color:inherit;font-family:inherit;font-weight:900;font-size:12.5px;cursor:pointer}
 #mtpbar a,#mtpbar button{text-decoration:none}
 #mtpbar a:active,#mtpbar button:active{transform:translateY(1px)}
@@ -50,8 +56,6 @@ img.mtp-ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em
   #mtpbar a,#mtpbar button{height:30px;padding:0 7px;font-size:12px;gap:0}
   #mtpbar .mtp-hometxt,#mtpbar .mtp-cttxt{display:none}
   #mtpbar .mtp-lang{min-width:38px;padding:0 5px}
-  #mtpbar .mtp-clock b{font-size:12px}
-  #mtpbar .mtp-clock span{font-size:9.5px}
   body.mtp-hasbar{padding-top:44px}
 }
 /* ===== 2026-12-25: الاختيار المحدد في صفحات الامتحانات يبان بوضوح في الوضعين ===== */
@@ -60,3 +64,4 @@ html[data-theme="dark"] .opt.sel{background:#2f6fb5!important;border-color:#a8d0
 html[data-theme="dark"] .opt.sel .k{color:#fff!important}
 html[data-theme="dark"] label.opt:has(input:checked){background:#2f6fb5!important;border-color:#a8d0ff!important;color:#fff!important;box-shadow:0 0 0 3px #a8d0ff55!important}
 html[data-theme="dark"] label.opt:has(input:checked) input{accent-color:#fff!important}
+

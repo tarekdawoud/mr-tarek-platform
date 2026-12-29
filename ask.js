@@ -1,4 +1,5 @@
-/* ask.js — زر المساعدة العامة لمنصة مستر طارق داود
+/* ask.js — زر التواصل والمساعدة الموحّد + لوحة المساعدة العامة لمنصة مستر طارق داود
+   زرار عائم واحد صغير (44px) بيفتح ورقة فيها إجراءين: واتساب ومساعدة المنصة.
    يشتغل على: الرئيسية / حصتي / التسجيل.
    - FAQ محلية فقط من معلومات المنصة الموثقة. أي سؤال خارجها بيتحول للمستر على واتساب.
    - كود الطالب بيتقري من localStorage بس عشان يتبعت مع رسالة الواتساب لو موجود،
@@ -114,27 +115,70 @@
     return false;
   }
 
-  /* ---------- الزرار العائم ---------- */
-  /* الزرار في الأسفل يمين: زرار الواتساب الأخضر العائم في الرئيسية قاعد في
-     الأسفل شمال (inset-inline-end في RTL) فأي زرار شمال هيغطيه. اللوحة overlay
-     في نص الشاشة فمكانها مش مرتبط بمكان الزرار. */
-  var btn = el('button',
-    'position:fixed;bottom:18px;right:18px;z-index:99999;background:' + BLUE + ';color:#fff;' +
-    'border:0;border-radius:24px;padding:12px 18px;font:700 14px system-ui,Arial,sans-serif;' +
-    'box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;width:auto;max-width:none;' +
-    'margin:0;line-height:1.4;box-sizing:border-box;');
-  btn.setAttribute('dir', 'rtl');
-  btn.type = 'button';
-  btn.textContent = '💬 مساعدة المنصة';
+  /* ---------- الزرار العائم الموحّد (واتساب + مساعدة) ---------- */
+  /* زرار واحد صغير 44px في الزاوية السفلية (مكان زرار الواتساب القديم:
+     inset-inline-end). ضغطة عليه بتفتح ورقة صغيرة فيها إجراءين: واتساب
+     (نفس رابط .wa-float في الرئيسية — الرقم جوه الرابط بس، مش ظاهر كنص)
+     و«مساعدة المنصة» (بتفتح لوحة المساعدة). */
+  var WA_HOME_HREF = 'https://wa.me/201005445395?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D8%B3%D8%AA%D8%B1%20%D8%B7%D8%A7%D8%B1%D9%82%20%D8%AF%D8%A7%D9%88%D8%AF';
+  var fabSheet = null;
+  function closeFabSheet() {
+    if (fabSheet) { fabSheet.remove(); fabSheet = null; }
+  }
+  function openFabSheet() {
+    if (fabSheet) { closeFabSheet(); return; }
+    fabSheet = el('div',
+      'position:fixed;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),0px));inset-inline-end:14px;z-index:100000;' +
+      'width:min(280px,calc(100vw - 28px));background:#fff;border-radius:16px;' +
+      'box-shadow:0 12px 32px rgba(0,0,0,.3);padding:10px;box-sizing:border-box;' +
+      'font-family:system-ui,Arial,sans-serif;color:#12233f;text-align:right;');
+    fabSheet.setAttribute('dir', 'rtl');
+    var wa = el('a',
+      'display:flex;align-items:center;gap:10px;background:' + GREEN + ';color:#fff;border-radius:12px;' +
+      'padding:12px 14px;font-size:15px;font-weight:800;text-decoration:none;margin-bottom:8px;' +
+      'font-family:inherit;box-sizing:border-box;');
+    wa.textContent = '💬 واتساب — كلّم المستر';
+    wa.href = WA_HOME_HREF;
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    fabSheet.appendChild(wa);
+    var help = el('button',
+      'display:flex;align-items:center;gap:10px;width:100%;background:' + BLUE + ';color:#fff;border:0;border-radius:12px;' +
+      'padding:12px 14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-sizing:border-box;');
+    help.type = 'button';
+    help.textContent = '💬 مساعدة المنصة';
+    help.addEventListener('click', function () { closeFabSheet(); openPanel(); });
+    fabSheet.appendChild(help);
+    document.body.appendChild(fabSheet);
+    /* ضغطة بره الورقة بتقفلها (التسجيل متأخر عشان ضغطة الفتح نفسها متقفلّهاش) */
+    setTimeout(function () {
+      document.addEventListener('click', function onDoc(e) {
+        if (!fabSheet) { document.removeEventListener('click', onDoc); return; }
+        if (!fabSheet.contains(e.target)) { closeFabSheet(); document.removeEventListener('click', onDoc); }
+      });
+    }, 0);
+  }
 
-  function compact() {
-    try {
-      if (window.innerWidth > 480) return;
-      btn.textContent = '💬 مساعدة';
-      btn.style.padding = '10px 14px';
-      btn.style.fontSize = '13px';
-      btn.style.borderRadius = '20px';
-    } catch (e) {}
+  /* الزرار نفسه: الرئيسية بتحط <button id="mtFab"> في HTML؛ الصفحات التانية
+     (حصتي/التسجيل) مفيهاش الزرار فبننشئه هنا بنفس الشكل والمكان. */
+  var fab = null;
+  function makeFab() {
+    var b = el('button',
+      'position:fixed;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),0px));inset-inline-end:14px;z-index:99999;' +
+      'width:44px;height:44px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;' +
+      'background:' + GREEN + ';color:#fff;box-shadow:0 8px 20px rgba(20,140,70,.45);cursor:pointer;' +
+      'margin:0;line-height:1;box-sizing:border-box;');
+    b.setAttribute('dir', 'rtl');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'تواصل ومساعدة');
+    b.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+    return b;
+  }
+  function wireFab() {
+    if (fab) return;
+    fab = document.getElementById('mtFab') || makeFab();
+    if (!fab.parentNode) document.body.appendChild(fab);
+    fab.addEventListener('click', openFabSheet);
   }
 
   /* هامش سفلي عشان الزرار الثابت ميغطيش آخر حاجة في الصفحة (نفس نمط بوت الامتحانات) */
@@ -142,7 +186,7 @@
     try {
       if (!document.body.dataset.mtAskPad) {
         document.body.dataset.mtAskPad = '1';
-        document.body.style.paddingBottom = '78px';
+        document.body.style.paddingBottom = '62px';
       }
     } catch (e) {}
   }
@@ -161,8 +205,8 @@
     /* اللوحة عمود flex: رأس ثابت + وسط قابل للتمرير (الإجابة + الشرائح) +
        تذييل مثبّت (الخانة + اسأل + واتساب) فالخانة تفضل ظاهرة دايمًا.
        أقصى ارتفاع مبني على dvh مع هامش 84px فوق وتحت، فاللوحة كلها —
-       بالخانة — تقعد فوق أزرار الموبايل العائمة (الواتساب الأخضر وزرار
-       المساعدة، آخرهم ~74px من أسفل الشاشة). المتصفحات القديمة اللي
+       بالخانة — تقعد فوق الزرار العائم الموحّد (44px + هامش، آخره ~58px
+       من أسفل الشاشة). المتصفحات القديمة اللي
        متعرفش dvh بتقع على 90vh. */
     var card = el('div',
       'display:flex;flex-direction:column;' +
@@ -278,19 +322,15 @@
     document.body.appendChild(overlay);
   }
 
-  btn.addEventListener('click', openPanel);
-
   /* ---------- تركيب ---------- */
   function install() {
     if (examBtnPresent()) return; /* بوت الامتحانات موجود — متعملش زرار تاني */
     if (!document.body) return;
-    document.body.appendChild(btn);
+    wireFab();
     pad();
-    compact();
-    setTimeout(compact, 400);
     /* لو بوت الامتحانات اتحمّل بعدنا، شيل زرارنا عشان ميبقاش فيه زرارين */
     setTimeout(function () {
-      if (examBtnPresent()) { closePanel(); if (btn.parentNode) btn.parentNode.removeChild(btn); }
+      if (examBtnPresent()) { closePanel(); closeFabSheet(); if (fab && fab.parentNode) fab.parentNode.removeChild(fab); }
     }, 1200);
   }
   if (document.readyState === 'loading') {
@@ -299,3 +339,4 @@
     install();
   }
 })();
+

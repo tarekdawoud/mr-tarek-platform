@@ -1,4 +1,4 @@
-/* منصة مستر طارق داود — شريط علوي: تاريخ وساعة، عربي/إنجليزي، فاتح/غامق، تواصل */
+/* منصة مستر طارق داود — شريط علوي: عربي/إنجليزي، فاتح/غامق، تواصل */
 (function(){
   var NAME_AR='منصة مستر طارق داود', PHONE='201005445395', EMAIL='tarekdawoud2005@gmail.com';
   var T={
@@ -70,23 +70,6 @@
     document.documentElement.setAttribute('data-theme',theme);
     darkSurfaces(theme==='dark');
   }
-  function two(n){return (n<10?'0':'')+n;}
-  function fmtTime(d){
-    var h=d.getHours(),m=two(d.getMinutes()),s=two(d.getSeconds());
-    var ap=h<12?'ص':'م';
-    var h12=h%12; if(h12===0)h12=12;
-    if(lang==='en')return h12+':'+m+' '+(h<12?'AM':'PM');
-    var ar=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-    var num=function(x){return String(x).split('').map(function(c){return ar[+c]||c;}).join('');};
-    return num(h12)+':'+num(m)+' '+ap;
-  }
-  function fmtDate(d){
-    var t=T[lang];
-    if(lang==='en')return t.days[d.getDay()]+', '+d.getDate()+' '+t.months[d.getMonth()]+' '+d.getFullYear();
-    var ar=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-    var num=function(x){return String(x).split('').map(function(c){return ar[+c]||c;}).join('');};
-    return t.days[d.getDay()]+' '+num(d.getDate())+' '+t.months[d.getMonth()]+' '+num(d.getFullYear());
-  }
   var ICON={sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>',
     moon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.2A8.4 8.4 0 019.8 4a8.6 8.6 0 106.9 12.4 8.5 8.5 0 003.3-2.2z"/></svg>',
     mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>',
@@ -102,13 +85,9 @@
     var srch=document.createElement('a');srch.href='/search/';srch.className='mtp-ico-btn';srch.setAttribute('aria-label','بحث');srch.title='بحث في المنصة';
     srch.innerHTML=ICON.search+'<span class="mtp-searchtxt">بحث</span>';
     bar.appendChild(srch);
-    var clk=document.createElement('div');clk.className='mtp-clock';
-    var b=document.createElement('b'),s=document.createElement('span');
-    clk.appendChild(b);clk.appendChild(s);
-    bar.appendChild(clk);
     var sp=document.createElement('div');sp.className='mtp-sp';bar.appendChild(sp);
     var langB=document.createElement('button');langB.className='mtp-lang';langB.type='button';
-    langB.onclick=function(){lang=(lang==='ar')?'en':'ar';localStorage.setItem('mtp_lang',lang);apply();applyLangToPage();relabel();tick();if(window.dispatchEvent)window.dispatchEvent(new Event('mtp-lang'));}; // pages that render their own content re-render on 'mtp-lang'
+    langB.onclick=function(){lang=(lang==='ar')?'en':'ar';localStorage.setItem('mtp_lang',lang);apply();applyLangToPage();relabel();if(window.dispatchEvent)window.dispatchEvent(new Event('mtp-lang'));}; // pages that render their own content re-render on 'mtp-lang'
     var thB=document.createElement('button');thB.className='mtp-ico-btn';thB.type='button';
     thB.onclick=function(){theme=(theme==='dark')?'light':'dark';localStorage.setItem('mtp_theme',theme);apply();relabel();};
     var ctB=document.createElement('button');ctB.type='button';ctB.className='mtp-ct';
@@ -116,18 +95,42 @@
     bar.appendChild(langB);bar.appendChild(thB);bar.appendChild(ctB);
     document.body.appendChild(bar);
     document.body.classList.add('mtp-hasbar');
-    function tick(){var d=new Date();b.textContent=fmtTime(d);s.textContent=fmtDate(d);}
+    /* قائمة موبايل الرئيسية: انقل أزرار الشريط (بحث/لغة/وضع/تواصل) إلى لوحة
+       الهامبرجر على الموبايل، ورجّعها للشريط على الديسكتوب. الصفحات اللي
+       مفيهاش لوحة (#mmenu) الشريط بيفضل ظاهر فيها زي ما هو. */
+    var panel=document.getElementById('mmenu');
+    var mmq=(window.matchMedia)?window.matchMedia('(max-width: 960px)'):null;
+    var mmSep=null;
+    function placeBarBtns(){
+      if(!panel||!mmq)return;
+      var mob=mmq.matches;
+      document.body.classList.toggle('mtp-mobile-menu',mob);
+      if(mob){
+        if(!mmSep){mmSep=document.createElement('div');mmSep.className='mm-sep';}
+        if(!mmSep.parentNode)panel.appendChild(mmSep);
+        panel.appendChild(srch);panel.appendChild(langB);panel.appendChild(thB);panel.appendChild(ctB);
+      }else{
+        if(mmSep&&mmSep.parentNode)mmSep.parentNode.removeChild(mmSep);
+        bar.insertBefore(srch,sp);
+        bar.appendChild(langB);bar.appendChild(thB);bar.appendChild(ctB);
+      }
+    }
+    if(mmq){
+      placeBarBtns();
+      if(mmq.addEventListener)mmq.addEventListener('change',placeBarBtns);
+      else if(mmq.addListener)mmq.addListener(placeBarBtns);
+    }
     function relabel(){
       var t=T[lang];
       langB.textContent=t.lang;
       thB.innerHTML=(theme==='dark'?ICON.sun:ICON.moon);
       thB.setAttribute('aria-label',theme==='dark'?t.light:t.dark);
       ctB.innerHTML=ICON.mail+'<span class="mtp-cttxt">'+t.contact+'</span>';
-      var ht=document.querySelector('#mtpbar .mtp-hometxt'); if(ht)ht.textContent=(lang==='en'?'Home':'الرئيسية');
-      var st2=document.querySelector('#mtpbar .mtp-searchtxt'); if(st2)st2.textContent=(lang==='en'?'Search':'بحث');
+      var ht=document.querySelector('.mtp-hometxt'); if(ht)ht.textContent=(lang==='en'?'Home':'الرئيسية');
+      var st2=document.querySelector('.mtp-searchtxt'); if(st2)st2.textContent=(lang==='en'?'Search':'بحث');
     }
-    window.__mtpRelabel=function(){relabel();tick();};
-    relabel();tick();setInterval(tick,20000);
+    window.__mtpRelabel=function(){relabel();};
+    relabel();
     applyLangToPage();
   }
   function openSheet(){
@@ -200,3 +203,4 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
