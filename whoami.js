@@ -104,4 +104,11 @@
       render();
     }, 260);
   }, true);
+
+  /* بعد الدخول بكود جديد: السطر يتحدّث من نفس سجل الطالب */
+  window.__mtWhoamiRefresh = function () {
+    var old = document.getElementById('mtWho');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    render();
+  };
 })();
